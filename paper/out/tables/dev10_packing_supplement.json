@@ -1,0 +1,276 @@
+{
+  "scope": "Development replay only. The inclusive cohort contains the strict cohort and three owner-incomplete plans.",
+  "timing": "Layout ms is measured local replay plus archived selector time, excluding shared planning and device rendering.",
+  "endpoint": "Technical acceptance of the selected layout. Missing action arguments are reported separately.",
+  "cohorts": {
+    "strict_upstream": {
+      "baseline": {
+        "L5b": {
+          "assigned": 7,
+          "technical_pass": 2,
+          "selection_calls_required": 5,
+          "new_calls_in_paired_replay": 0,
+          "passing_seats_missing_action_arguments": 0,
+          "missing_action_arguments_on_passing_seats": 0,
+          "local_ms": {
+            "median": 13.244,
+            "mean": 12.91
+          },
+          "layout_ms": {
+            "median": 1926.494,
+            "mean": 1393.895
+          },
+          "eligible_skeletons_per_task_before_geometry": {
+            "none": 2,
+            "one": 1,
+            "multiple": 4
+          }
+        },
+        "L5c": {
+          "assigned": 7,
+          "technical_pass": 3,
+          "selection_calls_required": 1,
+          "new_calls_in_paired_replay": 0,
+          "passing_seats_missing_action_arguments": 0,
+          "missing_action_arguments_on_passing_seats": 0,
+          "local_ms": {
+            "median": 19.496,
+            "mean": 19.967
+          },
+          "layout_ms": {
+            "median": 19.496,
+            "mean": 315.202
+          },
+          "feasible_skeletons_per_task": {
+            "none": 4,
+            "one": 2,
+            "multiple": 1
+          }
+        }
+      },
+      "enhanced": {
+        "L5b": {
+          "assigned": 7,
+          "technical_pass": 3,
+          "selection_calls_required": 5,
+          "new_calls_in_paired_replay": 0,
+          "passing_seats_missing_action_arguments": 0,
+          "missing_action_arguments_on_passing_seats": 0,
+          "local_ms": {
+            "median": 16.616,
+            "mean": 18.806
+          },
+          "layout_ms": {
+            "median": 1936.477,
+            "mean": 1399.792
+          },
+          "eligible_skeletons_per_task_before_geometry": {
+            "none": 2,
+            "one": 1,
+            "multiple": 4
+          }
+        },
+        "L5c": {
+          "assigned": 7,
+          "technical_pass": 5,
+          "selection_calls_required": 1,
+          "new_calls_in_paired_replay": 0,
+          "passing_seats_missing_action_arguments": 1,
+          "missing_action_arguments_on_passing_seats": 1,
+          "local_ms": {
+            "median": 22.035,
+            "mean": 34.422
+          },
+          "layout_ms": {
+            "median": 22.035,
+            "mean": 329.657
+          },
+          "feasible_skeletons_per_task": {
+            "none": 2,
+            "one": 4,
+            "multiple": 1
+          }
+        }
+      }
+    },
+    "all_including_conditional": {
+      "baseline": {
+        "L5b": {
+          "assigned": 10,
+          "technical_pass": 2,
+          "selection_calls_required": 7,
+          "new_calls_in_paired_replay": 0,
+          "passing_seats_missing_action_arguments": 0,
+          "missing_action_arguments_on_passing_seats": 0,
+          "local_ms": {
+            "median": 12.026,
+            "mean": 12.408
+          },
+          "layout_ms": {
+            "median": 1915.068,
+            "mean": 1402.659
+          },
+          "eligible_skeletons_per_task_before_geometry": {
+            "none": 3,
+            "one": 2,
+            "multiple": 5
+          }
+        },
+        "L5c": {
+          "assigned": 10,
+          "technical_pass": 4,
+          "selection_calls_required": 1,
+          "new_calls_in_paired_replay": 0,
+          "passing_seats_missing_action_arguments": 0,
+          "missing_action_arguments_on_passing_seats": 0,
+          "local_ms": {
+            "median": 18.861,
+            "mean": 17.71
+          },
+          "layout_ms": {
+            "median": 18.861,
+            "mean": 224.374
+          },
+          "feasible_skeletons_per_task": {
+            "none": 6,
+            "one": 3,
+            "multiple": 1
+          }
+        }
+      },
+      "enhanced": {
+        "L5b": {
+          "assigned": 10,
+          "technical_pass": 4,
+          "selection_calls_required": 7,
+          "new_calls_in_paired_replay": 0,
+          "passing_seats_missing_action_arguments": 0,
+          "missing_action_arguments_on_passing_seats": 0,
+          "local_ms": {
+            "median": 19.556,
+            "mean": 17.732
+          },
+          "layout_ms": {
+            "median": 1930.076,
+            "mean": 1407.982
+          },
+          "eligible_skeletons_per_task_before_geometry": {
+            "none": 3,
+            "one": 2,
+            "multiple": 5
+          }
+        },
+        "L5c": {
+          "assigned": 10,
+          "technical_pass": 7,
+          "selection_calls_required": 1,
+          "new_calls_in_paired_replay": 0,
+          "passing_seats_missing_action_arguments": 1,
+          "missing_action_arguments_on_passing_seats": 1,
+          "local_ms": {
+            "median": 21.758,
+            "mean": 29.043
+          },
+          "layout_ms": {
+            "median": 21.758,
+            "mean": 235.707
+          },
+          "feasible_skeletons_per_task": {
+            "none": 3,
+            "one": 6,
+            "multiple": 1
+          }
+        }
+      }
+    }
+  },
+  "enhanced_l5c_device": {
+    "qualified_l5c_first_frames": 7,
+    "with_host_warnings": 7,
+    "fresh_supplement": 3,
+    "frozen_host_capture": 4
+  },
+  "preliminary_physical_requests_excluded_from_paired_table": {
+    "L5b": 14,
+    "L5c": 0
+  },
+  "source_manifest_sha256": {
+    "index.json": "2a59ef199f19d1f3e5e667624d932d760790210dc5a82c81624c1fe48ebbfa47",
+    "paired_index.json": "c3972c7d86f2bb933079afa09295fa777513cf449bd71eeb2a233fdf43378310",
+    "run_index.json": "be1ab62c9218612ce985305a319cd972a4b1d6710b89e0e2e2e9362b973e074f",
+    "coverage.private.json": "a333bdd7284961bce485da29ed47123a87ed1a17c1e2ed1bcd8542f7c47908e8"
+  },
+  "implementation": {
+    "scope": "Post-run implementation inventory. Earlier receipt-backed identifiers are listed separately. The external source snapshots are verifiable with the two optional CLI arguments. The initial live pass is accounted for by receipts; the current runner is the paired replay version.",
+    "hash_rule": "File hashes cover original bytes; group hashes cover sorted compact UTF-8 JSON mapping relative paths to SHA-256.",
+    "paired_implementation": {
+      "files_sha256": {
+        "planning/plan_dev10.py": "6ca42f5668fe373ef567d5c88178c9ddf8a031709da1f05b7f11830d40a290e2",
+        "runtime/catalog14.py": "7618f9ff7a41ee74b71b258b5545d15c762a3acf80e8c6c96b37a2f342489d6f",
+        "runtime/wide_empty_probe.py": "57b736013afe8b89588d01b315e700148293cb575abe979190752a28c41ffc22",
+        "runtime/pilot.py": "3142460b0542fb74124433dcd8d4f91241a33e4a9c26eada28e0100451da8d1a",
+        "runtime/commercial_endpoint.py": "356e170bffe36558ac9531f9242063ac7215da09dc1b44d97d74f1c115753651",
+        "supplement_v2/packing.py": "0d8365220b847dd9fc2249fdc88bf948a2ff4b45084f694ab421fd85dcf367ce",
+        "supplement_v2/fidelity.py": "e6b403bf8bf1699d5c6bfd5ebc350a7abe4628f8fc0a89f983a100d9da43d12b",
+        "supplement_v2/run_comparison.py": "e7b818fb4d53d661570a3abdd441ca72adc0aa529cd104f8bfd21d865f27e25c",
+        "supplement_v2/device_check.py": "f674874d62b7a822463896912fd8a2a7593c0ece991f622d90f5c82ec65c2f7b",
+        "visual/collect.py": "202db154a924df54f20098c8cd2df7c998124b78a4561e7f31416315f032c287"
+      },
+      "group_sha256": "9783706bd0e58da3eaf1e8027f934d63c35b208b4c0327666d7eee12715f3d31"
+    },
+    "imported_staged_python_modules": {
+      "files": [
+        "commercial_pair_dev/artifact_audit.py",
+        "emit_fidelity.py",
+        "entry_repair_dev/entry_repair.py",
+        "harness_v2/model_stages.py",
+        "harness_v2/program_stages.py",
+        "harness_v2/trial.py",
+        "preregistration/staged_runner/stage_execution.py",
+        "preregistration/staged_runner/transport.py",
+        "shared_repair_dev/evaluate_dev.py",
+        "shared_repair_dev/native_repair.py"
+      ],
+      "group_sha256": "933b4ec7ebaadb0252480d5b4eb7275bfbd8a043ba78c1a6c5c0e708bba8b4c1"
+    },
+    "commercial_checkout": {
+      "commit": "be66c6f12d839f788388c1f327b5669ab9641e43",
+      "scope": "widget_service/cloud",
+      "sha256_of_git_ls_tree_recursive_nul": "31756def6d43ba163df7aaf40c9055d9d41dea4456ab35b8978e3b9fcbb9769c"
+    },
+    "earlier_receipt_pins": {
+      "ux_spec_sha256": "b0c82ba03236c34e9e5bb9ce70da67687e0351aa27c69d44f0f74b3b09bc1f83",
+      "converter_entrypoint_sha256": "519d861cf481e20a34b2cc0e22615d9b296b1eb0b2cb78ab64bfb4f29acd2f4b",
+      "information_plan_source_sha256": "d98f9d5bf2f206e8eda14b6f94066d8ea347019761fb3ff8edf12a62da895bee",
+      "information_plan_prompt_sha256": "1f4e9cbfc36df60f9913e43cbf93528664c67848b22835285036fc3ff5262a32",
+      "native_capture_helper_sha256": "0c8fce8ca7760115a8986540d7616a23ef3da7f1febbca625243f9bdf52bee5b"
+    }
+  },
+  "first_feasible_vs_conditional_model_pick": {
+    "scope": "Post-hoc fixed-feasible-menu comparison on the same development tasks. Visual preference was not measured.",
+    "assigned": 10,
+    "technical_pass_each_policy": 7,
+    "both_different_native": 1,
+    "both_same_native": 6,
+    "neither_produced": 3,
+    "multiple_feasible": 1,
+    "repeats_per_task_policy": 5,
+    "new_model_calls": 0,
+    "estimated_layout_ms_from_per_task_medians": {
+      "conditional": {
+        "mean": 234.702,
+        "median": 19.312
+      },
+      "first": {
+        "mean": 27.732,
+        "median": 19.271
+      }
+    },
+    "source_sha256": {
+      "timing_receipt": "d9921851d7be704780e21c8be22848c97a88d2f91eefbd80824c47316c752026",
+      "different_choice_frames": "fe51a2ee234e5073581bf5b68b2a6859736709caa290062fd9a1a3a870db5b70",
+      "timing_code": "2896d46976e914d059ed3cb9232b87e594fb3d1d1c6245fa4294e3c17b5a84a8",
+      "capture_check_code": "f6971c30c973e289c05a8b36ce1bdb3ff013e4418a9fed1660e9746a604ba910"
+    }
+  }
+}

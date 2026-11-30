@@ -15,10 +15,22 @@ REPO = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "复现包.zip"
 STUDIES = Path("cardgen-proto/exp/studies")
 CODE_DIRS = ("cardgen-proto/src", "cardgen-proto/rules", "cardgen-proto/exp", "cardgen-proto/tests")
+SUPPLEMENT_REPORTS = {
+    "paper/方案/开发十题布局筛选与槽位补强.md": "开发十题的布局筛选与槽位补强",
+    "paper/方案/L5与L6动态和动作验证补充.md": "L5 与 L6 的动态绑定和动作去向",
+}
+SUPPLEMENT_TABLES = {
+    "paper/out/tables/dev10_packing_supplement.json": "开发十题的配对结果与计时",
+    "paper/out/tables/dev10_packing_observations.json": "独立复算所用的匿名开发观测",
+    "paper/out/tables/wide_menu_screening_opportunities.json": "宽卡同候选试排与选择空间",
+    "paper/out/tables/wide_menu_feasible_histogram.json": "宽卡可行候选数的匿名频数",
+    "paper/out/tables/required_entry_bounds.json": "必要入口实测与正式完整交付界限",
+}
 REPORTS = (
     "paper/方案/论文实验方案.md",
     "paper/方案/正式实验结果与进度.md",
     "paper/方案/补强L6与L5的同内容布局对照.md",
+    *SUPPLEMENT_REPORTS,
 )
 TABLES = (
     "paper/out/tables/six_arm_evidence_20261128.json",
@@ -65,6 +77,7 @@ TABLES = (
     "paper/out/tables/formal_delivery_replay.json",
     "paper/out/tables/formal_selected_bindings.json",
     "paper/out/tables/public_paired_uncertainty.json",
+    *SUPPLEMENT_TABLES,
 )
 FIGURES = ("paper/out/figures/six_arm_cost_frontier.png",)
 PUBLIC_FILES = (*REPORTS, *TABLES, *FIGURES, "paper/data/dev/pointer.json")
@@ -133,6 +146,9 @@ def missing_material(pairs: list[tuple[Path, str]]) -> list[str]:
 
 def _readme(anonymous: bool) -> str:
     title = "卡片生成六档实验" if anonymous else "EasyA2UI 卡片生成六档实验"
+    supplement_links = "\n".join(
+        f"- [{label}]({path})" for links in (SUPPLEMENT_REPORTS, SUPPLEMENT_TABLES) for path, label in links.items()
+    )
     return f"""# {title}
 
 正式实验以 219 题比较 L1–L6，共 1,314 个席位。补强 L6 的布局对照使用其中可固定内容的 187 题，单独报告。
@@ -174,6 +190,10 @@ def _readme(anonymous: bool) -> str:
 - [各档终止原因及 L5/L6 同题交叉表]({TABLES[3]})
 - [同题成本与两种通过率]({TABLES[4]}) · [六档对比图]({FIGURES[0]})
 
+### 布局筛选与动作补充
+
+{supplement_links}
+
 ## 用公开材料离线演练
 
 使用 Python 3.11 或更新版本，在解压目录依次执行以下命令。`demo-batch` 和 `demo-replay` 须为新目录。这条演练使用一份合成请求和内置模型回复，仅需标准库。
@@ -185,6 +205,13 @@ python cardgen-proto/exp/studies/six_arms/study.py replay demo-batch demo-replay
 ```
 
 预期匹配 4 个席位，新增物理请求 0 次。逐席结果见 `demo-replay/replay.json`。上述机读表给出正式观测和补充分析的汇总值。
+
+开发十题与宽卡菜单的匿名观测随包提供。以下两项离线分析仅需 Python 标准库。
+
+```sh
+python -I -S cardgen-proto/exp/studies/six_arms/public_dev10_packing.py paper/out/tables/dev10_packing_observations.json --check-published paper/out/tables/dev10_packing_supplement.json
+python cardgen-proto/exp/studies/six_arms/wide_menu_screening_opportunities.py
+```
 
 安装 Pillow 后，可以用本机字体运行补强 L6 的小卡与宽卡合成示例。程序核对两个实体的事实绑定和动作，列出两种字号策略的判定与成件摘要。演练自行识别常见字体，也可用 `--regular` 和 `--bold` 指定字体文件。
 

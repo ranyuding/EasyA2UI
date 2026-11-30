@@ -1,0 +1,3447 @@
+{
+  "evidence_scope": "Direct opens were requested. Stronger tasks only established a failed prerequisite entry in the host; playback/reminder creation were not exercised. Absent entries were verified from requests with no registered action candidates and static-only artifacts.",
+  "new_evidence": {
+    "by_scope_and_arm": {
+      "explicit_open": {
+        "L5": 5,
+        "L6": 3
+      },
+      "required_entry_absent": {
+        "L5": 3,
+        "L6": 2
+      },
+      "stronger_task_than_open": {
+        "L5": 4
+      }
+    },
+    "case_count": 12,
+    "distinct_observed_buttons_excluding_repeat": 15,
+    "seats_per_checkpoint": 17
+  },
+  "reconciliation": "Old all-clock includes unrequested actions. Its union is a method sensitivity, not a required-business-only rate. Only L5 and L6 supplied new evidence.",
+  "scenarios": {
+    "frozen": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 68,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  149
+                ],
+                "unknown": 149
+              },
+              "L6": {
+                "confirmed_fail": 104,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  113
+                ],
+                "unknown": 113
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  149
+                ],
+                "possible_percentage_points": [
+                  -86.636,
+                  68.664
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -113,
+                  149
+                ],
+                "possible_percentage_points": [
+                  -52.074,
+                  68.664
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 68,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  149
+                ],
+                "unknown": 149
+              },
+              "L6": {
+                "confirmed_fail": 104,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  113
+                ],
+                "unknown": 113
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  149
+                ],
+                "possible_percentage_points": [
+                  -86.636,
+                  68.664
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -113,
+                  149
+                ],
+                "possible_percentage_points": [
+                  -52.074,
+                  68.664
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  215
+                ],
+                "unknown": 215
+              },
+              "L2": {
+                "confirmed_fail": 58,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  165
+                ],
+                "unknown": 165
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  190
+                ],
+                "unknown": 190
+              },
+              "L5": {
+                "confirmed_fail": 68,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  151
+                ],
+                "unknown": 151
+              },
+              "L6": {
+                "confirmed_fail": 104,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  115
+                ],
+                "unknown": 115
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -190,
+                  151
+                ],
+                "possible_percentage_points": [
+                  -86.758,
+                  68.95
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -115,
+                  151
+                ],
+                "possible_percentage_points": [
+                  -52.511,
+                  68.95
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  215
+                ],
+                "unknown": 215
+              },
+              "L2": {
+                "confirmed_fail": 58,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  165
+                ],
+                "unknown": 165
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  190
+                ],
+                "unknown": 190
+              },
+              "L5": {
+                "confirmed_fail": 68,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  151
+                ],
+                "unknown": 151
+              },
+              "L6": {
+                "confirmed_fail": 104,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  115
+                ],
+                "unknown": 115
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -190,
+                  151
+                ],
+                "possible_percentage_points": [
+                  -86.758,
+                  68.95
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -115,
+                  151
+                ],
+                "possible_percentage_points": [
+                  -52.511,
+                  68.95
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 0,
+          "previously_unknown": 0
+        },
+        "raw_first": {
+          "already_failed": 0,
+          "previously_unknown": 0
+        }
+      }
+    },
+    "new_all_documented_required_entries": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  137
+                ],
+                "unknown": 137
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -86.636,
+                  63.134
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  63.134
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  137
+                ],
+                "unknown": 137
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -86.636,
+                  63.134
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  63.134
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  215
+                ],
+                "unknown": 215
+              },
+              "L2": {
+                "confirmed_fail": 58,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  165
+                ],
+                "unknown": 165
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  190
+                ],
+                "unknown": 190
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  139
+                ],
+                "unknown": 139
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -190,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -86.758,
+                  63.47
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  63.47
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  215
+                ],
+                "unknown": 215
+              },
+              "L2": {
+                "confirmed_fail": 58,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  165
+                ],
+                "unknown": 165
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  190
+                ],
+                "unknown": 190
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  139
+                ],
+                "unknown": 139
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -190,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -86.758,
+                  63.47
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  63.47
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 0,
+          "previously_unknown": 17
+        },
+        "raw_first": {
+          "already_failed": 0,
+          "previously_unknown": 17
+        }
+      }
+    },
+    "new_direct_open_and_absence": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 76,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  141
+                ],
+                "unknown": 141
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  141
+                ],
+                "possible_percentage_points": [
+                  -86.636,
+                  64.977
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  141
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  64.977
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 76,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  141
+                ],
+                "unknown": 141
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  141
+                ],
+                "possible_percentage_points": [
+                  -86.636,
+                  64.977
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  141
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  64.977
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  215
+                ],
+                "unknown": 215
+              },
+              "L2": {
+                "confirmed_fail": 58,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  165
+                ],
+                "unknown": 165
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  190
+                ],
+                "unknown": 190
+              },
+              "L5": {
+                "confirmed_fail": 76,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  143
+                ],
+                "unknown": 143
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -190,
+                  143
+                ],
+                "possible_percentage_points": [
+                  -86.758,
+                  65.297
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  143
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  65.297
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 4,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  215
+                ],
+                "unknown": 215
+              },
+              "L2": {
+                "confirmed_fail": 58,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L3": {
+                "confirmed_fail": 54,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  165
+                ],
+                "unknown": 165
+              },
+              "L4": {
+                "confirmed_fail": 29,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  190
+                ],
+                "unknown": 190
+              },
+              "L5": {
+                "confirmed_fail": 76,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  143
+                ],
+                "unknown": 143
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -190,
+                  143
+                ],
+                "possible_percentage_points": [
+                  -86.758,
+                  65.297
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  143
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  65.297
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 0,
+          "previously_unknown": 13
+        },
+        "raw_first": {
+          "already_failed": 0,
+          "previously_unknown": 13
+        }
+      }
+    },
+    "old_all_clock": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 19,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  198
+                ],
+                "unknown": 198
+              },
+              "L2": {
+                "confirmed_fail": 70,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L3": {
+                "confirmed_fail": 66,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  151
+                ],
+                "unknown": 151
+              },
+              "L4": {
+                "confirmed_fail": 45,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  172
+                ],
+                "unknown": 172
+              },
+              "L5": {
+                "confirmed_fail": 81,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  136
+                ],
+                "unknown": 136
+              },
+              "L6": {
+                "confirmed_fail": 112,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  105
+                ],
+                "unknown": 105
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -172,
+                  136
+                ],
+                "possible_percentage_points": [
+                  -79.263,
+                  62.673
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -105,
+                  136
+                ],
+                "possible_percentage_points": [
+                  -48.387,
+                  62.673
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 19,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  198
+                ],
+                "unknown": 198
+              },
+              "L2": {
+                "confirmed_fail": 70,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L3": {
+                "confirmed_fail": 66,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  151
+                ],
+                "unknown": 151
+              },
+              "L4": {
+                "confirmed_fail": 45,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  172
+                ],
+                "unknown": 172
+              },
+              "L5": {
+                "confirmed_fail": 81,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  136
+                ],
+                "unknown": 136
+              },
+              "L6": {
+                "confirmed_fail": 112,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  105
+                ],
+                "unknown": 105
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -172,
+                  136
+                ],
+                "possible_percentage_points": [
+                  -79.263,
+                  62.673
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -105,
+                  136
+                ],
+                "possible_percentage_points": [
+                  -48.387,
+                  62.673
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 20,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  199
+                ],
+                "unknown": 199
+              },
+              "L2": {
+                "confirmed_fail": 72,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L3": {
+                "confirmed_fail": 67,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  152
+                ],
+                "unknown": 152
+              },
+              "L4": {
+                "confirmed_fail": 46,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  173
+                ],
+                "unknown": 173
+              },
+              "L5": {
+                "confirmed_fail": 82,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  137
+                ],
+                "unknown": 137
+              },
+              "L6": {
+                "confirmed_fail": 113,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  106
+                ],
+                "unknown": 106
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -173,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -78.995,
+                  62.557
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -106,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -48.402,
+                  62.557
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 20,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  199
+                ],
+                "unknown": 199
+              },
+              "L2": {
+                "confirmed_fail": 72,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L3": {
+                "confirmed_fail": 67,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  152
+                ],
+                "unknown": 152
+              },
+              "L4": {
+                "confirmed_fail": 46,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  173
+                ],
+                "unknown": 173
+              },
+              "L5": {
+                "confirmed_fail": 82,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  137
+                ],
+                "unknown": 137
+              },
+              "L6": {
+                "confirmed_fail": 113,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  106
+                ],
+                "unknown": 106
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -173,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -78.995,
+                  62.557
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -106,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -48.402,
+                  62.557
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 0,
+          "previously_unknown": 0
+        },
+        "raw_first": {
+          "already_failed": 0,
+          "previously_unknown": 0
+        }
+      }
+    },
+    "old_documented_required_entries": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  210
+                ],
+                "unknown": 210
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  157
+                ],
+                "unknown": 157
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  184
+                ],
+                "unknown": 184
+              },
+              "L5": {
+                "confirmed_fail": 71,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  146
+                ],
+                "unknown": 146
+              },
+              "L6": {
+                "confirmed_fail": 107,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -184,
+                  146
+                ],
+                "possible_percentage_points": [
+                  -84.793,
+                  67.281
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  146
+                ],
+                "possible_percentage_points": [
+                  -50.691,
+                  67.281
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  210
+                ],
+                "unknown": 210
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  157
+                ],
+                "unknown": 157
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  184
+                ],
+                "unknown": 184
+              },
+              "L5": {
+                "confirmed_fail": 71,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  146
+                ],
+                "unknown": 146
+              },
+              "L6": {
+                "confirmed_fail": 107,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -184,
+                  146
+                ],
+                "possible_percentage_points": [
+                  -84.793,
+                  67.281
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  146
+                ],
+                "possible_percentage_points": [
+                  -50.691,
+                  67.281
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  212
+                ],
+                "unknown": 212
+              },
+              "L2": {
+                "confirmed_fail": 61,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  162
+                ],
+                "unknown": 162
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 71,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  148
+                ],
+                "unknown": 148
+              },
+              "L6": {
+                "confirmed_fail": 107,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  112
+                ],
+                "unknown": 112
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  148
+                ],
+                "possible_percentage_points": [
+                  -84.932,
+                  67.58
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -112,
+                  148
+                ],
+                "possible_percentage_points": [
+                  -51.142,
+                  67.58
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  212
+                ],
+                "unknown": 212
+              },
+              "L2": {
+                "confirmed_fail": 61,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  162
+                ],
+                "unknown": 162
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 71,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  148
+                ],
+                "unknown": 148
+              },
+              "L6": {
+                "confirmed_fail": 107,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  112
+                ],
+                "unknown": 112
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  148
+                ],
+                "possible_percentage_points": [
+                  -84.932,
+                  67.58
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -112,
+                  148
+                ],
+                "possible_percentage_points": [
+                  -51.142,
+                  67.58
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 0,
+          "previously_unknown": 0
+        },
+        "raw_first": {
+          "already_failed": 0,
+          "previously_unknown": 0
+        }
+      }
+    },
+    "old_explicit_clock": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  211
+                ],
+                "unknown": 211
+              },
+              "L2": {
+                "confirmed_fail": 59,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 56,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L4": {
+                "confirmed_fail": 31,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 70,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L6": {
+                "confirmed_fail": 106,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  111
+                ],
+                "unknown": 111
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  147
+                ],
+                "possible_percentage_points": [
+                  -85.714,
+                  67.742
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -111,
+                  147
+                ],
+                "possible_percentage_points": [
+                  -51.152,
+                  67.742
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  211
+                ],
+                "unknown": 211
+              },
+              "L2": {
+                "confirmed_fail": 59,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 56,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L4": {
+                "confirmed_fail": 31,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 70,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L6": {
+                "confirmed_fail": 106,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  111
+                ],
+                "unknown": 111
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  147
+                ],
+                "possible_percentage_points": [
+                  -85.714,
+                  67.742
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -111,
+                  147
+                ],
+                "possible_percentage_points": [
+                  -51.152,
+                  67.742
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  159
+                ],
+                "unknown": 159
+              },
+              "L3": {
+                "confirmed_fail": 56,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 31,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 70,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  149
+                ],
+                "unknown": 149
+              },
+              "L6": {
+                "confirmed_fail": 106,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  113
+                ],
+                "unknown": 113
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  149
+                ],
+                "possible_percentage_points": [
+                  -85.845,
+                  68.037
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -113,
+                  149
+                ],
+                "possible_percentage_points": [
+                  -51.598,
+                  68.037
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  159
+                ],
+                "unknown": 159
+              },
+              "L3": {
+                "confirmed_fail": 56,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 31,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 70,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  149
+                ],
+                "unknown": 149
+              },
+              "L6": {
+                "confirmed_fail": 106,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  113
+                ],
+                "unknown": 113
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  149
+                ],
+                "possible_percentage_points": [
+                  -85.845,
+                  68.037
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -113,
+                  149
+                ],
+                "possible_percentage_points": [
+                  -51.598,
+                  68.037
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 0,
+          "previously_unknown": 0
+        },
+        "raw_first": {
+          "already_failed": 0,
+          "previously_unknown": 0
+        }
+      }
+    },
+    "union_all_prior_required_and_all_new_entries": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  210
+                ],
+                "unknown": 210
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  157
+                ],
+                "unknown": 157
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  184
+                ],
+                "unknown": 184
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  137
+                ],
+                "unknown": 137
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -184,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -84.793,
+                  63.134
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  63.134
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  210
+                ],
+                "unknown": 210
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  157
+                ],
+                "unknown": 157
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  184
+                ],
+                "unknown": 184
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  137
+                ],
+                "unknown": 137
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -184,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -84.793,
+                  63.134
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  63.134
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  212
+                ],
+                "unknown": 212
+              },
+              "L2": {
+                "confirmed_fail": 61,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  162
+                ],
+                "unknown": 162
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  139
+                ],
+                "unknown": 139
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -84.932,
+                  63.47
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  63.47
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  212
+                ],
+                "unknown": 212
+              },
+              "L2": {
+                "confirmed_fail": 61,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  162
+                ],
+                "unknown": 162
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  139
+                ],
+                "unknown": 139
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -84.932,
+                  63.47
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  63.47
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 6,
+          "previously_unknown": 11
+        },
+        "raw_first": {
+          "already_failed": 6,
+          "previously_unknown": 11
+        }
+      }
+    },
+    "union_all_prior_required_and_new_direct_or_absent": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  210
+                ],
+                "unknown": 210
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  157
+                ],
+                "unknown": 157
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  184
+                ],
+                "unknown": 184
+              },
+              "L5": {
+                "confirmed_fail": 76,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  141
+                ],
+                "unknown": 141
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -184,
+                  141
+                ],
+                "possible_percentage_points": [
+                  -84.793,
+                  64.977
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  141
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  64.977
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  210
+                ],
+                "unknown": 210
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  157
+                ],
+                "unknown": 157
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  184
+                ],
+                "unknown": 184
+              },
+              "L5": {
+                "confirmed_fail": 76,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  141
+                ],
+                "unknown": 141
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -184,
+                  141
+                ],
+                "possible_percentage_points": [
+                  -84.793,
+                  64.977
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  141
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  64.977
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  212
+                ],
+                "unknown": 212
+              },
+              "L2": {
+                "confirmed_fail": 61,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  162
+                ],
+                "unknown": 162
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 76,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  143
+                ],
+                "unknown": 143
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  143
+                ],
+                "possible_percentage_points": [
+                  -84.932,
+                  65.297
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  143
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  65.297
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 7,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  212
+                ],
+                "unknown": 212
+              },
+              "L2": {
+                "confirmed_fail": 61,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  162
+                ],
+                "unknown": 162
+              },
+              "L4": {
+                "confirmed_fail": 33,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 76,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  143
+                ],
+                "unknown": 143
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  143
+                ],
+                "possible_percentage_points": [
+                  -84.932,
+                  65.297
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  143
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  65.297
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 6,
+          "previously_unknown": 7
+        },
+        "raw_first": {
+          "already_failed": 6,
+          "previously_unknown": 7
+        }
+      }
+    },
+    "union_old_all_clock_and_new_entries": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 19,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  198
+                ],
+                "unknown": 198
+              },
+              "L2": {
+                "confirmed_fail": 70,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L3": {
+                "confirmed_fail": 66,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  151
+                ],
+                "unknown": 151
+              },
+              "L4": {
+                "confirmed_fail": 45,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  172
+                ],
+                "unknown": 172
+              },
+              "L5": {
+                "confirmed_fail": 90,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  127
+                ],
+                "unknown": 127
+              },
+              "L6": {
+                "confirmed_fail": 115,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  102
+                ],
+                "unknown": 102
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -172,
+                  127
+                ],
+                "possible_percentage_points": [
+                  -79.263,
+                  58.525
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -102,
+                  127
+                ],
+                "possible_percentage_points": [
+                  -47.005,
+                  58.525
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 19,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  198
+                ],
+                "unknown": 198
+              },
+              "L2": {
+                "confirmed_fail": 70,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L3": {
+                "confirmed_fail": 66,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  151
+                ],
+                "unknown": 151
+              },
+              "L4": {
+                "confirmed_fail": 45,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  172
+                ],
+                "unknown": 172
+              },
+              "L5": {
+                "confirmed_fail": 90,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  127
+                ],
+                "unknown": 127
+              },
+              "L6": {
+                "confirmed_fail": 115,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  102
+                ],
+                "unknown": 102
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -172,
+                  127
+                ],
+                "possible_percentage_points": [
+                  -79.263,
+                  58.525
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -102,
+                  127
+                ],
+                "possible_percentage_points": [
+                  -47.005,
+                  58.525
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 20,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  199
+                ],
+                "unknown": 199
+              },
+              "L2": {
+                "confirmed_fail": 72,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L3": {
+                "confirmed_fail": 67,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  152
+                ],
+                "unknown": 152
+              },
+              "L4": {
+                "confirmed_fail": 46,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  173
+                ],
+                "unknown": 173
+              },
+              "L5": {
+                "confirmed_fail": 91,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  128
+                ],
+                "unknown": 128
+              },
+              "L6": {
+                "confirmed_fail": 116,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  103
+                ],
+                "unknown": 103
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -173,
+                  128
+                ],
+                "possible_percentage_points": [
+                  -78.995,
+                  58.447
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -103,
+                  128
+                ],
+                "possible_percentage_points": [
+                  -47.032,
+                  58.447
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 20,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  199
+                ],
+                "unknown": 199
+              },
+              "L2": {
+                "confirmed_fail": 72,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  147
+                ],
+                "unknown": 147
+              },
+              "L3": {
+                "confirmed_fail": 67,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  152
+                ],
+                "unknown": 152
+              },
+              "L4": {
+                "confirmed_fail": 46,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  173
+                ],
+                "unknown": 173
+              },
+              "L5": {
+                "confirmed_fail": 91,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  128
+                ],
+                "unknown": 128
+              },
+              "L6": {
+                "confirmed_fail": 116,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  103
+                ],
+                "unknown": 103
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -173,
+                  128
+                ],
+                "possible_percentage_points": [
+                  -78.995,
+                  58.447
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -103,
+                  128
+                ],
+                "possible_percentage_points": [
+                  -47.032,
+                  58.447
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 5,
+          "previously_unknown": 12
+        },
+        "raw_first": {
+          "already_failed": 5,
+          "previously_unknown": 12
+        }
+      }
+    },
+    "union_old_explicit_clock_and_new_entries": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  211
+                ],
+                "unknown": 211
+              },
+              "L2": {
+                "confirmed_fail": 59,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 56,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L4": {
+                "confirmed_fail": 31,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  137
+                ],
+                "unknown": 137
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -85.714,
+                  63.134
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  63.134
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  211
+                ],
+                "unknown": 211
+              },
+              "L2": {
+                "confirmed_fail": 59,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 56,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  161
+                ],
+                "unknown": 161
+              },
+              "L4": {
+                "confirmed_fail": 31,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  186
+                ],
+                "unknown": 186
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  137
+                ],
+                "unknown": 137
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  108
+                ],
+                "unknown": 108
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -186,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -85.714,
+                  63.134
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -108,
+                  137
+                ],
+                "possible_percentage_points": [
+                  -49.77,
+                  63.134
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  159
+                ],
+                "unknown": 159
+              },
+              "L3": {
+                "confirmed_fail": 56,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 31,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  139
+                ],
+                "unknown": 139
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -85.845,
+                  63.47
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  63.47
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  159
+                ],
+                "unknown": 159
+              },
+              "L3": {
+                "confirmed_fail": 56,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  163
+                ],
+                "unknown": 163
+              },
+              "L4": {
+                "confirmed_fail": 31,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  188
+                ],
+                "unknown": 188
+              },
+              "L5": {
+                "confirmed_fail": 80,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  139
+                ],
+                "unknown": 139
+              },
+              "L6": {
+                "confirmed_fail": 109,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -188,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -85.845,
+                  63.47
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  139
+                ],
+                "possible_percentage_points": [
+                  -50.228,
+                  63.47
+                ]
+              }
+            }
+          }
+        }
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 4,
+          "previously_unknown": 13
+        },
+        "raw_first": {
+          "already_failed": 4,
+          "previously_unknown": 13
+        }
+      }
+    }
+  },
+  "scope": "Post-hoc sensitivity on this native host; frozen primary outcomes and original review remain separate.",
+  "source_manifest_sha256": "819215fc2d3c96f1d8c459621d8d1d04cfb64ef77032be04cbe331d4b74e8d40",
+  "units": "Bounds are possible counts under missingness, not confidence intervals. Identical first/final artifacts reuse the same tap once."
+}

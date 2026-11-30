@@ -1,0 +1,73 @@
+{
+  "scope": "Post-hoc decomposition of the fixed wide-menu benchmark. Unit: original request.",
+  "source_sha256": "f738c7442bd5e92ccbe1cfac54b0d075e86a5d92e115be88fc3c10af2f58ea68",
+  "raw_multiple_menus": {
+    "tasks": 33,
+    "same_selected_id": 21,
+    "different_selected_ids": 12,
+    "both_selected_pass": 9,
+    "both_selected_fail": 23,
+    "opposite_verdicts": 1
+  },
+  "raw_multiple_by_candidate_verdicts": {
+    "none_pass": {
+      "tasks": 19,
+      "same_selected_id": 11,
+      "different_selected_ids": 8,
+      "both_selected_pass": 0,
+      "both_selected_fail": 19,
+      "opposite_verdicts": 0
+    },
+    "mixed": {
+      "tasks": 10,
+      "same_selected_id": 8,
+      "different_selected_ids": 2,
+      "both_selected_pass": 5,
+      "both_selected_fail": 4,
+      "opposite_verdicts": 1
+    },
+    "all_pass": {
+      "tasks": 4,
+      "same_selected_id": 2,
+      "different_selected_ids": 2,
+      "both_selected_pass": 4,
+      "both_selected_fail": 0,
+      "opposite_verdicts": 0
+    }
+  },
+  "paired_first_choices_different_ids_and_both_pass_bounds": [
+    2,
+    3
+  ],
+  "exhaustive_technical_screen": {
+    "multiple_menu_denominator": 33,
+    "at_least_one_feasible": 14,
+    "gain_over_original_model_first_choice": 5,
+    "gain_over_original_program_first_choice": 4,
+    "original_assigned_denominator": 50,
+    "pass_including_singleton": 15,
+    "requests_with_multiple_feasible_bounds_from_published_partition": [
+      4,
+      14
+    ]
+  },
+  "interpretation": "Post-hoc offline counts reuse all frozen candidate verdicts. The original public partition gives bounds; the anonymous candidate frequencies resolve the exact conditional routing. Changed menus have no measured post-screen model decision time or preference verdict.",
+  "conditional_route_from_archived_verdicts": {
+    "surviving_options_to_tasks_among_original_multi": {
+      "0": 19,
+      "2": 6,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 1,
+      "7": 1
+    },
+    "zero": 19,
+    "one": 0,
+    "two_or_more": 14,
+    "two_or_more_distinct_valid_native_artifacts": 14,
+    "original_choices_both_pass_and_different_native_artifacts": 2,
+    "model_requests_saved_under_conditional_rule_vs_original": 19,
+    "new_post_screen_model_calls_executed": 0
+  }
+}

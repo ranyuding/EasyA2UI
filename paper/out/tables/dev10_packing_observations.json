@@ -1,0 +1,474 @@
+{
+  "schema": "dev10-anonymous-packing-v1",
+  "method_order": [
+    "baseline_L5b",
+    "baseline_L5c",
+    "enhanced_L5b",
+    "enhanced_L5c"
+  ],
+  "readme": {
+    "paired_verdict_frequencies": "[frequency, four acceptance bits in method_order, first-feasible vs conditional output identity].",
+    "method_arrays": "Each array is sorted separately. Array positions do not correspond across fields, methods or observation windows.",
+    "menu_class": "0 = no skeleton, 1 = one, 2 = at least two. L5b is before geometry; L5c is after screening.",
+    "times": "All times in ms. local_ms was measured offline; layout_ms includes the archived selection time when used.",
+    "missing_arguments_on_pass": "One count per successful seat, also sorted independently.",
+    "tie_break": "Each unlabelled five-value row is one case's five local measurements plus archived selector time when required. Repetitions and rows are sorted separately for each policy.",
+    "capture_frequencies": "[frequency, original-frame source category, host warning present].",
+    "preliminary_calls_per_policy_window": "Physical calls in the preliminary baseline and enhanced windows. Excluded from paired replay."
+  },
+  "strata": {
+    "strict_upstream": {
+      "paired_verdict_frequencies": [
+        [
+          2,
+          "0000",
+          "neither_produced"
+        ],
+        [
+          1,
+          "0001",
+          "both_same_native"
+        ],
+        [
+          1,
+          "0011",
+          "both_same_native"
+        ],
+        [
+          1,
+          "0101",
+          "both_same_native"
+        ],
+        [
+          1,
+          "1111",
+          "both_different_native"
+        ],
+        [
+          1,
+          "1111",
+          "both_same_native"
+        ]
+      ],
+      "methods": {
+        "baseline_L5b": {
+          "local_ms": [
+            0.052,
+            0.075,
+            9.892,
+            13.244,
+            18.774,
+            24.104,
+            24.227
+          ],
+          "layout_ms": [
+            0.052,
+            0.075,
+            1903.641,
+            1926.494,
+            1928.974,
+            1930.428,
+            2067.603
+          ],
+          "menu_class": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "missing_arguments_on_pass": [
+            0,
+            0
+          ],
+          "new_calls": 0
+        },
+        "baseline_L5c": {
+          "local_ms": [
+            0.052,
+            0.084,
+            18.227,
+            19.496,
+            25.055,
+            32.963,
+            43.889
+          ],
+          "layout_ms": [
+            0.052,
+            0.084,
+            18.227,
+            19.496,
+            25.055,
+            43.889,
+            2099.608
+          ],
+          "menu_class": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            2
+          ],
+          "missing_arguments_on_pass": [
+            0,
+            0,
+            0
+          ],
+          "new_calls": 0
+        },
+        "enhanced_L5b": {
+          "local_ms": [
+            0.112,
+            0.113,
+            15.941,
+            16.616,
+            29.178,
+            33.278,
+            36.406
+          ],
+          "layout_ms": [
+            0.112,
+            0.113,
+            1923.675,
+            1936.477,
+            1936.898,
+            1941.153,
+            2060.115
+          ],
+          "menu_class": [
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "missing_arguments_on_pass": [
+            0,
+            0,
+            0
+          ],
+          "new_calls": 0
+        },
+        "enhanced_L5c": {
+          "local_ms": [
+            0.052,
+            0.09,
+            18.489,
+            22.035,
+            32.85,
+            40.288,
+            127.153
+          ],
+          "layout_ms": [
+            0.052,
+            0.09,
+            18.489,
+            22.035,
+            40.288,
+            127.153,
+            2099.495
+          ],
+          "menu_class": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "missing_arguments_on_pass": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "new_calls": 0
+        }
+      }
+    },
+    "owner_incomplete": {
+      "paired_verdict_frequencies": [
+        [
+          1,
+          "0000",
+          "neither_produced"
+        ],
+        [
+          1,
+          "0011",
+          "both_same_native"
+        ],
+        [
+          1,
+          "0101",
+          "both_same_native"
+        ]
+      ],
+      "methods": {
+        "baseline_L5b": {
+          "local_ms": [
+            0.074,
+            10.807,
+            22.835
+          ],
+          "layout_ms": [
+            0.074,
+            1853.343,
+            2415.905
+          ],
+          "menu_class": [
+            0,
+            1,
+            2
+          ],
+          "missing_arguments_on_pass": [],
+          "new_calls": 0
+        },
+        "baseline_L5c": {
+          "local_ms": [
+            0.071,
+            10.426,
+            26.835
+          ],
+          "layout_ms": [
+            0.071,
+            10.426,
+            26.835
+          ],
+          "menu_class": [
+            0,
+            0,
+            1
+          ],
+          "missing_arguments_on_pass": [
+            0
+          ],
+          "new_calls": 0
+        },
+        "enhanced_L5b": {
+          "local_ms": [
+            0.072,
+            22.495,
+            23.108
+          ],
+          "layout_ms": [
+            0.072,
+            1853.616,
+            2427.593
+          ],
+          "menu_class": [
+            0,
+            1,
+            2
+          ],
+          "missing_arguments_on_pass": [
+            0
+          ],
+          "new_calls": 0
+        },
+        "enhanced_L5c": {
+          "local_ms": [
+            0.078,
+            21.481,
+            27.909
+          ],
+          "layout_ms": [
+            0.078,
+            21.481,
+            27.909
+          ],
+          "menu_class": [
+            0,
+            1,
+            1
+          ],
+          "missing_arguments_on_pass": [
+            0,
+            0
+          ],
+          "new_calls": 0
+        }
+      }
+    }
+  },
+  "tie_break": {
+    "repeats_per_task_policy": 5,
+    "new_calls": 0,
+    "layout_ms": {
+      "first": [
+        [
+          0.025,
+          0.026,
+          0.027,
+          0.03,
+          0.035
+        ],
+        [
+          0.041,
+          0.041,
+          0.043,
+          0.043,
+          0.046
+        ],
+        [
+          0.043,
+          0.044,
+          0.048,
+          0.049,
+          0.049
+        ],
+        [
+          16.773,
+          17.199,
+          17.392,
+          17.588,
+          19.201
+        ],
+        [
+          17.32,
+          17.477,
+          17.738,
+          17.832,
+          18.107
+        ],
+        [
+          19.869,
+          20.708,
+          20.805,
+          21.164,
+          22.435
+        ],
+        [
+          25.915,
+          26.263,
+          26.505,
+          26.517,
+          26.928
+        ],
+        [
+          32.133,
+          32.352,
+          32.377,
+          34.532,
+          42.182
+        ],
+        [
+          39.646,
+          39.897,
+          39.942,
+          42.134,
+          42.727
+        ],
+        [
+          122.141,
+          122.152,
+          122.441,
+          126.251,
+          128.572
+        ]
+      ],
+      "conditional": [
+        [
+          0.024,
+          0.026,
+          0.026,
+          0.028,
+          0.029
+        ],
+        [
+          0.039,
+          0.04,
+          0.045,
+          0.047,
+          0.048
+        ],
+        [
+          0.042,
+          0.042,
+          0.047,
+          0.048,
+          0.053
+        ],
+        [
+          16.904,
+          17.059,
+          17.137,
+          17.585,
+          17.719
+        ],
+        [
+          17.428,
+          17.571,
+          17.764,
+          18.216,
+          18.79
+        ],
+        [
+          20.331,
+          20.74,
+          20.861,
+          23.122,
+          30.458
+        ],
+        [
+          25.659,
+          25.743,
+          26.137,
+          26.615,
+          26.672
+        ],
+        [
+          39.693,
+          39.876,
+          42.041,
+          42.241,
+          43.487
+        ],
+        [
+          122.984,
+          123.168,
+          123.74,
+          124.161,
+          127.651
+        ],
+        [
+          2099.083,
+          2099.143,
+          2099.223,
+          2099.937,
+          2101.355
+        ]
+      ]
+    }
+  },
+  "capture_frequencies": [
+    [
+      3,
+      "fresh_supplement",
+      true
+    ],
+    [
+      4,
+      "frozen_host_capture",
+      true
+    ]
+  ],
+  "preliminary_calls_per_policy_window": {
+    "L5b": [
+      7,
+      7
+    ],
+    "L5c": [
+      0,
+      0
+    ]
+  }
+}
