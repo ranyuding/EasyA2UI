@@ -1,0 +1,268 @@
+{
+  "capture_units_by_verdict": {
+    "no_time_value": 8,
+    "time_label_only": 1
+  },
+  "cohorts": {
+    "217/after_common_repair": {
+      "additional_by_arm": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 1,
+        "L4": 1,
+        "L5": 1,
+        "L6": 1
+      },
+      "already_failed": 0,
+      "direct_with_first_frame_omission": {
+        "arms": {
+          "L1": {
+            "fail": 14,
+            "pass": 0,
+            "unknown": 203
+          },
+          "L2": {
+            "fail": 66,
+            "pass": 0,
+            "unknown": 151
+          },
+          "L3": {
+            "fail": 62,
+            "pass": 0,
+            "unknown": 155
+          },
+          "L4": {
+            "fail": 39,
+            "pass": 0,
+            "unknown": 178
+          },
+          "L5": {
+            "fail": 82,
+            "pass": 0,
+            "unknown": 135
+          },
+          "L6": {
+            "fail": 115,
+            "pass": 0,
+            "unknown": 102
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -178,
+            135
+          ],
+          "L5-L6": [
+            -102,
+            135
+          ]
+        },
+        "total": {
+          "fail": 378,
+          "pass": 0,
+          "unknown": 924
+        }
+      },
+      "explicit_requests": 1
+    },
+    "217/raw_first": {
+      "additional_by_arm": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 1,
+        "L4": 1,
+        "L5": 1,
+        "L6": 1
+      },
+      "already_failed": 0,
+      "direct_with_first_frame_omission": {
+        "arms": {
+          "L1": {
+            "fail": 14,
+            "pass": 0,
+            "unknown": 203
+          },
+          "L2": {
+            "fail": 66,
+            "pass": 0,
+            "unknown": 151
+          },
+          "L3": {
+            "fail": 62,
+            "pass": 0,
+            "unknown": 155
+          },
+          "L4": {
+            "fail": 39,
+            "pass": 0,
+            "unknown": 178
+          },
+          "L5": {
+            "fail": 82,
+            "pass": 0,
+            "unknown": 135
+          },
+          "L6": {
+            "fail": 115,
+            "pass": 0,
+            "unknown": 102
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -178,
+            135
+          ],
+          "L5-L6": [
+            -102,
+            135
+          ]
+        },
+        "total": {
+          "fail": 378,
+          "pass": 0,
+          "unknown": 924
+        }
+      },
+      "explicit_requests": 1
+    },
+    "219/after_common_repair": {
+      "additional_by_arm": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 1,
+        "L4": 1,
+        "L5": 1,
+        "L6": 1
+      },
+      "already_failed": 0,
+      "direct_with_first_frame_omission": {
+        "arms": {
+          "L1": {
+            "fail": 14,
+            "pass": 0,
+            "unknown": 205
+          },
+          "L2": {
+            "fail": 67,
+            "pass": 0,
+            "unknown": 152
+          },
+          "L3": {
+            "fail": 62,
+            "pass": 0,
+            "unknown": 157
+          },
+          "L4": {
+            "fail": 39,
+            "pass": 0,
+            "unknown": 180
+          },
+          "L5": {
+            "fail": 82,
+            "pass": 0,
+            "unknown": 137
+          },
+          "L6": {
+            "fail": 115,
+            "pass": 0,
+            "unknown": 104
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -180,
+            137
+          ],
+          "L5-L6": [
+            -104,
+            137
+          ]
+        },
+        "total": {
+          "fail": 379,
+          "pass": 0,
+          "unknown": 935
+        }
+      },
+      "explicit_requests": 1
+    },
+    "219/raw_first": {
+      "additional_by_arm": {
+        "L1": 1,
+        "L2": 1,
+        "L3": 1,
+        "L4": 1,
+        "L5": 1,
+        "L6": 1
+      },
+      "already_failed": 0,
+      "direct_with_first_frame_omission": {
+        "arms": {
+          "L1": {
+            "fail": 14,
+            "pass": 0,
+            "unknown": 205
+          },
+          "L2": {
+            "fail": 67,
+            "pass": 0,
+            "unknown": 152
+          },
+          "L3": {
+            "fail": 62,
+            "pass": 0,
+            "unknown": 157
+          },
+          "L4": {
+            "fail": 39,
+            "pass": 0,
+            "unknown": 180
+          },
+          "L5": {
+            "fail": 82,
+            "pass": 0,
+            "unknown": 137
+          },
+          "L6": {
+            "fail": 115,
+            "pass": 0,
+            "unknown": 104
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -180,
+            137
+          ],
+          "L5-L6": [
+            -104,
+            137
+          ]
+        },
+        "total": {
+          "fail": 379,
+          "pass": 0,
+          "unknown": 935
+        }
+      },
+      "explicit_requests": 1
+    }
+  },
+  "day_only_candidate_registries": 1,
+  "frozen_inputs_sha256": "7c83b20e01f4eb1c0cb5bcc8d06916e862b1585ab6c8594f026f12e77a8a43bb",
+  "native_text_audit_sha256": "06161a0ac6b0571d55ca1fd47b6f31202d30af30122c0e5c031fe4fb1902280d",
+  "original_request_index_sha256": "4c40977e54fff56bdea35b0179cc4adc2da5915bcb5950516f0610fb6686bf44",
+  "prior_direct_table_sha256": "399891c2549c240f48f8caecd78e29b744285087e74ad746a5a8a6a701762744",
+  "request_screen": {
+    "explicit": 1,
+    "outside": 218
+  },
+  "schema": "formal-subday-countdown-v1",
+  "scope": "Post-hoc omission of requested numeric sub-day countdown on the captured first frame. Labels naming a countdown do not display its value. Day-value accuracy, later refresh and action behavior are outside this check.",
+  "screen": "All 219 frozen original requests, with the registered original-query/fallback precedence. Exact Chinese substrings 时分秒, 每秒, 实时倒数 trigger review. Only an explicit affirmative instruction to display the hours/minutes/seconds countdown qualifies. Other phrasings are outside the search.",
+  "seat_checkpoints_by_verdict": {
+    "no_time_value": 10,
+    "time_label_only": 2
+  }
+}
