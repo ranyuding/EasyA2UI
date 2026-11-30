@@ -1,0 +1,203 @@
+{
+  "schema": "formal_format_burden.v1",
+  "formal_plan_sha256": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+  "parser_and_prompt_sha256": "f12a551d83081933a3ed39eca740bc9b678d4ee59a519ed19fc79124f9808566",
+  "observations_sha256": "620c51e4c95436dfa15b0cf2bd429ece8cd873b88716d481a3f7f3afc047fad2",
+  "assigned_per_arm": 219,
+  "stages": {
+    "one_shot": {
+      "documents": 3,
+      "required_top_keys_per_doc": [
+        2,
+        2,
+        2
+      ],
+      "declared_core_key_names": 33,
+      "core_scope": "explicit_native_names_lower_bound",
+      "example_key_occurrences": 71,
+      "example_container_depth": 8,
+      "intents": 219,
+      "replies_with_usage": 215,
+      "no_reply_or_usage": 4,
+      "input_tokens_sum": 410610,
+      "input_tokens_p50": 1877,
+      "shape_observed": 214,
+      "shape_unreadable": 1,
+      "reply_key_occurrences_p50": 97.0,
+      "reply_container_depth_p50": 8.0
+    },
+    "content": {
+      "documents": 1,
+      "required_top_keys_per_doc": [
+        5
+      ],
+      "declared_core_key_names": 13,
+      "core_scope": "stage_contract_excluding_copied_payload_keys",
+      "example_key_occurrences": 14,
+      "example_container_depth": 3,
+      "intents": 1095,
+      "replies_with_usage": 1092,
+      "no_reply_or_usage": 3,
+      "input_tokens_sum": 2309356,
+      "input_tokens_p50": 2077.0,
+      "shape_observed": 1082,
+      "shape_unreadable": 10,
+      "reply_key_occurrences_p50": 33.0,
+      "reply_container_depth_p50": 5.0
+    },
+    "structure": {
+      "documents": 1,
+      "required_top_keys_per_doc": [
+        1
+      ],
+      "declared_core_key_names": 4,
+      "core_scope": "stage_contract_excluding_copied_payload_keys",
+      "example_key_occurrences": 9,
+      "example_container_depth": 4,
+      "intents": 760,
+      "replies_with_usage": 759,
+      "no_reply_or_usage": 1,
+      "input_tokens_sum": 1728033,
+      "input_tokens_p50": 2220,
+      "shape_observed": 759,
+      "shape_unreadable": 0,
+      "reply_key_occurrences_p50": 15,
+      "reply_container_depth_p50": 6
+    },
+    "geometry": {
+      "documents": 1,
+      "required_top_keys_per_doc": [
+        1
+      ],
+      "declared_core_key_names": 18,
+      "core_scope": "stage_contract_excluding_copied_payload_keys",
+      "example_key_occurrences": 43,
+      "example_container_depth": 5,
+      "intents": 572,
+      "replies_with_usage": 566,
+      "no_reply_or_usage": 6,
+      "input_tokens_sum": 1376609,
+      "input_tokens_p50": 2368.0,
+      "shape_observed": 563,
+      "shape_unreadable": 3,
+      "reply_key_occurrences_p50": 71,
+      "reply_container_depth_p50": 7
+    },
+    "theme": {
+      "documents": 1,
+      "required_top_keys_per_doc": [
+        1
+      ],
+      "declared_core_key_names": 23,
+      "core_scope": "stage_contract_excluding_copied_payload_keys",
+      "example_key_occurrences": 50,
+      "example_container_depth": 6,
+      "intents": 376,
+      "replies_with_usage": 374,
+      "no_reply_or_usage": 2,
+      "input_tokens_sum": 1033374,
+      "input_tokens_p50": 2671.0,
+      "shape_observed": 319,
+      "shape_unreadable": 55,
+      "reply_key_occurrences_p50": 80,
+      "reply_container_depth_p50": 7
+    },
+    "emit": {
+      "documents": 3,
+      "required_top_keys_per_doc": [
+        2,
+        2,
+        2
+      ],
+      "declared_core_key_names": 33,
+      "core_scope": "explicit_native_names_lower_bound",
+      "example_key_occurrences": 71,
+      "example_container_depth": 8,
+      "intents": 159,
+      "replies_with_usage": 159,
+      "no_reply_or_usage": 0,
+      "input_tokens_sum": 410064,
+      "input_tokens_p50": 2478,
+      "shape_observed": 158,
+      "shape_unreadable": 1,
+      "reply_key_occurrences_p50": 114.0,
+      "reply_container_depth_p50": 8.0
+    }
+  },
+  "arms": {
+    "L1": {
+      "intents": 219,
+      "replies_with_usage": 215,
+      "no_reply_or_usage": 4,
+      "input_tokens_sum": 410610,
+      "input_tokens_p50": 1877,
+      "shape_observed": 214,
+      "shape_unreadable": 1,
+      "reply_key_occurrences_p50": 97.0,
+      "reply_container_depth_p50": 8.0
+    },
+    "L2": {
+      "intents": 951,
+      "replies_with_usage": 948,
+      "no_reply_or_usage": 3,
+      "input_tokens_sum": 2294601,
+      "input_tokens_p50": 2327.5,
+      "shape_observed": 915,
+      "shape_unreadable": 33,
+      "reply_key_occurrences_p50": 53,
+      "reply_container_depth_p50": 6
+    },
+    "L3": {
+      "intents": 786,
+      "replies_with_usage": 781,
+      "no_reply_or_usage": 5,
+      "input_tokens_sum": 1857444,
+      "input_tokens_p50": 2283,
+      "shape_observed": 752,
+      "shape_unreadable": 29,
+      "reply_key_occurrences_p50": 38.0,
+      "reply_container_depth_p50": 6.0
+    },
+    "L4": {
+      "intents": 600,
+      "replies_with_usage": 597,
+      "no_reply_or_usage": 3,
+      "input_tokens_sum": 1355989,
+      "input_tokens_p50": 2196,
+      "shape_observed": 594,
+      "shape_unreadable": 3,
+      "reply_key_occurrences_p50": 32.0,
+      "reply_container_depth_p50": 6.0
+    },
+    "L5": {
+      "intents": 406,
+      "replies_with_usage": 405,
+      "no_reply_or_usage": 1,
+      "input_tokens_sum": 886244,
+      "input_tokens_p50": 2137,
+      "shape_observed": 403,
+      "shape_unreadable": 2,
+      "reply_key_occurrences_p50": 23,
+      "reply_container_depth_p50": 5
+    },
+    "L6": {
+      "intents": 219,
+      "replies_with_usage": 219,
+      "no_reply_or_usage": 0,
+      "input_tokens_sum": 463158,
+      "input_tokens_p50": 2077,
+      "shape_observed": 217,
+      "shape_unreadable": 2,
+      "reply_key_occurrences_p50": 33,
+      "reply_container_depth_p50": 5
+    }
+  },
+  "paired_l1_l6_first_input": {
+    "both_metered_tasks": 215,
+    "l1_shorter": 215,
+    "equal": 0,
+    "l1_longer": 0,
+    "median_l1_minus_l6_input_tokens": -206
+  },
+  "l1_nl_executed": false
+}

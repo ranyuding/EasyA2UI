@@ -5,7 +5,7 @@ import itertools
 import json
 import sys
 from collections import Counter, defaultdict
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -32,6 +32,17 @@ def verified_or_unknown(violated, complete):
     return True if complete else None
 
 
+def archive_tail(stored, length, prefix):
+    """Recover only the registered relative subtree from a custody-machine path."""
+    parts = PureWindowsPath(stored).parts
+    tail = parts[-length:]
+    check(
+        len(tail) == length and tail[0] == prefix and ".." not in parts,
+        "Unexpected archive receipt path",
+    )
+    return Path(*tail)
+
+
 def control_metrics(batch, observation, historic, window):
     """Use the frozen all-control endpoint; inspect boundaries separately on the same nodes."""
     capture = observation["provenance"]["capture"]
@@ -50,6 +61,11 @@ def control_metrics(batch, observation, historic, window):
     r = receipt["terminal"]["cropPx"]
     crop = (r["left"], r["top"], r["left"] + r["width"], r["top"] + r["height"])
     controls = text_audit.control_index(tree, crop)
+    return observed_metrics(record, controls, crop)
+
+
+def observed_metrics(record, controls, crop):
+    """Use the same observable meaning of text, boxes and missing controls on each capture."""
     leaves = record["leaf_evidence"]
     boxes = []
     for node, expected in leaves.items():
@@ -103,8 +119,11 @@ def catalog(batch):
     )
     audits = {r["proof"]: r for r in historic}
     check(
-        {(batch / key).resolve() for key in audits}
-        == {Path(c["proof"]).resolve() for c in catalog["captures"]},
+        {PureWindowsPath(key).as_posix() for key in audits}
+        == {
+            archive_tail(c["proof"], 7, "native_live").as_posix()
+            for c in catalog["captures"]
+        },
         "Native archive and control audits disagree",
     )
     cases = json.loads(verified(batch / "live/plan.json", FORMAL_PLAN))["assignment"][

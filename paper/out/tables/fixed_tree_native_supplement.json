@@ -1,0 +1,335 @@
+{
+  "checkpoints": {
+    "after_common_repair": {
+      "combined": {
+        "coverage": {
+          "both_artifacts": 152,
+          "both_image_and_tree": 152,
+          "model_artifacts": 187,
+          "model_with_image_and_tree": 187,
+          "model_with_multiple_receipts": 0,
+          "program_artifacts": 155,
+          "program_with_image_and_tree": 155,
+          "program_with_multiple_receipts": 25
+        },
+        "native_text_evidence_gaps_among_incomplete_paired_cards": {
+          "model_no_unique_native_control": 2
+        },
+        "paired_checks": {
+          "boxes_disjoint": {
+            "both": 148,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 2,
+            "unresolved": 2
+          },
+          "boxes_inside": {
+            "both": 150,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 2
+          },
+          "complete_controls": {
+            "both": 148,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 4,
+            "unresolved": 0
+          },
+          "reported_text_matches": {
+            "both": 150,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 2
+          }
+        },
+        "pairs_without_both_image_and_tree": 0
+      },
+      "original": {
+        "coverage": {
+          "both_artifacts": 152,
+          "both_image_and_tree": 97,
+          "model_artifacts": 187,
+          "model_with_image_and_tree": 187,
+          "model_with_multiple_receipts": 0,
+          "program_artifacts": 155,
+          "program_with_image_and_tree": 98,
+          "program_with_multiple_receipts": 25
+        },
+        "native_text_evidence_gaps_among_incomplete_paired_cards": {
+          "model_no_unique_native_control": 1
+        },
+        "paired_checks": {
+          "boxes_disjoint": {
+            "both": 96,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          },
+          "boxes_inside": {
+            "both": 96,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          },
+          "complete_controls": {
+            "both": 96,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 1,
+            "unresolved": 0
+          },
+          "reported_text_matches": {
+            "both": 96,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          }
+        },
+        "pairs_without_both_image_and_tree": 55
+      },
+      "targeted_supplement": {
+        "coverage": {
+          "both_artifacts": 55,
+          "both_image_and_tree": 55,
+          "model_artifacts": 55,
+          "model_with_image_and_tree": 55,
+          "model_with_multiple_receipts": 0,
+          "program_artifacts": 57,
+          "program_with_image_and_tree": 57,
+          "program_with_multiple_receipts": 0
+        },
+        "native_text_evidence_gaps_among_incomplete_paired_cards": {
+          "model_no_unique_native_control": 1
+        },
+        "paired_checks": {
+          "boxes_disjoint": {
+            "both": 52,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 2,
+            "unresolved": 1
+          },
+          "boxes_inside": {
+            "both": 54,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          },
+          "complete_controls": {
+            "both": 52,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 3,
+            "unresolved": 0
+          },
+          "reported_text_matches": {
+            "both": 54,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          }
+        },
+        "pairs_without_both_image_and_tree": 0
+      }
+    },
+    "raw_first": {
+      "combined": {
+        "coverage": {
+          "both_artifacts": 152,
+          "both_image_and_tree": 152,
+          "model_artifacts": 187,
+          "model_with_image_and_tree": 187,
+          "model_with_multiple_receipts": 0,
+          "program_artifacts": 155,
+          "program_with_image_and_tree": 155,
+          "program_with_multiple_receipts": 25
+        },
+        "native_text_evidence_gaps_among_incomplete_paired_cards": {
+          "model_no_unique_native_control": 2
+        },
+        "paired_checks": {
+          "boxes_disjoint": {
+            "both": 148,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 2,
+            "unresolved": 2
+          },
+          "boxes_inside": {
+            "both": 150,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 2
+          },
+          "complete_controls": {
+            "both": 148,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 4,
+            "unresolved": 0
+          },
+          "reported_text_matches": {
+            "both": 150,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 2
+          }
+        },
+        "pairs_without_both_image_and_tree": 0
+      },
+      "original": {
+        "coverage": {
+          "both_artifacts": 152,
+          "both_image_and_tree": 97,
+          "model_artifacts": 187,
+          "model_with_image_and_tree": 187,
+          "model_with_multiple_receipts": 0,
+          "program_artifacts": 155,
+          "program_with_image_and_tree": 98,
+          "program_with_multiple_receipts": 25
+        },
+        "native_text_evidence_gaps_among_incomplete_paired_cards": {
+          "model_no_unique_native_control": 1
+        },
+        "paired_checks": {
+          "boxes_disjoint": {
+            "both": 96,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          },
+          "boxes_inside": {
+            "both": 96,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          },
+          "complete_controls": {
+            "both": 96,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 1,
+            "unresolved": 0
+          },
+          "reported_text_matches": {
+            "both": 96,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          }
+        },
+        "pairs_without_both_image_and_tree": 55
+      },
+      "targeted_supplement": {
+        "coverage": {
+          "both_artifacts": 55,
+          "both_image_and_tree": 55,
+          "model_artifacts": 55,
+          "model_with_image_and_tree": 55,
+          "model_with_multiple_receipts": 0,
+          "program_artifacts": 57,
+          "program_with_image_and_tree": 57,
+          "program_with_multiple_receipts": 0
+        },
+        "native_text_evidence_gaps_among_incomplete_paired_cards": {
+          "model_no_unique_native_control": 1
+        },
+        "paired_checks": {
+          "boxes_disjoint": {
+            "both": 52,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 2,
+            "unresolved": 1
+          },
+          "boxes_inside": {
+            "both": 54,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          },
+          "complete_controls": {
+            "both": 52,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 3,
+            "unresolved": 0
+          },
+          "reported_text_matches": {
+            "both": 54,
+            "model_only": 0,
+            "neither": 0,
+            "program_only": 0,
+            "unresolved": 1
+          }
+        },
+        "pairs_without_both_image_and_tree": 0
+      }
+    }
+  },
+  "device_rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+  "host_assignment_sha256": "b590ea99bc6c27578624c5ec96569435c45bf6d161f685cbbb6934d479d4fb05",
+  "host_versions": [
+    [
+      "versionCode",
+      "0"
+    ],
+    [
+      "versionCode",
+      "1000000"
+    ],
+    [
+      "versionName",
+      "\"1.0.0\""
+    ]
+  ],
+  "measurement": "Paired checks use cases with an image and a native tree on both sides. Complete controls measures positive evidence for every emitted leaf. The separate text and box checks distinguish an observed violation from missing or inconclusive observations.",
+  "observation_counts": {
+    "verified": 57
+  },
+  "original_capture_dates_utc": [
+    "2026-11-27"
+  ],
+  "original_opportunities": 190,
+  "prior_incomplete_attempts": 1,
+  "registered_missing_pairs": 55,
+  "registered_missing_program_artifacts": 57,
+  "same_registered_device_host_and_versions": true,
+  "schema": "fixed-tree-native-supplement-v1",
+  "scope": "Post-hoc first-frame controls on an unchanged formal host. Original and supplemental captures were taken at different times. The supplemental program first and final bytes are identical. Absent receipts do not supply an observed pass or failure. Reported Text/Button strings and boxes do not establish fully legible glyphs, action destinations or visual preference.",
+  "summary_sha256": "1cc1add9967c5a90e68e3ddc67a84fac21d957eb82b58d7569dbefa2e0d086bd",
+  "supplement_capture_dates_utc": [
+    "2026-11-30"
+  ],
+  "supplement_host_diagnostics": {
+    "first_warning_per_receipt": {
+      "row_align_items_start_reset_to_default": 38,
+      "text_content_invalid_expression_reference": 19
+    },
+    "receipts_with_reported_warning_count": 57,
+    "reported_warning_count_range": [
+      1,
+      11
+    ],
+    "scope": "One first warning per supplemental receipt. The total count is reported by the host. Later warnings in truncated summaries are unclassified.",
+    "terminal_states": {
+      "READY_WITH_WARNINGS": 57
+    }
+  },
+  "supplement_registration_sha256": "7c13bc5958ebd3686ed3f5c5b61665af667edad3b6ff96611b9e89324d3e8839",
+  "verified_receipts_sha256": "164d5421493483aded8b0a017f2e58d3881d29345ae677536a055d51b6fde6e8"
+}
