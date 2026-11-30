@@ -1,5 +1,7 @@
 import hashlib
 import json
+import subprocess
+import sys
 from decimal import Decimal
 from pathlib import Path
 
@@ -12,6 +14,18 @@ def study(monkeypatch):
     from six_arms import cache_token_cost
 
     return cache_token_cost
+
+
+def test_tariff_check_in_isolated_interpreter(tmp_path):
+    script = Path(__file__).with_name("cache_token_cost.py").resolve()
+    result = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", str(script), "tariff-check"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "Formal fixed-tariff estimate reconciled" in result.stdout
 
 
 def tokens(hit=2, miss=3, output=7):

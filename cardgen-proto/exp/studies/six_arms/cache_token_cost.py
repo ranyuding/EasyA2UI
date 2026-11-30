@@ -3,11 +3,14 @@
 import argparse
 import hashlib
 import json
+import sys
 from collections import Counter
 from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from six_arms import cost_frontier
 from six_arms.fixed_content_repeats import FORMAL_PLAN
 from six_arms.technical_yield import ARMS, read_lines

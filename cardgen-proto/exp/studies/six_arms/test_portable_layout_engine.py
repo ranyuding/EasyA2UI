@@ -1,5 +1,6 @@
 """Public synthetic fixtures for the real program stages and native exit."""
 
+import hashlib
 import json
 import os
 import subprocess
@@ -60,6 +61,62 @@ def test_two_synthetic_sizes_in_fresh_process(tmp_path):
     for case in receipt["cases"]:
         assert case["policy_decisions"] == {"compatible": "pass", "standard": "pass"}
         assert case["first_sha256"] == case["final_sha256"]
+
+
+def test_six_arm_fixture_replays_from_a_new_directory(tmp_path):
+    regular, bold = demo_fonts()
+    output = tmp_path / "six arms"
+    cmd = [
+        sys.executable,
+        "-B",
+        str(HERE / "portable_layout_smoke.py"),
+        "--regular",
+        str(regular),
+        "--bold",
+        str(bold),
+        "--six-arms",
+        str(output),
+    ]
+    env = {
+        **os.environ,
+        "EASY_CARDGEN_ROOT": str(tmp_path / "absent-checkout"),
+        "SIX_ARMS_MEASURE_PY": str(tmp_path / "absent-measurer.py"),
+    }
+    observed = subprocess.run(
+        cmd, cwd=tmp_path, env=env, check=True, capture_output=True
+    )
+    result = json.loads(observed.stdout)
+    assert result["kind"] == "offline synthetic replay consistency"
+    assert result["new_physical_requests"] == 0
+    assert set(result["runtime"]) == {"python", "pillow", "freetype"}
+    assert result["reference_sha256"] == {
+        name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for name, path in (
+            ("regular.ttf", regular),
+            ("bold.ttf", bold),
+            ("measure.py", HERE / "reference_text_measure.py"),
+        )
+    }
+    replay = output / "replay" / "replay.json"
+    before = replay.read_bytes()
+    seats = json.loads(before)["seats"]
+    assert list(result["seats"]) == [f"L{i}" for i in range(1, 7)]
+    for seat in seats:
+        record = result["seats"][seat["arm"]]
+        assert record["matched"] and seat["result"] == "matched"
+        assert (
+            record["fixture_status"] == seat["original_status"] == seat["replay_status"]
+        )
+        assert record["card_bytes_equal"] is seat["card_bytes_equal"]
+        assert seat["requests"] and all(
+            request["status"] == "exact_request_reused"
+            and request["request_id"] is None
+            for request in seat["requests"]
+        )
+
+    again = subprocess.run(cmd, cwd=tmp_path, env=env, check=False, capture_output=True)
+    assert again.returncode != 0 and b"Output already exists" in again.stderr
+    assert replay.read_bytes() == before
 
 
 def test_exit_retains_source_rejection_repair_candidates_and_unknown(monkeypatch):

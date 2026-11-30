@@ -246,6 +246,8 @@ def _readme(anonymous: bool) -> str:
 
 在解压目录运行 `python -I -S cardgen-proto/exp/studies/six_arms/public_formal_table.py`。它使用随包匿名计数复算 1,314 个正式席位的首终件技术通过数、全部题与通过题的耗时中位数、已计量 token 和缺回执请求数，并校对既有机读表中的对应数值。
 
+运行 `python -I -S cardgen-proto/exp/studies/six_arms/cache_token_cost.py tariff-check`，可用包内分档用量核对 3,165 次有计量回执的请求及其峰谷报价区间。其余 16 次用量未知。
+
 运行 `python -I -S cardgen-proto/exp/studies/six_arms/formal_delivery_evidence_union.py` 可根据匿名的同题配对计数复算补充证据的去重总数及两档净胜题数的可能范围。保管方用同一程序加 `--formal-root` 指定冻结批目录，可从原记录核对每个席位。
 
 使用 Python 3.11 或更新版本，在解压目录依次执行以下命令。`demo-batch` 和 `demo-replay` 须为新目录。这条演练使用一份合成请求和内置模型回复，仅需标准库。
@@ -257,6 +259,14 @@ python cardgen-proto/exp/studies/six_arms/study.py replay demo-batch demo-replay
 ```
 
 预期匹配 4 个席位，新增物理请求 0 次。逐席结果见 `demo-replay/replay.json`。上述机读表给出正式观测和补充分析的汇总值。
+
+要在本机演练 L1–L6 全部六档，请先安装 Pillow，再运行以下命令，指定一个新目录。
+
+```sh
+python cardgen-proto/exp/studies/six_arms/portable_layout_smoke.py --six-arms six-arm-demo
+```
+
+这条命令使用包内同一份合成请求和预置模型答复，自动查找本机字体。也可用 `--regular` 和 `--bold` 指定字体文件。逐档回放结果在 `six-arm-demo/replay/replay.json`。六席匹配表示相同输入、答复、字体和实现产生相同结果。正式题的模型响应、设备效果及人工评分分别取自冻结实验。
 
 开发十题与宽卡菜单的匿名观测随包提供。以下两项离线分析仅需 Python 标准库。
 
@@ -318,7 +328,7 @@ python cardgen-proto/exp/studies/six_arms/protocol_mutations.py --check
 
 宽卡同菜单的待排版内容和首选回执保存在保管侧。使用登记的 HarmonyOS 字体、Pillow 12.3.0 和 FreeType 2.14.3，在 `cardgen-proto/exp/studies/six_arms/` 下运行 `wide_menu_outcomes.py <宽卡保管目录> --cohort-sha <题单摘要> --program-sha <程序首选摘要> --model-sha <模型首选摘要>` 即可离线复算。三个摘要见[宽卡汇总]({TABLES[38]})的 `evidence_sha256`。原始选择流程由 `wide_menu_selection.py` 冻结候选，Windows 上的 `menu_model_runner.py` 留存每次实际请求。复算已有成绩无需再次调用模型。
 
-保管方运行 `python cardgen-proto/exp/studies/six_arms/fixed_tree_density.py <正式批保管目录>` 可重放 12 题共 120 份已生成的布局树，核对字号与留白的四格结果。需要登记的常规和粗体字库及测量器；支持通过既有的 `SIX_ARMS_FONT_REGULAR`、`SIX_ARMS_FONT_BOLD`、`SIX_ARMS_MEASURE_PY` 指向等摘要的文件。
+保管方运行 `python cardgen-proto/exp/studies/six_arms/fixed_tree_density.py <正式批保管目录>`，可重放 12 题共 120 份布局树，核对字号与留白的四格结果。该表按文件摘要核验原实验的字体和测量器。请分别用 `SIX_ARMS_FONT_REGULAR`、`SIX_ARMS_FONT_BOLD` 和 `SIX_ARMS_MEASURE_PY` 指向冻结版本。上面六档合成演练使用的 `reference_text_measure.py` 有独立的文件摘要。
 
 同样的测量环境可运行 `python cardgen-proto/exp/studies/six_arms/formal_repair_b5.py <正式批保管目录>`。复算需要六档的原件、终件、逐轮候选和独立修复实验的归档回包。程序核对证据摘要，使用原字号与测量器，分别计数候选产生的几何违规和真正提交到终件的违规。
 
