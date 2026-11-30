@@ -20,6 +20,9 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/L5与L6动态和动作验证补充.md": "L5 与 L6 的动态绑定和动作去向",
 }
 SUPPLEMENT_TABLES = {
+    "paper/out/tables/heldout_family_content_draws.json": "排除原有题组后的历史结构同内容对照",
+    "paper/out/tables/fixed_layout_load_bands.json": "同内容按尺寸和待排版量分层的结果",
+    "paper/out/tables/formal_deadline_yield.json": "六档限时内取得的技术通过数",
     "paper/out/tables/dev10_packing_supplement.json": "开发十题的配对结果与计时",
     "paper/out/tables/dev10_packing_observations.json": "独立复算所用的匿名开发观测",
     "paper/out/tables/wide_menu_screening_opportunities.json": "宽卡同候选试排与选择空间",
@@ -80,7 +83,7 @@ TABLES = (
     "paper/out/tables/public_paired_uncertainty.json",
     *SUPPLEMENT_TABLES,
 )
-FIGURES = ("paper/out/figures/six_arm_cost_frontier.png",)
+FIGURES = ("paper/out/figures/six_arm_cost_frontier.png", "paper/out/figures/formal_deadline_yield.png")
 PUBLIC_FILES = (*REPORTS, *TABLES, *FIGURES, "paper/data/dev/pointer.json")
 STUDY_ASSETS = {
     STUDIES / ".gitattributes",
@@ -189,7 +192,7 @@ def _readme(anonymous: bool) -> str:
 - [模型已选动态字段在卡片原件和真机首帧中的保留情况]({TABLES[42]})
 - [两组重点对比的题组频数及置信区间复算数据]({TABLES[43]})
 - [各档终止原因及 L5/L6 同题交叉表]({TABLES[3]})
-- [同题成本与两种通过率]({TABLES[4]}) · [六档对比图]({FIGURES[0]})
+- [同题成本与两种通过率]({TABLES[4]}) · [六档对比图]({FIGURES[0]}) · [六档限时技术通过曲线]({FIGURES[1]})
 
 ### 布局筛选与动作补充
 

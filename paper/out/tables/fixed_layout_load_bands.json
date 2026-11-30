@@ -1,0 +1,263 @@
+{
+  "scope": "Post-hoc descriptive comparison on fixed L5-selected content. Strata are those of the previously frozen repeat-sampling design. Rendered and human acceptance are separate endpoints.",
+  "load": "Number of selected information items plus selected actions in the shared input; includes neither layout labels nor unselected candidates.",
+  "allocated_tasks": 219,
+  "fixed_contents": 187,
+  "without_fixed_content": 32,
+  "original_groups_in_fixed_content": 170,
+  "source_sha256": {
+    "paired_outcomes": "67442c8bd70bb82a85b85a86d61208c801a4c5364ed1157ce9da5cb45a954651",
+    "strata_receipt": "819a5f79679ca24caa62137b8c5c9a647c94319e367e0ed7a25ed50405baf444",
+    "request_index": "4c40977e54fff56bdea35b0179cc4adc2da5915bcb5950516f0610fb6686bf44"
+  },
+  "bands": [
+    {
+      "size": "2x2",
+      "band": "low",
+      "load_range": [
+        1,
+        2
+      ],
+      "tasks": 37,
+      "families": 27,
+      "with_at_least_one_selected_action": 1,
+      "paired": {
+        "original": {
+          "both": 37,
+          "only_l5": 0,
+          "only_l6": 0,
+          "neither": 0
+        },
+        "legacy_compatible": {
+          "both": 37,
+          "only_l5": 0,
+          "only_l6": 0,
+          "neither": 0
+        },
+        "strict_model_native_order": {
+          "both": 33,
+          "only_l5": 0,
+          "only_l6": 1,
+          "neither": 3
+        },
+        "strict_original_order": {
+          "both": 33,
+          "only_l5": 0,
+          "only_l6": 1,
+          "neither": 3
+        }
+      }
+    },
+    {
+      "size": "2x2",
+      "band": "middle",
+      "load_range": [
+        3,
+        4
+      ],
+      "tasks": 64,
+      "families": 61,
+      "with_at_least_one_selected_action": 32,
+      "paired": {
+        "original": {
+          "both": 60,
+          "only_l5": 0,
+          "only_l6": 0,
+          "neither": 4
+        },
+        "legacy_compatible": {
+          "both": 60,
+          "only_l5": 0,
+          "only_l6": 0,
+          "neither": 4
+        },
+        "strict_model_native_order": {
+          "both": 36,
+          "only_l5": 1,
+          "only_l6": 18,
+          "neither": 9
+        },
+        "strict_original_order": {
+          "both": 35,
+          "only_l5": 1,
+          "only_l6": 19,
+          "neither": 9
+        }
+      }
+    },
+    {
+      "size": "2x2",
+      "band": "high",
+      "load_range": [
+        5,
+        10
+      ],
+      "tasks": 52,
+      "families": 49,
+      "with_at_least_one_selected_action": 39,
+      "paired": {
+        "original": {
+          "both": 6,
+          "only_l5": 23,
+          "only_l6": 0,
+          "neither": 23
+        },
+        "legacy_compatible": {
+          "both": 10,
+          "only_l5": 19,
+          "only_l6": 0,
+          "neither": 23
+        },
+        "strict_model_native_order": {
+          "both": 0,
+          "only_l5": 2,
+          "only_l6": 7,
+          "neither": 43
+        },
+        "strict_original_order": {
+          "both": 0,
+          "only_l5": 2,
+          "only_l6": 7,
+          "neither": 43
+        }
+      }
+    },
+    {
+      "size": "2x4",
+      "band": "low",
+      "load_range": [
+        2,
+        5
+      ],
+      "tasks": 11,
+      "families": 11,
+      "with_at_least_one_selected_action": 8,
+      "paired": {
+        "original": {
+          "both": 9,
+          "only_l5": 2,
+          "only_l6": 0,
+          "neither": 0
+        },
+        "legacy_compatible": {
+          "both": 10,
+          "only_l5": 1,
+          "only_l6": 0,
+          "neither": 0
+        },
+        "strict_model_native_order": {
+          "both": 9,
+          "only_l5": 0,
+          "only_l6": 0,
+          "neither": 2
+        },
+        "strict_original_order": {
+          "both": 8,
+          "only_l5": 0,
+          "only_l6": 1,
+          "neither": 2
+        }
+      }
+    },
+    {
+      "size": "2x4",
+      "band": "middle",
+      "load_range": [
+        6,
+        7
+      ],
+      "tasks": 11,
+      "families": 11,
+      "with_at_least_one_selected_action": 9,
+      "paired": {
+        "original": {
+          "both": 3,
+          "only_l5": 4,
+          "only_l6": 1,
+          "neither": 3
+        },
+        "legacy_compatible": {
+          "both": 5,
+          "only_l5": 2,
+          "only_l6": 2,
+          "neither": 2
+        },
+        "strict_model_native_order": {
+          "both": 3,
+          "only_l5": 2,
+          "only_l6": 1,
+          "neither": 5
+        },
+        "strict_original_order": {
+          "both": 3,
+          "only_l5": 2,
+          "only_l6": 1,
+          "neither": 5
+        }
+      }
+    },
+    {
+      "size": "2x4",
+      "band": "high",
+      "load_range": [
+        8,
+        15
+      ],
+      "tasks": 12,
+      "families": 12,
+      "with_at_least_one_selected_action": 12,
+      "paired": {
+        "original": {
+          "both": 0,
+          "only_l5": 6,
+          "only_l6": 0,
+          "neither": 6
+        },
+        "legacy_compatible": {
+          "both": 2,
+          "only_l5": 4,
+          "only_l6": 0,
+          "neither": 6
+        },
+        "strict_model_native_order": {
+          "both": 0,
+          "only_l5": 0,
+          "only_l6": 2,
+          "neither": 10
+        },
+        "strict_original_order": {
+          "both": 0,
+          "only_l5": 0,
+          "only_l6": 2,
+          "neither": 10
+        }
+      }
+    }
+  ],
+  "totals": {
+    "original": {
+      "both": 115,
+      "only_l5": 35,
+      "only_l6": 1,
+      "neither": 36
+    },
+    "legacy_compatible": {
+      "both": 124,
+      "only_l5": 26,
+      "only_l6": 2,
+      "neither": 35
+    },
+    "strict_model_native_order": {
+      "both": 81,
+      "only_l5": 5,
+      "only_l6": 29,
+      "neither": 72
+    },
+    "strict_original_order": {
+      "both": 79,
+      "only_l5": 5,
+      "only_l6": 31,
+      "neither": 72
+    }
+  }
+}

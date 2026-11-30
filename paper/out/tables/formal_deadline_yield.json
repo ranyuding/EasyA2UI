@@ -1,0 +1,578 @@
+{
+  "schema": "formal-deadline-yield-v1",
+  "assigned_per_arm": 219,
+  "method": {
+    "endpoint": "Obtained final common technical acceptance by executor completion on one original assigned run. All 219 tasks remain in every arm's denominator.",
+    "time": "Original elapsed_ms includes network waits and early exits, ending before device rendering. This analysis does not stop, restart or simulate cancelling the executor.",
+    "grid": "Every whole second from zero through the ceiling of the latest timed acceptance across all six arms. Equality with the deadline counts.",
+    "unavailable": "Rejected, unknown, and accepted without a measured duration do not contribute to timed successes. Outcome and timing gaps are counted separately.",
+    "interpretation": "Descriptive post-hoc sensitivity on the frozen cohort. No deployment deadline, tuned crossover, visual quality or action delivery criterion was registered here."
+  },
+  "source_sha256": {
+    "analysis/roster.jsonl": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2",
+    "tech_metrics/continuation_final/seats.private.jsonl": "8a14e60a953e8b7e445df7985c7512ceefff94f0fcc404cc62bf6a6c51f83e72"
+  },
+  "observations": {
+    "arms": {
+      "L1": {
+        "outcomes": {
+          "accepted": 91,
+          "rejected": 122,
+          "unknown": 6,
+          "missing_executor_time": 0,
+          "accepted_without_time": 0
+        },
+        "first_grid_second_and_count": [
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            50
+          ],
+          [
+            5,
+            28
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      },
+      "L2": {
+        "outcomes": {
+          "accepted": 30,
+          "rejected": 186,
+          "unknown": 3,
+          "missing_executor_time": 0,
+          "accepted_without_time": 0
+        },
+        "first_grid_second_and_count": [
+          [
+            13,
+            6
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            17,
+            1
+          ]
+        ]
+      },
+      "L3": {
+        "outcomes": {
+          "accepted": 29,
+          "rejected": 185,
+          "unknown": 5,
+          "missing_executor_time": 0,
+          "accepted_without_time": 0
+        },
+        "first_grid_second_and_count": [
+          [
+            10,
+            9
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            1
+          ]
+        ]
+      },
+      "L4": {
+        "outcomes": {
+          "accepted": 28,
+          "rejected": 188,
+          "unknown": 3,
+          "missing_executor_time": 0,
+          "accepted_without_time": 0
+        },
+        "first_grid_second_and_count": [
+          [
+            7,
+            3
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            12,
+            1
+          ]
+        ]
+      },
+      "L5": {
+        "outcomes": {
+          "accepted": 150,
+          "rejected": 68,
+          "unknown": 1,
+          "missing_executor_time": 0,
+          "accepted_without_time": 0
+        },
+        "first_grid_second_and_count": [
+          [
+            5,
+            45
+          ],
+          [
+            6,
+            85
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            8,
+            4
+          ]
+        ]
+      },
+      "L6": {
+        "outcomes": {
+          "accepted": 115,
+          "rejected": 104,
+          "unknown": 0,
+          "missing_executor_time": 0,
+          "accepted_without_time": 0
+        },
+        "first_grid_second_and_count": [
+          [
+            3,
+            90
+          ],
+          [
+            4,
+            22
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      }
+    },
+    "paired_first_grid_second_L5_L6_and_count": [
+      [
+        5,
+        3,
+        34
+      ],
+      [
+        5,
+        4,
+        8
+      ],
+      [
+        5,
+        null,
+        3
+      ],
+      [
+        6,
+        3,
+        46
+      ],
+      [
+        6,
+        4,
+        10
+      ],
+      [
+        6,
+        5,
+        2
+      ],
+      [
+        6,
+        null,
+        27
+      ],
+      [
+        7,
+        3,
+        4
+      ],
+      [
+        7,
+        4,
+        4
+      ],
+      [
+        7,
+        5,
+        1
+      ],
+      [
+        7,
+        null,
+        7
+      ],
+      [
+        8,
+        3,
+        1
+      ],
+      [
+        8,
+        null,
+        3
+      ],
+      [
+        null,
+        3,
+        5
+      ],
+      [
+        null,
+        null,
+        64
+      ]
+    ]
+  },
+  "by_deadline": [
+    {
+      "seconds": 0,
+      "obtained": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 0
+      },
+      "L5_L6": {
+        "both": 0,
+        "L5_only": 0,
+        "L6_only": 0,
+        "neither_obtained": 219
+      }
+    },
+    {
+      "seconds": 1,
+      "obtained": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 0
+      },
+      "L5_L6": {
+        "both": 0,
+        "L5_only": 0,
+        "L6_only": 0,
+        "neither_obtained": 219
+      }
+    },
+    {
+      "seconds": 2,
+      "obtained": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 0
+      },
+      "L5_L6": {
+        "both": 0,
+        "L5_only": 0,
+        "L6_only": 0,
+        "neither_obtained": 219
+      }
+    },
+    {
+      "seconds": 3,
+      "obtained": {
+        "L1": 8,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 90
+      },
+      "L5_L6": {
+        "both": 0,
+        "L5_only": 0,
+        "L6_only": 90,
+        "neither_obtained": 129
+      }
+    },
+    {
+      "seconds": 4,
+      "obtained": {
+        "L1": 58,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 112
+      },
+      "L5_L6": {
+        "both": 0,
+        "L5_only": 0,
+        "L6_only": 112,
+        "neither_obtained": 107
+      }
+    },
+    {
+      "seconds": 5,
+      "obtained": {
+        "L1": 86,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 45,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 42,
+        "L5_only": 3,
+        "L6_only": 73,
+        "neither_obtained": 101
+      }
+    },
+    {
+      "seconds": 6,
+      "obtained": {
+        "L1": 90,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 130,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 100,
+        "L5_only": 30,
+        "L6_only": 15,
+        "neither_obtained": 74
+      }
+    },
+    {
+      "seconds": 7,
+      "obtained": {
+        "L1": 91,
+        "L2": 0,
+        "L3": 0,
+        "L4": 3,
+        "L5": 146,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 109,
+        "L5_only": 37,
+        "L6_only": 6,
+        "neither_obtained": 67
+      }
+    },
+    {
+      "seconds": 8,
+      "obtained": {
+        "L1": 91,
+        "L2": 0,
+        "L3": 0,
+        "L4": 20,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    },
+    {
+      "seconds": 9,
+      "obtained": {
+        "L1": 91,
+        "L2": 0,
+        "L3": 0,
+        "L4": 26,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    },
+    {
+      "seconds": 10,
+      "obtained": {
+        "L1": 91,
+        "L2": 0,
+        "L3": 9,
+        "L4": 27,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    },
+    {
+      "seconds": 11,
+      "obtained": {
+        "L1": 91,
+        "L2": 0,
+        "L3": 22,
+        "L4": 27,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    },
+    {
+      "seconds": 12,
+      "obtained": {
+        "L1": 91,
+        "L2": 0,
+        "L3": 27,
+        "L4": 28,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    },
+    {
+      "seconds": 13,
+      "obtained": {
+        "L1": 91,
+        "L2": 6,
+        "L3": 28,
+        "L4": 28,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    },
+    {
+      "seconds": 14,
+      "obtained": {
+        "L1": 91,
+        "L2": 20,
+        "L3": 29,
+        "L4": 28,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    },
+    {
+      "seconds": 15,
+      "obtained": {
+        "L1": 91,
+        "L2": 26,
+        "L3": 29,
+        "L4": 28,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    },
+    {
+      "seconds": 16,
+      "obtained": {
+        "L1": 91,
+        "L2": 29,
+        "L3": 29,
+        "L4": 28,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    },
+    {
+      "seconds": 17,
+      "obtained": {
+        "L1": 91,
+        "L2": 30,
+        "L3": 29,
+        "L4": 28,
+        "L5": 150,
+        "L6": 115
+      },
+      "L5_L6": {
+        "both": 110,
+        "L5_only": 40,
+        "L6_only": 5,
+        "neither_obtained": 64
+      }
+    }
+  ]
+}

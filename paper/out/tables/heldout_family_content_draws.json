@@ -1,0 +1,91 @@
+{
+  "input_sha256": {
+    "all_draws": "403f1cefa2181c260a56b57f9e566b4d27ed10baf6a77a83d08bdd6d58e0aa43",
+    "formal_plan": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+    "original_pairs": "67442c8bd70bb82a85b85a86d61208c801a4c5364ed1157ce9da5cb45a954651",
+    "roster": "9410d02eb35bcb9e251f5dba068f1c8d0fdb0797b3e974864ff5f6d2b687e32e",
+    "selector37": "00440b0cb5f74a973829527289abd4c6685ef8988ca9bbaabc0c15c9a8aa8947"
+  },
+  "observations": {
+    "cohort_flow": {
+      "assigned_draws": 128,
+      "content_rejected": 104,
+      "content_unknown": 1,
+      "distinct_ready_case_content_pairs": 20,
+      "excluded_families_with_original_L5_pairs": 170,
+      "ready": 23,
+      "ready_cases": 12,
+      "ready_families": 11,
+      "registered_cases_after_family_exclusion": 32,
+      "registered_families_after_exclusion": 30
+    },
+    "joint_order_and_standard_font_verdicts": [
+      {
+        "count": 3,
+        "model_standard_pass": false,
+        "program_standard_pass": false,
+        "same_order": false
+      },
+      {
+        "count": 2,
+        "model_standard_pass": true,
+        "program_standard_pass": false,
+        "same_order": false
+      },
+      {
+        "count": 7,
+        "model_standard_pass": false,
+        "program_standard_pass": false,
+        "same_order": true
+      },
+      {
+        "count": 1,
+        "model_standard_pass": false,
+        "program_standard_pass": true,
+        "same_order": true
+      },
+      {
+        "count": 1,
+        "model_standard_pass": true,
+        "program_standard_pass": false,
+        "same_order": true
+      },
+      {
+        "count": 9,
+        "model_standard_pass": true,
+        "program_standard_pass": true,
+        "same_order": true
+      }
+    ],
+    "ready_draws_by_donor": {
+      "L2": 7,
+      "L3": 9,
+      "L4": 7
+    },
+    "ready_draws_by_size": {
+      "2x2": 15,
+      "2x4": 8
+    }
+  },
+  "results": {
+    "fixed_common_order": {
+      "both": 9,
+      "model_only": 1,
+      "model_standard_pass": 10,
+      "neither": 12,
+      "pairs": 23,
+      "program_only": 1,
+      "program_standard_pass": 10
+    },
+    "model_own_order": {
+      "both": 9,
+      "model_only": 3,
+      "model_standard_pass": 12,
+      "neither": 10,
+      "pairs": 23,
+      "program_only": 1,
+      "program_standard_pass": 10
+    }
+  },
+  "scope": "Post-hoc cohort conditional on no original L5 layout pair in the entire family. Both arms use the same donor content and standard fonts; the model comparator is the donor's archived model structure and the program comparator is enhanced L6. These draws were already counted in the 759-pair analysis. They are distinct from the original 187 pairs and their families but do not provide independent external validation."
+}
