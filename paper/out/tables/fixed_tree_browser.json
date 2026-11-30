@@ -1,0 +1,145 @@
+{
+  "assigned": 219,
+  "browser_version": "157.0.4341.42",
+  "design": "Post-hoc replay of both frozen geometry outputs. Same content and structure; on paired emitted outputs the entire native messages must match after removing styles and itemMargin. No new generation or repair.",
+  "metric": "Historical offline Blink flex renderer. Text boxes beyond the declared root and horizontal scrollWidth minus clientWidth above four CSS pixels. Buttons, vertical glyph clipping, visual preference, and native delivery are outside this metric. Paired flags describe only tasks with positive text counts measured on both sides; yield uses all 190.",
+  "pair_registry_sha256": "8beb265f91a2e9ca98d18ce1ad50acb40ad1ccd10736b701b3c26c028ac3df1c",
+  "phases": {
+    "final": {
+      "both_measured_nonempty": 152,
+      "both_measured_text_node_counts_equal": 152,
+      "by_side": {
+        "model": {
+          "any_horizontal_text_overflow": 104,
+          "any_text_box_outside": 5,
+          "assigned_reached": 190,
+          "canvas_differs_from_request": 0,
+          "emitted": 187,
+          "measured_nonempty": 187,
+          "measured_text_nodes": 931,
+          "no_either_measured_defect": 79
+        },
+        "program": {
+          "any_horizontal_text_overflow": 0,
+          "any_text_box_outside": 0,
+          "assigned_reached": 190,
+          "canvas_differs_from_request": 0,
+          "emitted": 155,
+          "measured_nonempty": 155,
+          "measured_text_nodes": 668,
+          "no_either_measured_defect": 155
+        }
+      },
+      "emitted_pairs": {
+        "both": 152,
+        "model_only": 35,
+        "neither": 0,
+        "program_only": 3
+      },
+      "paired_horizontal_overflow_by_declared_text_size": {
+        "program_smaller_on_at_least_one_text": {
+          "both": 0,
+          "model_only": 79,
+          "neither": 73,
+          "program_only": 0
+        }
+      },
+      "paired_measured_flags": {
+        "any_horizontal_text_overflow": {
+          "both": 0,
+          "model_only": 79,
+          "neither": 73,
+          "program_only": 0
+        },
+        "any_text_box_outside": {
+          "both": 0,
+          "model_only": 0,
+          "neither": 152,
+          "program_only": 0
+        },
+        "no_either_measured_defect": {
+          "both": 73,
+          "model_only": 0,
+          "neither": 0,
+          "program_only": 79
+        }
+      }
+    },
+    "first": {
+      "both_measured_nonempty": 152,
+      "both_measured_text_node_counts_equal": 152,
+      "by_side": {
+        "model": {
+          "any_horizontal_text_overflow": 119,
+          "any_text_box_outside": 5,
+          "assigned_reached": 190,
+          "canvas_differs_from_request": 0,
+          "emitted": 187,
+          "measured_nonempty": 187,
+          "measured_text_nodes": 931,
+          "no_either_measured_defect": 64
+        },
+        "program": {
+          "any_horizontal_text_overflow": 0,
+          "any_text_box_outside": 0,
+          "assigned_reached": 190,
+          "canvas_differs_from_request": 0,
+          "emitted": 155,
+          "measured_nonempty": 155,
+          "measured_text_nodes": 668,
+          "no_either_measured_defect": 155
+        }
+      },
+      "emitted_pairs": {
+        "both": 152,
+        "model_only": 35,
+        "neither": 0,
+        "program_only": 3
+      },
+      "paired_horizontal_overflow_by_declared_text_size": {
+        "program_smaller_on_at_least_one_text": {
+          "both": 0,
+          "model_only": 94,
+          "neither": 58,
+          "program_only": 0
+        }
+      },
+      "paired_measured_flags": {
+        "any_horizontal_text_overflow": {
+          "both": 0,
+          "model_only": 94,
+          "neither": 58,
+          "program_only": 0
+        },
+        "any_text_box_outside": {
+          "both": 0,
+          "model_only": 0,
+          "neither": 152,
+          "program_only": 0
+        },
+        "no_either_measured_defect": {
+          "both": 58,
+          "model_only": 0,
+          "neither": 0,
+          "program_only": 94
+        }
+      }
+    }
+  },
+  "private_measurements_sha256": "6aeb980763cdff4d189e82a5bee6c05c70d634b8b9a2592ffd2718da34f30d85",
+  "reached_geometry": 190,
+  "renderer_blob": "701ddca87d15fab4f1e97972cd3951283b12fa28",
+  "runtime": [
+    {
+      "devicePixelRatio": 1,
+      "jsVersion": "15.7.11.4",
+      "pageUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "product": "Edg/157.0.4341.42",
+      "protocolVersion": "1.3",
+      "revision": "@7b1486be4607d53d9f93841b7c776bc525ca74b7",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+    }
+  ],
+  "schema": "fixed-tree-independent-browser-v1",
+  "unique_canvas_artifacts_measured_or_attempted": 350
+}

@@ -1,0 +1,207 @@
+{
+  "assigned": 219,
+  "both_emitted_and_measured": 152,
+  "browser_version": "157.0.4341.42",
+  "design": "Post-hoc sizing sensitivity on paired emitted originals. The two outputs have the same node sequence, roles, content, bindings, data and handlers. For each matching Text ID set both sizes to their original maximum; all other declared attributes, including boxes, weight, line height, styling and spacing, stay fixed on their own side. No new generation, geometry reallocation, repair or native observation.",
+  "metric": "On the 152 paired outputs, count a card once per metric if any Text box extends beyond its declared card by more than four rounded CSS pixels or its horizontal scrollWidth exceeds clientWidth by more than four CSS pixels. Button labels, vertical glyph clipping, independent preference and native delivery are unassessed.",
+  "original_aggregate_sha256": "7770f5e0f43bf4d6f1955fd43e00d37afe7316728661fdc031a67023acfabe93",
+  "pair_registry_sha256": "8beb265f91a2e9ca98d18ce1ad50acb40ad1ccd10736b701b3c26c028ac3df1c",
+  "phases": {
+    "final": {
+      "comparable_families": 136,
+      "equalized": {
+        "any_horizontal_text_overflow": {
+          "both": 41,
+          "model_only": 40,
+          "neither": 64,
+          "program_only": 7
+        },
+        "any_text_box_outside": {
+          "both": 0,
+          "model_only": 0,
+          "neither": 152,
+          "program_only": 0
+        },
+        "no_either_measured_defect": {
+          "both": 64,
+          "model_only": 7,
+          "neither": 41,
+          "program_only": 40
+        }
+      },
+      "horizontal_overflow_model_minus_program": {
+        "equalized": {
+          "difference_rate": 0.21710526315789475,
+          "net_cards": 33,
+          "paired_cluster_percentile_ci95_rate": [
+            0.12582781456953643,
+            0.31334023668639055
+          ]
+        },
+        "original": {
+          "difference_rate": 0.5197368421052632,
+          "net_cards": 79,
+          "paired_cluster_percentile_ci95_rate": [
+            0.4166666666666667,
+            0.6241610738255033
+          ]
+        }
+      },
+      "increases": {
+        "model": {
+          "cards": 19,
+          "nodes": 24
+        },
+        "program": {
+          "cards": 152,
+          "nodes": 480
+        }
+      },
+      "original": {
+        "any_horizontal_text_overflow": {
+          "both": 0,
+          "model_only": 79,
+          "neither": 73,
+          "program_only": 0
+        },
+        "any_text_box_outside": {
+          "both": 0,
+          "model_only": 0,
+          "neither": 152,
+          "program_only": 0
+        },
+        "no_either_measured_defect": {
+          "both": 73,
+          "model_only": 0,
+          "neither": 0,
+          "program_only": 79
+        }
+      },
+      "paired": 152,
+      "text_nodes_per_side": 656,
+      "within_side_horizontal_overflow": {
+        "model": {
+          "both": 79,
+          "equalized_only": 2,
+          "neither": 71,
+          "original_only": 0
+        },
+        "program": {
+          "both": 0,
+          "equalized_only": 48,
+          "neither": 104,
+          "original_only": 0
+        }
+      }
+    },
+    "first": {
+      "comparable_families": 136,
+      "equalized": {
+        "any_horizontal_text_overflow": {
+          "both": 42,
+          "model_only": 54,
+          "neither": 50,
+          "program_only": 6
+        },
+        "any_text_box_outside": {
+          "both": 0,
+          "model_only": 0,
+          "neither": 152,
+          "program_only": 0
+        },
+        "no_either_measured_defect": {
+          "both": 50,
+          "model_only": 6,
+          "neither": 42,
+          "program_only": 54
+        }
+      },
+      "horizontal_overflow_model_minus_program": {
+        "equalized": {
+          "difference_rate": 0.3157894736842105,
+          "net_cards": 48,
+          "paired_cluster_percentile_ci95_rate": [
+            0.20803092042186,
+            0.41916167664670656
+          ]
+        },
+        "original": {
+          "difference_rate": 0.618421052631579,
+          "net_cards": 94,
+          "paired_cluster_percentile_ci95_rate": [
+            0.536231884057971,
+            0.6962025316455697
+          ]
+        }
+      },
+      "increases": {
+        "model": {
+          "cards": 19,
+          "nodes": 24
+        },
+        "program": {
+          "cards": 152,
+          "nodes": 480
+        }
+      },
+      "original": {
+        "any_horizontal_text_overflow": {
+          "both": 0,
+          "model_only": 94,
+          "neither": 58,
+          "program_only": 0
+        },
+        "any_text_box_outside": {
+          "both": 0,
+          "model_only": 0,
+          "neither": 152,
+          "program_only": 0
+        },
+        "no_either_measured_defect": {
+          "both": 58,
+          "model_only": 0,
+          "neither": 0,
+          "program_only": 94
+        }
+      },
+      "paired": 152,
+      "text_nodes_per_side": 656,
+      "within_side_horizontal_overflow": {
+        "model": {
+          "both": 94,
+          "equalized_only": 2,
+          "neither": 56,
+          "original_only": 0
+        },
+        "program": {
+          "both": 0,
+          "equalized_only": 48,
+          "neither": 104,
+          "original_only": 0
+        }
+      }
+    }
+  },
+  "private_measurements_sha256": "1c90ef3955abfcfd9cc39b39ec2ff63da1efd05ca58ad331e5a57e1869ab4dd0",
+  "reached_geometry": 190,
+  "renderer_blob": "701ddca87d15fab4f1e97972cd3951283b12fa28",
+  "runtime": [
+    {
+      "devicePixelRatio": 1,
+      "jsVersion": "15.7.11.4",
+      "pageUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "product": "Edg/157.0.4341.42",
+      "protocolVersion": "1.3",
+      "revision": "@7b1486be4607d53d9f93841b7c776bc525ca74b7",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+    }
+  ],
+  "schema": "fixed-tree-browser-equal-text-sizes-v1",
+  "uncertainty": {
+    "draws": 10000,
+    "method": "Descriptive conditional interval for model minus program overflow rate. Resample whole registered families with replacement, retaining all comparable tasks and both sides from each chosen family; denominator is the number of sampled tasks. Two-sided percentile cuts 2.5% and 97.5% (inclusive type 7).",
+    "roster_sha256": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2",
+    "seed": 20261124
+  },
+  "unique_canvas_artifacts_measured": 478
+}

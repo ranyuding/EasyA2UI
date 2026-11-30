@@ -1,0 +1,670 @@
+{
+  "schema": "formal-technical-resource-observations-v1",
+  "source_sha256": {
+    "analysis/roster.jsonl": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2",
+    "tech_metrics/continuation_final/seats.private.jsonl": "8a14e60a953e8b7e445df7985c7512ceefff94f0fcc404cc62bf6a6c51f83e72"
+  },
+  "timing": "Historical executor microseconds, including waits and early stops, excluding native rendering. Sorted rank blocks give [count, mean]; cuts preserve the median for assigned and technically accepted seats separately.",
+  "meter": "Sums of provider-reported usage, grouped by terminal technical decision. Unknown usage and physical attempts are not imputed. No prices, item identifiers, cross-arm links, content or visual decisions are published.",
+  "arms": {
+    "L1": {
+      "exit_counts": [
+        [
+          "not_reached",
+          "callback_failed",
+          4
+        ],
+        [
+          "not_reached",
+          "stage_rejected",
+          1
+        ],
+        [
+          "repaired",
+          "accepted",
+          91
+        ],
+        [
+          "skipped_source_check",
+          "artifact_checks_rejected",
+          3
+        ],
+        [
+          "unresolved",
+          "geometry_unresolved",
+          118
+        ],
+        [
+          "unsupported",
+          "geometry_unknown",
+          2
+        ]
+      ],
+      "executor_rank_blocks_us": {
+        "assigned": [
+          [
+            54,
+            3213248.666667
+          ],
+          [
+            55,
+            3880248.054545
+          ],
+          [
+            1,
+            4177391.0
+          ],
+          [
+            54,
+            4473853.777778
+          ],
+          [
+            44,
+            5529730.090909
+          ],
+          [
+            1,
+            6886877.0
+          ],
+          [
+            10,
+            9620303.2
+          ]
+        ],
+        "accepted": [
+          [
+            22,
+            3099486.0
+          ],
+          [
+            23,
+            3530067.478261
+          ],
+          [
+            1,
+            3729454.0
+          ],
+          [
+            22,
+            3990570.954545
+          ],
+          [
+            18,
+            4526701.277778
+          ],
+          [
+            1,
+            5025056.0
+          ],
+          [
+            4,
+            5529560.0
+          ]
+        ]
+      },
+      "meter_by_terminal_decision": {
+        "fail": {
+          "intents": 122,
+          "metered": 122,
+          "known_attempts": 122,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 243690,
+          "output_tokens": 99882
+        },
+        "missing": {
+          "intents": 6,
+          "metered": 2,
+          "known_attempts": 2,
+          "unknown_attempt_intents": 4,
+          "input_tokens": 4369,
+          "output_tokens": 1747
+        },
+        "pass": {
+          "intents": 91,
+          "metered": 91,
+          "known_attempts": 91,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 162551,
+          "output_tokens": 44465
+        }
+      }
+    },
+    "L2": {
+      "exit_counts": [
+        [
+          "not_reached",
+          "callback_failed",
+          3
+        ],
+        [
+          "not_reached",
+          "stage_rejected",
+          58
+        ],
+        [
+          "repaired",
+          "accepted",
+          30
+        ],
+        [
+          "unresolved",
+          "geometry_unresolved",
+          128
+        ]
+      ],
+      "executor_rank_blocks_us": {
+        "assigned": [
+          [
+            54,
+            7440911.111111
+          ],
+          [
+            55,
+            14132424.781818
+          ],
+          [
+            1,
+            15339063.0
+          ],
+          [
+            54,
+            16380831.833333
+          ],
+          [
+            44,
+            18883295.181818
+          ],
+          [
+            1,
+            21573520.0
+          ],
+          [
+            10,
+            24356438.0
+          ]
+        ],
+        "accepted": [
+          [
+            7,
+            12715304.285714
+          ],
+          [
+            7,
+            13235188.428571
+          ],
+          [
+            2,
+            13499946.0
+          ],
+          [
+            6,
+            13922691.0
+          ],
+          [
+            6,
+            14780238.666667
+          ],
+          [
+            1,
+            15610632.0
+          ],
+          [
+            1,
+            16129469.0
+          ]
+        ]
+      },
+      "meter_by_terminal_decision": {
+        "fail": {
+          "intents": 791,
+          "metered": 791,
+          "known_attempts": 791,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 1976140,
+          "output_tokens": 313164
+        },
+        "missing": {
+          "intents": 10,
+          "metered": 7,
+          "known_attempts": 7,
+          "unknown_attempt_intents": 3,
+          "input_tokens": 16240,
+          "output_tokens": 1645
+        },
+        "pass": {
+          "intents": 150,
+          "metered": 150,
+          "known_attempts": 150,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 302221,
+          "output_tokens": 24701
+        }
+      }
+    },
+    "L3": {
+      "exit_counts": [
+        [
+          "not_reached",
+          "callback_failed",
+          5
+        ],
+        [
+          "not_reached",
+          "stage_rejected",
+          54
+        ],
+        [
+          "repaired",
+          "accepted",
+          29
+        ],
+        [
+          "unresolved",
+          "geometry_unresolved",
+          131
+        ]
+      ],
+      "executor_rank_blocks_us": {
+        "assigned": [
+          [
+            54,
+            6246588.555556
+          ],
+          [
+            55,
+            11050328.909091
+          ],
+          [
+            1,
+            11685197.0
+          ],
+          [
+            54,
+            12306943.277778
+          ],
+          [
+            44,
+            14119019.363636
+          ],
+          [
+            1,
+            15778648.0
+          ],
+          [
+            10,
+            17598705.1
+          ]
+        ],
+        "accepted": [
+          [
+            7,
+            9527317.0
+          ],
+          [
+            7,
+            10102749.857143
+          ],
+          [
+            1,
+            10394710.0
+          ],
+          [
+            6,
+            10758743.666667
+          ],
+          [
+            6,
+            11214305.666667
+          ],
+          [
+            1,
+            12025385.0
+          ],
+          [
+            1,
+            13643873.0
+          ]
+        ]
+      },
+      "meter_by_terminal_decision": {
+        "fail": {
+          "intents": 658,
+          "metered": 658,
+          "known_attempts": 658,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 1606338,
+          "output_tokens": 202140
+        },
+        "missing": {
+          "intents": 12,
+          "metered": 7,
+          "known_attempts": 7,
+          "unknown_attempt_intents": 5,
+          "input_tokens": 16672,
+          "output_tokens": 1985
+        },
+        "pass": {
+          "intents": 116,
+          "metered": 116,
+          "known_attempts": 116,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 234434,
+          "output_tokens": 14101
+        }
+      }
+    },
+    "L4": {
+      "exit_counts": [
+        [
+          "not_reached",
+          "callback_failed",
+          3
+        ],
+        [
+          "not_reached",
+          "stage_rejected",
+          29
+        ],
+        [
+          "repaired",
+          "accepted",
+          28
+        ],
+        [
+          "unresolved",
+          "geometry_unresolved",
+          159
+        ]
+      ],
+      "executor_rank_blocks_us": {
+        "assigned": [
+          [
+            54,
+            5140477.0
+          ],
+          [
+            55,
+            7995069.181818
+          ],
+          [
+            1,
+            8401975.0
+          ],
+          [
+            54,
+            8807082.925926
+          ],
+          [
+            44,
+            10036144.386364
+          ],
+          [
+            1,
+            11444708.0
+          ],
+          [
+            10,
+            12041181.3
+          ]
+        ],
+        "accepted": [
+          [
+            7,
+            6985451.0
+          ],
+          [
+            6,
+            7478943.666667
+          ],
+          [
+            2,
+            7763692.5
+          ],
+          [
+            6,
+            7902215.0
+          ],
+          [
+            5,
+            8520667.6
+          ],
+          [
+            1,
+            9826408.0
+          ],
+          [
+            1,
+            11299396.0
+          ]
+        ]
+      },
+      "meter_by_terminal_decision": {
+        "fail": {
+          "intents": 508,
+          "metered": 508,
+          "known_attempts": 508,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 1183154,
+          "output_tokens": 126895
+        },
+        "missing": {
+          "intents": 8,
+          "metered": 5,
+          "known_attempts": 5,
+          "unknown_attempt_intents": 3,
+          "input_tokens": 9702,
+          "output_tokens": 412
+        },
+        "pass": {
+          "intents": 84,
+          "metered": 84,
+          "known_attempts": 84,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 163133,
+          "output_tokens": 7685
+        }
+      }
+    },
+    "L5": {
+      "exit_counts": [
+        [
+          "no_change",
+          "accepted",
+          150
+        ],
+        [
+          "not_reached",
+          "callback_failed",
+          1
+        ],
+        [
+          "not_reached",
+          "stage_rejected",
+          68
+        ]
+      ],
+      "executor_rank_blocks_us": {
+        "assigned": [
+          [
+            54,
+            3822957.648148
+          ],
+          [
+            55,
+            5029291.290909
+          ],
+          [
+            1,
+            5280295.0
+          ],
+          [
+            54,
+            5477126.407407
+          ],
+          [
+            44,
+            6136921.977273
+          ],
+          [
+            1,
+            6868788.0
+          ],
+          [
+            10,
+            8201578.6
+          ]
+        ],
+        "accepted": [
+          [
+            37,
+            4571934.216216
+          ],
+          [
+            37,
+            5117536.783784
+          ],
+          [
+            2,
+            5281743.5
+          ],
+          [
+            36,
+            5433546.138889
+          ],
+          [
+            30,
+            5973800.233333
+          ],
+          [
+            1,
+            6521561.0
+          ],
+          [
+            7,
+            7165399.428571
+          ]
+        ]
+      },
+      "meter_by_terminal_decision": {
+        "fail": {
+          "intents": 105,
+          "metered": 105,
+          "known_attempts": 105,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 246775,
+          "output_tokens": 26585
+        },
+        "missing": {
+          "intents": 1,
+          "metered": 0,
+          "known_attempts": 0,
+          "unknown_attempt_intents": 1,
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "pass": {
+          "intents": 300,
+          "metered": 300,
+          "known_attempts": 300,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 639469,
+          "output_tokens": 35746
+        }
+      }
+    },
+    "L6": {
+      "exit_counts": [
+        [
+          "no_change",
+          "accepted",
+          115
+        ],
+        [
+          "not_reached",
+          "stage_rejected",
+          104
+        ]
+      ],
+      "executor_rank_blocks_us": {
+        "assigned": [
+          [
+            54,
+            2381059.925926
+          ],
+          [
+            55,
+            2685676.981818
+          ],
+          [
+            1,
+            2849381.0
+          ],
+          [
+            54,
+            3059793.444444
+          ],
+          [
+            44,
+            3540457.022727
+          ],
+          [
+            1,
+            4141616.0
+          ],
+          [
+            10,
+            4626154.6
+          ]
+        ],
+        "accepted": [
+          [
+            28,
+            2298501.892857
+          ],
+          [
+            29,
+            2534034.034483
+          ],
+          [
+            1,
+            2677664.0
+          ],
+          [
+            28,
+            2782782.785714
+          ],
+          [
+            23,
+            3222709.913043
+          ],
+          [
+            1,
+            3830907.0
+          ],
+          [
+            5,
+            4026905.2
+          ]
+        ]
+      },
+      "meter_by_terminal_decision": {
+        "fail": {
+          "intents": 104,
+          "metered": 104,
+          "known_attempts": 104,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 232424,
+          "output_tokens": 32057
+        },
+        "pass": {
+          "intents": 115,
+          "metered": 115,
+          "known_attempts": 115,
+          "unknown_attempt_intents": 0,
+          "input_tokens": 230734,
+          "output_tokens": 16218
+        }
+      }
+    }
+  }
+}

@@ -20,6 +20,10 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/L5与L6动态和动作验证补充.md": "L5 与 L6 的动态绑定和动作去向",
 }
 SUPPLEMENT_TABLES = {
+    "paper/out/tables/formal_table_observations.json": "离线复算六档通过数、耗时和用量所需的匿名计数",
+    "paper/out/tables/fixed_tree_browser.json": "固定同一布局树后，两种几何输出的独立浏览器测量",
+    "paper/out/tables/fixed_tree_browser_equal_sizes.json": "同一文字取两侧较大字号后的超宽对照",
+    "paper/out/tables/fixed_tree_native.json": "同树同内容的真机控件文案、边界及取图覆盖",
     "paper/out/tables/formal_prompt_controls.json": "六档冻结提示、上游输入和测量工具",
     "paper/out/tables/example_geometry_audit.json": "共同示例的文字高度及正式首件的局部改动回放",
     "paper/out/tables/dev10_demo_height_sensitivity.json": "开发题原示例与修正示例的同期配对结果",
@@ -206,6 +210,8 @@ def _readme(anonymous: bool) -> str:
 {supplement_links}
 
 ## 用公开材料离线演练
+
+在解压目录运行 `python -I -S cardgen-proto/exp/studies/six_arms/public_formal_table.py`。它使用随包匿名计数复算 1,314 个正式席位的首终件技术通过数、全部题与通过题的耗时中位数、已计量 token 和缺回执请求数，并校对既有机读表中的对应数值。
 
 使用 Python 3.11 或更新版本，在解压目录依次执行以下命令。`demo-batch` 和 `demo-replay` 须为新目录。这条演练使用一份合成请求和内置模型回复，仅需标准库。
 

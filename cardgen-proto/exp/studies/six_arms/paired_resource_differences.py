@@ -53,8 +53,7 @@ def signed_rank(differences):
     }
 
 
-def metric_values(row):
-    elapsed = row["elapsed_ms"]
+def elapsed_microseconds(elapsed):
     if (
         isinstance(elapsed, bool)
         or not isinstance(elapsed, (int, float))
@@ -65,9 +64,13 @@ def metric_values(row):
     micros = Decimal(str(elapsed)) * 1000
     if micros != micros.to_integral_value():
         raise ValueError("Elapsed time precision changed")
+    return int(micros)
+
+
+def metric_values(row):
     counts, missing = usage(row["calls"])
     return {
-        "executor_ms": int(micros),
+        "executor_ms": elapsed_microseconds(row["elapsed_ms"]),
         "prompt_tokens": None if missing else counts["prompt_tokens"],
         "completion_tokens": None if missing else counts["completion_tokens"],
     }
