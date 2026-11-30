@@ -121,7 +121,11 @@ TABLES = (
     "paper/out/tables/public_paired_uncertainty.json",
     *SUPPLEMENT_TABLES,
 )
-FIGURES = ("paper/out/figures/six_arm_cost_frontier.png", "paper/out/figures/formal_deadline_yield.png")
+FIGURES = (
+    "paper/out/figures/six_arm_cost_frontier.png",
+    "paper/out/figures/formal_deadline_yield.png",
+    "paper/out/figures/formal_stage_ownership.png",
+)
 PUBLIC_FILES = (*REPORTS, *TABLES, *FIGURES, "paper/data/dev/pointer.json")
 STUDY_ASSETS = {
     STUDIES / ".gitattributes",
@@ -231,6 +235,7 @@ def _readme(anonymous: bool) -> str:
 - [两组重点对比的题组频数及置信区间复算数据]({TABLES[43]})
 - [各档终止原因及 L5/L6 同题交叉表]({TABLES[3]})
 - [同题成本与两种通过率]({TABLES[4]}) · [六档对比图]({FIGURES[0]}) · [六档限时技术通过曲线]({FIGURES[1]})
+- [图 1　六档阶段分工与实际到达题数]({FIGURES[2]})
 
 ### 布局筛选与动作补充
 
