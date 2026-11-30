@@ -24,10 +24,20 @@ def load_rows(path, digest):
     return [json.loads(line) for line in verified(path, digest).splitlines()]
 
 
-def run(root):
+def score_observations(root, rows):
+    # The archived modules use sibling imports, which can already be cached.
     for filename, digest in CODE.items():
         verified(DIRECTORY / filename, digest)
-    # The archived modules use sibling imports. Verify them before loading them.
+        cached = sys.modules.get(Path(filename).stem)
+        if cached is not None:
+            source = getattr(cached, "__file__", None)
+            check(
+                source and Path(source).is_file(),
+                f"Missing source for cached {filename}",
+            )
+            verified(Path(source), digest)
+    if sys.path[0] != str(DIRECTORY):
+        sys.path.insert(0, str(DIRECTORY))
     from cohort_analysis import ARMS, POINTS, collect, summarize
 
     roster = load_rows(root / "analysis/roster.jsonl", ROSTER)
@@ -39,8 +49,6 @@ def run(root):
         and {r["task_id"] for r in index} == roster_by_task.keys(),
         "Wrong execution index",
     )
-    filename, digest = GRIDS["original"]
-    rows = load_rows(root / "followup_evidence_20261128" / filename, digest)
     by_task = defaultdict(list)
     for row in rows:
         by_task[row["task_id"]].append(row)
@@ -100,10 +108,15 @@ def run(root):
         }
     return {
         "code_sha256": CODE,
-        "observations_sha256": digest,
         "observations": len(rows),
         "cohorts": cohorts,
     }
+
+
+def run(root):
+    filename, digest = GRIDS["original"]
+    rows = load_rows(root / "followup_evidence_20261128" / filename, digest)
+    return {**score_observations(root, rows), "observations_sha256": digest}
 
 
 def main():
