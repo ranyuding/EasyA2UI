@@ -23,6 +23,7 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/六档输出格式负担.md": "六档模型输入用量与实际输出结构",
 }
 SUPPLEMENT_TABLES = {
+    "paper/out/tables/formal_delivery_evidence_union.json": "核对重复席位后合计首帧数值冲突与必要动作失败",
     "paper/out/tables/formal_table_observations.json": "离线复算六档通过数、耗时和用量所需的匿名计数",
     "paper/out/tables/fixed_tree_browser.json": "固定同一布局树后，两种几何输出的独立浏览器测量",
     "paper/out/tables/fixed_tree_browser_equal_sizes.json": "同一文字取两侧较大字号后的超宽对照",
@@ -233,6 +234,8 @@ def _readme(anonymous: bool) -> str:
 ## 用公开材料离线演练
 
 在解压目录运行 `python -I -S cardgen-proto/exp/studies/six_arms/public_formal_table.py`。它使用随包匿名计数复算 1,314 个正式席位的首终件技术通过数、全部题与通过题的耗时中位数、已计量 token 和缺回执请求数，并校对既有机读表中的对应数值。
+
+运行 `python -I -S cardgen-proto/exp/studies/six_arms/formal_delivery_evidence_union.py` 可根据匿名的同题配对计数复算补充证据的去重总数及两档净胜题数的可能范围。保管方用同一程序加 `--formal-root` 指定冻结批目录，可从原记录核对每个席位。
 
 使用 Python 3.11 或更新版本，在解压目录依次执行以下命令。`demo-batch` 和 `demo-replay` 须为新目录。这条演练使用一份合成请求和内置模型回复，仅需标准库。
 

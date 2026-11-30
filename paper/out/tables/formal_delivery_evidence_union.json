@@ -1,0 +1,313 @@
+{
+  "cohorts": {
+    "217/after_common_repair": {
+      "alarm_and_prior_action_branch": 19,
+      "alarm_tab_only": 5,
+      "arms": {
+        "L1": {
+          "fail": 13,
+          "pass": 0,
+          "unknown": 204
+        },
+        "L2": {
+          "fail": 65,
+          "pass": 0,
+          "unknown": 152
+        },
+        "L3": {
+          "fail": 61,
+          "pass": 0,
+          "unknown": 156
+        },
+        "L4": {
+          "fail": 38,
+          "pass": 0,
+          "unknown": 179
+        },
+        "L5": {
+          "fail": 76,
+          "pass": 0,
+          "unknown": 141
+        },
+        "L6": {
+          "fail": 112,
+          "pass": 0,
+          "unknown": 105
+        }
+      },
+      "baseline_fails": 316,
+      "explicit_action_prior": 14,
+      "intersection": 14,
+      "literal_numeric_only": 30,
+      "numeric_and_prior_action_branch": 44,
+      "paired": {
+        "L5-L4": {
+          "net_bounds": [
+            -179,
+            141
+          ],
+          "pair_counts": {
+            "fail/fail": 35,
+            "fail/unknown": 41,
+            "unknown/fail": 3,
+            "unknown/unknown": 138
+          }
+        },
+        "L5-L6": {
+          "net_bounds": [
+            -105,
+            141
+          ],
+          "pair_counts": {
+            "fail/fail": 72,
+            "fail/unknown": 4,
+            "unknown/fail": 40,
+            "unknown/unknown": 101
+          }
+        }
+      },
+      "tasks": 217,
+      "total": {
+        "fail": 365,
+        "pass": 0,
+        "unknown": 937
+      },
+      "unique_added_vetoes": 49
+    },
+    "217/raw_first": {
+      "alarm_and_prior_action_branch": 19,
+      "alarm_tab_only": 5,
+      "arms": {
+        "L1": {
+          "fail": 13,
+          "pass": 0,
+          "unknown": 204
+        },
+        "L2": {
+          "fail": 65,
+          "pass": 0,
+          "unknown": 152
+        },
+        "L3": {
+          "fail": 61,
+          "pass": 0,
+          "unknown": 156
+        },
+        "L4": {
+          "fail": 38,
+          "pass": 0,
+          "unknown": 179
+        },
+        "L5": {
+          "fail": 76,
+          "pass": 0,
+          "unknown": 141
+        },
+        "L6": {
+          "fail": 112,
+          "pass": 0,
+          "unknown": 105
+        }
+      },
+      "baseline_fails": 316,
+      "explicit_action_prior": 14,
+      "intersection": 14,
+      "literal_numeric_only": 30,
+      "numeric_and_prior_action_branch": 44,
+      "paired": {
+        "L5-L4": {
+          "net_bounds": [
+            -179,
+            141
+          ],
+          "pair_counts": {
+            "fail/fail": 35,
+            "fail/unknown": 41,
+            "unknown/fail": 3,
+            "unknown/unknown": 138
+          }
+        },
+        "L5-L6": {
+          "net_bounds": [
+            -105,
+            141
+          ],
+          "pair_counts": {
+            "fail/fail": 72,
+            "fail/unknown": 4,
+            "unknown/fail": 40,
+            "unknown/unknown": 101
+          }
+        }
+      },
+      "tasks": 217,
+      "total": {
+        "fail": 365,
+        "pass": 0,
+        "unknown": 937
+      },
+      "unique_added_vetoes": 49
+    },
+    "219/after_common_repair": {
+      "alarm_and_prior_action_branch": 19,
+      "alarm_tab_only": 5,
+      "arms": {
+        "L1": {
+          "fail": 13,
+          "pass": 0,
+          "unknown": 206
+        },
+        "L2": {
+          "fail": 66,
+          "pass": 0,
+          "unknown": 153
+        },
+        "L3": {
+          "fail": 61,
+          "pass": 0,
+          "unknown": 158
+        },
+        "L4": {
+          "fail": 38,
+          "pass": 0,
+          "unknown": 181
+        },
+        "L5": {
+          "fail": 76,
+          "pass": 0,
+          "unknown": 143
+        },
+        "L6": {
+          "fail": 112,
+          "pass": 0,
+          "unknown": 107
+        }
+      },
+      "baseline_fails": 317,
+      "explicit_action_prior": 14,
+      "intersection": 14,
+      "literal_numeric_only": 30,
+      "numeric_and_prior_action_branch": 44,
+      "paired": {
+        "L5-L4": {
+          "net_bounds": [
+            -181,
+            143
+          ],
+          "pair_counts": {
+            "fail/fail": 35,
+            "fail/unknown": 41,
+            "unknown/fail": 3,
+            "unknown/unknown": 140
+          }
+        },
+        "L5-L6": {
+          "net_bounds": [
+            -107,
+            143
+          ],
+          "pair_counts": {
+            "fail/fail": 72,
+            "fail/unknown": 4,
+            "unknown/fail": 40,
+            "unknown/unknown": 103
+          }
+        }
+      },
+      "tasks": 219,
+      "total": {
+        "fail": 366,
+        "pass": 0,
+        "unknown": 948
+      },
+      "unique_added_vetoes": 49
+    },
+    "219/raw_first": {
+      "alarm_and_prior_action_branch": 19,
+      "alarm_tab_only": 5,
+      "arms": {
+        "L1": {
+          "fail": 13,
+          "pass": 0,
+          "unknown": 206
+        },
+        "L2": {
+          "fail": 66,
+          "pass": 0,
+          "unknown": 153
+        },
+        "L3": {
+          "fail": 61,
+          "pass": 0,
+          "unknown": 158
+        },
+        "L4": {
+          "fail": 38,
+          "pass": 0,
+          "unknown": 181
+        },
+        "L5": {
+          "fail": 76,
+          "pass": 0,
+          "unknown": 143
+        },
+        "L6": {
+          "fail": 112,
+          "pass": 0,
+          "unknown": 107
+        }
+      },
+      "baseline_fails": 317,
+      "explicit_action_prior": 14,
+      "intersection": 14,
+      "literal_numeric_only": 30,
+      "numeric_and_prior_action_branch": 44,
+      "paired": {
+        "L5-L4": {
+          "net_bounds": [
+            -181,
+            143
+          ],
+          "pair_counts": {
+            "fail/fail": 35,
+            "fail/unknown": 41,
+            "unknown/fail": 3,
+            "unknown/unknown": 140
+          }
+        },
+        "L5-L6": {
+          "net_bounds": [
+            -107,
+            143
+          ],
+          "pair_counts": {
+            "fail/fail": 72,
+            "fail/unknown": 4,
+            "unknown/fail": 40,
+            "unknown/unknown": 103
+          }
+        }
+      },
+      "tasks": 219,
+      "total": {
+        "fail": 366,
+        "pass": 0,
+        "unknown": 948
+      },
+      "unique_added_vetoes": 49
+    }
+  },
+  "input_sha256": {
+    "alarm_dossier": "fc753f995cb94ca22f7a989b7b330ebe029aab05bacecc9486996421fb877cbb",
+    "alarm_queue": "c59abaa95f4ed2d819a1418eb0d0fd64d87f436322d871300231f909c11cf44e",
+    "baseline_observations": "28e95fa792d7b1f4612b2f69930adce719449ea306d7f690d552b5b0fd535600",
+    "explicit_action_verifier": "d78150bfb1547c59bd3e86ff14de6c6e58441fd5894fe188f1d3f462cb8ed58c",
+    "frozen_evaluator": "f113cd7b10b14a3dabeaaa18f9e8e092a32f6cec875b57a2d909caeff8c86058",
+    "numeric_observations": "bf9676c45a87d422c53156ea1ffe2aa5ec5f06d0e1431ea92da06c13e0f890a4",
+    "numeric_original_verifier": "173c0fe0b0e2f1888e27ae0c2257ea105fbf3b1194b8bc31128956d656f7ef2b",
+    "numeric_prior_summary": "cec227440f57fe0cd89950918c1f217a4bcaf20a3eecc3aba4ee76a500fefaf5",
+    "roster": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2"
+  },
+  "schema": "formal-delivery-evidence-union-v1",
+  "scope": "Post-hoc union of the explicit numeric first-frame and explicit action accessibility studies. Primary endpoint decisions remain frozen. Numeric contradictions use the specific initial value in the original request; five countdown samples conflict and one time/date sample is incomplete. Action outcomes apply to this host. Unmeasured criteria remain unknown."
+}
