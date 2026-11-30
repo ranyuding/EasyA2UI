@@ -1,0 +1,25 @@
+{
+  "registered_cases": 8,
+  "leaf_frontiers_matching_original_37_prover": 71,
+  "basis": "Every retained wrap breakpoint and height; actual case width. No height cap on composite ownership minima; original per-leaf maxLines retained.",
+  "owner_block_minima_for_cases_not_excluded_by_free_bound": [
+    {
+      "size": "2x2",
+      "leaves": 2,
+      "entity_blocks_min_outer_height_vp": 48,
+      "entity_blocks_with_title_lane_min_outer_height_vp": 70
+    },
+    {
+      "size": "2x2",
+      "leaves": 3,
+      "entity_blocks_min_outer_height_vp": 122,
+      "entity_blocks_with_title_lane_min_outer_height_vp": 122
+    },
+    {
+      "size": "2x4",
+      "leaves": 11,
+      "entity_blocks_min_outer_height_vp": 133,
+      "entity_blocks_with_title_lane_min_outer_height_vp": 155
+    }
+  ]
+}

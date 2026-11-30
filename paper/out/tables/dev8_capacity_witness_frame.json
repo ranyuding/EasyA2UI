@@ -1,0 +1,21 @@
+{
+  "scope": "One post-hoc development witness; externally supplied widths; no model calls or independent ratings.",
+  "fixed_content_cases": 1,
+  "standard_font_witness_used_vp": 133,
+  "ordinary_reference_allocator_pass": 0,
+  "explicit_width_common_exit_pass": 1,
+  "same_first_and_final": 1,
+  "unique_new_native_frames": 1,
+  "ready_with_warnings": 1,
+  "original_host_clicks": 0,
+  "width_vp": 300,
+  "height_vp": 150,
+  "all_leaf_boxes_inside_without_overlap": 1,
+  "all_control_tree_text_complete": 1,
+  "complete_text_nodes_visible_in_screenshot": 9,
+  "total_action_labels": 2,
+  "ellipsis_action_labels_in_screenshot": 2,
+  "recognizably_distinct_action_labels_in_screenshot": false,
+  "all_frozen_text_visible": 0,
+  "reading_basis": "Assistant read the native PNG. Tree and bindings retain both full actions. Destination navigation not exercised."
+}

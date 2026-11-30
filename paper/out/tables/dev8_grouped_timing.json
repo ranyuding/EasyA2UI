@@ -1,0 +1,165 @@
+{
+  "fallback": "91af22be4a948541df0a0cf2190f730e78cde50f02e64cd9cc0b8954764d28ce",
+  "median_of_case_medians_ms": {
+    "all": {
+      "first_feasible": 247.774,
+      "original": 4.161
+    },
+    "exhausted": {
+      "first_feasible": 275.303,
+      "original": 6.742
+    },
+    "passed_with_search": {
+      "first_feasible": 7.497,
+      "original": 1.27
+    }
+  },
+  "registration": "3d2fdfc83ecad610569ec252a699939cb1d45295caaa451ccb05c95f1c6205de",
+  "rows": [
+    {
+      "case": "C01",
+      "fallback_pass": true,
+      "times_ns": {
+        "first_feasible": [
+          14171100,
+          14315200,
+          13665000,
+          13556900
+        ],
+        "original": [
+          1442500,
+          1446600,
+          1369700,
+          1383800
+        ]
+      }
+    },
+    {
+      "case": "C02",
+      "fallback_pass": false,
+      "times_ns": {
+        "first_feasible": [
+          301115000,
+          294041300,
+          291268100,
+          289986100
+        ],
+        "original": [
+          4252800,
+          4027400,
+          3845900,
+          4403500
+        ]
+      }
+    },
+    {
+      "case": "C03",
+      "fallback_pass": false,
+      "times_ns": {
+        "first_feasible": [
+          310495400,
+          295094900,
+          286301500,
+          298298300
+        ],
+        "original": [
+          4239300,
+          4123200,
+          4328700,
+          3938500
+        ]
+      }
+    },
+    {
+      "case": "C04",
+      "fallback_pass": true,
+      "times_ns": {
+        "first_feasible": [
+          1247800,
+          1039900,
+          1111400,
+          1032000
+        ],
+        "original": [
+          1129100,
+          1124600,
+          1034700,
+          1149400
+        ]
+      }
+    },
+    {
+      "case": "C05",
+      "fallback_pass": false,
+      "times_ns": {
+        "first_feasible": [
+          253874100,
+          233112800,
+          238959900,
+          236230700
+        ],
+        "original": [
+          11801300,
+          10243400,
+          10140900,
+          10204900
+        ]
+      }
+    },
+    {
+      "case": "C06",
+      "fallback_pass": false,
+      "times_ns": {
+        "first_feasible": [
+          240479100,
+          220790800,
+          218734900,
+          218043900
+        ],
+        "original": [
+          10583200,
+          10459800,
+          10003200,
+          9701900
+        ]
+      }
+    },
+    {
+      "case": "C07",
+      "fallback_pass": false,
+      "times_ns": {
+        "first_feasible": [
+          265039000,
+          258385100,
+          257453800,
+          257518500
+        ],
+        "original": [
+          9629600,
+          9334500,
+          9271300,
+          9252000
+        ]
+      }
+    },
+    {
+      "case": "C08",
+      "fallback_pass": false,
+      "times_ns": {
+        "first_feasible": [
+          1338598900,
+          1345663600,
+          1336247200,
+          1318816400
+        ],
+        "original": [
+          3817300,
+          3777300,
+          3841900,
+          3985600
+        ]
+      }
+    }
+  ],
+  "scope": "Post-hoc, warm local layout only, four paired rounds. Times include menu generation, failed candidates and rendering. No model service or device times."
+}

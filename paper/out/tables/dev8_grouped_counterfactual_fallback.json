@@ -1,0 +1,99 @@
+{
+  "grouped_registration_sha256": "3d2fdfc83ecad610569ec252a699939cb1d45295caaa451ccb05c95f1c6205de",
+  "rows": [
+    {
+      "baseline_L5": true,
+      "baseline_L6": false,
+      "case": "C01",
+      "grouped_trials": 3,
+      "layout_trials": 4,
+      "same_bytes_as_L5": true,
+      "selected": "grouped",
+      "size": "2x2"
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "case": "C02",
+      "grouped_trials": 80,
+      "layout_trials": 81,
+      "same_bytes_as_L5": null,
+      "selected": "exhausted",
+      "size": "2x2"
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "case": "C03",
+      "grouped_trials": 80,
+      "layout_trials": 81,
+      "same_bytes_as_L5": null,
+      "selected": "exhausted",
+      "size": "2x2"
+    },
+    {
+      "baseline_L5": true,
+      "baseline_L6": true,
+      "case": "C04",
+      "grouped_trials": 0,
+      "layout_trials": 1,
+      "same_bytes_as_L5": true,
+      "selected": "original",
+      "size": "2x2"
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "case": "C05",
+      "grouped_trials": 24,
+      "layout_trials": 25,
+      "same_bytes_as_L5": null,
+      "selected": "exhausted",
+      "size": "2x4"
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "case": "C06",
+      "grouped_trials": 24,
+      "layout_trials": 25,
+      "same_bytes_as_L5": null,
+      "selected": "exhausted",
+      "size": "2x4"
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "case": "C07",
+      "grouped_trials": 32,
+      "layout_trials": 33,
+      "same_bytes_as_L5": null,
+      "selected": "exhausted",
+      "size": "2x4"
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "case": "C08",
+      "grouped_trials": 300,
+      "layout_trials": 301,
+      "same_bytes_as_L5": null,
+      "selected": "exhausted",
+      "size": "2x4"
+    }
+  ],
+  "schema": "dev8-grouped-counterfactual-fallback-v1",
+  "scope": "Post-hoc replay, after all eight cases and finite-family witness counts were observed. Retain the original passing L6 card, otherwise use the first standard-font pass in the registered distinct-tree order. Count one original L6 attempt on each case plus trials of distinct trees in the fallback stage. Does not estimate latency or out-of-sample success; no new model or device calls.",
+  "summary": {
+    "additional_grouped_trials_in_replay": 543,
+    "additional_solutions": 1,
+    "all_trials_in_replay": 551,
+    "assigned": 8,
+    "byte_identical_to_L5_among_selected": 2,
+    "original_L5_passes": 2,
+    "original_L6_passes": 1,
+    "post_hoc_passes": 2,
+    "retained_original_L6": 1
+  },
+  "trial_index_sha256": "2a39cbdc6d65a484c6b4e12e4c1b6d6ec5146c7578be609d43f23e4ff0c54d29"
+}

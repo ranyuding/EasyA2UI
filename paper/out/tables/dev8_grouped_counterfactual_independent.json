@@ -1,0 +1,23 @@
+{
+  "attempted": 12672,
+  "case": "C08",
+  "eligible_exterior_count": 16,
+  "eligible_internal_counts": [
+    6,
+    6,
+    22
+  ],
+  "first_acceptable_ordinal": null,
+  "new_device_calls": 0,
+  "new_model_calls": 0,
+  "outcomes": {
+    "capacity": 10838,
+    "requires_compact_font": 1834
+  },
+  "planned": 12672,
+  "registered_cap": 20000,
+  "registration_sha256": "0ad6a9118e85448ba1ad0bd4883321f9e89998f11245a15e07792ae90fb65899",
+  "rule": "Selected post hoc as the sole remaining case with a physical fit under the independent optimistic bound. Title is a distinct leaf and can share the width with one or more entire records; a full-width title-only first row is excluded. Each entity, its actions and all role/reference ordering are conserved. Enumerate all reduced ordered row/column trees for each entity independently, then separately all reduced ordered compositions of the title and entities. Each individual reduced tree suppresses nested like axes, but entity boundaries are preserved even when the exterior uses the same axis. Same-role and entity order are fixed. No tree supplies widths or styles. Stop at first complete unchanged pilot.fit certificate, exhaustive family, or registered numerical cap; for deterministic waves up to 64 already-dispatched trials can complete. No tuning, physical calls or device capture.",
+  "schema": "development-independent-entity-tree-search-result-v1",
+  "size": "2x4"
+}

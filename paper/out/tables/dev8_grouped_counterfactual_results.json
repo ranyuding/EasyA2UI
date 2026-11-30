@@ -1,0 +1,122 @@
+{
+  "new_device_runs": 0,
+  "new_physical_calls": 0,
+  "registration_sha256": "3d2fdfc83ecad610569ec252a699939cb1d45295caaa451ccb05c95f1c6205de",
+  "rows": [
+    {
+      "baseline_L5": true,
+      "baseline_L6": false,
+      "baseline_default_tree_passes": 0,
+      "case": "C01",
+      "distinct_passing_native": 1,
+      "outcomes": {
+        "passed": 1,
+        "requires_compact_font": 3
+      },
+      "size": "2x2",
+      "unique_grouped_trees": 4
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "baseline_default_tree_passes": 0,
+      "case": "C02",
+      "distinct_passing_native": 0,
+      "outcomes": {
+        "capacity": 80
+      },
+      "size": "2x2",
+      "unique_grouped_trees": 80
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "baseline_default_tree_passes": 0,
+      "case": "C03",
+      "distinct_passing_native": 0,
+      "outcomes": {
+        "capacity": 80
+      },
+      "size": "2x2",
+      "unique_grouped_trees": 80
+    },
+    {
+      "baseline_L5": true,
+      "baseline_L6": true,
+      "baseline_default_tree_passes": 2,
+      "case": "C04",
+      "distinct_passing_native": 2,
+      "outcomes": {
+        "passed": 2
+      },
+      "size": "2x2",
+      "unique_grouped_trees": 2
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "baseline_default_tree_passes": 0,
+      "case": "C05",
+      "distinct_passing_native": 0,
+      "outcomes": {
+        "capacity": 24
+      },
+      "size": "2x4",
+      "unique_grouped_trees": 24
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "baseline_default_tree_passes": 0,
+      "case": "C06",
+      "distinct_passing_native": 0,
+      "outcomes": {
+        "capacity": 24
+      },
+      "size": "2x4",
+      "unique_grouped_trees": 24
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "baseline_default_tree_passes": 0,
+      "case": "C07",
+      "distinct_passing_native": 0,
+      "outcomes": {
+        "capacity": 32
+      },
+      "size": "2x4",
+      "unique_grouped_trees": 32
+    },
+    {
+      "baseline_L5": false,
+      "baseline_L6": false,
+      "baseline_default_tree_passes": 0,
+      "case": "C08",
+      "distinct_passing_native": 0,
+      "outcomes": {
+        "capacity": 234,
+        "requires_compact_font": 66
+      },
+      "size": "2x4",
+      "unique_grouped_trees": 300
+    }
+  ],
+  "schema": "dev8-grouped-counterfactual-results-v1",
+  "scope": "Post-hoc feasibility witnesses under semantic conservation and the original common geometry gate. The same input was tested against all registered policies. A negative outcome applies only to these tree families on this renderer. No automatic choice policy, visual preference or device validation was tested.",
+  "summary": {
+    "assigned": 8,
+    "case_witnesses": 2,
+    "earlier_dual_failures": 6,
+    "earlier_passing_cases_also_have_grouped_witness": 2,
+    "new_witnesses_among_earlier_dual_failures": 0,
+    "open_physical_feasibility_among_earlier_dual_failures": 6,
+    "tree_outcomes": {
+      "capacity": 474,
+      "passed": 3,
+      "requires_compact_font": 69
+    },
+    "uniform_policies_per_case": 864,
+    "unique_trees_evaluated": 546
+  }
+}

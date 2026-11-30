@@ -1,0 +1,68 @@
+{
+  "scope": "same 8 development cases; descriptive witness replays only",
+  "conditions": "Each non-title entity is a connected block including its own actions. Item roles keep original fonts.",
+  "null_when_checked": "no relaxed block layout at 150vp",
+  "cases": [
+    {
+      "size": "2x2",
+      "leaves": 3,
+      "excluded_by_free_bound": false,
+      "owner_blocks": {
+        "min_height_vp": 122,
+        "witness_passes_original_endpoint": true
+      },
+      "owner_blocks_title_alone": {
+        "min_height_vp": 122,
+        "witness_passes_original_endpoint": true
+      }
+    },
+    {
+      "size": "2x2",
+      "leaves": 8,
+      "excluded_by_free_bound": true
+    },
+    {
+      "size": "2x2",
+      "leaves": 8,
+      "excluded_by_free_bound": true
+    },
+    {
+      "size": "2x2",
+      "leaves": 2,
+      "excluded_by_free_bound": false,
+      "owner_blocks": {
+        "min_height_vp": 48,
+        "witness_passes_original_endpoint": true
+      },
+      "owner_blocks_title_alone": {
+        "min_height_vp": 70,
+        "witness_passes_original_endpoint": true
+      }
+    },
+    {
+      "size": "2x4",
+      "leaves": 13,
+      "excluded_by_free_bound": true
+    },
+    {
+      "size": "2x4",
+      "leaves": 13,
+      "excluded_by_free_bound": true
+    },
+    {
+      "size": "2x4",
+      "leaves": 13,
+      "excluded_by_free_bound": true
+    },
+    {
+      "size": "2x4",
+      "leaves": 11,
+      "excluded_by_free_bound": false,
+      "owner_blocks": {
+        "min_height_vp": 133,
+        "witness_passes_original_endpoint": false
+      },
+      "owner_blocks_title_alone": null
+    }
+  ]
+}

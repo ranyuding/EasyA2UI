@@ -1,0 +1,115 @@
+{
+  "scope": "8 registered development tasks; frozen reference geometry; 150vp height",
+  "width_unit": "1/256vp",
+  "outer_inset_vp": 10,
+  "gap_vp": 4,
+  "null_in_fit_columns": "no relaxed Row/Column slicing fits the canvas under that constraint",
+  "order": "title, frozen item order, frozen action order; title-own-row allows arbitrary body order",
+  "limitation": "A liberal fit is not proof of native delivery, binding, action or visual quality.",
+  "excluded_counts": {
+    "free_excluded": 5,
+    "title_own_row_excluded": 5,
+    "input_order_excluded": 5
+  },
+  "rows": [
+    {
+      "size": "2x2",
+      "leaves": 2,
+      "area_lower_vp": 37,
+      "free_min_if_fits_vp": 48,
+      "title_own_row_min_if_fits_vp": 70,
+      "input_order_min_vp": 48,
+      "free_excluded": false,
+      "title_own_row_excluded": false,
+      "input_order_excluded": false
+    },
+    {
+      "size": "2x2",
+      "leaves": 3,
+      "area_lower_vp": 96,
+      "free_min_if_fits_vp": 122,
+      "title_own_row_min_if_fits_vp": 122,
+      "input_order_min_vp": 122,
+      "free_excluded": false,
+      "title_own_row_excluded": false,
+      "input_order_excluded": false
+    },
+    {
+      "size": "2x2",
+      "leaves": 8,
+      "area_lower_vp": 188,
+      "free_min_if_fits_vp": null,
+      "title_own_row_min_if_fits_vp": null,
+      "input_order_min_vp": 212,
+      "free_excluded": true,
+      "title_own_row_excluded": true,
+      "input_order_excluded": true
+    },
+    {
+      "size": "2x2",
+      "leaves": 8,
+      "area_lower_vp": 189,
+      "free_min_if_fits_vp": null,
+      "title_own_row_min_if_fits_vp": null,
+      "input_order_min_vp": 217,
+      "free_excluded": true,
+      "title_own_row_excluded": true,
+      "input_order_excluded": true
+    },
+    {
+      "size": "2x4",
+      "leaves": 11,
+      "area_lower_vp": 115,
+      "free_min_if_fits_vp": 123,
+      "title_own_row_min_if_fits_vp": 138,
+      "input_order_min_vp": 127,
+      "free_excluded": false,
+      "title_own_row_excluded": false,
+      "input_order_excluded": false
+    },
+    {
+      "size": "2x4",
+      "leaves": 13,
+      "area_lower_vp": 207,
+      "free_min_if_fits_vp": null,
+      "title_own_row_min_if_fits_vp": null,
+      "input_order_min_vp": 224,
+      "free_excluded": true,
+      "title_own_row_excluded": true,
+      "input_order_excluded": true
+    },
+    {
+      "size": "2x4",
+      "leaves": 13,
+      "area_lower_vp": 202,
+      "free_min_if_fits_vp": null,
+      "title_own_row_min_if_fits_vp": null,
+      "input_order_min_vp": 225,
+      "free_excluded": true,
+      "title_own_row_excluded": true,
+      "input_order_excluded": true
+    },
+    {
+      "size": "2x4",
+      "leaves": 13,
+      "area_lower_vp": 231,
+      "free_min_if_fits_vp": null,
+      "title_own_row_min_if_fits_vp": null,
+      "input_order_min_vp": 253,
+      "free_excluded": true,
+      "title_own_row_excluded": true,
+      "input_order_excluded": true
+    }
+  ],
+  "size_counts": {
+    "2x2": 4,
+    "2x4": 4
+  },
+  "native_pass_arms_reverified": 3,
+  "common_registration_sha256": "3242ae93677e4fadc0e140104bfe2a6a131f21af7419089087459be334714636",
+  "original_37_prover_sha256": "93b855c213ac1f0a623b98d1dc50cabcce0548877d660c5c4938d5b43cefa222",
+  "standard_stage_sha256": "46c02fc7ab8cc84cf29dc69c3014c6780e9a395acab70a94912166a1623a45cc",
+  "reference_measure_sha256": "c5ebc7d13c94a73f2e48af6df51a045b8dd8b61c68a40c2dfc0ec69e16526f17",
+  "regular_font_sha256": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1",
+  "bold_font_sha256": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+}
