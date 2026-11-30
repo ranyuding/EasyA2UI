@@ -23,6 +23,9 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/六档输出格式负担.md": "六档模型输入用量与实际输出结构",
 }
 SUPPLEMENT_TABLES = {
+    "paper/out/tables/dev10_itinerary_capacity.json": "十二项行程的逐项文字测量与容量下界",
+    "paper/out/tables/adjacent_continuous.json": "各相邻档的同题耗时、用量及文字越界比较",
+    "paper/out/tables/formal_additional_entry_evidence.json": "核对原件全部入口后可追加确认的终点失败",
     "paper/out/tables/formal_delivery_evidence_union.json": "核对重复席位后合计首帧数值冲突与必要动作失败",
     "paper/out/tables/formal_table_observations.json": "离线复算六档通过数、耗时和用量所需的匿名计数",
     "paper/out/tables/fixed_tree_browser.json": "固定同一布局树后，两种几何输出的独立浏览器测量",

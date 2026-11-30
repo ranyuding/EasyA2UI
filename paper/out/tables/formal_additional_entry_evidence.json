@@ -1,0 +1,461 @@
+{
+  "cohorts": {
+    "217/after_common_repair": {
+      "already_counted_by_scope": {
+        "explicit_open": 6
+      },
+      "direct": {
+        "additional_seats": 7,
+        "additional_tasks": 5,
+        "arms": {
+          "L1": {
+            "fail": 13,
+            "pass": 0,
+            "unknown": 204
+          },
+          "L2": {
+            "fail": 65,
+            "pass": 0,
+            "unknown": 152
+          },
+          "L3": {
+            "fail": 61,
+            "pass": 0,
+            "unknown": 156
+          },
+          "L4": {
+            "fail": 38,
+            "pass": 0,
+            "unknown": 179
+          },
+          "L5": {
+            "fail": 81,
+            "pass": 0,
+            "unknown": 136
+          },
+          "L6": {
+            "fail": 114,
+            "pass": 0,
+            "unknown": 103
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -179,
+            136
+          ],
+          "L5-L6": [
+            -103,
+            136
+          ]
+        },
+        "total": {
+          "fail": 372,
+          "pass": 0,
+          "unknown": 930
+        }
+      },
+      "including_failed_prerequisite": {
+        "additional_seats": 11,
+        "additional_tasks": 9,
+        "arms": {
+          "L1": {
+            "fail": 13,
+            "pass": 0,
+            "unknown": 204
+          },
+          "L2": {
+            "fail": 65,
+            "pass": 0,
+            "unknown": 152
+          },
+          "L3": {
+            "fail": 61,
+            "pass": 0,
+            "unknown": 156
+          },
+          "L4": {
+            "fail": 38,
+            "pass": 0,
+            "unknown": 179
+          },
+          "L5": {
+            "fail": 85,
+            "pass": 0,
+            "unknown": 132
+          },
+          "L6": {
+            "fail": 114,
+            "pass": 0,
+            "unknown": 103
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -179,
+            132
+          ],
+          "L5-L6": [
+            -103,
+            132
+          ]
+        },
+        "total": {
+          "fail": 376,
+          "pass": 0,
+          "unknown": 926
+        }
+      },
+      "new_by_scope": {
+        "explicit_open": 2,
+        "required_entry_absent": 5,
+        "stronger_task_than_open": 4
+      },
+      "unresolved_additional_routes": 0
+    },
+    "217/raw_first": {
+      "already_counted_by_scope": {
+        "explicit_open": 6
+      },
+      "direct": {
+        "additional_seats": 7,
+        "additional_tasks": 5,
+        "arms": {
+          "L1": {
+            "fail": 13,
+            "pass": 0,
+            "unknown": 204
+          },
+          "L2": {
+            "fail": 65,
+            "pass": 0,
+            "unknown": 152
+          },
+          "L3": {
+            "fail": 61,
+            "pass": 0,
+            "unknown": 156
+          },
+          "L4": {
+            "fail": 38,
+            "pass": 0,
+            "unknown": 179
+          },
+          "L5": {
+            "fail": 81,
+            "pass": 0,
+            "unknown": 136
+          },
+          "L6": {
+            "fail": 114,
+            "pass": 0,
+            "unknown": 103
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -179,
+            136
+          ],
+          "L5-L6": [
+            -103,
+            136
+          ]
+        },
+        "total": {
+          "fail": 372,
+          "pass": 0,
+          "unknown": 930
+        }
+      },
+      "including_failed_prerequisite": {
+        "additional_seats": 11,
+        "additional_tasks": 9,
+        "arms": {
+          "L1": {
+            "fail": 13,
+            "pass": 0,
+            "unknown": 204
+          },
+          "L2": {
+            "fail": 65,
+            "pass": 0,
+            "unknown": 152
+          },
+          "L3": {
+            "fail": 61,
+            "pass": 0,
+            "unknown": 156
+          },
+          "L4": {
+            "fail": 38,
+            "pass": 0,
+            "unknown": 179
+          },
+          "L5": {
+            "fail": 85,
+            "pass": 0,
+            "unknown": 132
+          },
+          "L6": {
+            "fail": 114,
+            "pass": 0,
+            "unknown": 103
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -179,
+            132
+          ],
+          "L5-L6": [
+            -103,
+            132
+          ]
+        },
+        "total": {
+          "fail": 376,
+          "pass": 0,
+          "unknown": 926
+        }
+      },
+      "new_by_scope": {
+        "explicit_open": 2,
+        "required_entry_absent": 5,
+        "stronger_task_than_open": 4
+      },
+      "unresolved_additional_routes": 0
+    },
+    "219/after_common_repair": {
+      "already_counted_by_scope": {
+        "explicit_open": 6
+      },
+      "direct": {
+        "additional_seats": 7,
+        "additional_tasks": 5,
+        "arms": {
+          "L1": {
+            "fail": 13,
+            "pass": 0,
+            "unknown": 206
+          },
+          "L2": {
+            "fail": 66,
+            "pass": 0,
+            "unknown": 153
+          },
+          "L3": {
+            "fail": 61,
+            "pass": 0,
+            "unknown": 158
+          },
+          "L4": {
+            "fail": 38,
+            "pass": 0,
+            "unknown": 181
+          },
+          "L5": {
+            "fail": 81,
+            "pass": 0,
+            "unknown": 138
+          },
+          "L6": {
+            "fail": 114,
+            "pass": 0,
+            "unknown": 105
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -181,
+            138
+          ],
+          "L5-L6": [
+            -105,
+            138
+          ]
+        },
+        "total": {
+          "fail": 373,
+          "pass": 0,
+          "unknown": 941
+        }
+      },
+      "including_failed_prerequisite": {
+        "additional_seats": 11,
+        "additional_tasks": 9,
+        "arms": {
+          "L1": {
+            "fail": 13,
+            "pass": 0,
+            "unknown": 206
+          },
+          "L2": {
+            "fail": 66,
+            "pass": 0,
+            "unknown": 153
+          },
+          "L3": {
+            "fail": 61,
+            "pass": 0,
+            "unknown": 158
+          },
+          "L4": {
+            "fail": 38,
+            "pass": 0,
+            "unknown": 181
+          },
+          "L5": {
+            "fail": 85,
+            "pass": 0,
+            "unknown": 134
+          },
+          "L6": {
+            "fail": 114,
+            "pass": 0,
+            "unknown": 105
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -181,
+            134
+          ],
+          "L5-L6": [
+            -105,
+            134
+          ]
+        },
+        "total": {
+          "fail": 377,
+          "pass": 0,
+          "unknown": 937
+        }
+      },
+      "new_by_scope": {
+        "explicit_open": 2,
+        "required_entry_absent": 5,
+        "stronger_task_than_open": 4
+      },
+      "unresolved_additional_routes": 0
+    },
+    "219/raw_first": {
+      "already_counted_by_scope": {
+        "explicit_open": 6
+      },
+      "direct": {
+        "additional_seats": 7,
+        "additional_tasks": 5,
+        "arms": {
+          "L1": {
+            "fail": 13,
+            "pass": 0,
+            "unknown": 206
+          },
+          "L2": {
+            "fail": 66,
+            "pass": 0,
+            "unknown": 153
+          },
+          "L3": {
+            "fail": 61,
+            "pass": 0,
+            "unknown": 158
+          },
+          "L4": {
+            "fail": 38,
+            "pass": 0,
+            "unknown": 181
+          },
+          "L5": {
+            "fail": 81,
+            "pass": 0,
+            "unknown": 138
+          },
+          "L6": {
+            "fail": 114,
+            "pass": 0,
+            "unknown": 105
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -181,
+            138
+          ],
+          "L5-L6": [
+            -105,
+            138
+          ]
+        },
+        "total": {
+          "fail": 373,
+          "pass": 0,
+          "unknown": 941
+        }
+      },
+      "including_failed_prerequisite": {
+        "additional_seats": 11,
+        "additional_tasks": 9,
+        "arms": {
+          "L1": {
+            "fail": 13,
+            "pass": 0,
+            "unknown": 206
+          },
+          "L2": {
+            "fail": 66,
+            "pass": 0,
+            "unknown": 153
+          },
+          "L3": {
+            "fail": 61,
+            "pass": 0,
+            "unknown": 158
+          },
+          "L4": {
+            "fail": 38,
+            "pass": 0,
+            "unknown": 181
+          },
+          "L5": {
+            "fail": 85,
+            "pass": 0,
+            "unknown": 134
+          },
+          "L6": {
+            "fail": 114,
+            "pass": 0,
+            "unknown": 105
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -181,
+            134
+          ],
+          "L5-L6": [
+            -105,
+            134
+          ]
+        },
+        "total": {
+          "fail": 377,
+          "pass": 0,
+          "unknown": 937
+        }
+      },
+      "new_by_scope": {
+        "explicit_open": 2,
+        "required_entry_absent": 5,
+        "stronger_task_than_open": 4
+      },
+      "unresolved_additional_routes": 0
+    }
+  },
+  "entry_receipts_sha256": "8eeb2212ac901697017564c589a95dd0fe27424224e097ebb97a68d7762efebb",
+  "missing_entries_sha256": "1c61b78a389f650379a0af3cbe853d8ad202ced901945917fb8836565340467d",
+  "prior_aggregate_sha256": "22a3d8467ed3f5a5662315bbf2c583a2789c4ab2c2e5f9fdbf2550801954c79e",
+  "schema": "formal-additional-entry-evidence-v1",
+  "scope": "Post-hoc same-host evidence. Direct covers explicitly requested entrances absent or unsuccessfully opened. The sensitivity also counts refused prerequisite dispatches; playback and reminder creation were not exercised. Shared first/final artifacts reuse one observation."
+}

@@ -1,0 +1,127 @@
+{
+  "scope": "One post-hoc original development case, standard common-endpoint metrics; fixed label, value, unit and role for each text leaf.",
+  "canvas_vp": [
+    300,
+    150
+  ],
+  "outer_padding_vp": 10,
+  "gap_vp": 4,
+  "width_units_per_vp": 256,
+  "area_units_per_vp2": 256,
+  "relaxation": "Any leaf width inside the canvas, any number of natural wraps including the title, arbitrary order and owner interleaving, every Row/Column tree.",
+  "anonymous_leaves": [
+    {
+      "role": "title",
+      "size_fp": 12,
+      "weight": 500,
+      "width_units_at_minimum": 22528,
+      "height_vp_at_minimum": 18,
+      "min_extended_area_units": 518144
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 34176,
+      "height_vp_at_minimum": 28,
+      "min_extended_area_units": 1126400
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 38208,
+      "height_vp_at_minimum": 54,
+      "min_extended_area_units": 2275456
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 24000,
+      "height_vp_at_minimum": 80,
+      "min_extended_area_units": 2102016
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 36864,
+      "height_vp_at_minimum": 54,
+      "min_extended_area_units": 2197504
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 27648,
+      "height_vp_at_minimum": 80,
+      "min_extended_area_units": 2408448
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 16384,
+      "height_vp_at_minimum": 54,
+      "min_extended_area_units": 1009664
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 21504,
+      "height_vp_at_minimum": 54,
+      "min_extended_area_units": 1306624
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 35264,
+      "height_vp_at_minimum": 54,
+      "min_extended_area_units": 2104704
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 36864,
+      "height_vp_at_minimum": 54,
+      "min_extended_area_units": 2197504
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 24000,
+      "height_vp_at_minimum": 80,
+      "min_extended_area_units": 2102016
+    },
+    {
+      "role": "primary",
+      "size_fp": 20,
+      "weight": 700,
+      "width_units_at_minimum": 25024,
+      "height_vp_at_minimum": 28,
+      "min_extended_area_units": 833536
+    },
+    {
+      "role": "support",
+      "size_fp": 14,
+      "weight": 400,
+      "width_units_at_minimum": 22464,
+      "height_vp_at_minimum": 39,
+      "min_extended_area_units": 1009984
+    }
+  ],
+  "area_certificate": {
+    "minimum_combined_extended_area_units": 21192000,
+    "available_extended_area_units": 9742336,
+    "minimum_combined_extended_area_vp2": 82781.25,
+    "available_extended_area_vp2": 38056.0,
+    "inner_height_lower_vp": 288,
+    "outer_height_lower_vp": 308,
+    "excluded_by_area": true
+  }
+}

@@ -1,0 +1,745 @@
+{
+  "assigned_families": 200,
+  "assigned_queries": 219,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261124
+  },
+  "contrasts": "Later arm minus earlier arm. Negative differences indicate lower resource use or less CSS text overflow on the measured pairs.",
+  "method": "Exact two-sided signed ranks on nonzero paired differences, with averaged tied ranks. The query test treats query signs as independent. The family sensitivity uses one median difference per family; both tests assume symmetric signs under their null. The task-weighted median interval resamples whole observed families and is marginal, not simultaneous.",
+  "metrics": {
+    "final": {
+      "above4_nodes": {
+        "L2-L1": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 138,
+          "measured_pairs": 153,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 66
+        },
+        "L3-L2": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 123,
+          "measured_pairs": 136,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 83
+        },
+        "L4-L3": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 139,
+          "measured_pairs": 152,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 67
+        },
+        "L5-L4": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 128,
+          "measured_pairs": 144,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 75
+        },
+        "L6-L5": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 0,
+            "p": null
+          },
+          "measured_families": 98,
+          "measured_pairs": 110,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 0,
+            "p": null
+          },
+          "unmeasured_pairs": 109
+        }
+      },
+      "overflow_px": {
+        "L2-L1": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 138,
+          "measured_pairs": 153,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 66
+        },
+        "L3-L2": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 123,
+          "measured_pairs": 136,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 83
+        },
+        "L4-L3": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 3,
+            "p": 0.75
+          },
+          "measured_families": 139,
+          "measured_pairs": 152,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 3,
+            "p": 0.75
+          },
+          "unmeasured_pairs": 67
+        },
+        "L5-L4": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 128,
+          "measured_pairs": 144,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 75
+        },
+        "L6-L5": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 0,
+            "p": null
+          },
+          "measured_families": 98,
+          "measured_pairs": 110,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 0,
+            "p": null
+          },
+          "unmeasured_pairs": 109
+        }
+      }
+    },
+    "first": {
+      "above4_nodes": {
+        "L2-L1": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 138,
+          "measured_pairs": 153,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 66
+        },
+        "L3-L2": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 123,
+          "measured_pairs": 136,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 83
+        },
+        "L4-L3": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 139,
+          "measured_pairs": 152,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 67
+        },
+        "L5-L4": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 128,
+          "measured_pairs": 144,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 75
+        },
+        "L6-L5": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 0,
+            "p": null
+          },
+          "measured_families": 98,
+          "measured_pairs": 110,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 0,
+            "p": null
+          },
+          "unmeasured_pairs": 109
+        }
+      },
+      "overflow_px": {
+        "L2-L1": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 138,
+          "measured_pairs": 153,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 66
+        },
+        "L3-L2": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 123,
+          "measured_pairs": 136,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 83
+        },
+        "L4-L3": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 3,
+            "p": 0.75
+          },
+          "measured_families": 139,
+          "measured_pairs": 152,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.0,
+            "nonzero": 3,
+            "p": 0.75
+          },
+          "unmeasured_pairs": 67
+        },
+        "L5-L4": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "measured_families": 128,
+          "measured_pairs": 144,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 1,
+            "p": 1.0
+          },
+          "unmeasured_pairs": 75
+        },
+        "L6-L5": {
+          "cluster_bootstrap_ci95": [
+            0.0,
+            0.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 0,
+            "p": null
+          },
+          "measured_families": 98,
+          "measured_pairs": 110,
+          "median_paired_difference": 0.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 0,
+            "p": null
+          },
+          "unmeasured_pairs": 109
+        }
+      }
+    },
+    "terminal": {
+      "completion_tokens": {
+        "L2-L1": {
+          "cluster_bootstrap_ci95": [
+            766.9375,
+            1022.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.0453159638854336e-29,
+            "nonzero": 193,
+            "p": 1.0453159638854336e-29
+          },
+          "measured_families": 193,
+          "measured_pairs": 212,
+          "median_paired_difference": 865.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 3.822571065787524e-32,
+            "nonzero": 212,
+            "p": 3.822571065787524e-32
+          },
+          "unmeasured_pairs": 7
+        },
+        "L3-L2": {
+          "cluster_bootstrap_ci95": [
+            -638.0,
+            -413.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.533060524731633e-31,
+            "nonzero": 176,
+            "p": 7.665302623658165e-32
+          },
+          "measured_families": 192,
+          "measured_pairs": 211,
+          "median_paired_difference": -524.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 5.44221195498926e-34,
+            "nonzero": 195,
+            "p": 2.72110597749463e-34
+          },
+          "unmeasured_pairs": 8
+        },
+        "L4-L3": {
+          "cluster_bootstrap_ci95": [
+            -413.5,
+            -346.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 5.928514209085407e-36,
+            "nonzero": 186,
+            "p": 1.976171403028469e-36
+          },
+          "measured_families": 192,
+          "measured_pairs": 211,
+          "median_paired_difference": -400.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.7628065906664059e-40,
+            "nonzero": 204,
+            "p": 5.87602196888802e-41
+          },
+          "unmeasured_pairs": 8
+        },
+        "L5-L4": {
+          "cluster_bootstrap_ci95": [
+            -355.0,
+            -278.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 186,
+            "p": 5.805494012831246e-46
+          },
+          "measured_families": 196,
+          "measured_pairs": 215,
+          "median_paired_difference": -326.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 205,
+            "p": 8.232822128870937e-51
+          },
+          "unmeasured_pairs": 4
+        },
+        "L6-L5": {
+          "cluster_bootstrap_ci95": [
+            -66.0,
+            -56.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 7.743320710568647e-43,
+            "nonzero": 188,
+            "p": 1.9358301776421617e-43
+          },
+          "measured_families": 199,
+          "measured_pairs": 218,
+          "median_paired_difference": -64.5,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 2.160640985680417e-47,
+            "nonzero": 207,
+            "p": 5.4016024642010424e-48
+          },
+          "unmeasured_pairs": 1
+        }
+      },
+      "executor_ms": {
+        "L2-L1": {
+          "cluster_bootstrap_ci95": [
+            10702.549,
+            11783.019
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 3.768667464070153e-46,
+            "nonzero": 200,
+            "p": 1.2562224880233843e-46
+          },
+          "measured_families": 200,
+          "measured_pairs": 219,
+          "median_paired_difference": 11180.681,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 8.268843876581524e-51,
+            "nonzero": 219,
+            "p": 2.756281292193841e-51
+          },
+          "unmeasured_pairs": 0
+        },
+        "L3-L2": {
+          "cluster_bootstrap_ci95": [
+            -3939.4535,
+            -3167.583
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 4.149938289572508e-28,
+            "nonzero": 200,
+            "p": 4.149938289572508e-28
+          },
+          "measured_families": 200,
+          "measured_pairs": 219,
+          "median_paired_difference": -3517.642,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.8808348386485182e-30,
+            "nonzero": 219,
+            "p": 1.8808348386485182e-30
+          },
+          "unmeasured_pairs": 0
+        },
+        "L4-L3": {
+          "cluster_bootstrap_ci95": [
+            -3418.5195,
+            -2852.415
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 2.371071711230352e-32,
+            "nonzero": 200,
+            "p": 1.185535855615176e-32
+          },
+          "measured_families": 200,
+          "measured_pairs": 219,
+          "median_paired_difference": -3031.685,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 2.0985375921525987e-36,
+            "nonzero": 219,
+            "p": 1.0492687960762994e-36
+          },
+          "unmeasured_pairs": 0
+        },
+        "L5-L4": {
+          "cluster_bootstrap_ci95": [
+            -3211.864275,
+            -2887.2575
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 200,
+            "p": 2.9845627873610104e-41
+          },
+          "measured_families": 200,
+          "measured_pairs": 219,
+          "median_paired_difference": -3054.478,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 219,
+            "p": 8.069955054049341e-46
+          },
+          "unmeasured_pairs": 0
+        },
+        "L6-L5": {
+          "cluster_bootstrap_ci95": [
+            -2529.217,
+            -2281.676
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 6.881290658034737e-51,
+            "nonzero": 200,
+            "p": 1.7203226645086842e-51
+          },
+          "measured_families": 200,
+          "measured_pairs": 219,
+          "median_paired_difference": -2418.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.8019055940519143e-55,
+            "nonzero": 219,
+            "p": 4.504763985129786e-56
+          },
+          "unmeasured_pairs": 0
+        }
+      },
+      "prompt_tokens": {
+        "L2-L1": {
+          "cluster_bootstrap_ci95": [
+            8781.0,
+            9684.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 6.372367644529809e-58,
+            "nonzero": 193,
+            "p": 1.5930919111324523e-58
+          },
+          "measured_families": 193,
+          "measured_pairs": 212,
+          "median_paired_difference": 9324.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 1.2154326714572542e-63,
+            "nonzero": 212,
+            "p": 3.0385816786431356e-64
+          },
+          "unmeasured_pairs": 7
+        },
+        "L3-L2": {
+          "cluster_bootstrap_ci95": [
+            -2427.0,
+            -2139.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 2.7243799698194516e-28,
+            "nonzero": 162,
+            "p": 2.7243799698194516e-28
+          },
+          "measured_families": 192,
+          "measured_pairs": 211,
+          "median_paired_difference": -2261.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 2.330246628960867e-30,
+            "nonzero": 180,
+            "p": 2.330246628960867e-30
+          },
+          "unmeasured_pairs": 8
+        },
+        "L4-L3": {
+          "cluster_bootstrap_ci95": [
+            -2678.5,
+            -2489.5
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 1.7284338715137793e-32,
+            "nonzero": 170,
+            "p": 8.642169357568897e-33
+          },
+          "measured_families": 192,
+          "measured_pairs": 211,
+          "median_paired_difference": -2605.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 6.778361246939959e-37,
+            "nonzero": 188,
+            "p": 3.3891806234699795e-37
+          },
+          "unmeasured_pairs": 8
+        },
+        "L5-L4": {
+          "cluster_bootstrap_ci95": [
+            -2388.0,
+            -2280.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 173,
+            "p": 5.532138868400245e-40
+          },
+          "measured_families": 196,
+          "measured_pairs": 215,
+          "median_paired_difference": -2331.0,
+          "query_signed_rank": {
+            "holm_p_four_secondary": null,
+            "nonzero": 190,
+            "p": 3.038400400944451e-44
+          },
+          "unmeasured_pairs": 4
+        },
+        "L6-L5": {
+          "cluster_bootstrap_ci95": [
+            -2230.0,
+            -2082.0
+          ],
+          "family_median_signed_rank": {
+            "holm_p_four_secondary": 4.0091470651382935e-51,
+            "nonzero": 170,
+            "p": 1.3363823550460978e-51
+          },
+          "measured_families": 199,
+          "measured_pairs": 218,
+          "median_paired_difference": -2154.5,
+          "query_signed_rank": {
+            "holm_p_four_secondary": 3.0587364693743084e-56,
+            "nonzero": 187,
+            "p": 1.0195788231247695e-56
+          },
+          "unmeasured_pairs": 1
+        }
+      }
+    }
+  },
+  "multiplicity": "Supplementary analysis applying the four secondary adjacent contrasts separately within each metric, checkpoint and test unit. The L5-L4 comparison is outside these families. Undefined p values (no measurements or all differences zero) occupy a slot with 1 for adjustment only and are reported as null. No study-wide or cross-metric adjustment or preregistered continuous primary endpoint is claimed.",
+  "scope": "B1 uses terminal executor time including unsuccessful attempts and excludes rendering. B3 requires complete metering for both seats. A2 requires two measured text-bearing Edge/Blink artifacts at the same checkpoint; missing artifacts, unsupported outputs and empty trees are excluded.",
+  "secondary_contrasts": [
+    "L2-L1",
+    "L3-L2",
+    "L4-L3",
+    "L6-L5"
+  ],
+  "source_sha256": {
+    "analysis/roster.jsonl": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2",
+    "tech_metrics/continuation_final/seats.private.jsonl": "8a14e60a953e8b7e445df7985c7512ceefff94f0fcc404cc62bf6a6c51f83e72",
+    "web_geometry_formal_20261128/edge_formal_observations.private.json": "1a36df991ba39ecfa1c406bbd5bdeed25018e1e69da1f4ee57697bf009d77143"
+  }
+}
