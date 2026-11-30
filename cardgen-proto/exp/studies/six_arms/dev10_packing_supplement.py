@@ -584,6 +584,24 @@ def anonymous_observations(folder, tasks, rows, runs, coverage):
     }
 
 
+def same_artifact_timing(rows, tasks):
+    pairs = []
+    for task in tasks:
+        left, right = (rows[True, arm, task] for arm in ARMS)
+        if left["status"] == right["status"] == "pass" and left["native_sha256"] == right["native_sha256"]:
+            pairs.append((left, right))
+    if not pairs:
+        return {"pairs": 0}
+    return {
+        "pairs": len(pairs),
+        "l5b_median_ms": round(median(b["layout_ms"] for b, _ in pairs), 3),
+        "l5c_median_ms": round(median(c["layout_ms"] for _, c in pairs), 3),
+        "median_paired_l5b_minus_l5c_ms": round(median(b["layout_ms"] - c["layout_ms"] for b, c in pairs), 3),
+        "pairs_where_only_l5b_requested_selection": sum(b["model"]["required"] and not c["model"]["required"] for b, c in pairs),
+        "pairs_where_both_requested_selection": sum(b["model"]["required"] and c["model"]["required"] for b, c in pairs),
+    }
+
+
 def build(root, staged_source=None, commercial_source=None, public_observations=None):
     root = Path(root)
     plan, paired, live, coverage = [
@@ -630,6 +648,7 @@ def build(root, staged_source=None, commercial_source=None, public_observations=
         "source_manifest_sha256": {Path(k).name: v for k, v in PINS.items()},
         "implementation": source_evidence(root, plan, staged_source, commercial_source),
         "first_feasible_vs_conditional_model_pick": tie_break_evidence(folder, rows),
+        "enhanced_same_native_timing": same_artifact_timing(rows, tasks),
     }
     if public_observations is not None:
         from six_arms.public_dev10_packing import check_published, recompute

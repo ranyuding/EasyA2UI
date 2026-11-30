@@ -24,6 +24,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/dev10_packing_observations.json": "独立复算所用的匿名开发观测",
     "paper/out/tables/wide_menu_screening_opportunities.json": "宽卡同候选试排与选择空间",
     "paper/out/tables/wide_menu_feasible_histogram.json": "宽卡可行候选数的匿名频数",
+    "paper/out/tables/wide_zero_menu_counterfactual.json": "零可行候选宽卡的菜单外排法核验",
     "paper/out/tables/required_entry_bounds.json": "必要入口实测与正式完整交付界限",
 }
 REPORTS = (

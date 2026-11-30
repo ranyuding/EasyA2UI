@@ -272,5 +272,13 @@
       "timing_code": "2896d46976e914d059ed3cb9232b87e594fb3d1d1c6245fa4294e3c17b5a84a8",
       "capture_check_code": "f6971c30c973e289c05a8b36ce1bdb3ff013e4418a9fed1660e9746a604ba910"
     }
+  },
+  "enhanced_same_native_timing": {
+    "pairs": 4,
+    "l5b_median_ms": 1930.286,
+    "l5c_median_ms": 31.161,
+    "median_paired_l5b_minus_l5c_ms": 1857.761,
+    "pairs_where_only_l5b_requested_selection": 3,
+    "pairs_where_both_requested_selection": 1
   }
 }

@@ -1,0 +1,63 @@
+{
+  "L5_archived_free_structure": {
+    "all": 19,
+    "breakdown": {
+      "different_order/compact_font": 1,
+      "different_order/geometry": 3,
+      "same_order/compact_font": 7,
+      "same_order/geometry": 6,
+      "same_order/pass": 2
+    },
+    "different_order": 4,
+    "native_original_file_matches_replay_sha_for_passing": 2,
+    "same_order_standard_fail": 13,
+    "same_order_standard_pass": 2
+  },
+  "additional_archived_structures": {
+    "among_these_with_identical_archived_entry_receipt": 35,
+    "cases_with_any_order_compatible_tree_outside_menu": 14,
+    "newly_rescued_cases_beyond_L5": 0,
+    "partition_by_archived_source_arm": {
+      "L1": {
+        "no_identical_content_or_tree": 19
+      },
+      "L2": {
+        "no_identical_content_or_tree": 15,
+        "same_order/fail": 4
+      },
+      "L3": {
+        "different_order/fail": 3,
+        "no_identical_content_or_tree": 14,
+        "same_order/fail": 2
+      },
+      "L4": {
+        "different_order/pass": 1,
+        "no_identical_content_or_tree": 13,
+        "same_order/fail": 5
+      },
+      "L5": {
+        "different_order/fail": 4,
+        "same_order/fail": 13,
+        "same_order/pass": 2
+      },
+      "L6": {
+        "no_identical_content_or_tree": 10,
+        "same_order/fail": 9
+      }
+    },
+    "total_same_content_and_order_case_arm_pairs_including_L5": 35,
+    "unique_same_content_and_order_case_trees_outside_finite_menu": 15
+  },
+  "inputs": {
+    "frozen_formal_plan_sha256": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+    "frozen_wide_structure_pairs_sha256": "fb950950ad042afb86adeb7ef590a1a3c4825c95d3f1a985fb01830d88af7824",
+    "prior_independent_wide_judge_summary_sha256": "9184e028f9903b0af1d1d61cf664f6010761d983ae46c3df349939893b123577",
+    "same_judge_source_sha256": "9fa72157daa283fdc5177507e0a7a5e6acc82edb759f4ea54f6c57df76d20923"
+  },
+  "interpretation": "The remaining cases have no known witness in these archived trees. This is not a packing impossibility proof or a new model-vs-program trial. No model call, screen capture, human grading, or new formal task.",
+  "menu_coverage_shortfall_witnessed": 2,
+  "menu_zero_feasible_tasks": 19,
+  "no_passing_order_compatible_witness_among_examined": 17,
+  "replayed_failed_menu_candidates": 111,
+  "scope": "Post-hoc legacy 7.1 wide finite-menu subset conditional on multiple candidates and exhaustive failure. Re-evaluate archived structures with identical canonical content and source, applying the same frozen L5 entry and typed leaf reading order; technical endpoints."
+}
