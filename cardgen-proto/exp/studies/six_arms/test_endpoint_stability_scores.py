@@ -147,6 +147,36 @@ def test_roster_requires_complete_unique_repetitions(score):
         score.verify_roster(spec, 2)
 
 
+def test_completion_requires_the_entire_frozen_schedule(score):
+    counts = {"accepted": 2, "stage_rejected": 1}
+    marker = {
+        "plan_sha256": "plan", "execution_freeze_sha256": "inputs",
+        "terminal_seats": 3, "statuses": counts.copy(), "stop_flag": False,
+    }
+    score.verify_completion(marker, "plan", 3, counts, "inputs")
+    for change in ({"terminal_seats": 2}, {"stop_flag": True}, {"statuses": {"accepted": 3}}):
+        with pytest.raises(ValueError, match="completion"):
+            score.verify_completion({**marker, **change}, "plan", 3, counts, "inputs")
+    with pytest.raises(ValueError, match="completion"):
+        score.verify_completion(marker, "plan", 3, {"accepted": 2, "no_terminal_receipt": 1}, "inputs")
+    with pytest.raises(ValueError, match="freeze"):
+        score.verify_completion(marker, "plan", 3, counts, "different-inputs")
+
+
+def test_formal_scorer_checks_draw_order_even_with_a_matching_file_digest(score, tmp_path):
+    rows = [
+        {"task": f"T{i}", "family": f"F{i}", "size": "2x2", "layout": "stack"}
+        for i in range(219)
+    ]
+    plan = score.schedule.make_plan(rows, "custodian_schedule_only", {})
+    order = plan["specification"]["order"]
+    order[0], order[1] = order[1], order[0]
+    raw = score.canonical(plan)
+    (tmp_path / "plan.json").write_bytes(raw)
+    with pytest.raises(ValueError, match="Invalid 12 × 6 × 10 schedule"):
+        score.score_batch(tmp_path, score.digest(raw), "formal")
+
+
 def test_formal_schedule_alone_cannot_be_scored(score, tmp_path):
     rows = {f"t{i}": {"task": f"t{i}", "family": f"g{i}"} for i in range(12)}
     with pytest.raises(ValueError, match="synthetic"):

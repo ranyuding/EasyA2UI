@@ -15,6 +15,7 @@ from itertools import product
 from pathlib import Path
 
 if __package__:
+    from . import endpoint_stability_schedule as schedule
     from .fixed_content_repeats import (
         WIRE,
         artifact_hash,
@@ -24,6 +25,7 @@ if __package__:
         read,
     )
 else:
+    import endpoint_stability_schedule as schedule
     from fixed_content_repeats import (
         WIRE,
         artifact_hash,
@@ -213,6 +215,23 @@ def key(job):
     return job["task"], job["arm"], job["rep"]
 
 
+def verify_completion(marker, plan_sha, assigned, counts, execution_freeze_sha=None):
+    """A completed batch accounts for every scheduled repetition exactly once."""
+    check(
+        marker["plan_sha256"] == plan_sha
+        and marker["terminal_seats"] == assigned == sum(counts.values())
+        and not counts.get("no_terminal_receipt")
+        and not marker.get("stop_flag", False)
+        and ("statuses" not in marker or marker["statuses"] == dict(counts)),
+        "Batch completion receipt mismatch",
+    )
+    if execution_freeze_sha is not None:
+        check(
+            marker.get("execution_freeze_sha256") == execution_freeze_sha,
+            "Completion refers to another execution freeze",
+        )
+
+
 def verify_roster(spec, n):
     selected = {s["task"]: s for s in spec["selected"]}
     check(len(selected) == len(spec["selected"]) == n, "Wrong number of frozen tasks")
@@ -390,9 +409,12 @@ def score_batch(
     formal = cohort == "formal"
     check(cohort in {"formal", "development"}, "Unknown cohort")
     plan = batch / "plan.json"
-    check(digest(plan.read_bytes()) == plan_sha, "Frozen plan hash differs")
-    spec = read(plan)["specification"]
-    if not formal:
+    plan_bytes = plan.read_bytes()
+    check(digest(plan_bytes) == plan_sha, "Frozen plan hash differs")
+    spec = json.loads(plan_bytes)["specification"]
+    if formal:
+        schedule.verify_receipts(plan_bytes, plan_sha, ())
+    else:
         check(plan_sha == DEV_PLAN, "Unexpected development plan")
     selection = verify_roster(spec, 12 if formal else 2)
     locked = execution_inputs(
@@ -468,11 +490,9 @@ def score_batch(
     check(read_paths, "No endpoint executions available for scoring")
     complete = batch / "complete.json"
     if complete.exists():
-        done = read(complete)
-        check(
-            done["plan_sha256"] == plan_sha
-            and done["terminal_seats"] == len(read_paths),
-            "Batch completion receipt mismatch",
+        verify_completion(
+            read(complete), plan_sha, spec["total_seats"], counts,
+            execution_freeze_sha if formal else None,
         )
     return {
         "schema": "endpoint-stability-scores-v1",
