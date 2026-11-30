@@ -129,7 +129,7 @@ def summarize(states, tasks, checkpoint):
     }
 
 
-def reconcile(states, tasks, checkpoint, categories, unresolved):
+def reconcile_states(states, tasks, checkpoint, categories, unresolved):
     added, overlap = {}, Counter()
     for (task, arm), scope in categories.items():
         if task not in tasks:
@@ -148,6 +148,7 @@ def reconcile(states, tasks, checkpoint, categories, unresolved):
         "new_by_scope": dict(sorted(Counter(added.values()).items())),
         "unresolved_additional_routes": sum(t in tasks for t, _ in unresolved),
     }
+    scenarios = {}
     for label, scopes in [
         ("direct", DIRECT),
         ("including_failed_prerequisite", DIRECT | {CONDITIONAL}),
@@ -163,10 +164,16 @@ def reconcile(states, tasks, checkpoint, categories, unresolved):
             "additional_seats": sum(s in scopes for s in added.values()),
             "additional_tasks": len(new_tasks),
         }
+        scenarios[label] = current
+    return result, scenarios
+
+
+def reconcile(states, tasks, checkpoint, categories, unresolved):
+    result, _ = reconcile_states(states, tasks, checkpoint, categories, unresolved)
     return result
 
 
-def audit(root):
+def checked_cohorts(root):
     # The earlier study checks each literal, original input, artifact and native receipt.
     published = json.loads(prior.bounds.verified(prior.TABLE, PRIOR_TABLE_HASH))
     prior.require(
@@ -209,7 +216,6 @@ def audit(root):
         )
         if not accounts_for_entries(native, buttons[task, arm], scope):
             unresolved.add((task, arm))
-    cohorts = {}
     for sample, phase in itertools.product((tasks, core), entries.POINTS):
         key = f"{len(sample)}/{phase}"
         old = summarize(states, sample, phase)
@@ -221,14 +227,20 @@ def audit(root):
             == {k: v["net_bounds"] for k, v in row["paired"].items()},
             "Earlier per-arm/checkpoint denominator differs",
         )
-        cohorts[key] = reconcile(states, sample, phase, categories, unresolved)
+        result, scenarios = reconcile_states(
+            states, sample, phase, categories, unresolved
+        )
+        yield key, sample, phase, grid, result, scenarios
+
+
+def audit(root):
     return {
         "schema": "formal-additional-entry-evidence-v1",
         "scope": "Post-hoc same-host evidence. Direct covers explicitly requested entrances absent or unsuccessfully opened. The sensitivity also counts refused prerequisite dispatches; playback and reminder creation were not exercised. Shared first/final artifacts reuse one observation.",
         "prior_aggregate_sha256": PRIOR_TABLE_HASH,
         "entry_receipts_sha256": entries.PROBES,
         "missing_entries_sha256": entries.ABSENT,
-        "cohorts": cohorts,
+        "cohorts": {key: result for key, _, _, _, result, _ in checked_cohorts(root)},
     }
 
 

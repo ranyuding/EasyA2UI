@@ -1,0 +1,2323 @@
+{
+  "cohorts": {
+    "217/after_common_repair": {
+      "L5-L4": {
+        "direct": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 26
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 41
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 2
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 130
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 333,
+            "capture_positions": 333,
+            "captured_unknown_positions_on_variable_net_tasks": 311,
+            "matching_cards": 0,
+            "net_bounds_if_equal": [
+              -179,
+              136
+            ],
+            "net_unresolved_tasks": 181,
+            "net_unresolved_tasks_if_equal": 181,
+            "requests_with_captured_unknown": 181,
+            "tasks": 217,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 4,
+            "unknown_captured_positions": 311,
+            "unknown_delivery_visual_units": 311,
+            "unknown_positions_without_capture": 4,
+            "unrestricted_net_bounds": [
+              -179,
+              136
+            ],
+            "variable_net_both_unknown": 134,
+            "variable_net_only_left_can_pass": 2,
+            "variable_net_only_right_can_pass": 45
+          }
+        },
+        "including_failed_prerequisite": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 26
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 41
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 2
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 126
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 333,
+            "capture_positions": 333,
+            "captured_unknown_positions_on_variable_net_tasks": 307,
+            "matching_cards": 0,
+            "net_bounds_if_equal": [
+              -179,
+              132
+            ],
+            "net_unresolved_tasks": 181,
+            "net_unresolved_tasks_if_equal": 181,
+            "requests_with_captured_unknown": 181,
+            "tasks": 217,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 4,
+            "unknown_captured_positions": 307,
+            "unknown_delivery_visual_units": 307,
+            "unknown_positions_without_capture": 4,
+            "unrestricted_net_bounds": [
+              -179,
+              132
+            ],
+            "variable_net_both_unknown": 130,
+            "variable_net_only_left_can_pass": 2,
+            "variable_net_only_right_can_pass": 49
+          }
+        }
+      },
+      "L5-L6": {
+        "direct": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 64
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 6
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 37
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 74
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 24
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 233,
+            "capture_positions": 261,
+            "captured_unknown_positions_on_variable_net_tasks": 190,
+            "matching_cards": 28,
+            "net_bounds_if_equal": [
+              -79,
+              112
+            ],
+            "net_unresolved_tasks": 140,
+            "net_unresolved_tasks_if_equal": 116,
+            "requests_with_captured_unknown": 140,
+            "tasks": 217,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 1,
+            "unknown_captured_positions": 238,
+            "unknown_delivery_visual_units": 214,
+            "unknown_positions_without_capture": 1,
+            "unrestricted_net_bounds": [
+              -103,
+              136
+            ],
+            "variable_net_both_unknown": 75,
+            "variable_net_only_left_can_pass": 37,
+            "variable_net_only_right_can_pass": 4
+          }
+        },
+        "including_failed_prerequisite": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 64
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 7
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 6
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 33
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 74
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 24
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 233,
+            "capture_positions": 261,
+            "captured_unknown_positions_on_variable_net_tasks": 186,
+            "matching_cards": 28,
+            "net_bounds_if_equal": [
+              -79,
+              108
+            ],
+            "net_unresolved_tasks": 136,
+            "net_unresolved_tasks_if_equal": 112,
+            "requests_with_captured_unknown": 136,
+            "tasks": 217,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 1,
+            "unknown_captured_positions": 234,
+            "unknown_delivery_visual_units": 210,
+            "unknown_positions_without_capture": 1,
+            "unrestricted_net_bounds": [
+              -103,
+              132
+            ],
+            "variable_net_both_unknown": 75,
+            "variable_net_only_left_can_pass": 33,
+            "variable_net_only_right_can_pass": 4
+          }
+        }
+      }
+    },
+    "217/raw_first": {
+      "L5-L4": {
+        "direct": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 26
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 41
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 2
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 130
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 333,
+            "capture_positions": 333,
+            "captured_unknown_positions_on_variable_net_tasks": 311,
+            "matching_cards": 0,
+            "net_bounds_if_equal": [
+              -179,
+              136
+            ],
+            "net_unresolved_tasks": 181,
+            "net_unresolved_tasks_if_equal": 181,
+            "requests_with_captured_unknown": 181,
+            "tasks": 217,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 4,
+            "unknown_captured_positions": 311,
+            "unknown_delivery_visual_units": 311,
+            "unknown_positions_without_capture": 4,
+            "unrestricted_net_bounds": [
+              -179,
+              136
+            ],
+            "variable_net_both_unknown": 134,
+            "variable_net_only_left_can_pass": 2,
+            "variable_net_only_right_can_pass": 45
+          }
+        },
+        "including_failed_prerequisite": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 26
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 41
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 2
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 126
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 333,
+            "capture_positions": 333,
+            "captured_unknown_positions_on_variable_net_tasks": 307,
+            "matching_cards": 0,
+            "net_bounds_if_equal": [
+              -179,
+              132
+            ],
+            "net_unresolved_tasks": 181,
+            "net_unresolved_tasks_if_equal": 181,
+            "requests_with_captured_unknown": 181,
+            "tasks": 217,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 4,
+            "unknown_captured_positions": 307,
+            "unknown_delivery_visual_units": 307,
+            "unknown_positions_without_capture": 4,
+            "unrestricted_net_bounds": [
+              -179,
+              132
+            ],
+            "variable_net_both_unknown": 130,
+            "variable_net_only_left_can_pass": 2,
+            "variable_net_only_right_can_pass": 49
+          }
+        }
+      },
+      "L5-L6": {
+        "direct": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 64
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 6
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 37
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 74
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 24
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 233,
+            "capture_positions": 261,
+            "captured_unknown_positions_on_variable_net_tasks": 190,
+            "matching_cards": 28,
+            "net_bounds_if_equal": [
+              -79,
+              112
+            ],
+            "net_unresolved_tasks": 140,
+            "net_unresolved_tasks_if_equal": 116,
+            "requests_with_captured_unknown": 140,
+            "tasks": 217,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 1,
+            "unknown_captured_positions": 238,
+            "unknown_delivery_visual_units": 214,
+            "unknown_positions_without_capture": 1,
+            "unrestricted_net_bounds": [
+              -103,
+              136
+            ],
+            "variable_net_both_unknown": 75,
+            "variable_net_only_left_can_pass": 37,
+            "variable_net_only_right_can_pass": 4
+          }
+        },
+        "including_failed_prerequisite": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 64
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 7
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 6
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 33
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 74
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 24
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 233,
+            "capture_positions": 261,
+            "captured_unknown_positions_on_variable_net_tasks": 186,
+            "matching_cards": 28,
+            "net_bounds_if_equal": [
+              -79,
+              108
+            ],
+            "net_unresolved_tasks": 136,
+            "net_unresolved_tasks_if_equal": 112,
+            "requests_with_captured_unknown": 136,
+            "tasks": 217,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 1,
+            "unknown_captured_positions": 234,
+            "unknown_delivery_visual_units": 210,
+            "unknown_positions_without_capture": 1,
+            "unrestricted_net_bounds": [
+              -103,
+              132
+            ],
+            "variable_net_both_unknown": 75,
+            "variable_net_only_left_can_pass": 33,
+            "variable_net_only_right_can_pass": 4
+          }
+        }
+      }
+    },
+    "219/after_common_repair": {
+      "L5-L4": {
+        "direct": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 26
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 41
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 2
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 132
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 337,
+            "capture_positions": 337,
+            "captured_unknown_positions_on_variable_net_tasks": 315,
+            "matching_cards": 0,
+            "net_bounds_if_equal": [
+              -181,
+              138
+            ],
+            "net_unresolved_tasks": 183,
+            "net_unresolved_tasks_if_equal": 183,
+            "requests_with_captured_unknown": 183,
+            "tasks": 219,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 4,
+            "unknown_captured_positions": 315,
+            "unknown_delivery_visual_units": 315,
+            "unknown_positions_without_capture": 4,
+            "unrestricted_net_bounds": [
+              -181,
+              138
+            ],
+            "variable_net_both_unknown": 136,
+            "variable_net_only_left_can_pass": 2,
+            "variable_net_only_right_can_pass": 45
+          }
+        },
+        "including_failed_prerequisite": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 26
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 41
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 2
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 128
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 337,
+            "capture_positions": 337,
+            "captured_unknown_positions_on_variable_net_tasks": 311,
+            "matching_cards": 0,
+            "net_bounds_if_equal": [
+              -181,
+              134
+            ],
+            "net_unresolved_tasks": 183,
+            "net_unresolved_tasks_if_equal": 183,
+            "requests_with_captured_unknown": 183,
+            "tasks": 219,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 4,
+            "unknown_captured_positions": 311,
+            "unknown_delivery_visual_units": 311,
+            "unknown_positions_without_capture": 4,
+            "unrestricted_net_bounds": [
+              -181,
+              134
+            ],
+            "variable_net_both_unknown": 132,
+            "variable_net_only_left_can_pass": 2,
+            "variable_net_only_right_can_pass": 49
+          }
+        }
+      },
+      "L5-L6": {
+        "direct": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 64
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 6
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 37
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 76
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 24
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 237,
+            "capture_positions": 265,
+            "captured_unknown_positions_on_variable_net_tasks": 194,
+            "matching_cards": 28,
+            "net_bounds_if_equal": [
+              -81,
+              114
+            ],
+            "net_unresolved_tasks": 142,
+            "net_unresolved_tasks_if_equal": 118,
+            "requests_with_captured_unknown": 142,
+            "tasks": 219,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 1,
+            "unknown_captured_positions": 242,
+            "unknown_delivery_visual_units": 218,
+            "unknown_positions_without_capture": 1,
+            "unrestricted_net_bounds": [
+              -105,
+              138
+            ],
+            "variable_net_both_unknown": 77,
+            "variable_net_only_left_can_pass": 37,
+            "variable_net_only_right_can_pass": 4
+          }
+        },
+        "including_failed_prerequisite": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 64
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 7
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 6
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 33
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 76
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 24
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 237,
+            "capture_positions": 265,
+            "captured_unknown_positions_on_variable_net_tasks": 190,
+            "matching_cards": 28,
+            "net_bounds_if_equal": [
+              -81,
+              110
+            ],
+            "net_unresolved_tasks": 138,
+            "net_unresolved_tasks_if_equal": 114,
+            "requests_with_captured_unknown": 138,
+            "tasks": 219,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 1,
+            "unknown_captured_positions": 238,
+            "unknown_delivery_visual_units": 214,
+            "unknown_positions_without_capture": 1,
+            "unrestricted_net_bounds": [
+              -105,
+              134
+            ],
+            "variable_net_both_unknown": 77,
+            "variable_net_only_left_can_pass": 33,
+            "variable_net_only_right_can_pass": 4
+          }
+        }
+      }
+    },
+    "219/raw_first": {
+      "L5-L4": {
+        "direct": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 26
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 41
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 2
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 132
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 337,
+            "capture_positions": 337,
+            "captured_unknown_positions_on_variable_net_tasks": 315,
+            "matching_cards": 0,
+            "net_bounds_if_equal": [
+              -181,
+              138
+            ],
+            "net_unresolved_tasks": 183,
+            "net_unresolved_tasks_if_equal": 183,
+            "requests_with_captured_unknown": 183,
+            "tasks": 219,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 4,
+            "unknown_captured_positions": 315,
+            "unknown_delivery_visual_units": 315,
+            "unknown_positions_without_capture": 4,
+            "unrestricted_net_bounds": [
+              -181,
+              138
+            ],
+            "variable_net_both_unknown": 136,
+            "variable_net_only_left_can_pass": 2,
+            "variable_net_only_right_can_pass": 45
+          }
+        },
+        "including_failed_prerequisite": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 26
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 41
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 8
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 2
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 128
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 337,
+            "capture_positions": 337,
+            "captured_unknown_positions_on_variable_net_tasks": 311,
+            "matching_cards": 0,
+            "net_bounds_if_equal": [
+              -181,
+              134
+            ],
+            "net_unresolved_tasks": 183,
+            "net_unresolved_tasks_if_equal": 183,
+            "requests_with_captured_unknown": 183,
+            "tasks": 219,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 4,
+            "unknown_captured_positions": 311,
+            "unknown_delivery_visual_units": 311,
+            "unknown_positions_without_capture": 4,
+            "unrestricted_net_bounds": [
+              -181,
+              134
+            ],
+            "variable_net_both_unknown": 132,
+            "variable_net_only_left_can_pass": 2,
+            "variable_net_only_right_can_pass": 49
+          }
+        }
+      },
+      "L5-L6": {
+        "direct": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 64
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 3
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 6
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 37
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 76
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 24
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 237,
+            "capture_positions": 265,
+            "captured_unknown_positions_on_variable_net_tasks": 194,
+            "matching_cards": 28,
+            "net_bounds_if_equal": [
+              -81,
+              114
+            ],
+            "net_unresolved_tasks": 142,
+            "net_unresolved_tasks_if_equal": 118,
+            "requests_with_captured_unknown": 142,
+            "tasks": 219,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 1,
+            "unknown_captured_positions": 242,
+            "unknown_delivery_visual_units": 218,
+            "unknown_positions_without_capture": 1,
+            "unrestricted_net_bounds": [
+              -105,
+              138
+            ],
+            "variable_net_both_unknown": 77,
+            "variable_net_only_left_can_pass": 37,
+            "variable_net_only_right_can_pass": 4
+          }
+        },
+        "including_failed_prerequisite": {
+          "bins": [
+            {
+              "captures": [
+                false,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 64
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 7
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 6
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "fail",
+                "fail"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "fail",
+                "unknown"
+              ],
+              "tasks": 4
+            },
+            {
+              "captures": [
+                true,
+                false
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "fail"
+              ],
+              "tasks": 33
+            },
+            {
+              "captures": [
+                false,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 1
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": false,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 76
+            },
+            {
+              "captures": [
+                true,
+                true
+              ],
+              "matching_card": true,
+              "states": [
+                "unknown",
+                "unknown"
+              ],
+              "tasks": 24
+            }
+          ],
+          "summary": {
+            "all_captured_visual_units": 237,
+            "capture_positions": 265,
+            "captured_unknown_positions_on_variable_net_tasks": 190,
+            "matching_cards": 28,
+            "net_bounds_if_equal": [
+              -81,
+              110
+            ],
+            "net_unresolved_tasks": 138,
+            "net_unresolved_tasks_if_equal": 114,
+            "requests_with_captured_unknown": 138,
+            "tasks": 219,
+            "uncaptured_unknown_positions_on_variable_net_tasks": 1,
+            "unknown_captured_positions": 238,
+            "unknown_delivery_visual_units": 214,
+            "unknown_positions_without_capture": 1,
+            "unrestricted_net_bounds": [
+              -105,
+              134
+            ],
+            "variable_net_both_unknown": 77,
+            "variable_net_only_left_can_pass": 33,
+            "variable_net_only_right_can_pass": 4
+          }
+        }
+      }
+    }
+  },
+  "evaluator_sha256": "f113cd7b10b14a3dabeaaa18f9e8e092a32f6cec875b57a2d909caeff8c86058",
+  "matching": "Same assigned request, packaged input and registry, native A2UI and PNG bytes, agreeing recorded evidence and passing lineage, with no observed onClick handlers. An absent handler is not evidence that the request required no action.",
+  "net": "Post-hoc sensitivity: impose equal eventual binary complete-delivery outcomes on matching same-task cards, keeping known failures. All other unknowns remain free. Net is L5 minus its peer. This supplies no human judgment and does not resolve the absolute outcome of an unknown matching pair.",
+  "original_grid_sha256": "28e95fa792d7b1f4612b2f69930adce719449ea306d7f690d552b5b0fd535600",
+  "previous_delivery_table_sha256": "399891c2549c240f48f8caecd78e29b744285087e74ad746a5a8a6a701762744",
+  "schema": "formal-same-card-bounds-v1",
+  "visual_work": "Per reviewer and checkpoint, before subtracting any separately completed valid reviews. One unit per captured arm or one per matching pair if same-task same-card reuse is authorized for that reviewer. Unknown-only work omits already resolved delivery positions; all-captured retains them for absolute visual quality. No visual review resolves missing business, binding or action evidence by itself. Cross-checkpoint counts are not additive."
+}

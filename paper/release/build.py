@@ -23,6 +23,7 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/六档输出格式负担.md": "六档模型输入用量与实际输出结构",
 }
 SUPPLEMENT_TABLES = {
+    "paper/out/tables/formal_same_card_bounds.json": "叠加直接证据后，同件同图的配对范围和剩余可评图数",
     "paper/out/tables/dev10_itinerary_capacity.json": "十二项行程的逐项文字测量与容量下界",
     "paper/out/tables/adjacent_continuous.json": "各相邻档的同题耗时、用量及文字越界比较",
     "paper/out/tables/formal_additional_entry_evidence.json": "核对原件全部入口后可追加确认的终点失败",
