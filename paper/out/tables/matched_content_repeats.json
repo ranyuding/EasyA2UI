@@ -51,6 +51,31 @@
     "rejected_unchanged": 145,
     "missing_transport": 3
   },
+  "entry_repair_operations": {
+    "l1_not_applicable": 219,
+    "content_slots_assigned": 1095,
+    "not_reached_missing_response": 3,
+    "reached": 1092,
+    "initially_valid": 947,
+    "entered_repair_branch": 145,
+    "seats_with_attempted_actions": 0,
+    "attempted_actions": 0,
+    "committed_actions": 0,
+    "rescued_seats": 0,
+    "branch_fraction_of_reached": 0.13278388278388278,
+    "receipt_set_sha256": "8e4bd3e6c025e8027ffb08de4e133fa3f172982ed78a38384b9c8c8198a164dd",
+    "validator_only_off_vs_original_on": {
+      "paired_counts_off_on": {
+        "pass/pass": 947,
+        "pass/reject": 0,
+        "reject/pass": 0,
+        "reject/reject": 145
+      },
+      "identical_effective_text_bytes": 1092,
+      "scope": "Only the entry validator and effective text are compared. Rejected inputs do not proceed to layout."
+    },
+    "counting": "Branch entered means the original failed content validation. An attempted action is a recorded rewrite. A rescue requires a committed rewrite and a valid result. Counts concern the plan before layout; missing responses and L1 have no eligible plan to repair."
+  },
   "contract_agreement": {
     "selected_fact_multiset": {
       "eligible_pairs": 1841,

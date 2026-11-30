@@ -1,0 +1,244 @@
+{
+  "all_windows": {
+    "cross_boundary": {
+      "completion_tokens": 167,
+      "metered_requests": 1,
+      "prompt_cache_hit_tokens": 1792,
+      "prompt_cache_miss_tokens": 174,
+      "unknown_usage_calls": 0
+    },
+    "off_peak": {
+      "completion_tokens": 583451,
+      "metered_requests": 2012,
+      "prompt_cache_hit_tokens": 3574166,
+      "prompt_cache_miss_tokens": 1004278,
+      "unknown_usage_calls": 8
+    },
+    "peak": {
+      "completion_tokens": 365810,
+      "metered_requests": 1152,
+      "prompt_cache_hit_tokens": 2059855,
+      "prompt_cache_miss_tokens": 627781,
+      "unknown_usage_calls": 8
+    }
+  },
+  "arm_windows": {
+    "L1": {
+      "cross_boundary": {
+        "completion_tokens": 0,
+        "metered_requests": 0,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 0,
+        "unknown_usage_calls": 0
+      },
+      "off_peak": {
+        "completion_tokens": 94724,
+        "metered_requests": 139,
+        "prompt_cache_hit_tokens": 179072,
+        "prompt_cache_miss_tokens": 85534,
+        "unknown_usage_calls": 2
+      },
+      "peak": {
+        "completion_tokens": 51370,
+        "metered_requests": 76,
+        "prompt_cache_hit_tokens": 97280,
+        "prompt_cache_miss_tokens": 48724,
+        "unknown_usage_calls": 2
+      }
+    },
+    "L2": {
+      "cross_boundary": {
+        "completion_tokens": 0,
+        "metered_requests": 0,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 0,
+        "unknown_usage_calls": 0
+      },
+      "off_peak": {
+        "completion_tokens": 202375,
+        "metered_requests": 598,
+        "prompt_cache_hit_tokens": 1056737,
+        "prompt_cache_miss_tokens": 370736,
+        "unknown_usage_calls": 2
+      },
+      "peak": {
+        "completion_tokens": 137135,
+        "metered_requests": 350,
+        "prompt_cache_hit_tokens": 622834,
+        "prompt_cache_miss_tokens": 244294,
+        "unknown_usage_calls": 1
+      }
+    },
+    "L3": {
+      "cross_boundary": {
+        "completion_tokens": 0,
+        "metered_requests": 0,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 0,
+        "unknown_usage_calls": 0
+      },
+      "off_peak": {
+        "completion_tokens": 134628,
+        "metered_requests": 498,
+        "prompt_cache_hit_tokens": 918634,
+        "prompt_cache_miss_tokens": 258189,
+        "unknown_usage_calls": 1
+      },
+      "peak": {
+        "completion_tokens": 83598,
+        "metered_requests": 283,
+        "prompt_cache_hit_tokens": 527096,
+        "prompt_cache_miss_tokens": 153525,
+        "unknown_usage_calls": 4
+      }
+    },
+    "L4": {
+      "cross_boundary": {
+        "completion_tokens": 167,
+        "metered_requests": 1,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 174,
+        "unknown_usage_calls": 0
+      },
+      "off_peak": {
+        "completion_tokens": 82091,
+        "metered_requests": 379,
+        "prompt_cache_hit_tokens": 680045,
+        "prompt_cache_miss_tokens": 171982,
+        "unknown_usage_calls": 2
+      },
+      "peak": {
+        "completion_tokens": 52734,
+        "metered_requests": 217,
+        "prompt_cache_hit_tokens": 398071,
+        "prompt_cache_miss_tokens": 103925,
+        "unknown_usage_calls": 1
+      }
+    },
+    "L5": {
+      "cross_boundary": {
+        "completion_tokens": 0,
+        "metered_requests": 0,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 0,
+        "unknown_usage_calls": 0
+      },
+      "off_peak": {
+        "completion_tokens": 39171,
+        "metered_requests": 258,
+        "prompt_cache_hit_tokens": 480497,
+        "prompt_cache_miss_tokens": 81488,
+        "unknown_usage_calls": 1
+      },
+      "peak": {
+        "completion_tokens": 23160,
+        "metered_requests": 147,
+        "prompt_cache_hit_tokens": 271860,
+        "prompt_cache_miss_tokens": 52399,
+        "unknown_usage_calls": 0
+      }
+    },
+    "L6": {
+      "cross_boundary": {
+        "completion_tokens": 0,
+        "metered_requests": 0,
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 0,
+        "unknown_usage_calls": 0
+      },
+      "off_peak": {
+        "completion_tokens": 30462,
+        "metered_requests": 140,
+        "prompt_cache_hit_tokens": 259181,
+        "prompt_cache_miss_tokens": 36349,
+        "unknown_usage_calls": 0
+      },
+      "peak": {
+        "completion_tokens": 17813,
+        "metered_requests": 79,
+        "prompt_cache_hit_tokens": 142714,
+        "prompt_cache_miss_tokens": 24914,
+        "unknown_usage_calls": 0
+      }
+    }
+  },
+  "batch_utc_span": [
+    "2026-11-27T02:56:56.842952+00:00",
+    "2026-11-27T05:49:26.839844+00:00"
+  ],
+  "boundary_receipts": [
+    {
+      "arm": "L4",
+      "http_ms": 2594.358,
+      "latest_utc": "2026-11-27T04:00:01.401656+00:00",
+      "started_utc": "2026-11-27T03:59:58.807298+00:00",
+      "usage": {
+        "completion_tokens": 167,
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 174
+      }
+    }
+  ],
+  "calendar_source": "https://www.beijing.gov.cn/cs/gncs/zcwj/202603/t20260327_4568275.html",
+  "frozen_model": "deepseek-flash",
+  "known_usage_estimates": {
+    "all": {
+      "lower_nanodollars": 1151231904,
+      "upper_nanodollars": 1151363580
+    },
+    "arms": {
+      "L1": {
+        "lower_nanodollars": 147046596,
+        "upper_nanodollars": 147046596
+      },
+      "L2": {
+        "lower_nanodollars": 421792815,
+        "upper_nanodollars": 421792815
+      },
+      "L3": {
+        "lower_nanodollars": 271798728,
+        "upper_nanodollars": 271798728
+      },
+      "L4": {
+        "lower_nanodollars": 174070437,
+        "upper_nanodollars": 174202113
+      },
+      "L5": {
+        "lower_nanodollars": 82310151,
+        "upper_nanodollars": 82310151
+      },
+      "L6": {
+        "lower_nanodollars": 54213177,
+        "upper_nanodollars": 54213177
+      }
+    }
+  },
+  "model_coverage": {
+    "missing_provider_model": 16,
+    "requested_frozen_model": 3181,
+    "returned_frozen_model": 3165
+  },
+  "price_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "rate_card_checked_on": "2026-11-30",
+  "rates_nanodollars_per_token": {
+    "off_peak": {
+      "completion_tokens": 600,
+      "prompt_cache_hit_tokens": 3,
+      "prompt_cache_miss_tokens": 150
+    },
+    "peak": {
+      "completion_tokens": 1200,
+      "prompt_cache_hit_tokens": 6,
+      "prompt_cache_miss_tokens": 300
+    }
+  },
+  "scope": "Fixed public Flash list-price estimate for measured original formal token usage, in USD. Private invoiced charges and usage for missing provider responses are unknown.",
+  "source_sha256": {
+    "cache_metering_canonical_json": "75fd0124163a9f2be5755baa2e66e16b0364904c53acee1c0dba09f9647332d8",
+    "formal_plan": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+    "formal_seats": "8a14e60a953e8b7e445df7985c7512ceefff94f0fcc404cc62bf6a6c51f83e72",
+    "sealed_receipt_digests_canonical_json": "6ac38ee22332d8cfc854a4712248103c0eb577317dfffff54db92ef79817f94b"
+  },
+  "usd_per_nanodollar": "0.000000001",
+  "utc_rule": "2026-11-27 is a Friday outside the Chinese public holidays. Peak UTC intervals are [01:00,04:00) and [06:00,10:00). A metered request whose closed started_utc to started_utc + http_ms interval touches both price bands is quoted at both whole-request rates as bounds."
+}

@@ -108,3 +108,82 @@ def test_public_table_reconciles_old_totals_and_exposes_no_default_price(study):
     public["arms"]["L3"]["metered_requests"] -= 1
     with pytest.raises(ValueError, match="coverage"):
         study.verify_public(public, parent)
+
+
+def test_tariff_clock_uses_utc_and_both_ends(study):
+    def window(clock, milliseconds):
+        return study.request_window("2026-11-27T" + clock + "+00:00", milliseconds)[0]
+
+    assert window("03:59:59.999000", 0.999) == "peak"
+    assert window("03:59:59.999000", 1) == "cross_boundary"
+    assert window("04:00:00", 0) == "off_peak" and window("06:00:00", 0) == "peak"
+    assert window("00:30:00", 4 * 3600 * 1000) == "cross_boundary"
+    for seconds in (-1, 0.0001, float("inf")):
+        with pytest.raises(ValueError, match="duration"):
+            window("03:00:00", seconds)
+    for start in (
+        "2026-11-27T12:00:00",
+        "2026-11-28T03:00:00Z",
+        "2026-11-27T04:00:00+08:00",
+    ):
+        with pytest.raises(ValueError, match="UTC workday"):
+            study.request_window(start, 0)
+
+
+def test_tariff_is_reproducible_from_public_metering_and_boundary_detail(study):
+    saved = json.loads(study.QUOTE.read_bytes())
+    measured = json.loads(study.OUTPUT.read_bytes())
+
+    def rebuild():
+        return study.make_quote(
+            measured,
+            saved["arm_windows"],
+            saved["boundary_receipts"],
+            saved["batch_utc_span"],
+        )
+
+    assert rebuild() == saved
+    lo, hi = (
+        saved["known_usage_estimates"]["all"][k]
+        for k in ("lower_nanodollars", "upper_nanodollars")
+    )
+    assert hi - lo == 1792 * 3 + 174 * 150 + 167 * 600
+    assert sum(w["unknown_usage_calls"] for w in saved["all_windows"].values()) == 16
+    assert saved["model_coverage"]["returned_frozen_model"] == 3165
+    saved["boundary_receipts"][0]["usage"]["completion_tokens"] += 1
+    with pytest.raises(ValueError, match="details differ"):
+        rebuild()
+    saved["arm_windows"]["L4"]["peak"]["metered_requests"] += 1
+    with pytest.raises(ValueError, match="Window totals"):
+        rebuild()
+
+
+@pytest.mark.parametrize(
+    ("receipt_override", "message"),
+    [
+        ({"requested_model": "other-api"}, "model"),
+        ({"returned_model": "other-model"}, "model"),
+        ({"http_ms": 99}, "duration"),
+    ],
+)
+def test_tariff_refuses_inconsistent_sealed_metadata(
+    study, tmp_path, monkeypatch, receipt_override, message
+):
+    plan = json.dumps({"parameters": {"model": study.FLASH}}).encode()
+    (tmp_path / "live").mkdir()
+    (tmp_path / "live/plan.json").write_bytes(plan)
+    monkeypatch.setattr(study, "FORMAL_PLAN", hashlib.sha256(plan).hexdigest())
+
+    def recount(batch, parent, *, observe):
+        receipt = {
+            "requested_model": study.FLASH,
+            "returned_model": study.FLASH,
+            "usage": tokens(),
+            "http_ms": 2,
+            **receipt_override,
+        }
+        observe("L4", {"http_ms": 2}, receipt, "unused")
+
+    monkeypatch.setattr(study, "recount", recount)
+    with pytest.raises(ValueError, match=message):
+        study.replay_quote(tmp_path, {}, {})

@@ -3,8 +3,10 @@ import json
 import pytest
 from matched_content_repeats import (
     Draw,
+    compare_entry_switch,
     comparisons,
     dimensions,
+    entry_repair_counts,
     report_agreement,
     sha,
     technical,
@@ -41,6 +43,62 @@ def draw(semantic, first="bytes", direct=True):
         first,
         direct,
     )
+
+
+def test_entry_switch_compares_original_bytes_and_frozen_validator():
+    original, repaired = b"fenced", b"valid"
+    record = {
+        "original_text": original.decode(),
+        "original_sha256": sha(original),
+        "effective_text": repaired.decode(),
+        "effective_sha256": sha(repaired),
+        "before": {"valid": False, "first_error": "unexpected fence"},
+        "after": {"valid": True},
+    }
+    assert compare_entry_switch(record, original, dict(record["before"])) == (
+        "reject/pass",
+        False,
+    )
+    with pytest.raises(ValueError, match="validator result"):
+        compare_entry_switch(record, original, {"valid": False})
+    with pytest.raises(ValueError, match="repair-off input"):
+        compare_entry_switch(record, original + b" ", record["before"])
+
+
+def test_entry_repair_distinguishes_refusal_rollback_and_committed_rewrite():
+    action = {"rule": "unwrap_single_complete_json_fence"}
+    rejected = {
+        "applicable": True,
+        "status": "rejected_unchanged",
+        "before": {"valid": False},
+        "after": {"valid": False},
+        "original_sha256": "a" * 64,
+        "effective_sha256": "a" * 64,
+        "attempted_actions": [],
+        "committed_actions": [],
+    }
+    valid = {
+        **rejected,
+        "status": "valid_unchanged",
+        "before": {"valid": True},
+        "after": {"valid": True},
+    }
+    rolled_back = {**rejected, "attempted_actions": [action]}
+    repaired = {
+        **rolled_back,
+        "status": "repaired_and_valid",
+        "after": {"valid": True},
+        "committed_actions": [action],
+        "effective_sha256": "b" * 64,
+    }
+    assert entry_repair_counts(valid)["entered_repair_branch"] == 0
+    assert entry_repair_counts(rejected)["attempted_actions"] == 0
+    assert entry_repair_counts(rolled_back)["entered_repair_branch"] == 1
+    assert entry_repair_counts(rolled_back)["attempted_actions"] == 1
+    assert entry_repair_counts(rolled_back)["committed_actions"] == 0
+    assert entry_repair_counts(repaired)["rescued_seats"] == 1
+    with pytest.raises(ValueError, match="commit differs"):
+        entry_repair_counts({**repaired, "committed_actions": []})
 
 
 def test_fact_multisets_ignore_ids_and_order_but_preserve_duplicates_and_literal_source():

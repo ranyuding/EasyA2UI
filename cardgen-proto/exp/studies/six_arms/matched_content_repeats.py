@@ -301,6 +301,54 @@ def replay(prep, source, registry, prompt, wire, original):
     return run
 
 
+def entry_repair_counts(record):
+    """Count only recorded operations. Rejection can follow zero or several attempts."""
+    status = record["status"]
+    before, after = record["before"]["valid"], record["after"]["valid"]
+    attempted, committed = record["attempted_actions"], record["committed_actions"]
+    verify(
+        record["applicable"] is True
+        and status in VALID | {"rejected_unchanged"}
+        and before is (status == "valid_unchanged")
+        and after is (status in VALID)
+        and isinstance(attempted, list)
+        and isinstance(committed, list)
+        and all(isinstance(action, dict) and action.get("rule") for action in attempted)
+        and (not before or not attempted),
+        "inconsistent entry validation or attempted actions",
+    )
+    rescued = status == "repaired_and_valid"
+    verify(
+        (bool(committed) == rescued)
+        and (not committed or committed == attempted)
+        and ((record["original_sha256"] != record["effective_sha256"]) == rescued),
+        "entry commit differs from effective content",
+    )
+    return Counter(
+        reached=1,
+        initially_valid=int(before),
+        entered_repair_branch=int(not before),
+        seats_with_attempted_actions=int(bool(attempted)),
+        attempted_actions=len(attempted),
+        committed_actions=len(committed),
+        rescued_seats=int(rescued),
+    )
+
+
+def compare_entry_switch(record, wire, check_without_repair):
+    """The off arm passes the archived text directly to the same frozen validator."""
+    verify(
+        record["original_text"].encode("utf-8") == wire
+        and sha(wire) == record["original_sha256"]
+        and sha(record["effective_text"].encode("utf-8")) == record["effective_sha256"]
+        and check_without_repair == record["before"],
+        "repair-off input or validator result differs from frozen evidence",
+    )
+    off = "pass" if check_without_repair["valid"] else "reject"
+    on = "pass" if record["after"]["valid"] else "reject"
+    return f"{off}/{on}", wire == record["effective_text"].encode("utf-8")
+
+
 def run(base):
     prep, plan_sha, load, cases = load_batch(base)
     plan = prep.read(base / "live/plan.json")
@@ -311,6 +359,10 @@ def run(base):
     grouped = []
     ids = set()
     status = defaultdict(Counter)
+    entry_counts = Counter()
+    entry_hashes = []
+    switch_pairs = Counter()
+    same_text = 0
     anchors = 0
     for case in cases:
         raw, registry = load(case["id"])
@@ -318,6 +370,16 @@ def run(base):
         source = prep.engine.trial.source_for(json.loads(raw), registry["data_model"])
         equivalent = set()
         group = []
+        l1 = prep.queue.read_outcome(
+            base / "live" / case["file_id"] / "L1/outcome.json",
+            case["id"],
+            "L1",
+            plan_sha,
+        )
+        verify(
+            l1["entry"] == {"applicable": False, "status": "not_applicable"},
+            "L1 unexpectedly reached the content-plan repair",
+        )
         for arm in ARMS:
             folder = base / "live" / case["file_id"] / arm
             original = prep.queue.read_outcome(
@@ -326,12 +388,27 @@ def run(base):
             prompt, wire, rid = verified_response(folder, original)
             equivalent.add(prompt)
             if wire is None:
+                verify(
+                    original["entry"] == {"applicable": True, "status": "not_reached"},
+                    "missing response has an entry-repair receipt",
+                )
                 status[arm]["missing_transport"] += 1
                 continue
             verify(rid not in ids, "shared request ID is not an independent draw")
             ids.add(rid)
             result = replay(prep, source, registry, prompt, wire, original)
             entry = result["entry"]["status"]
+            entry_counts.update(entry_repair_counts(result["entry"]))
+            key, identical = compare_entry_switch(
+                original["entry"],
+                wire,
+                prep.engine.entry_repair.check(wire.decode("utf-8"), source),
+            )
+            switch_pairs[key] += 1
+            same_text += identical
+            entry_hashes.append(
+                (case["id"], arm, sha(canonical(original["entry"]).encode()))
+            )
             product = result["stages"][0].get("product")
             verify(
                 entry in VALID | {"rejected_unchanged"}
@@ -357,6 +434,17 @@ def run(base):
         grouped.append(group)
     valid = [[d for d in group if d.semantic is not None] for group in grouped]
     metrics = report_agreement(valid)
+    totals = sum(status.values(), Counter())
+    verify(
+        entry_counts["reached"] == len(ids) == len(entry_hashes)
+        and entry_counts["initially_valid"] == totals["valid_unchanged"]
+        and entry_counts["entered_repair_branch"]
+        == totals["rejected_unchanged"] + totals["repaired_and_valid"]
+        and entry_counts["rescued_seats"] == totals["repaired_and_valid"]
+        and sum(switch_pairs.values()) == len(ids)
+        and len(ids) + totals["missing_transport"] == len(cases) * len(ARMS),
+        "entry receipts differ from observed content-stage counts",
+    )
     report = {
         "schema": "matched-content-repeats-v1",
         "formal_plan_sha256": plan_sha,
@@ -370,7 +458,32 @@ def run(base):
         "new_model_calls": 0,
         "new_device_calls": 0,
         "observed_entry_status_by_arm": dict(status),
-        "observed_entry_totals": dict(sum(status.values(), Counter())),
+        "observed_entry_totals": dict(totals),
+        "entry_repair_operations": {
+            "l1_not_applicable": len(cases),
+            "content_slots_assigned": len(cases) * len(ARMS),
+            "not_reached_missing_response": totals["missing_transport"],
+            **entry_counts,
+            "branch_fraction_of_reached": entry_counts["entered_repair_branch"]
+            / len(ids)
+            if ids
+            else None,
+            "receipt_set_sha256": sha(canonical(sorted(entry_hashes)).encode()),
+            "validator_only_off_vs_original_on": {
+                "paired_counts_off_on": {
+                    key: switch_pairs[key]
+                    for key in (
+                        "pass/pass",
+                        "pass/reject",
+                        "reject/pass",
+                        "reject/reject",
+                    )
+                },
+                "identical_effective_text_bytes": same_text,
+                "scope": "Only the entry validator and effective text are compared. Rejected inputs do not proceed to layout.",
+            },
+            "counting": "Branch entered means the original failed content validation. An attempted action is a recorded rewrite. A rescue requires a committed rewrite and a valid result. Counts concern the plan before layout; missing responses and L1 have no eligible plan to repair.",
+        },
         "contract_agreement": metrics,
         "comparison_rules": {
             "sampling": "Identical within-task message bytes and common registered transport settings, with distinct provider request IDs for returned replies. These are natural repeats across arms, with no random restarts or server-side seed guarantee.",
