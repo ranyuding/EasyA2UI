@@ -1,0 +1,254 @@
+{
+  "bins": {
+    "original_development_ten": {
+      "all": [
+        {
+          "common_passes": 1,
+          "fallback_readable": null,
+          "menu_readable": true,
+          "original_candidates": 1,
+          "original_l6_pass": true,
+          "size": "2x2",
+          "tasks": 1
+        },
+        {
+          "common_passes": 0,
+          "fallback_readable": null,
+          "menu_readable": null,
+          "original_candidates": 2,
+          "original_l6_pass": false,
+          "size": "2x2",
+          "tasks": 2
+        },
+        {
+          "common_passes": 2,
+          "fallback_readable": null,
+          "menu_readable": true,
+          "original_candidates": 2,
+          "original_l6_pass": true,
+          "size": "2x2",
+          "tasks": 1
+        },
+        {
+          "common_passes": 0,
+          "fallback_readable": null,
+          "menu_readable": null,
+          "original_candidates": 0,
+          "original_l6_pass": false,
+          "size": "2x4",
+          "tasks": 2
+        },
+        {
+          "common_passes": 0,
+          "fallback_readable": true,
+          "menu_readable": null,
+          "original_candidates": 0,
+          "original_l6_pass": true,
+          "size": "2x4",
+          "tasks": 1
+        },
+        {
+          "common_passes": 1,
+          "fallback_readable": null,
+          "menu_readable": false,
+          "original_candidates": 1,
+          "original_l6_pass": false,
+          "size": "2x4",
+          "tasks": 1
+        },
+        {
+          "common_passes": 1,
+          "fallback_readable": null,
+          "menu_readable": true,
+          "original_candidates": 2,
+          "original_l6_pass": false,
+          "size": "2x4",
+          "tasks": 1
+        },
+        {
+          "common_passes": 2,
+          "fallback_readable": null,
+          "menu_readable": true,
+          "original_candidates": 2,
+          "original_l6_pass": true,
+          "size": "2x4",
+          "tasks": 1
+        }
+      ],
+      "complete_ownership": [
+        {
+          "common_passes": 0,
+          "fallback_readable": null,
+          "menu_readable": null,
+          "original_candidates": 2,
+          "original_l6_pass": false,
+          "size": "2x2",
+          "tasks": 2
+        },
+        {
+          "common_passes": 2,
+          "fallback_readable": null,
+          "menu_readable": true,
+          "original_candidates": 2,
+          "original_l6_pass": true,
+          "size": "2x2",
+          "tasks": 1
+        },
+        {
+          "common_passes": 0,
+          "fallback_readable": null,
+          "menu_readable": null,
+          "original_candidates": 0,
+          "original_l6_pass": false,
+          "size": "2x4",
+          "tasks": 1
+        },
+        {
+          "common_passes": 0,
+          "fallback_readable": true,
+          "menu_readable": null,
+          "original_candidates": 0,
+          "original_l6_pass": true,
+          "size": "2x4",
+          "tasks": 1
+        },
+        {
+          "common_passes": 1,
+          "fallback_readable": null,
+          "menu_readable": false,
+          "original_candidates": 1,
+          "original_l6_pass": false,
+          "size": "2x4",
+          "tasks": 1
+        },
+        {
+          "common_passes": 2,
+          "fallback_readable": null,
+          "menu_readable": true,
+          "original_candidates": 2,
+          "original_l6_pass": true,
+          "size": "2x4",
+          "tasks": 1
+        }
+      ]
+    },
+    "transfer_eight": {
+      "all": [
+        {
+          "common_passes": 0,
+          "fallback_readable": null,
+          "menu_readable": null,
+          "original_candidates": 1,
+          "original_l6_pass": false,
+          "size": "2x2",
+          "tasks": 1
+        },
+        {
+          "common_passes": 0,
+          "fallback_readable": null,
+          "menu_readable": null,
+          "original_candidates": 2,
+          "original_l6_pass": false,
+          "size": "2x2",
+          "tasks": 2
+        },
+        {
+          "common_passes": 2,
+          "fallback_readable": null,
+          "menu_readable": true,
+          "original_candidates": 2,
+          "original_l6_pass": true,
+          "size": "2x2",
+          "tasks": 1
+        },
+        {
+          "common_passes": 0,
+          "fallback_readable": null,
+          "menu_readable": null,
+          "original_candidates": 0,
+          "original_l6_pass": false,
+          "size": "2x4",
+          "tasks": 3
+        },
+        {
+          "common_passes": 0,
+          "fallback_readable": null,
+          "menu_readable": null,
+          "original_candidates": 1,
+          "original_l6_pass": false,
+          "size": "2x4",
+          "tasks": 1
+        }
+      ]
+    }
+  },
+  "evidence_sha256": {
+    "common_pilot": "3142460b0542fb74124433dcd8d4f91241a33e4a9c26eada28e0100451da8d1a",
+    "common_program": "46c02fc7ab8cc84cf29dc69c3014c6780e9a395acab70a94912166a1623a45cc",
+    "eight_registration": "3242ae93677e4fadc0e140104bfe2a6a131f21af7419089087459be334714636",
+    "eight_selector": "8afa0d310badf7ab54f698355cd0682d53ca8e41d192478794bf5f449f4fa098",
+    "ten_candidate_checks": "b802d1e44779676ba1c710e0e9b3a002736a084a36fc20eda676449547592006",
+    "ten_qa": "633308fc7aefd6589c8d8937d239edde601790ff9380ecc599e1df6fc9bc808b"
+  },
+  "readability": "Original ten: every emitted device text control matched the existing assistant transcription, modulo approved normalizations, for a readable frame. Transfer eight: the existing selected frame was checked against frozen wording. Results are per cohort; neither rule certifies preference, actions or dynamic behavior. Null means the branch was not used or did not emit.",
+  "rescued_original_ten_leaf_sizes_fp": [
+    [
+      12,
+      14,
+      20
+    ]
+  ],
+  "scope": "Post-hoc development coverage diagnostic. The original 14-shape catalog retains its size and semantic admission, its default tree and the common standard-font gate. A case uses its archived menu choice whenever any original tree passes. Only an empty feasible menu permits the separate frozen L6 tree. New services, renders and independent preference votes: zero.",
+  "summary": {
+    "original_development_ten": {
+      "all": {
+        "additional_after_zero_admitted": 1,
+        "additional_l6_after_empty": 1,
+        "additional_l6_frames_readable": 1,
+        "assigned": 10,
+        "combined_readable": 5,
+        "combined_technical_pass": 6,
+        "empty_all_admitted_failed": 2,
+        "empty_no_admitted_tree": 3,
+        "original_admitted_trees": 12,
+        "original_l6_pass_regardless_of_menu": 4,
+        "original_menu_empty": 5,
+        "original_menu_pass": 5,
+        "original_menu_readable": 4
+      },
+      "complete_ownership": {
+        "additional_after_zero_admitted": 1,
+        "additional_l6_after_empty": 1,
+        "additional_l6_frames_readable": 1,
+        "assigned": 7,
+        "combined_readable": 3,
+        "combined_technical_pass": 4,
+        "empty_all_admitted_failed": 2,
+        "empty_no_admitted_tree": 2,
+        "original_admitted_trees": 9,
+        "original_l6_pass_regardless_of_menu": 3,
+        "original_menu_empty": 4,
+        "original_menu_pass": 3,
+        "original_menu_readable": 2
+      }
+    },
+    "transfer_eight": {
+      "all": {
+        "additional_after_zero_admitted": 0,
+        "additional_l6_after_empty": 0,
+        "additional_l6_frames_readable": 0,
+        "assigned": 8,
+        "combined_readable": 1,
+        "combined_technical_pass": 1,
+        "empty_all_admitted_failed": 4,
+        "empty_no_admitted_tree": 3,
+        "original_admitted_trees": 8,
+        "original_l6_pass_regardless_of_menu": 1,
+        "original_menu_empty": 7,
+        "original_menu_pass": 1,
+        "original_menu_readable": 1
+      }
+    }
+  },
+  "typography": "Common standard-role font check for both branches. An empty menu has no passing artifact for a literal same-pixels font comparison. The added artifact's declared leaf fonts are checked against its frozen role list."
+}
