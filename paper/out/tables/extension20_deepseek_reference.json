@@ -1,0 +1,63 @@
+{
+  "schema": "extension20-deepseek-reference-v1",
+  "scope": "Technical acceptance on the source-complete subset of the locked extension pool. A second model family and native or human outcomes are pending.",
+  "selection": {
+    "locked_tasks": 48,
+    "locked_families": 47,
+    "source_complete_tasks": 24,
+    "assigned_tasks": 20,
+    "assigned_families": 20,
+    "2x2": 18,
+    "2x4": 2
+  },
+  "parameters": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": false,
+    "max_tokens_per_response": 8192,
+    "concurrency": 1,
+    "one_attempt_per_seat": true
+  },
+  "source_sha256": {
+    "inputs": "27155c196384b952323cd9250286b02798367f5f0b85fbfb5a66286bf2ab6a20",
+    "input_manifest": "7c7a8678a52de4e6c276b63e97e1be99886900615ad22fe6dfc21b4463b7c6db",
+    "experiment_plan": "5c12e724c8efbcfa1cb625244845905eacdf4711de2db5b1f872dbd8e2306b06",
+    "original_summary": "c3347202f997cf69855d601dc85c92032fc75a587a386c8939602de32afcb95f"
+  },
+  "arms": {
+    "L1": {
+      "assigned": 20,
+      "first_direct_pass": 0,
+      "terminal_technical_pass": 8,
+      "missing": 0,
+      "technical_failure_by_stage": {"reference_geometry": 12},
+      "median_executor_ms": 4243.757,
+      "confirmed_physical_requests": 20,
+      "measured_prompt_tokens": 37085,
+      "measured_completion_tokens": 11691,
+      "measured_total_tokens": 48776
+    },
+    "L6": {
+      "assigned": 20,
+      "first_direct_pass": 12,
+      "terminal_technical_pass": 12,
+      "missing": 0,
+      "technical_failure_by_stage": {"content": 1, "geometry": 7},
+      "median_executor_ms": 3262.816,
+      "confirmed_physical_requests": 20,
+      "measured_prompt_tokens": 41205,
+      "measured_completion_tokens": 3800,
+      "measured_total_tokens": 45005
+    }
+  },
+  "paired_technical_acceptance": {
+    "first": {"both": 0, "L1_only": 0, "L6_only": 12, "neither": 8, "missing": 0},
+    "final": {"both": 7, "L1_only": 1, "L6_only": 5, "neither": 7, "missing": 0}
+  },
+  "offline_replay": {
+    "observations_replayed": 40,
+    "first_artifacts_byte_equal": 32,
+    "final_artifacts_byte_equal": 32,
+    "new_model_calls": 0
+  }
+}
