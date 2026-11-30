@@ -1,0 +1,95 @@
+{
+  "L5": {
+    "invoiced_amount": null,
+    "median_layout_ms": 2896.976,
+    "median_official_http_ms": 2840.224,
+    "median_selection_ms": 2886.458,
+    "outcomes": {
+      "geometry_capacity": 6,
+      "passed": 2
+    },
+    "passed": 2,
+    "physical_calls": 8,
+    "tokens": {
+      "completion_tokens": 1022,
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 3251,
+      "prompt_tokens": 3763,
+      "total_tokens": 4785
+    }
+  },
+  "L6": {
+    "median_layout_ms": 4.112,
+    "median_selection_ms": 0.041,
+    "outcomes": {
+      "geometry_capacity": 6,
+      "only_compact_font_fit": 1,
+      "passed": 1
+    },
+    "passed": 1,
+    "physical_calls": 0
+  },
+  "cases": 8,
+  "four_arm_common_gate": {
+    "arms": {
+      "L5": {
+        "evidence": {
+          "actual_common_run": 8
+        },
+        "failed": 6,
+        "passed": 2,
+        "unresolved": 0
+      },
+      "L5b": {
+        "evidence": {
+          "empty_menu": 3,
+          "exact_reply": 5
+        },
+        "failed": 7,
+        "passed": 1,
+        "unresolved": 0
+      },
+      "L5c": {
+        "evidence": {
+          "empty_menu": 7,
+          "exact_reply": 1
+        },
+        "failed": 7,
+        "passed": 1,
+        "unresolved": 0
+      },
+      "L6": {
+        "evidence": {
+          "actual_common_run": 8
+        },
+        "failed": 7,
+        "passed": 1,
+        "unresolved": 0
+      }
+    },
+    "selector_layout_ms": null,
+    "selector_physical_calls_in_replay": 0,
+    "selector_unique_historical_requests": 5
+  },
+  "menu": {
+    "both_arms_and_all_tested_projections_failed": 6,
+    "both_arms_failed_but_one_projection_passed": 0,
+    "cards_with_passing_projection": 1,
+    "cards_with_projected_tree": 5,
+    "no_passing_projection_but_at_least_one_arm_passed": 1,
+    "projection_outcomes": {
+      "geometry_capacity": 5,
+      "only_compact_font_fit": 1,
+      "passed": 2
+    },
+    "tested_projections": 8
+  },
+  "paired": {
+    "L5_only": 1,
+    "L6_only": 0,
+    "both": 1,
+    "neither": 6
+  },
+  "paired_median_L5_minus_L6_layout_ms": 2886.882,
+  "scope": "Post-hoc development diagnostic. L5 and L6 share the semantic content, ownership, standard typography and complete renderer gate. The menu bound covers only default trees admitted by catalog14.build_menu. A card with no passing tested tree has unresolved physical feasibility. Layout latency includes unsuccessful attempts; upfront shared planning and device time are excluded. Provider billed currency is unavailable."
+}

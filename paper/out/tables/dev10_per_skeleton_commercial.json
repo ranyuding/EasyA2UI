@@ -1,0 +1,163 @@
+{
+  "schema": "dev10-per-skeleton-commercial-selection-v1",
+  "scope": "Post-hoc paired development replay. The same sealed default-then-alternate assignment is available for each original skeleton. Descriptions shown to the model describe the original skeleton and default slots, including when an alternative filling eventually renders. L5b asks on every nonempty eligible menu. L5c trials all eligible names, asks only for multiple feasible names, and reuses the selected trial output. This contrasts the full routing policies, including conditional model invocation. All source values remain frozen.",
+  "measurement": "Independent per-policy runs use the same renderer, source and adjudicator. Compile counts exclude the offline verdict registry, warm-up, repeated timing rounds and verification. One warm-up and five interleaved measured rotations per task include refusals; evidence checks and device capture are outside the clock. Shared planning HTTP is separate. Local time plus exact-request historical HTTP is a composite estimate. No new service calls, screenshots or human scores.",
+  "cohorts": {
+    "all_ten": {
+      "arms": {
+        "L5b": {
+          "assigned": 10,
+          "observed_pass": 4,
+          "conditional_pass_upper": 4,
+          "passes_with_arguments": 4,
+          "calls_required": 7,
+          "selection_unobserved": 0,
+          "historical_http_replays": 7,
+          "zero": 3,
+          "one": 2,
+          "multiple": 5,
+          "trial_evaluations_per_round": 9,
+          "compiler_invocations_per_round": 9,
+          "prior_enhanced_native_status_or_choice_changed": 0,
+          "prior_default_only_native_status_or_choice_changed": 2,
+          "timing_observed_n": 10,
+          "local_ms_median": 14.911,
+          "estimated_local_plus_historical_http_ms_median": 1923.419,
+          "estimated_local_plus_historical_http_ms_mean": 1403.799
+        },
+        "L5c": {
+          "assigned": 10,
+          "observed_pass": 7,
+          "conditional_pass_upper": 7,
+          "passes_with_arguments": 6,
+          "calls_required": 1,
+          "selection_unobserved": 0,
+          "historical_http_replays": 1,
+          "zero": 3,
+          "one": 6,
+          "multiple": 1,
+          "trial_evaluations_per_round": 18,
+          "compiler_invocations_per_round": 18,
+          "prior_enhanced_native_status_or_choice_changed": 0,
+          "prior_default_only_native_status_or_choice_changed": 3,
+          "timing_observed_n": 10,
+          "local_ms_median": 20.194,
+          "estimated_local_plus_historical_http_ms_median": 20.194,
+          "estimated_local_plus_historical_http_ms_mean": 233.25
+        }
+      },
+      "paired": {
+        "both": 4,
+        "b_only": 0,
+        "c_only": 3,
+        "neither": 3,
+        "unobserved": 0
+      },
+      "planning_http_ms_median": 1478.691
+    },
+    "complete_upstream": {
+      "arms": {
+        "L5b": {
+          "assigned": 7,
+          "observed_pass": 3,
+          "conditional_pass_upper": 3,
+          "passes_with_arguments": 3,
+          "calls_required": 5,
+          "selection_unobserved": 0,
+          "historical_http_replays": 5,
+          "zero": 2,
+          "one": 1,
+          "multiple": 4,
+          "trial_evaluations_per_round": 6,
+          "compiler_invocations_per_round": 6,
+          "prior_enhanced_native_status_or_choice_changed": 0,
+          "prior_default_only_native_status_or_choice_changed": 1,
+          "timing_observed_n": 7,
+          "local_ms_median": 18.503,
+          "estimated_local_plus_historical_http_ms_median": 1927.122,
+          "estimated_local_plus_historical_http_ms_mean": 1395.602
+        },
+        "L5c": {
+          "assigned": 7,
+          "observed_pass": 5,
+          "conditional_pass_upper": 5,
+          "passes_with_arguments": 4,
+          "calls_required": 1,
+          "selection_unobserved": 0,
+          "historical_http_replays": 1,
+          "zero": 2,
+          "one": 4,
+          "multiple": 1,
+          "trial_evaluations_per_round": 14,
+          "compiler_invocations_per_round": 14,
+          "prior_enhanced_native_status_or_choice_changed": 0,
+          "prior_default_only_native_status_or_choice_changed": 2,
+          "timing_observed_n": 7,
+          "local_ms_median": 18.973,
+          "estimated_local_plus_historical_http_ms_median": 18.973,
+          "estimated_local_plus_historical_http_ms_mean": 326.085
+        }
+      },
+      "paired": {
+        "both": 3,
+        "b_only": 0,
+        "c_only": 2,
+        "neither": 2,
+        "unobserved": 0
+      },
+      "planning_http_ms_median": 1062.032
+    },
+    "incomplete_upstream": {
+      "arms": {
+        "L5b": {
+          "assigned": 3,
+          "observed_pass": 1,
+          "conditional_pass_upper": 1,
+          "passes_with_arguments": 1,
+          "calls_required": 2,
+          "selection_unobserved": 0,
+          "historical_http_replays": 2,
+          "zero": 1,
+          "one": 1,
+          "multiple": 1,
+          "trial_evaluations_per_round": 3,
+          "compiler_invocations_per_round": 3,
+          "prior_enhanced_native_status_or_choice_changed": 0,
+          "prior_default_only_native_status_or_choice_changed": 1,
+          "timing_observed_n": 3,
+          "local_ms_median": 11.319,
+          "estimated_local_plus_historical_http_ms_median": 1852.283,
+          "estimated_local_plus_historical_http_ms_mean": 1422.925
+        },
+        "L5c": {
+          "assigned": 3,
+          "observed_pass": 2,
+          "conditional_pass_upper": 2,
+          "passes_with_arguments": 2,
+          "calls_required": 0,
+          "selection_unobserved": 0,
+          "historical_http_replays": 0,
+          "zero": 1,
+          "one": 2,
+          "multiple": 0,
+          "trial_evaluations_per_round": 4,
+          "compiler_invocations_per_round": 4,
+          "prior_enhanced_native_status_or_choice_changed": 0,
+          "prior_default_only_native_status_or_choice_changed": 1,
+          "timing_observed_n": 3,
+          "local_ms_median": 21.415,
+          "estimated_local_plus_historical_http_ms_median": 21.415,
+          "estimated_local_plus_historical_http_ms_mean": 16.635
+        }
+      },
+      "paired": {
+        "both": 1,
+        "b_only": 0,
+        "c_only": 1,
+        "neither": 1,
+        "unobserved": 0
+      },
+      "planning_http_ms_median": 1644.03
+    }
+  }
+}

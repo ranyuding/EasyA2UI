@@ -1,0 +1,73 @@
+{
+  "scope": "Frozen first-frame samples on the registered physical host. Assistant transcription after access to the examples, with no independent human scoring, dynamic updates or interaction testing. An absent passing artifact contributes no visual observation.",
+  "commercial": {
+    "assigned": 8,
+    "both_passed": 2,
+    "passing_seats_by_arm": {
+      "L5b": 2,
+      "L5c": 2
+    },
+    "neither_has_passing_artifact": 6,
+    "both_pass_same_bytes": 2,
+    "unique_native_captures": 2,
+    "represented_passing_arm_seats": 4,
+    "all_frozen_text_visible": 2,
+    "all_frozen_tree_text_present": 2,
+    "inside_without_overlap": 2,
+    "observed_ellipsis": 0,
+    "observed_clipping": 0,
+    "word_wrapping_assessed": 2,
+    "word_wrapping_observed": 0,
+    "host_ready_with_warnings": 2,
+    "action_bearing_frames": 0,
+    "model_calls_for_capture": 0,
+    "device_clicks": 0,
+    "independent_human_ratings": 0
+  },
+  "common": {
+    "assigned": 8,
+    "both_passed": 1,
+    "passing_seats_by_arm": {
+      "L5": 2,
+      "L6": 1
+    },
+    "neither_has_passing_artifact": 6,
+    "both_pass_same_bytes": 1,
+    "unique_native_captures": 2,
+    "represented_passing_arm_seats": 3,
+    "all_frozen_text_visible": 2,
+    "all_frozen_tree_text_present": 2,
+    "inside_without_overlap": 2,
+    "observed_ellipsis": 0,
+    "observed_clipping": 0,
+    "word_wrapping_assessed": 2,
+    "word_wrapping_observed": 1,
+    "host_ready_with_warnings": 1,
+    "action_bearing_frames": 0,
+    "model_calls_for_capture": 0,
+    "device_clicks": 0,
+    "independent_human_ratings": 0
+  },
+  "common_selected_replay": {
+    "assigned": 8,
+    "passing_seats_by_arm": {
+      "L5b": 1,
+      "L5c": 1
+    },
+    "unique_selected_artifacts": 1,
+    "new_native_captures": 1,
+    "represented_passing_arm_seats": 2,
+    "same_task_prior_artifacts_with_byte_identical_png": 1,
+    "all_frozen_text_visible": 1,
+    "all_frozen_tree_text_present": 1,
+    "inside_without_overlap": 1,
+    "observed_ellipsis": 0,
+    "observed_clipping": 0,
+    "word_wrapping_observed": 0,
+    "host_ready_with_warnings": 0,
+    "device_clicks": 0,
+    "new_selector_calls": 0,
+    "independent_human_ratings": 0,
+    "scope": "Both replay selectors used one matching archived response. Only the chosen artifact was photographed. Identical image bytes do not add an independent visual preference observation."
+  }
+}

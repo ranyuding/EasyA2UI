@@ -1,0 +1,129 @@
+{
+  "base_observations_sha256": "e1680c4ca0dacf2cb3a77d2555dccecf9f8b8b3624c616fbeb4f48060018a721",
+  "new_model_calls": 0,
+  "registration_sha256": "3242ae93677e4fadc0e140104bfe2a6a131f21af7419089087459be334714636",
+  "rows": [
+    {
+      "L5b": {
+        "all_offered_same_result": true,
+        "evidence": "exact_reply",
+        "offered": 2,
+        "passed": false
+      },
+      "L5c": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "distinct_reused_requests": 1
+    },
+    {
+      "L5b": {
+        "all_offered_same_result": true,
+        "evidence": "exact_reply",
+        "offered": 2,
+        "passed": false
+      },
+      "L5c": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "distinct_reused_requests": 1
+    },
+    {
+      "L5b": {
+        "all_offered_same_result": true,
+        "evidence": "exact_reply",
+        "offered": 1,
+        "passed": false
+      },
+      "L5c": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "distinct_reused_requests": 1
+    },
+    {
+      "L5b": {
+        "all_offered_same_result": true,
+        "evidence": "exact_reply",
+        "offered": 2,
+        "passed": true
+      },
+      "L5c": {
+        "all_offered_same_result": true,
+        "evidence": "exact_reply",
+        "offered": 2,
+        "passed": true
+      },
+      "distinct_reused_requests": 1
+    },
+    {
+      "L5b": {
+        "all_offered_same_result": true,
+        "evidence": "exact_reply",
+        "offered": 1,
+        "passed": false
+      },
+      "L5c": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "distinct_reused_requests": 1
+    },
+    {
+      "L5b": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "L5c": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "distinct_reused_requests": 0
+    },
+    {
+      "L5b": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "L5c": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "distinct_reused_requests": 0
+    },
+    {
+      "L5b": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "L5c": {
+        "all_offered_same_result": false,
+        "evidence": "empty_menu",
+        "offered": 0,
+        "passed": false
+      },
+      "distinct_reused_requests": 0
+    }
+  ],
+  "schema": "dev8-common-selector-replay-v1",
+  "scope": "Default tree for each frozen named skeleton; size eligibility and common standard-font fit gate unchanged. Only exact historical selector messages and receipts attribute a choice. An empty menu deterministically fails. A unanimous menu gives a technical bound even without a witnessed model choice. Timing and independent preferences are not measured in this replay."
+}

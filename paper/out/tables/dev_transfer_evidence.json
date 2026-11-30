@@ -1,0 +1,363 @@
+{
+  "schema": "dev-transfer-input-output-evidence.v1",
+  "registration_sha256": "f6d19fdce3092bc63668d71b865b94e3e39924309d08e2ebdad152d635719dde",
+  "layout_registration_sha256": "b89cd87380b3e09aacdb17db5d40d528edee386da0be8b44a7231cbfa86416c4",
+  "layout_aggregate_sha256": "59f4338e33831633735deec260b20c86f909c95f5918f5fd482a262a1aec62bd",
+  "planner_source_sha256": "07e7d1abf2989d21a6a33b8cc2b3b93248d0c2dc78b1253f18ebfa2dcdefbc5b",
+  "original_semantic_planner_sha256": "6ca42f5668fe373ef567d5c88178c9ddf8a031709da1f05b7f11830d40a290e2",
+  "aggregate_planner_input_receipt_output_sha256": "2ba5dac56d13873743aac7cc959fc5d1243373be3046fd151084104e24da2159",
+  "system_prompt_sha256": "1f4e9cbfc36df60f9913e43cbf93528664c67848b22835285036fc3ff5262a32",
+  "frozen_intake_sha256": "217b52a03f1a252be8ec47b2cc704c4fcd3c2ddce706e11a79740951d042569b",
+  "eligible_development_pool": {
+    "2x2": 41,
+    "2x4": 7
+  },
+  "assigned_families": 8,
+  "denominator": "Four development requests per size had samples on all declared display paths. All eight are counted. This audit verifies receipts. Native first frames are examined separately. Semantic completeness has no independent rating.",
+  "accounting": "Planner used once per task, shared by both policies. Count unique sealed selector requests once physically. End-to-end estimates add the recorded shared planning HTTP time and original logical layout time; missing entries are model-declared, not verified user omissions.",
+  "planner_physical_requests": 8,
+  "selector_physical_requests": 5,
+  "invoice_amount": null,
+  "planner_physical_usage": {
+    "prompt_tokens": 15597,
+    "completion_tokens": 2338,
+    "total_tokens": 17935,
+    "prompt_cache_hit_tokens": 9216,
+    "prompt_cache_miss_tokens": 6381
+  },
+  "selector_physical_usage": {
+    "prompt_tokens": 3269,
+    "completion_tokens": 41,
+    "total_tokens": 3310,
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3269
+  },
+  "all": {
+    "assigned": 8,
+    "strict_plans": 8,
+    "declared_missing_cases": 4,
+    "selected_facts": 57,
+    "selected_actions": 6,
+    "unselected_candidate_paths": 10,
+    "omissions_declared_by_model": 6,
+    "empty_fact_owners": 0,
+    "missing_selected_action_paths": 0,
+    "shared_planner_ms": {
+      "n": 8,
+      "min": 977.074,
+      "median": 1605.531,
+      "max": 2525.021
+    },
+    "paired_layout_pass": {
+      "both": 2,
+      "L5b_only": 0,
+      "L5c_only": 0,
+      "neither": 6
+    },
+    "paired_L5b_minus_L5c_layout_ms": {
+      "n": 8,
+      "min": -5.789,
+      "median": 1170.172,
+      "max": 3016.18
+    },
+    "arms": {
+      "L5b": {
+        "pass_with_action_parameters": 2,
+        "layout_ms": {
+          "n": 8,
+          "min": 0.021,
+          "median": 2509.5,
+          "max": 3315.992
+        },
+        "planner_plus_layout_ms": {
+          "n": 8,
+          "min": 1718.135,
+          "median": 4022.4,
+          "max": 4887.177
+        },
+        "selector_calls_logical": 5
+      },
+      "L5c": {
+        "pass_with_action_parameters": 2,
+        "layout_ms": {
+          "n": 8,
+          "min": 0.043,
+          "median": 23.425,
+          "max": 3321.781
+        },
+        "planner_plus_layout_ms": {
+          "n": 8,
+          "min": 1535.608,
+          "median": 1801.703,
+          "max": 4298.855
+        },
+        "selector_calls_logical": 1
+      }
+    }
+  },
+  "by_size": {
+    "2x2": {
+      "assigned": 4,
+      "strict_plans": 4,
+      "declared_missing_cases": 2,
+      "selected_facts": 15,
+      "selected_actions": 2,
+      "unselected_candidate_paths": 4,
+      "omissions_declared_by_model": 3,
+      "empty_fact_owners": 0,
+      "missing_selected_action_paths": 0,
+      "shared_planner_ms": {
+        "n": 4,
+        "min": 977.074,
+        "median": 1449.233,
+        "max": 1686.51
+      },
+      "paired_layout_pass": {
+        "both": 2,
+        "L5b_only": 0,
+        "L5c_only": 0,
+        "neither": 2
+      },
+      "paired_L5b_minus_L5c_layout_ms": {
+        "n": 4,
+        "min": -5.789,
+        "median": 2816.879,
+        "max": 3016.18
+      },
+      "arms": {
+        "L5b": {
+          "pass_with_action_parameters": 2,
+          "layout_ms": {
+            "n": 4,
+            "min": 2644.32,
+            "median": 3209.737,
+            "max": 3315.992
+          },
+          "planner_plus_layout_ms": {
+            "n": 4,
+            "min": 4168.872,
+            "median": 4442.894,
+            "max": 4887.177
+          },
+          "selector_calls_logical": 4
+        },
+        "L5c": {
+          "pass_with_action_parameters": 2,
+          "layout_ms": {
+            "n": 4,
+            "min": 12.491,
+            "median": 200.683,
+            "max": 3321.781
+          },
+          "planner_plus_layout_ms": {
+            "n": 4,
+            "min": 1537.042,
+            "median": 1730.895,
+            "max": 4298.855
+          },
+          "selector_calls_logical": 1
+        }
+      }
+    },
+    "2x4": {
+      "assigned": 4,
+      "strict_plans": 4,
+      "declared_missing_cases": 2,
+      "selected_facts": 42,
+      "selected_actions": 4,
+      "unselected_candidate_paths": 6,
+      "omissions_declared_by_model": 3,
+      "empty_fact_owners": 0,
+      "missing_selected_action_paths": 0,
+      "shared_planner_ms": {
+        "n": 4,
+        "min": 1501.249,
+        "median": 2021.017,
+        "max": 2525.021
+      },
+      "paired_layout_pass": {
+        "both": 0,
+        "L5b_only": 0,
+        "L5c_only": 0,
+        "neither": 4
+      },
+      "paired_L5b_minus_L5c_layout_ms": {
+        "n": 4,
+        "min": -0.022,
+        "median": 0.001,
+        "max": 2340.321
+      },
+      "arms": {
+        "L5b": {
+          "pass_with_action_parameters": 0,
+          "layout_ms": {
+            "n": 4,
+            "min": 0.021,
+            "median": 0.064,
+            "max": 2374.68
+          },
+          "planner_plus_layout_ms": {
+            "n": 4,
+            "min": 1718.135,
+            "median": 2424.535,
+            "max": 3875.929
+          },
+          "selector_calls_logical": 1
+        },
+        "L5c": {
+          "pass_with_action_parameters": 0,
+          "layout_ms": {
+            "n": 4,
+            "min": 0.043,
+            "median": 0.064,
+            "max": 34.359
+          },
+          "planner_plus_layout_ms": {
+            "n": 4,
+            "min": 1535.608,
+            "median": 2021.073,
+            "max": 2525.079
+          },
+          "selector_calls_logical": 0
+        }
+      }
+    }
+  },
+  "by_plan_state": {
+    "strict": {
+      "assigned": 8,
+      "strict_plans": 8,
+      "declared_missing_cases": 4,
+      "selected_facts": 57,
+      "selected_actions": 6,
+      "empty_fact_owners": 0,
+      "paired_layout_pass": {
+        "both": 2,
+        "L5b_only": 0,
+        "L5c_only": 0,
+        "neither": 6
+      }
+    }
+  },
+  "by_selected_content": {
+    "includes_action": {
+      "assigned": 4,
+      "strict_plans": 4,
+      "declared_missing_cases": 2,
+      "selected_facts": 30,
+      "selected_actions": 6,
+      "empty_fact_owners": 0,
+      "paired_layout_pass": {
+        "both": 0,
+        "L5b_only": 0,
+        "L5c_only": 0,
+        "neither": 4
+      }
+    },
+    "no_action": {
+      "assigned": 4,
+      "strict_plans": 4,
+      "declared_missing_cases": 2,
+      "selected_facts": 27,
+      "selected_actions": 0,
+      "empty_fact_owners": 0,
+      "paired_layout_pass": {
+        "both": 2,
+        "L5b_only": 0,
+        "L5c_only": 0,
+        "neither": 2
+      }
+    }
+  },
+  "menu_routes": [
+    {
+      "initial_candidates": 0,
+      "feasible_candidates": 0,
+      "tasks": 3,
+      "L5b_logical_calls": 0,
+      "L5c_logical_calls": 0,
+      "both_pass": 0
+    },
+    {
+      "initial_candidates": 1,
+      "feasible_candidates": 0,
+      "tasks": 1,
+      "L5b_logical_calls": 1,
+      "L5c_logical_calls": 0,
+      "both_pass": 0
+    },
+    {
+      "initial_candidates": 1,
+      "feasible_candidates": 1,
+      "tasks": 1,
+      "L5b_logical_calls": 1,
+      "L5c_logical_calls": 0,
+      "both_pass": 1
+    },
+    {
+      "initial_candidates": 2,
+      "feasible_candidates": 0,
+      "tasks": 2,
+      "L5b_logical_calls": 2,
+      "L5c_logical_calls": 0,
+      "both_pass": 0
+    },
+    {
+      "initial_candidates": 2,
+      "feasible_candidates": 2,
+      "tasks": 1,
+      "L5b_logical_calls": 1,
+      "L5c_logical_calls": 1,
+      "both_pass": 1
+    }
+  ],
+  "joint_failure_causes_all_recorded_fillings": {
+    "both_failed": 6,
+    "empty_initial_menu": 3,
+    "nonempty_menu_exhausted": 3,
+    "nonempty_cases_with_vertical_overflow": 3,
+    "nonempty_cases_with_horizontal_overflow": 0,
+    "nonempty_cases_with_button_label_limit": 1,
+    "nonempty_cases_with_unclassified_error": 0,
+    "nonempty_cases_without_diagnostic": 0
+  },
+  "both_pass_timing": {
+    "n": 2,
+    "pair_difference_L5b_minus_L5c_ms": {
+      "n": 2,
+      "min": -5.789,
+      "median": 1313.02,
+      "max": 2631.83
+    },
+    "arms": {
+      "L5b": {
+        "layout_ms": {
+          "n": 2,
+          "min": 2644.32,
+          "median": 2980.156,
+          "max": 3315.992
+        },
+        "including_shared_planner_ms": {
+          "n": 2,
+          "min": 4168.872,
+          "median": 4230.969,
+          "max": 4293.066
+        }
+      },
+      "L5c": {
+        "layout_ms": {
+          "n": 2,
+          "min": 12.491,
+          "median": 1667.136,
+          "max": 3321.781
+        },
+        "including_shared_planner_ms": {
+          "n": 2,
+          "min": 1537.042,
+          "median": 2917.949,
+          "max": 4298.855
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "dev80.input_eligibility.v1",
+  "development_tasks": 80,
+  "development_families": 76,
+  "pilot_historical": 8,
+  "pilot_simulated": 2,
+  "pilot_calibration_display_and_action_paths_exact": 55,
+  "removed_pilot_and_linked_real_development_rows": 12,
+  "previous_development_exposure": "development split; not a new holdout",
+  "sizes": {
+    "2x4": 16,
+    "2x2": 64
+  },
+  "candidate_value_coverage": {
+    "all": 48,
+    "partial": 30,
+    "none": 2
+  },
+  "complete_display_families": 46,
+  "complete_display_sizes": {
+    "2x4": 7,
+    "2x2": 41
+  },
+  "original_display_values_found": 0,
+  "registry_examples_are_runtime_observations": false,
+  "cohort_rule": "Use the 92-task frozen development split. Exclude entire families of the 8 real pilot tasks and both simulated pilots' real development parents. Selected reference layouts and held-out answers are never planning inputs.",
+  "planning_input": "Whitelisted business fields from the original CardSpec content and all declared display paths in their original order. The released review projection also contains an outer query override. Keep extra action argument paths out of the display candidate list.",
+  "sample_rule": "Prefer an explicit first-frame value, then the three pilot clock-based derivations, then a consistent registered sample in all plausible version scopes. An array item schema may represent position zero as a type fixture only. Other positions need a concrete registered array. Preserve missing values.",
+  "display_field_evidence": {
+    "registry_sampleValue": 189,
+    "registry_first_item_fixture": 76,
+    "empty_or_nonscalar": 2,
+    "index_without_concrete_sample": 98,
+    "sample_absent": 28,
+    "caller_snapshot_derived": 68,
+    "unknown_registry": 7
+  },
+  "action_only_field_evidence": {
+    "registry_sampleValue": 16,
+    "registry_first_item_fixture": 5,
+    "index_without_concrete_sample": 4
+  },
+  "scope_evidence": {
+    "partial_version_metadata": 18,
+    "identified": 61,
+    "outside_approved_ranges": 1
+  },
+  "native_or_model_calls": 0,
+  "private_input_sha256": "217b52a03f1a252be8ec47b2cc704c4fcd3c2ddce706e11a79740951d042569b",
+  "source_sha256": {
+    "release": "b4d1130e94ab2cba3703b231881833ea5e805fb28cdbf08d3e9ae029dc4c1086",
+    "family_locks": "b77d7ff10e15b63d894f46136d388bc8c76ff5fe2f7b16fa32b84d8afc0045dd",
+    "sim_parents": "b809f08a835747343d4729935969f63bba4bb9d06db1109eec1ca95581b50671",
+    "pilot": "286a158f61da159dc7752b7033b268bcb41e94eb3fe786d52fb35e071393af4b",
+    "pilot_manifest": "b941abc60f1296638d3a8e3a7c924fb05163ecab03ee5b93ec8a8342d3696061",
+    "identity_manifest": "932821b33cc7b976b214d797841c23516e985e9e116752f802cf516dd74b4dc6",
+    "p0": "5ed67748b96e96c71b9d261005a6dc057a0e48ba47866f5cc67e5e5ebf2ca8b0",
+    "registry": "49d52ec34f8bec5650da151aff3dff0e78f8274bf763659797bf49d3de07b8ce"
+  }
+}

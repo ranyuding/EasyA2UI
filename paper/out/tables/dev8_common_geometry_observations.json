@@ -1,0 +1,268 @@
+{
+  "after_commercial_results_known": true,
+  "registration_sha256": "3242ae93677e4fadc0e140104bfe2a6a131f21af7419089087459be334714636",
+  "rows": [
+    {
+      "L5": {
+        "elapsed_ms": 2218.518,
+        "finish_reason": "stop",
+        "fit_ms": 4.097,
+        "http_ms": 2172.481,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "physical_calls": 1,
+        "selection_ms": 2214.421,
+        "usage": {
+          "completion_tokens": 114,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 442,
+          "prompt_tokens": 442,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 556
+        }
+      },
+      "L6": {
+        "elapsed_ms": 4.237,
+        "fit_ms": 4.199,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "selection_ms": 0.038
+      },
+      "default_menu": [
+        "geometry_capacity",
+        "geometry_capacity"
+      ],
+      "size": "2x2"
+    },
+    {
+      "L5": {
+        "elapsed_ms": 2533.891,
+        "finish_reason": "stop",
+        "fit_ms": 5.35,
+        "http_ms": 2490.232,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "physical_calls": 1,
+        "selection_ms": 2528.541,
+        "usage": {
+          "completion_tokens": 114,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 446,
+          "prompt_tokens": 446,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 560
+        }
+      },
+      "L6": {
+        "elapsed_ms": 3.986,
+        "fit_ms": 3.946,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "selection_ms": 0.04
+      },
+      "default_menu": [
+        "geometry_capacity",
+        "geometry_capacity"
+      ],
+      "size": "2x2"
+    },
+    {
+      "L5": {
+        "elapsed_ms": 2470.28,
+        "finish_reason": "stop",
+        "fit_ms": 46.972,
+        "http_ms": 2382.443,
+        "outcome": "passed",
+        "passed": true,
+        "physical_calls": 1,
+        "selection_ms": 2423.308,
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 272,
+          "prompt_tokens": 272,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 320
+        }
+      },
+      "L6": {
+        "elapsed_ms": 2.81,
+        "fit_ms": 2.772,
+        "outcome": "only_compact_font_fit",
+        "passed": false,
+        "selection_ms": 0.038
+      },
+      "default_menu": [
+        "only_compact_font_fit"
+      ],
+      "size": "2x2"
+    },
+    {
+      "L5": {
+        "elapsed_ms": 2972.756,
+        "finish_reason": "stop",
+        "fit_ms": 1.201,
+        "http_ms": 2936.52,
+        "outcome": "passed",
+        "passed": true,
+        "physical_calls": 1,
+        "selection_ms": 2971.555,
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 229,
+          "prompt_tokens": 229,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 259
+        }
+      },
+      "L6": {
+        "elapsed_ms": 1.405,
+        "fit_ms": 1.375,
+        "outcome": "passed",
+        "passed": true,
+        "selection_ms": 0.03
+      },
+      "default_menu": [
+        "passed",
+        "passed"
+      ],
+      "size": "2x2"
+    },
+    {
+      "L5": {
+        "elapsed_ms": 2865.115,
+        "finish_reason": "stop",
+        "fit_ms": 9.52,
+        "http_ms": 2819.555,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "physical_calls": 1,
+        "selection_ms": 2855.595,
+        "usage": {
+          "completion_tokens": 164,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 489,
+          "prompt_tokens": 617,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "total_tokens": 781
+        }
+      },
+      "L6": {
+        "elapsed_ms": 9.283,
+        "fit_ms": 9.239,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "selection_ms": 0.044
+      },
+      "default_menu": [
+        "geometry_capacity"
+      ],
+      "size": "2x4"
+    },
+    {
+      "L5": {
+        "elapsed_ms": 2928.837,
+        "finish_reason": "stop",
+        "fit_ms": 11.516,
+        "http_ms": 2860.893,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "physical_calls": 1,
+        "selection_ms": 2917.321,
+        "usage": {
+          "completion_tokens": 204,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 493,
+          "prompt_tokens": 621,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "total_tokens": 825
+        }
+      },
+      "L6": {
+        "elapsed_ms": 10.904,
+        "fit_ms": 10.845,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "selection_ms": 0.059
+      },
+      "default_menu": [],
+      "size": "2x4"
+    },
+    {
+      "L5": {
+        "elapsed_ms": 2986.242,
+        "finish_reason": "stop",
+        "fit_ms": 4.318,
+        "http_ms": 2946.331,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "physical_calls": 1,
+        "selection_ms": 2981.924,
+        "usage": {
+          "completion_tokens": 144,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 395,
+          "prompt_tokens": 523,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "total_tokens": 667
+        }
+      },
+      "L6": {
+        "elapsed_ms": 3.973,
+        "fit_ms": 3.93,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "selection_ms": 0.043
+      },
+      "default_menu": [],
+      "size": "2x4"
+    },
+    {
+      "L5": {
+        "elapsed_ms": 2998.817,
+        "finish_reason": "stop",
+        "fit_ms": 9.162,
+        "http_ms": 2946.347,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "physical_calls": 1,
+        "selection_ms": 2989.655,
+        "usage": {
+          "completion_tokens": 204,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 485,
+          "prompt_tokens": 613,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "total_tokens": 817
+        }
+      },
+      "L6": {
+        "elapsed_ms": 9.482,
+        "fit_ms": 9.435,
+        "outcome": "geometry_capacity",
+        "passed": false,
+        "selection_ms": 0.047
+      },
+      "default_menu": [],
+      "size": "2x4"
+    }
+  ],
+  "schema": "dev8-common-geometry-observations-v1"
+}

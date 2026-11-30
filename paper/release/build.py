@@ -17,6 +17,8 @@ STUDIES = Path("cardgen-proto/exp/studies")
 CODE_DIRS = ("cardgen-proto/src", "cardgen-proto/rules", "cardgen-proto/exp", "cardgen-proto/tests")
 SUPPLEMENT_REPORTS = {
     "paper/方案/开发十题布局筛选与槽位补强.md": "开发十题的布局筛选与槽位补强",
+    "paper/方案/开发八题布局选型对照.md": "另取八个开发题组检验先筛与先选",
+    "paper/方案/扩展开发八题共同渲染器诊断.md": "相同几何与字号检查下的选树对照",
     "paper/方案/L5与L6动态和动作验证补充.md": "L5 与 L6 的动态绑定和动作去向",
     "paper/方案/六档输出格式负担.md": "六档模型输入用量与实际输出结构",
 }
@@ -38,6 +40,13 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/fixed_layout_load_bands.json": "同内容按尺寸和待排版量分层的结果",
     "paper/out/tables/formal_deadline_yield.json": "六档限时内取得的技术通过数",
     "paper/out/tables/dev10_packing_supplement.json": "开发十题的配对结果与计时",
+    "paper/out/tables/dev10_per_skeleton_commercial.json": "两种选型策略逐骨架分别使用相同填法的复算",
+    "paper/out/tables/dev80_input_eligibility.json": "排除先导题组后的开发输入及首帧样值来源",
+    "paper/out/tables/dev_transfer_evidence.json": "八个开发题组的规划、选型、调用及耗时",
+    "paper/out/tables/dev8_common_geometry.json": "八个开发题组在共同渲染器的配对结果及耗时",
+    "paper/out/tables/dev8_common_geometry_observations.json": "共同渲染器八题逐题匿名观测",
+    "paper/out/tables/dev8_common_selector_replay.json": "八题逐菜单的选型依据及回放结果",
+    "paper/out/tables/dev8_native_frames.json": "八题通过原件的同机首帧可读性与边界检查",
     "paper/out/tables/dev10_packing_observations.json": "独立复算所用的匿名开发观测",
     "paper/out/tables/wide_menu_screening_opportunities.json": "宽卡同候选试排与选择空间",
     "paper/out/tables/wide_menu_feasible_histogram.json": "宽卡可行候选数的匿名频数",
