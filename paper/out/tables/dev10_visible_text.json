@@ -1,0 +1,123 @@
+{
+  "scope": "Exploratory assistant pixel transcription, previously exposed cases. The original and enhanced renderer comparison reuses 19 images. The separate original-menu common-only replay has its own capture count. Checks all emitted wording at fixed samples; other UX, intent and action execution are separate.",
+  "distinct_images_transcribed": 19,
+  "independent_human_ratings_added": 0,
+  "new_model_selection_calls": 0,
+  "new_device_captures_for_original_and_enhanced_comparison": 0,
+  "by_renderer_and_arm": {
+    "commercial_enhanced/L5b": {
+      "all": {
+        "assigned": 10,
+        "with_verified_frame": 4,
+        "all_emitted_text_observed": 4,
+        "visible_text_differs": 0
+      },
+      "complete_ownership": {
+        "assigned": 7,
+        "with_verified_frame": 3,
+        "all_emitted_text_observed": 3,
+        "visible_text_differs": 0
+      }
+    },
+    "commercial_enhanced/L5c": {
+      "all": {
+        "assigned": 10,
+        "with_verified_frame": 7,
+        "all_emitted_text_observed": 7,
+        "visible_text_differs": 0
+      },
+      "complete_ownership": {
+        "assigned": 7,
+        "with_verified_frame": 5,
+        "all_emitted_text_observed": 5,
+        "visible_text_differs": 0
+      }
+    },
+    "common/L5": {
+      "all": {
+        "assigned": 10,
+        "with_verified_frame": 6,
+        "all_emitted_text_observed": 3,
+        "visible_text_differs": 3
+      },
+      "complete_ownership": {
+        "assigned": 7,
+        "with_verified_frame": 3,
+        "all_emitted_text_observed": 0,
+        "visible_text_differs": 3
+      }
+    },
+    "common/L5b": {
+      "all": {
+        "assigned": 10,
+        "with_verified_frame": 1,
+        "all_emitted_text_observed": 0,
+        "visible_text_differs": 1
+      },
+      "complete_ownership": {
+        "assigned": 7,
+        "with_verified_frame": 1,
+        "all_emitted_text_observed": 0,
+        "visible_text_differs": 1
+      }
+    },
+    "common/L5c": {
+      "all": {
+        "assigned": 10,
+        "with_verified_frame": 3,
+        "all_emitted_text_observed": 2,
+        "visible_text_differs": 1
+      },
+      "complete_ownership": {
+        "assigned": 7,
+        "with_verified_frame": 2,
+        "all_emitted_text_observed": 1,
+        "visible_text_differs": 1
+      }
+    },
+    "common/L6": {
+      "all": {
+        "assigned": 10,
+        "with_verified_frame": 4,
+        "all_emitted_text_observed": 4,
+        "visible_text_differs": 0
+      },
+      "complete_ownership": {
+        "assigned": 7,
+        "with_verified_frame": 3,
+        "all_emitted_text_observed": 3,
+        "visible_text_differs": 0
+      }
+    }
+  },
+  "additional_original_menu_common_only": {
+    "by_arm": {
+      "L5b": {
+        "assigned": 10,
+        "with_verified_frame": 4,
+        "all_emitted_text_observed": 3
+      },
+      "L5c": {
+        "assigned": 10,
+        "with_verified_frame": 5,
+        "all_emitted_text_observed": 4
+      }
+    },
+    "frame_origin": {
+      "reused": 3,
+      "new": 2
+    },
+    "source_sha256": {
+      "candidate_gates.private.json": "b802d1e44779676ba1c710e0e9b3a002736a084a36fc20eda676449547592006",
+      "completed.private.json": "bc9d5b372cd2ef4b302851b7cb959c85cac597160692fc503d22032ba41a4c39",
+      "observed.private.json": "b7c0a1a149a639dc9594d1d7603058c44086dc0fe29060c3491fce39267c033b"
+    }
+  },
+  "source_sha256": {
+    "visual/comparison.private.json": "2f7cd39d857aa2666100cea4665798ecf7814a58d0ddc0e488e20a0d5e27708a",
+    "supplement_v2/device/coverage.private.json": "a333bdd7284961bce485da29ed47123a87ed1a17c1e2ed1bcd8542f7c47908e8",
+    "supplement_v2/paired_index.json": "c3972c7d86f2bb933079afa09295fa777513cf449bd71eeb2a233fdf43378310",
+    "qa/four_arm_verified.private.json": "633308fc7aefd6589c8d8937d239edde601790ff9380ecc599e1df6fc9bc808b",
+    "first_frame_glyph_audit_20261130/transcription.private.json": "744e135288ba1086ecad736d325914e7dad7f4ddc972db5d10a9f2591b9a099f"
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "schema": "dev10-original-gate-timing-v1",
+  "scope": "Warm single-process, five interleaved rounds per task and policy. Start with identical in-memory frozen content and source and the original fourteen skeletons. End with no feasible option or the selected in-memory A2UI. Excludes planning, external evidence hashing and device rendering.",
+  "policies": {
+    "joint": "commercial and common renderer",
+    "common_only": "common renderer"
+  },
+  "aggregation": "Take each task's median local nanoseconds, then summarize tasks equally including empty menus. Historical HTTP is reused only for byte-identical requests from the original selector; local plus historical HTTP is a compositional estimate. No new model calls or device runs.",
+  "observations": [
+    {
+      "complete_upstream": true,
+      "joint": {
+        "local_ns": [
+          31300,
+          30600,
+          29400,
+          30200,
+          29300
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          35000,
+          26900,
+          26100,
+          25900,
+          25900
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      }
+    },
+    {
+      "complete_upstream": true,
+      "joint": {
+        "local_ns": [
+          45600,
+          44800,
+          45200,
+          51600,
+          45200
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          40800,
+          41000,
+          39800,
+          44200,
+          42500
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      }
+    },
+    {
+      "complete_upstream": false,
+      "joint": {
+        "local_ns": [
+          54000,
+          56800,
+          51900,
+          47800,
+          47100
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          45400,
+          43800,
+          45300,
+          44400,
+          42900
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      }
+    },
+    {
+      "complete_upstream": false,
+      "joint": {
+        "local_ns": [
+          9646300,
+          9593200,
+          9179700,
+          9466100,
+          9117000
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          1731400,
+          1700800,
+          1688400,
+          1701200,
+          1637300
+        ],
+        "feasible": 1,
+        "historical_http_ms": 0
+      }
+    },
+    {
+      "complete_upstream": true,
+      "joint": {
+        "local_ns": [
+          19680100,
+          21133000,
+          18991000,
+          18767400,
+          19071500
+        ],
+        "feasible": 1,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          3448600,
+          3441000,
+          3561000,
+          3387500,
+          3390800
+        ],
+        "feasible": 2,
+        "historical_http_ms": 1920.536
+      }
+    },
+    {
+      "complete_upstream": true,
+      "joint": {
+        "local_ns": [
+          23679800,
+          22883600,
+          22993100,
+          23214500,
+          23184700
+        ],
+        "feasible": 1,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          5408600,
+          5627700,
+          5347600,
+          5595700,
+          5362600
+        ],
+        "feasible": 1,
+        "historical_http_ms": 0
+      }
+    },
+    {
+      "complete_upstream": true,
+      "joint": {
+        "local_ns": [
+          26713200,
+          27667400,
+          25530400,
+          25353100,
+          25540300
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          8400900,
+          8035500,
+          8231100,
+          7923900,
+          7927800
+        ],
+        "feasible": 2,
+        "historical_http_ms": 1890.397
+      }
+    },
+    {
+      "complete_upstream": false,
+      "joint": {
+        "local_ns": [
+          32527400,
+          30636200,
+          29422600,
+          29389000,
+          29697300
+        ],
+        "feasible": 1,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          5629800,
+          5611100,
+          5421200,
+          5408400,
+          5287400
+        ],
+        "feasible": 1,
+        "historical_http_ms": 0
+      }
+    },
+    {
+      "complete_upstream": true,
+      "joint": {
+        "local_ns": [
+          42201100,
+          40341700,
+          39590500,
+          40806800,
+          40366300
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          8420100,
+          8355500,
+          7877500,
+          7928500,
+          8673000
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      }
+    },
+    {
+      "complete_upstream": true,
+      "joint": {
+        "local_ns": [
+          43655000,
+          57063300,
+          43526800,
+          46165300,
+          43666100
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      },
+      "common_only": {
+        "local_ns": [
+          6196300,
+          6106700,
+          6119800,
+          6113700,
+          6473900
+        ],
+        "feasible": 0,
+        "historical_http_ms": 0
+      }
+    }
+  ],
+  "summary": {
+    "joint": {
+      "all_ten": {
+        "n": 10,
+        "empty": 7,
+        "single": 3,
+        "multiple": 0,
+        "success": 3,
+        "local_ms_median": 21.1281,
+        "local_ms_mean": 19.11196,
+        "local_ms_total_of_case_medians": 191.1196,
+        "observed_historical_http_ms_sum": 0,
+        "estimated_local_plus_historical_http_ms_median": 21.1281,
+        "estimated_local_plus_historical_http_ms_mean": 19.11196,
+        "estimated_local_plus_historical_http_ms_sum": 191.1196
+      },
+      "complete_upstream": {
+        "n": 7,
+        "empty": 5,
+        "single": 2,
+        "multiple": 0,
+        "success": 2,
+        "local_ms_median": 23.1847,
+        "local_ms_mean": 21.700614,
+        "local_ms_total_of_case_medians": 151.9043,
+        "observed_historical_http_ms_sum": 0,
+        "estimated_local_plus_historical_http_ms_median": 23.1847,
+        "estimated_local_plus_historical_http_ms_mean": 21.700614,
+        "estimated_local_plus_historical_http_ms_sum": 151.9043
+      },
+      "incomplete_upstream": {
+        "n": 3,
+        "empty": 2,
+        "single": 1,
+        "multiple": 0,
+        "success": 1,
+        "local_ms_median": 9.4661,
+        "local_ms_mean": 13.071767,
+        "local_ms_total_of_case_medians": 39.2153,
+        "observed_historical_http_ms_sum": 0,
+        "estimated_local_plus_historical_http_ms_median": 9.4661,
+        "estimated_local_plus_historical_http_ms_mean": 13.071767,
+        "estimated_local_plus_historical_http_ms_sum": 39.2153
+      }
+    },
+    "common_only": {
+      "all_ten": {
+        "n": 10,
+        "empty": 5,
+        "single": 3,
+        "multiple": 2,
+        "success": 5,
+        "local_ms_median": 4.4248,
+        "local_ms_mean": 3.85939,
+        "local_ms_total_of_case_medians": 38.5939,
+        "observed_historical_http_ms_sum": 3810.933,
+        "estimated_local_plus_historical_http_ms_median": 5.4149,
+        "estimated_local_plus_historical_http_ms_mean": 384.95269,
+        "estimated_local_plus_historical_http_ms_sum": 3849.5269
+      },
+      "complete_upstream": {
+        "n": 7,
+        "empty": 4,
+        "single": 1,
+        "multiple": 2,
+        "success": 3,
+        "local_ms_median": 5.4086,
+        "local_ms_mean": 4.489643,
+        "local_ms_total_of_case_medians": 31.4275,
+        "observed_historical_http_ms_sum": 3810.933,
+        "estimated_local_plus_historical_http_ms_median": 6.1198,
+        "estimated_local_plus_historical_http_ms_mean": 548.908643,
+        "estimated_local_plus_historical_http_ms_sum": 3842.3605
+      },
+      "incomplete_upstream": {
+        "n": 3,
+        "empty": 1,
+        "single": 2,
+        "multiple": 0,
+        "success": 2,
+        "local_ms_median": 1.7008,
+        "local_ms_mean": 2.3888,
+        "local_ms_total_of_case_medians": 7.1664,
+        "observed_historical_http_ms_sum": 0,
+        "estimated_local_plus_historical_http_ms_median": 1.7008,
+        "estimated_local_plus_historical_http_ms_mean": 2.3888,
+        "estimated_local_plus_historical_http_ms_sum": 7.1664
+      }
+    }
+  }
+}

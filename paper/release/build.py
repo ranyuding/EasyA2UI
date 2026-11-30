@@ -20,6 +20,10 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/L5与L6动态和动作验证补充.md": "L5 与 L6 的动态绑定和动作去向",
 }
 SUPPLEMENT_TABLES = {
+    "paper/out/tables/dev10_original_candidate_gates.json": "原候选在商用组件与共同渲染器中的独立检查",
+    "paper/out/tables/dev10_original_gate_timing.json": "两种布局检查方式的配对耗时与模型服务时间",
+    "paper/out/tables/dev10_common_leaf_projection.json": "开发十题在共同渲染器中的表示与试排",
+    "paper/out/tables/dev10_visible_text.json": "不同端点在开发十题的首帧文字完整性",
     "paper/out/tables/heldout_family_content_draws.json": "排除原有题组后的历史结构同内容对照",
     "paper/out/tables/fixed_layout_load_bands.json": "同内容按尺寸和待排版量分层的结果",
     "paper/out/tables/formal_deadline_yield.json": "六档限时内取得的技术通过数",

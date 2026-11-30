@@ -1,0 +1,44 @@
+{
+  "scope": "Development only. Geometry, leaf identity, and handler checks use the frozen engines. No new model decision, device run or timing comparison.",
+  "interpretation": "An observation with a leaf cardinality blocker cannot be transferred intact. The topology control collapses intra-field captions and substitutes a row of distinct fields for a compound Text; its screen is not the commercial screen.",
+  "strict_common_pass": 3,
+  "fully_representable_new_fills": 0,
+  "complete_upstream_subset": {
+    "cases": 7,
+    "original_common_pass": 2,
+    "case_pass_if_only_whole_field_topology_required": 3
+  },
+  "attribution_of_conditional_increases": {
+    "added_cases": 2,
+    "added_cases_already_passed_fit_on_old_menu": 2,
+    "added_cases_reusing_an_old_menu_tree": 1,
+    "added_cases_matching_old_menu_fit_bytes": 1,
+    "added_cases_matching_a_previous_four_arm_output": 0,
+    "added_cases_with_a_legacy_commercial_width_rejection": 2
+  },
+  "alternative_families": {
+    "stacked-label-value": 3,
+    "peer-values-separate": 1,
+    "peer-values-pair": 6
+  },
+  "blocking_features_in_variants": {
+    "one_ref_needs_separate_text_leaves": 10,
+    "multiple_refs_need_one_text_leaf": 6
+  },
+  "counts": {
+    "cases": 10,
+    "original_common_pass": 3,
+    "baseline_fills_replayed": 12,
+    "baseline_feasible_fills": 3,
+    "commercial_alternatives_passing": 4,
+    "projected_variants_passing_common_fit": 2,
+    "projected_variants_passing_both_checks": 2,
+    "cases_with_alternatives": 4,
+    "variants": 10,
+    "distinct_projected_trees_within_case": 10,
+    "projected_trees_already_in_menu": 2,
+    "additional_projected_trees_passing_fit": 1,
+    "case_pass_if_only_whole_field_topology_required": 5,
+    "multiple_feasible_skeletons_in_topology_control": 0
+  }
+}

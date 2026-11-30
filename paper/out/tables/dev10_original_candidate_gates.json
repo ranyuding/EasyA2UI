@@ -1,0 +1,382 @@
+{
+  "schema": "development-ten-original-candidate-independent-gates-v1",
+  "input_receipt_sha256": "633308fc7aefd6589c8d8937d239edde601790ff9380ecc599e1df6fc9bc808b",
+  "scope": "All original eligible skeletons, with original bindings and trees. The commercial gate runs the historical commercial compile/acceptance checks. The common fit runs the frozen geometry, standard-font, fidelity and reference-exit checks independently.",
+  "interpretation": "L5b retains its archived first choices. The common-only L5c policy keeps original order and reuses an observed pick only when the frozen selector constructs messages that match the archived L5b bytes and their sealed digest. A changed message has no observed choice. No new model call, device render, or timing inference.",
+  "bin_fields": [
+    "neither",
+    "commercial_only",
+    "common_only",
+    "both",
+    "distinct_commercial_frames",
+    "distinct_common_frames",
+    "distinct_common_frames_passing_both",
+    "cases"
+  ],
+  "observations": {
+    "complete_upstream": {
+      "menu_bins": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "frozen_first_choice": {
+        "neither": 1,
+        "commercial_only": 1,
+        "common_only": 2,
+        "both": 1,
+        "no_choice": 2
+      },
+      "common_only_selector": {
+        "empty": 4,
+        "unique_old_frame": 1,
+        "unique_new_frame": 0,
+        "reused_pick_old_frame": 0,
+        "reused_pick_new_frame": 2,
+        "unresolved_changed_request": 0
+      }
+    },
+    "incomplete_upstream": {
+      "menu_bins": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "frozen_first_choice": {
+        "neither": 1,
+        "commercial_only": 0,
+        "common_only": 1,
+        "both": 0,
+        "no_choice": 1
+      },
+      "common_only_selector": {
+        "empty": 1,
+        "unique_old_frame": 2,
+        "unique_new_frame": 0,
+        "reused_pick_old_frame": 0,
+        "reused_pick_new_frame": 0,
+        "unresolved_changed_request": 0
+      }
+    }
+  },
+  "summary": {
+    "complete_upstream": {
+      "cases": 7,
+      "candidate_gate_table": {
+        "neither": 2,
+        "commercial_only": 2,
+        "common_only": 3,
+        "both": 2
+      },
+      "L5b_observed_first_choice": {
+        "commercial": {
+          "obtained": 2,
+          "selected_and_not_obtained": 3,
+          "no_selection": 2
+        },
+        "common": {
+          "obtained": 3,
+          "selected_and_not_obtained": 2,
+          "no_selection": 2
+        },
+        "both": {
+          "obtained": 1,
+          "selected_and_not_obtained": 4,
+          "no_selection": 2
+        }
+      },
+      "L5c_common_only_selection_replay": {
+        "logical_model_picks": 2,
+        "reused_exact_sealed_picks": 2,
+        "single_without_model": 1,
+        "known_selected_common_frames": 3,
+        "frames_matching_an_original_same_task_arm": 1,
+        "changed_requests_without_observed_pick": 0,
+        "new_model_calls": 0
+      },
+      "L5c_feasible_menus": {
+        "original_eligible": {
+          "candidate_total": 9,
+          "feasible_cases": 5,
+          "multiple": 4,
+          "single": 1,
+          "zero": 2
+        },
+        "commercial": {
+          "candidate_total": 4,
+          "distinct_frame_total_across_cases": 4,
+          "feasible_cases": 3,
+          "multiple": 1,
+          "multiple_distinct_frames": 1,
+          "only_one_distinct_frame": 2,
+          "single": 2,
+          "zero": 4
+        },
+        "common": {
+          "candidate_total": 5,
+          "distinct_frame_total_across_cases": 5,
+          "feasible_cases": 3,
+          "multiple": 2,
+          "multiple_distinct_frames": 2,
+          "only_one_distinct_frame": 1,
+          "single": 1,
+          "zero": 4
+        },
+        "both": {
+          "candidate_total": 2,
+          "distinct_frame_total_across_cases": 2,
+          "feasible_cases": 2,
+          "multiple": 0,
+          "multiple_distinct_frames": 0,
+          "only_one_distinct_frame": 2,
+          "single": 2,
+          "zero": 5
+        }
+      },
+      "effect_of_removing_commercial_gate": {
+        "newly_feasible_removing_commercial_gate": 1,
+        "already_feasible_now_with_more_common_candidates": 1
+      }
+    },
+    "incomplete_upstream": {
+      "cases": 3,
+      "candidate_gate_table": {
+        "neither": 1,
+        "commercial_only": 0,
+        "common_only": 1,
+        "both": 1
+      },
+      "L5b_observed_first_choice": {
+        "commercial": {
+          "obtained": 0,
+          "selected_and_not_obtained": 2,
+          "no_selection": 1
+        },
+        "common": {
+          "obtained": 1,
+          "selected_and_not_obtained": 1,
+          "no_selection": 1
+        },
+        "both": {
+          "obtained": 0,
+          "selected_and_not_obtained": 2,
+          "no_selection": 1
+        }
+      },
+      "L5c_common_only_selection_replay": {
+        "logical_model_picks": 0,
+        "reused_exact_sealed_picks": 0,
+        "single_without_model": 2,
+        "known_selected_common_frames": 2,
+        "frames_matching_an_original_same_task_arm": 2,
+        "changed_requests_without_observed_pick": 0,
+        "new_model_calls": 0
+      },
+      "L5c_feasible_menus": {
+        "original_eligible": {
+          "candidate_total": 3,
+          "feasible_cases": 2,
+          "multiple": 1,
+          "single": 1,
+          "zero": 1
+        },
+        "commercial": {
+          "candidate_total": 1,
+          "distinct_frame_total_across_cases": 1,
+          "feasible_cases": 1,
+          "multiple": 0,
+          "multiple_distinct_frames": 0,
+          "only_one_distinct_frame": 1,
+          "single": 1,
+          "zero": 2
+        },
+        "common": {
+          "candidate_total": 2,
+          "distinct_frame_total_across_cases": 2,
+          "feasible_cases": 2,
+          "multiple": 0,
+          "multiple_distinct_frames": 0,
+          "only_one_distinct_frame": 2,
+          "single": 2,
+          "zero": 1
+        },
+        "both": {
+          "candidate_total": 1,
+          "distinct_frame_total_across_cases": 1,
+          "feasible_cases": 1,
+          "multiple": 0,
+          "multiple_distinct_frames": 0,
+          "only_one_distinct_frame": 1,
+          "single": 1,
+          "zero": 2
+        }
+      },
+      "effect_of_removing_commercial_gate": {
+        "newly_feasible_removing_commercial_gate": 1,
+        "already_feasible_now_with_more_common_candidates": 0
+      }
+    },
+    "all_ten": {
+      "cases": 10,
+      "candidate_gate_table": {
+        "neither": 3,
+        "commercial_only": 2,
+        "common_only": 4,
+        "both": 3
+      },
+      "L5b_observed_first_choice": {
+        "commercial": {
+          "obtained": 2,
+          "selected_and_not_obtained": 5,
+          "no_selection": 3
+        },
+        "common": {
+          "obtained": 4,
+          "selected_and_not_obtained": 3,
+          "no_selection": 3
+        },
+        "both": {
+          "obtained": 1,
+          "selected_and_not_obtained": 6,
+          "no_selection": 3
+        }
+      },
+      "L5c_common_only_selection_replay": {
+        "logical_model_picks": 2,
+        "reused_exact_sealed_picks": 2,
+        "single_without_model": 3,
+        "known_selected_common_frames": 5,
+        "frames_matching_an_original_same_task_arm": 3,
+        "changed_requests_without_observed_pick": 0,
+        "new_model_calls": 0
+      },
+      "L5c_feasible_menus": {
+        "original_eligible": {
+          "candidate_total": 12,
+          "feasible_cases": 7,
+          "multiple": 5,
+          "single": 2,
+          "zero": 3
+        },
+        "commercial": {
+          "candidate_total": 5,
+          "distinct_frame_total_across_cases": 5,
+          "feasible_cases": 4,
+          "multiple": 1,
+          "multiple_distinct_frames": 1,
+          "only_one_distinct_frame": 3,
+          "single": 3,
+          "zero": 6
+        },
+        "common": {
+          "candidate_total": 7,
+          "distinct_frame_total_across_cases": 7,
+          "feasible_cases": 5,
+          "multiple": 2,
+          "multiple_distinct_frames": 2,
+          "only_one_distinct_frame": 3,
+          "single": 3,
+          "zero": 5
+        },
+        "both": {
+          "candidate_total": 3,
+          "distinct_frame_total_across_cases": 3,
+          "feasible_cases": 3,
+          "multiple": 0,
+          "multiple_distinct_frames": 0,
+          "only_one_distinct_frame": 3,
+          "single": 3,
+          "zero": 7
+        }
+      },
+      "effect_of_removing_commercial_gate": {
+        "newly_feasible_removing_commercial_gate": 2,
+        "already_feasible_now_with_more_common_candidates": 1
+      }
+    }
+  }
+}

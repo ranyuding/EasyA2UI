@@ -34,6 +34,8 @@ ABSENT = "1c61b78a389f650379a0af3cbe853d8ad202ced901945917fb8836565340467d"
 RECHECK = "d0990e1bcf9a6ed44d832a43906f898824d1bf53399a9ef478b244443af0cfd6"
 MARKS = "654ed5aba14c9800cb5e16f7da49b1e8e722bd8f17c7e637eefd9a9392f628b0"
 PREVIOUS_PUBLIC = "81013288f7673b399728db1d93058a19eaa87038fbee7ce6d0192b442d2f29a7"
+EXPLICIT_CLOCK_TAPS = "607743ac93ff21216edef2c55f5010ed7632cf228a972d764410ccbbf548faad"
+STRICT_TAPS = "union_requested_open_with_physical_tap"
 
 
 def lines(path, sha):
@@ -116,6 +118,106 @@ def host_observation(receipt, item):
     )
 
 
+def receipt_path(raw, batch, historical):
+    parts = raw.replace("\\", "/").split("/")
+    if batch.name in parts:
+        return batch.joinpath(*parts[parts.index(batch.name) + 1 :])
+    anchor = "formal_clock_dispatch_20261128"
+    check(anchor in parts, "Unrecognized historical receipt root")
+    return (
+        historical.joinpath(*parts[parts.index(anchor) + 1 :])
+        if historical
+        else Path(raw)
+    )
+
+
+def verified_clock_taps(batch, historical):
+    """Verify the original requests, physical receipts and both checkpoint identities."""
+    explicit = {
+        (r["task"], r["arm"], r["phase"]): r
+        for r in json.loads(
+            verified(
+                batch / "objective_quality_20261128/clock_query_link.private.json",
+                CLOCK_INTENTS,
+            )
+        )
+        if r["scope"] == "explicit_open"
+    }
+    raw_requests = {
+        r["task_id"]: r
+        for r in lines(
+            batch.parent
+            / "paper_source219_verification_20261126/requests.private.jsonl",
+            REQUEST_INDEX_SHA,
+        )
+    }
+    filename, grid_hash = GRIDS["clock"]
+    hashes, seats = {}, set()
+    for row in lines(batch / "followup_evidence_20261128" / filename, grid_hash):
+        task, arm, phase = row["task_id"], row["arm"], row["checkpoint"]
+        record = explicit.pop((task, arm, phase), None)
+        if record is None:
+            continue
+        raw = raw_requests[task]
+        request = json.loads(
+            verified(Path(raw["source_local_path"]), raw["source_file_sha256"])
+        )
+        query = request["utterance"]["original"] or request["userQuery"]
+        proof = row["primary_evidence"]["actual_action_destinations"]
+        path = receipt_path(proof["evidence_ref"], batch, historical)
+        body = path.read_bytes()
+        hashes[path.parent.name] = hashlib.sha256(body).hexdigest()
+        tap = json.loads(body)
+        native = verified(path.parent / "received-input.jsonl", row["artifact_sha256"])
+        controls = [
+            c
+            for line in native.splitlines()
+            for c in json.loads(line).get("updateComponents", {}).get("components", [])
+            if c["id"] == tap["target_id"]
+        ]
+        prov = row["provenance"]
+        img = prov["capture"]["screenshot_sha256"]
+        verified(path.parent / "card.png", img)
+        check(
+            raw["source_file_sha256"] == prov["raw_request_sha256"]
+            and record["matched_phrase"] in query
+            and hashlib.sha256(query.encode()).hexdigest() == record["query_sha256"]
+            and record["request_sha256"] == prov["packaged_request_sha256"]
+            and proof["source_kind"] == "native_action_trace"
+            and proof["status"] == "fail"
+            and tap["task"] == task
+            and tap["arm"] == arm
+            and {"raw_first": "first_native", "after_common_repair": "final_native"}[
+                phase
+            ]
+            in tap["phases"]
+            and tap["before"]["is_host"]
+            and tap["destination_observed"] is False
+            and len(controls) == 1
+            and controls[0].get("onClick") == [tap["payload"]],
+            "An older physical opening observation does not match its request, target or stage",
+        )
+        host_observation(
+            tap,
+            {
+                "source_sha256": row["artifact_sha256"],
+                "archive_image_sha256": img,
+                "request_sha256": record["request_sha256"],
+                "target_id": controls[0]["id"],
+            },
+        )
+        seats.add((task, arm))
+    check(
+        not explicit
+        and hashlib.sha256(
+            json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        == EXPLICIT_CLOCK_TAPS,
+        "Older explicit clock tap receipt set differs",
+    )
+    return seats
+
+
 def previous_required_entries(batch, sources, explicit_clock):
     """Restore the pre-handoff explicit sensitivity from its original technical receipts."""
     public = json.loads(verified(alarm_tab_evidence.TABLE, PREVIOUS_PUBLIC))
@@ -170,7 +272,11 @@ def previous_required_entries(batch, sources, explicit_clock):
                 "Prior alarm tab study was not bound to this checkpoint",
             )
             states[key] = "fail"
-    return states, public["posthoc_explicit_action_sensitivity"]
+    return (
+        states,
+        public["posthoc_explicit_action_sensitivity"],
+        {(r["task"], r["arm"]) for r in queue},
+    )
 
 
 def evidenced_entries(batch, sources, historical=None):
@@ -199,19 +305,6 @@ def evidenced_entries(batch, sources, historical=None):
     check(marks["tap_receipt_sha256"] == RECHECK, "Unbound repeat log")
     categories = {}
     physical_buttons = set()
-
-    # Historical absolute receipt paths are anchored to this batch on relocation.
-    def relative_receipt(raw):
-        parts = raw.replace("\\", "/").split("/")
-        if batch.name in parts:
-            return batch.joinpath(*parts[parts.index(batch.name) + 1 :])
-        anchor = "formal_clock_dispatch_20261128"
-        check(anchor in parts, "Unrecognized historical receipt root")
-        return (
-            historical.joinpath(*parts[parts.index(anchor) + 1 :])
-            if historical
-            else Path(raw)
-        )
 
     def bind(task, arm, source_hash, image_hash):
         base = sources[task, arm, "after_common_repair"]
@@ -288,7 +381,7 @@ def evidenced_entries(batch, sources, historical=None):
             len(control) == 1 and control[0].get("onClick") == [row["payload"]],
             "Different native action",
         )
-        path = relative_receipt(row["receipt"])
+        path = receipt_path(row["receipt"], batch, historical)
         receipt = json.loads(verified(path, row["receipt_sha256"]))
         host_observation(receipt, row)
         verified(path.parent / "received-input.jsonl", row["source_sha256"])
@@ -401,10 +494,26 @@ def build(batch, historical=None):
     cores = {r["task_id"] for r in roster if r["included_in_217_sensitivity"]}
     check((len(roster), len(tasks), len(cores)) == (219, 219, 217), "Cohort mismatch")
     sources, states = original_grids(batch, tasks)
-    states["previous_required"], previous_report = previous_required_entries(
-        batch, sources, states["explicit_clock"]
+    states["previous_required"], previous_report, previous_alarm = (
+        previous_required_entries(batch, sources, states["explicit_clock"])
     )
     categories, n_buttons = evidenced_entries(batch, sources, historical)
+    previous_clock = verified_clock_taps(batch, historical)
+    current_direct = {
+        key for key, value in categories.items() if value == "explicit_open"
+    }
+    old_taps = previous_clock | previous_alarm
+    direct = old_taps | current_direct
+    check(previous_clock.isdisjoint(previous_alarm), "Earlier clock cohorts overlap")
+    old_strict = dict(states["original"])
+    for task, arm in old_taps:
+        for phase in POINTS:
+            check(
+                old_strict[task, arm, phase] == "unknown",
+                "Doubled an already known result",
+            )
+            old_strict[task, arm, phase] = "fail"
+    states["previous_physical_opens"] = old_strict
     by_case = {
         label: Counter(arm for (_, arm), value in categories.items() if value == label)
         for label in sorted(set(categories.values()))
@@ -414,6 +523,7 @@ def build(batch, historical=None):
         "old_all_clock": ("clock", set()),
         "old_explicit_clock": ("explicit_clock", set()),
         "old_documented_required_entries": ("previous_required", set()),
+        STRICT_TAPS: ("previous_physical_opens", {"explicit_open"}),
         "new_direct_open_and_absence": (
             "original",
             {"explicit_open", "required_entry_absent"},
@@ -456,6 +566,35 @@ def build(batch, historical=None):
                 for size, subset in [("219", tasks), ("217", cores)]
             },
         }
+    prior_entries = {
+        (t, a)
+        for t in tasks
+        for a in ARMS
+        if states["original"][t, a, POINTS[0]] == "unknown"
+        and states["previous_required"][t, a, POINTS[0]] == "fail"
+    }
+    result[STRICT_TAPS]["evidence_scope"] = {
+        "rule": "Original request explicitly asks to open the target, with an observed physical tap on the same native artifact and an archived first frame. The target did not become foreground in four samples on the experimental host.",
+        "distinct_tasks": len({t for t, _ in direct}),
+        "distinct_seats_per_checkpoint": len(direct),
+        "earlier_clock_tap_receipts_sha256": EXPLICIT_CLOCK_TAPS,
+        "exclusive_sources_per_checkpoint": {
+            "earlier_clock_only": len(previous_clock - current_direct),
+            "earlier_alarm_tab_only": len(previous_alarm - current_direct),
+            "earlier_clock_and_current_direct": len(previous_clock & current_direct),
+            "earlier_alarm_tab_and_current_direct": len(
+                previous_alarm & current_direct
+            ),
+            "current_direct_only": len(current_direct - old_taps),
+        },
+        "overlap_with_old_documented_required_entries": {
+            "shared": len(direct & prior_entries),
+            "old_only_outside_battery_entries_without_taps": len(
+                prior_entries - direct
+            ),
+            "strict_only_observed_opens": len(direct - prior_entries),
+        },
+    }
     for label, prior in previous_report.items():
         size, phase = label.split("/")
         replay = result["old_documented_required_entries"]["cohorts"][size][phase]

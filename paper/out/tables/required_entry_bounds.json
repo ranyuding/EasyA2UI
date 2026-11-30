@@ -3439,6 +3439,366 @@
           "previously_unknown": 13
         }
       }
+    },
+    "union_requested_open_with_physical_tap": {
+      "cohorts": {
+        "217": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  211
+                ],
+                "unknown": 211
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  157
+                ],
+                "unknown": 157
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L4": {
+                "confirmed_fail": 32,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  185
+                ],
+                "unknown": 185
+              },
+              "L5": {
+                "confirmed_fail": 73,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  144
+                ],
+                "unknown": 144
+              },
+              "L6": {
+                "confirmed_fail": 107,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -185,
+                  144
+                ],
+                "possible_percentage_points": [
+                  -85.253,
+                  66.359
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  144
+                ],
+                "possible_percentage_points": [
+                  -50.691,
+                  66.359
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  211
+                ],
+                "unknown": 211
+              },
+              "L2": {
+                "confirmed_fail": 60,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  157
+                ],
+                "unknown": 157
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  160
+                ],
+                "unknown": 160
+              },
+              "L4": {
+                "confirmed_fail": 32,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  185
+                ],
+                "unknown": 185
+              },
+              "L5": {
+                "confirmed_fail": 73,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  144
+                ],
+                "unknown": 144
+              },
+              "L6": {
+                "confirmed_fail": 107,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  110
+                ],
+                "unknown": 110
+              }
+            },
+            "assigned_per_arm": 217,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -185,
+                  144
+                ],
+                "possible_percentage_points": [
+                  -85.253,
+                  66.359
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -110,
+                  144
+                ],
+                "possible_percentage_points": [
+                  -50.691,
+                  66.359
+                ]
+              }
+            }
+          }
+        },
+        "219": {
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 61,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  162
+                ],
+                "unknown": 162
+              },
+              "L4": {
+                "confirmed_fail": 32,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  187
+                ],
+                "unknown": 187
+              },
+              "L5": {
+                "confirmed_fail": 73,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  146
+                ],
+                "unknown": 146
+              },
+              "L6": {
+                "confirmed_fail": 107,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  112
+                ],
+                "unknown": 112
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -187,
+                  146
+                ],
+                "possible_percentage_points": [
+                  -85.388,
+                  66.667
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -112,
+                  146
+                ],
+                "possible_percentage_points": [
+                  -51.142,
+                  66.667
+                ]
+              }
+            }
+          },
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "confirmed_fail": 6,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  213
+                ],
+                "unknown": 213
+              },
+              "L2": {
+                "confirmed_fail": 61,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  158
+                ],
+                "unknown": 158
+              },
+              "L3": {
+                "confirmed_fail": 57,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  162
+                ],
+                "unknown": 162
+              },
+              "L4": {
+                "confirmed_fail": 32,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  187
+                ],
+                "unknown": 187
+              },
+              "L5": {
+                "confirmed_fail": 73,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  146
+                ],
+                "unknown": 146
+              },
+              "L6": {
+                "confirmed_fail": 107,
+                "confirmed_pass": 0,
+                "possible_pass_counts": [
+                  0,
+                  112
+                ],
+                "unknown": 112
+              }
+            },
+            "assigned_per_arm": 219,
+            "paired_bounds": {
+              "L5_minus_L4": {
+                "possible_paired_count_difference": [
+                  -187,
+                  146
+                ],
+                "possible_percentage_points": [
+                  -85.388,
+                  66.667
+                ]
+              },
+              "L5_minus_L6": {
+                "possible_paired_count_difference": [
+                  -112,
+                  146
+                ],
+                "possible_percentage_points": [
+                  -51.142,
+                  66.667
+                ]
+              }
+            }
+          }
+        }
+      },
+      "evidence_scope": {
+        "distinct_seats_per_checkpoint": 19,
+        "distinct_tasks": 5,
+        "earlier_clock_tap_receipts_sha256": "607743ac93ff21216edef2c55f5010ed7632cf228a972d764410ccbbf548faad",
+        "exclusive_sources_per_checkpoint": {
+          "current_direct_only": 2,
+          "earlier_alarm_tab_and_current_direct": 2,
+          "earlier_alarm_tab_only": 3,
+          "earlier_clock_and_current_direct": 4,
+          "earlier_clock_only": 8
+        },
+        "overlap_with_old_documented_required_entries": {
+          "old_only_outside_battery_entries_without_taps": 2,
+          "shared": 17,
+          "strict_only_observed_opens": 2
+        },
+        "rule": "Original request explicitly asks to open the target, with an observed physical tap on the same native artifact and an archived first frame. The target did not become foreground in four samples on the experimental host."
+      },
+      "overlap_with_scenario_baseline": {
+        "after_common_repair": {
+          "already_failed": 6,
+          "previously_unknown": 2
+        },
+        "raw_first": {
+          "already_failed": 6,
+          "previously_unknown": 2
+        }
+      }
     }
   },
   "scope": "Post-hoc sensitivity on this native host; frozen primary outcomes and original review remain separate.",
