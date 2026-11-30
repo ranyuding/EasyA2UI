@@ -1,0 +1,681 @@
+{
+  "schema": "dev10-paired-example-height-v1",
+  "design_sha256": "33c5eb09d11982fd1a2fcceea7cb96bea6a4af2d4573914821451a9ee762fd16",
+  "assigned": 10,
+  "eligible_original_geometry_stage": 9,
+  "upstream_stopped_before_geometry": 1,
+  "new_successful_http_calls": 18,
+  "unknown_transport": 0,
+  "separate_historical_http_calls": 9,
+  "example": {
+    "number_of_native_geometry_violations_by_variant": {
+      "original": 2,
+      "caption_only": 1,
+      "value_only": 1,
+      "corrected": 0
+    },
+    "original_excess_vp_each": 1,
+    "caption_height_vp": [
+      23,
+      24
+    ],
+    "value_height_vp": [
+      34,
+      35
+    ],
+    "changed_digits_per_system_prompt": 4
+  },
+  "scope": "Post-hoc paired development sensitivity. Nine reached the original L4 geometry stage. The tenth had stopped in original content planning and contributes no invented geometry outcome. Original and corrected prompts were issued once per eligible task in the same period. Historical results are separate. Technical checks include protocol, source and frozen reference geometry. No device or visual score.",
+  "parameters": {
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": false,
+    "max_tokens": 8192,
+    "seed": 2026113017,
+    "initial_requests_per_variant_per_reached_case": 1,
+    "retries": 0
+  },
+  "observations": [
+    {
+      "first_variant": "corrected",
+      "historical": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 1916.222,
+        "total_tokens": 2802
+      },
+      "original": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3011.88,
+        "total_tokens": 2802
+      },
+      "corrected": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3939.22,
+        "total_tokens": 2802
+      }
+    },
+    {
+      "first_variant": "corrected",
+      "historical": {
+        "first": "fail",
+        "final": "pass",
+        "status": "accepted",
+        "failed_stage": null,
+        "initial_violation_codes": [
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 2238.722,
+        "total_tokens": 2422
+      },
+      "original": {
+        "first": "fail",
+        "final": "pass",
+        "status": "accepted",
+        "failed_stage": null,
+        "initial_violation_codes": [
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 2706.786,
+        "total_tokens": 2422
+      },
+      "corrected": {
+        "first": "fail",
+        "final": "pass",
+        "status": "accepted",
+        "failed_stage": null,
+        "initial_violation_codes": [
+          "text_height"
+        ],
+        "http_ms": 2902.657,
+        "total_tokens": 2422
+      }
+    },
+    {
+      "first_variant": "original",
+      "historical": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 2253.147,
+        "total_tokens": 2774
+      },
+      "original": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3296.345,
+        "total_tokens": 2774
+      },
+      "corrected": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3210.898,
+        "total_tokens": 2774
+      }
+    },
+    {
+      "first_variant": "corrected",
+      "historical": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3167.786,
+        "total_tokens": 3206
+      },
+      "original": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3584.519,
+        "total_tokens": 3206
+      },
+      "corrected": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3962.455,
+        "total_tokens": 3206
+      }
+    },
+    {
+      "first_variant": "original",
+      "historical": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3736.844,
+        "total_tokens": 2493
+      },
+      "original": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3583.375,
+        "total_tokens": 2498
+      },
+      "corrected": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3183.465,
+        "total_tokens": 2498
+      }
+    },
+    {
+      "first_variant": "original",
+      "historical": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "exceeds_parent_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 4663.488,
+        "total_tokens": 3466
+      },
+      "original": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "exceeds_parent_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3549.199,
+        "total_tokens": 3466
+      },
+      "corrected": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 4501.266,
+        "total_tokens": 3466
+      }
+    },
+    {
+      "first_variant": "corrected",
+      "historical": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 4849.18,
+        "total_tokens": 2333
+      },
+      "original": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 2697.715,
+        "total_tokens": 2333
+      },
+      "corrected": {
+        "first": "pass",
+        "final": "pass",
+        "status": "accepted",
+        "failed_stage": null,
+        "initial_violation_codes": [],
+        "http_ms": 3114.804,
+        "total_tokens": 2333
+      }
+    },
+    {
+      "first_variant": "original",
+      "historical": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "container_height",
+          "exceeds_parent_height",
+          "exceeds_parent_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 5385.961,
+        "total_tokens": 3343
+      },
+      "original": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "exceeds_parent_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 4527.227,
+        "total_tokens": 3354
+      },
+      "corrected": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "container_height",
+          "container_height",
+          "container_width",
+          "exceeds_parent_height",
+          "exceeds_parent_height",
+          "exceeds_parent_width",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3274.909,
+        "total_tokens": 3354
+      }
+    },
+    {
+      "first_variant": "original",
+      "historical": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 6825.112,
+        "total_tokens": 2689
+      },
+      "original": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3979.709,
+        "total_tokens": 2689
+      },
+      "corrected": {
+        "first": "fail",
+        "final": "fail",
+        "status": "geometry_unresolved",
+        "failed_stage": "reference_geometry",
+        "initial_violation_codes": [
+          "lines",
+          "lines",
+          "lines",
+          "lines",
+          "text_height",
+          "text_height",
+          "text_height",
+          "text_height"
+        ],
+        "http_ms": 3953.288,
+        "total_tokens": 2689
+      }
+    }
+  ],
+  "summary": {
+    "historical": {
+      "evaluated_pairs": 9,
+      "first": {
+        "pass": 0,
+        "fail": 9,
+        "unknown": 0
+      },
+      "final": {
+        "pass": 1,
+        "fail": 8,
+        "unknown": 0
+      },
+      "statuses": {
+        "accepted": 1,
+        "geometry_unresolved": 8
+      },
+      "first_geometry_cases_by_code": {
+        "container_height": 5,
+        "exceeds_parent_height": 5,
+        "lines": 5,
+        "text_height": 9
+      },
+      "first_geometry_occurrences_by_code": {
+        "container_height": 6,
+        "exceeds_parent_height": 8,
+        "lines": 17,
+        "text_height": 43
+      },
+      "http_ms_median": 3736.844,
+      "http_ms_mean": 3892.94,
+      "total_tokens": 25528
+    },
+    "original": {
+      "evaluated_pairs": 9,
+      "first": {
+        "pass": 0,
+        "fail": 9,
+        "unknown": 0
+      },
+      "final": {
+        "pass": 1,
+        "fail": 8,
+        "unknown": 0
+      },
+      "statuses": {
+        "accepted": 1,
+        "geometry_unresolved": 8
+      },
+      "first_geometry_cases_by_code": {
+        "container_height": 5,
+        "exceeds_parent_height": 5,
+        "lines": 5,
+        "text_height": 9
+      },
+      "first_geometry_occurrences_by_code": {
+        "container_height": 5,
+        "exceeds_parent_height": 7,
+        "lines": 17,
+        "text_height": 44
+      },
+      "http_ms_median": 3549.199,
+      "http_ms_mean": 3437.417,
+      "total_tokens": 25544
+    },
+    "corrected": {
+      "evaluated_pairs": 9,
+      "first": {
+        "pass": 1,
+        "fail": 8,
+        "unknown": 0
+      },
+      "final": {
+        "pass": 2,
+        "fail": 7,
+        "unknown": 0
+      },
+      "statuses": {
+        "accepted": 2,
+        "geometry_unresolved": 7
+      },
+      "first_geometry_cases_by_code": {
+        "container_height": 5,
+        "container_width": 1,
+        "exceeds_parent_height": 5,
+        "exceeds_parent_width": 1,
+        "lines": 6,
+        "text_height": 8
+      },
+      "first_geometry_occurrences_by_code": {
+        "container_height": 6,
+        "container_width": 1,
+        "exceeds_parent_height": 7,
+        "exceeds_parent_width": 1,
+        "lines": 22,
+        "text_height": 29
+      },
+      "http_ms_median": 3274.909,
+      "http_ms_mean": 3560.329,
+      "total_tokens": 25544
+    }
+  },
+  "concurrent_pairs": {
+    "first": {
+      "cells_original_to_corrected": {
+        "pass_to_pass": 0,
+        "pass_to_fail": 0,
+        "pass_to_unknown": 0,
+        "fail_to_pass": 1,
+        "fail_to_fail": 8,
+        "fail_to_unknown": 0,
+        "unknown_to_pass": 0,
+        "unknown_to_fail": 0,
+        "unknown_to_unknown": 0
+      },
+      "two_sided_exact_sign_test_on_observed_discordances": 1.0
+    },
+    "final": {
+      "cells_original_to_corrected": {
+        "pass_to_pass": 1,
+        "pass_to_fail": 0,
+        "pass_to_unknown": 0,
+        "fail_to_pass": 1,
+        "fail_to_fail": 7,
+        "fail_to_unknown": 0,
+        "unknown_to_pass": 0,
+        "unknown_to_fail": 0,
+        "unknown_to_unknown": 0
+      },
+      "two_sided_exact_sign_test_on_observed_discordances": 1.0
+    }
+  }
+}

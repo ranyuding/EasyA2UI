@@ -1,0 +1,338 @@
+{
+  "schema": "formal_prompt_controls.v1",
+  "formal_plan_sha256": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+  "tasks": 219,
+  "seats": 1314,
+  "intents_with_exact_frozen_system_and_user": 3181,
+  "intent_roles": [
+    "system",
+    "user"
+  ],
+  "distinct_successful_provider_receipts": 3165,
+  "settings": {
+    "concurrency": 1,
+    "initial_http_attempts_per_stage": 1,
+    "max_tokens_per_response": 8192,
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": false
+  },
+  "geometry_tool_access": {
+    "provider_request_fields": [
+      "max_tokens",
+      "messages",
+      "model",
+      "stream",
+      "temperature",
+      "thinking"
+    ],
+    "model_font_measurement_tool_exposed": false,
+    "program_geometry_uses_registered_regular_and_bold_font_measurement": true,
+    "scope": "generation-time interfaces; separate from the common post-emission geometry check"
+  },
+  "common_material_location": "embedded_in_system",
+  "additional_projection_of_same_example": [
+    "content",
+    "structure",
+    "geometry",
+    "theme"
+  ],
+  "example": {
+    "synthetic_business_examples": 1,
+    "size": "2x2",
+    "native_operations": 3,
+    "all_nodes_have_width_and_height": true,
+    "all_text_and_button_nodes_have_fontsize_lineheight_maxlines": true,
+    "first_source_check_errors": [],
+    "first_geometry_violations": [
+      {
+        "code": "text_height",
+        "excess": 1
+      },
+      {
+        "code": "text_height",
+        "excess": 1
+      }
+    ],
+    "final_geometry_violations": 0,
+    "common_exit_status": "repaired",
+    "accepted_repair_round": 2
+  },
+  "by_arm_by_stage": {
+    "L1": {
+      "one_shot": {
+        "matched_provider_reply": 215,
+        "model_intents": 219,
+        "transport_unconfirmed": 4
+      }
+    },
+    "L2": {
+      "content": {
+        "matched_provider_reply": 219,
+        "model_intents": 219
+      },
+      "structure": {
+        "matched_provider_reply": 192,
+        "model_intents": 192
+      },
+      "geometry": {
+        "matched_provider_reply": 190,
+        "model_intents": 192,
+        "transport_unconfirmed": 2
+      },
+      "theme": {
+        "matched_provider_reply": 188,
+        "model_intents": 189,
+        "transport_unconfirmed": 1
+      },
+      "emit": {
+        "matched_provider_reply": 159,
+        "model_intents": 159
+      }
+    },
+    "L3": {
+      "content": {
+        "matched_provider_reply": 217,
+        "model_intents": 219,
+        "transport_unconfirmed": 2
+      },
+      "structure": {
+        "matched_provider_reply": 190,
+        "model_intents": 190
+      },
+      "geometry": {
+        "matched_provider_reply": 188,
+        "model_intents": 190,
+        "transport_unconfirmed": 2
+      },
+      "theme": {
+        "matched_provider_reply": 186,
+        "model_intents": 187,
+        "transport_unconfirmed": 1
+      },
+      "emit": {
+        "program_stages_reached": 160
+      }
+    },
+    "L4": {
+      "content": {
+        "matched_provider_reply": 219,
+        "model_intents": 219
+      },
+      "structure": {
+        "matched_provider_reply": 190,
+        "model_intents": 191,
+        "transport_unconfirmed": 1
+      },
+      "geometry": {
+        "matched_provider_reply": 188,
+        "model_intents": 190,
+        "transport_unconfirmed": 2
+      },
+      "theme": {
+        "program_stages_reached": 187
+      },
+      "emit": {
+        "program_stages_reached": 187
+      }
+    },
+    "L5": {
+      "content": {
+        "matched_provider_reply": 218,
+        "model_intents": 219,
+        "transport_unconfirmed": 1
+      },
+      "structure": {
+        "matched_provider_reply": 187,
+        "model_intents": 187
+      },
+      "geometry": {
+        "program_stages_reached": 187
+      },
+      "theme": {
+        "program_stages_reached": 150
+      },
+      "emit": {
+        "program_stages_reached": 150
+      }
+    },
+    "L6": {
+      "content": {
+        "matched_provider_reply": 219,
+        "model_intents": 219
+      },
+      "structure": {
+        "program_stages_reached": 187
+      },
+      "geometry": {
+        "program_stages_reached": 187
+      },
+      "theme": {
+        "program_stages_reached": 115
+      },
+      "emit": {
+        "program_stages_reached": 115
+      }
+    }
+  },
+  "within_task_same_stage": {
+    "content": {
+      "tasks_with_two_or_more_intents": 219,
+      "all_reached_messages_byte_identical": 219
+    },
+    "structure": {
+      "tasks_with_two_or_more_intents": 192,
+      "all_reached_messages_byte_identical": 42
+    },
+    "geometry": {
+      "tasks_with_two_or_more_intents": 191,
+      "all_reached_messages_byte_identical": 43
+    },
+    "theme": {
+      "tasks_with_two_or_more_intents": 179,
+      "all_reached_messages_byte_identical": 49
+    }
+  },
+  "within_task_arm_pairs": [
+    {
+      "stage": "content",
+      "left": "L2",
+      "right": "L3",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "content",
+      "left": "L2",
+      "right": "L4",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "content",
+      "left": "L2",
+      "right": "L5",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "content",
+      "left": "L2",
+      "right": "L6",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "content",
+      "left": "L3",
+      "right": "L4",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "content",
+      "left": "L3",
+      "right": "L5",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "content",
+      "left": "L3",
+      "right": "L6",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "content",
+      "left": "L4",
+      "right": "L5",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "content",
+      "left": "L4",
+      "right": "L6",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "content",
+      "left": "L5",
+      "right": "L6",
+      "both_reached": 219,
+      "messages_byte_identical": 219
+    },
+    {
+      "stage": "geometry",
+      "left": "L2",
+      "right": "L3",
+      "both_reached": 185,
+      "messages_byte_identical": 70
+    },
+    {
+      "stage": "geometry",
+      "left": "L2",
+      "right": "L4",
+      "both_reached": 188,
+      "messages_byte_identical": 69
+    },
+    {
+      "stage": "geometry",
+      "left": "L3",
+      "right": "L4",
+      "both_reached": 184,
+      "messages_byte_identical": 67
+    },
+    {
+      "stage": "structure",
+      "left": "L2",
+      "right": "L3",
+      "both_reached": 185,
+      "messages_byte_identical": 76
+    },
+    {
+      "stage": "structure",
+      "left": "L2",
+      "right": "L4",
+      "both_reached": 189,
+      "messages_byte_identical": 83
+    },
+    {
+      "stage": "structure",
+      "left": "L2",
+      "right": "L5",
+      "both_reached": 185,
+      "messages_byte_identical": 92
+    },
+    {
+      "stage": "structure",
+      "left": "L3",
+      "right": "L4",
+      "both_reached": 185,
+      "messages_byte_identical": 79
+    },
+    {
+      "stage": "structure",
+      "left": "L3",
+      "right": "L5",
+      "both_reached": 181,
+      "messages_byte_identical": 73
+    },
+    {
+      "stage": "structure",
+      "left": "L4",
+      "right": "L5",
+      "both_reached": 184,
+      "messages_byte_identical": 92
+    },
+    {
+      "stage": "theme",
+      "left": "L2",
+      "right": "L3",
+      "both_reached": 179,
+      "messages_byte_identical": 49
+    }
+  ]
+}

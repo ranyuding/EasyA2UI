@@ -1,0 +1,937 @@
+{
+  "schema": "shared-example-geometry-audit-v1",
+  "formal_plan_sha256": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+  "reference_dependency_sha256": {
+    "measure.py": "c5ebc7d13c94a73f2e48af6df51a045b8dd8b61c68a40c2dfc0ec69e16526f17",
+    "regular.ttf": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1",
+    "bold.ttf": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01"
+  },
+  "sample": "219 assigned tasks per arm; raw_first, before the common exit; 984 artifacts",
+  "style_match": "Flat Text with identical numerical fontSize, fontWeight, lineHeight, maxLines and height. Absent lineHeight defaults to 1.35; explicitly-declared subset listed. Matching is independent of node id, content, role or position.",
+  "width_padding_match": "Also width 126 and effective padding 0. No comparison of business text or color.",
+  "post_hoc_edit": "Within each original artifact, enlarge only eligible Text heights by 1 vp. Eligibility requires matching typography, actual one-line measurement and original exit text_height exactly 1 vp. The narrow analysis also requires width 126 and padding 0. Unchanged assignments retain frozen results. Changed originals run all original source/geometry checks and the ordinary exit repair on a copy. First-pass here is the first native artifact before common exit, including upstream-entry corrections when applicable. Final-pass uses accepted exit after the ordinary repair allowance. New or larger violations compare node/code pairs on the edited first card, before ordinary repair. This does not simulate an alternative prompt response.",
+  "interpretation": "Paired descriptive artifact observations. Original-exit violations are replayed using the pinned reference engine and fonts. Unreached artifacts and skipped/unsupported checks remain unassessed. Association cannot establish prompt copying, causal failure counts, native clipping or an alternative arm ranking.",
+  "example": {
+    "native_example_sha256": "26406503bd93208ff3ad41dc245ea727dc845a7aa5a6588ccf96f0a95c8726fb",
+    "text_nodes": {
+      "caption": {
+        "declared": {
+          "width": 126,
+          "height": 23,
+          "fontSize": 16,
+          "fontWeight": 700,
+          "lineHeight": 1.35,
+          "maxLines": 1
+        },
+        "padding": 0,
+        "reference_font": "bold",
+        "reference_text_width_vp": 64.0,
+        "reference_lines": 1,
+        "reference_height_vp": 24,
+        "reference_deficit_vp": 1
+      },
+      "value": {
+        "declared": {
+          "width": 126,
+          "height": 34,
+          "fontSize": 24,
+          "fontWeight": 700,
+          "lineHeight": 1.35,
+          "maxLines": 1
+        },
+        "padding": 0,
+        "reference_font": "bold",
+        "reference_text_width_vp": 107.0,
+        "reference_lines": 1,
+        "reference_height_vp": 35,
+        "reference_deficit_vp": 1
+      }
+    },
+    "exit": {
+      "original": {
+        "source_check_pass": true,
+        "status": "repaired",
+        "before": [
+          {
+            "id": "caption",
+            "code": "text_height",
+            "excess": 1
+          },
+          {
+            "id": "value",
+            "code": "text_height",
+            "excess": 1
+          }
+        ],
+        "after": [],
+        "rounds": [
+          {
+            "accepted": false,
+            "shifted_previously_good": [
+              "open"
+            ],
+            "edits": [
+              [
+                "caption",
+                "height",
+                23,
+                24
+              ],
+              [
+                "value",
+                "height",
+                34,
+                35
+              ]
+            ]
+          },
+          {
+            "accepted": true,
+            "shifted_previously_good": [],
+            "edits": [
+              [
+                "caption",
+                "height",
+                23,
+                24
+              ],
+              [
+                "value",
+                "height",
+                34,
+                35
+              ],
+              [
+                "root",
+                "itemMargin",
+                6,
+                5.0
+              ]
+            ]
+          }
+        ]
+      },
+      "minimum_one_line": {
+        "source_check_pass": true,
+        "status": "no_change",
+        "before": [],
+        "after": [],
+        "rounds": []
+      },
+      "existing_repair_test_fixture": {
+        "source_check_pass": true,
+        "status": "no_change",
+        "before": [],
+        "after": [],
+        "rounds": []
+      }
+    }
+  },
+  "arms": {
+    "L1": {
+      "coverage_seats": {
+        "assigned": 219,
+        "original_present": 214,
+        "original_exit_measured": 209,
+        "original_exit_unsupported": 2,
+        "original_exit_skipped_source": 3,
+        "independent_geometry_measurable": 210,
+        "exit_text_height_any": 209,
+        "exit_measured_one_line_text_height_any": 209,
+        "all_recorded_violations_are_matching_text_heights": 11
+      },
+      "matching_seats": {
+        "caption": {
+          "style": 142,
+          "style_with_explicit_line_height": 142,
+          "style_width_and_padding": 128,
+          "original_exit_text_height": 141,
+          "original_exit_single_line_short_exactly_1vp": 139,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 125,
+          "unmeasured_by_original_exit": 1
+        },
+        "value": {
+          "style": 111,
+          "style_with_explicit_line_height": 111,
+          "style_width_and_padding": 98,
+          "original_exit_text_height": 111,
+          "original_exit_single_line_short_exactly_1vp": 96,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 84,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 150,
+          "style_with_explicit_line_height": 150,
+          "style_width_and_padding": 130,
+          "original_exit_text_height": 149,
+          "original_exit_single_line_short_exactly_1vp": 147,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 128,
+          "unmeasured_by_original_exit": 1
+        }
+      },
+      "matching_text_nodes": {
+        "caption": {
+          "style": 156,
+          "style_with_explicit_line_height": 156,
+          "style_width_and_padding": 139,
+          "original_exit_text_height": 153,
+          "original_exit_single_line_short_exactly_1vp": 151,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 134,
+          "unmeasured_by_original_exit": 3
+        },
+        "value": {
+          "style": 111,
+          "style_with_explicit_line_height": 111,
+          "style_width_and_padding": 98,
+          "original_exit_text_height": 111,
+          "original_exit_single_line_short_exactly_1vp": 96,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 84,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 267,
+          "style_with_explicit_line_height": 267,
+          "style_width_and_padding": 237,
+          "original_exit_text_height": 264,
+          "original_exit_single_line_short_exactly_1vp": 247,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 218,
+          "unmeasured_by_original_exit": 3
+        }
+      },
+      "one_vp_sensitivity": {
+        "matching_width_and_padding": {
+          "assigned": 219,
+          "modified_seats": 128,
+          "modified_leaves": 218,
+          "first_pass_original": 0,
+          "first_pass_with_edits": 10,
+          "final_pass_original": 91,
+          "final_pass_with_edits": 62,
+          "first_gained": 10,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 29,
+          "changed_seats_still_failing_first": 118,
+          "changed_seats_still_failing_final": 74,
+          "changed_seats_with_persisting_prior_violation": 118,
+          "changed_seats_with_new_violation": 0,
+          "changed_seats_with_larger_prior_violation": 56,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 29,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 29
+        },
+        "typography_only_any_width": {
+          "assigned": 219,
+          "modified_seats": 147,
+          "modified_leaves": 247,
+          "first_pass_original": 0,
+          "first_pass_with_edits": 11,
+          "final_pass_original": 91,
+          "final_pass_with_edits": 62,
+          "first_gained": 11,
+          "first_lost": 0,
+          "final_gained": 1,
+          "final_lost": 30,
+          "changed_seats_still_failing_first": 136,
+          "changed_seats_still_failing_final": 92,
+          "changed_seats_with_persisting_prior_violation": 136,
+          "changed_seats_with_new_violation": 13,
+          "changed_seats_with_larger_prior_violation": 63,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 30,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 30
+        }
+      }
+    },
+    "L2": {
+      "coverage_seats": {
+        "assigned": 219,
+        "original_present": 158,
+        "original_exit_measured": 158,
+        "original_exit_unsupported": 0,
+        "original_exit_skipped_source": 0,
+        "independent_geometry_measurable": 158,
+        "exit_text_height_any": 158,
+        "exit_measured_one_line_text_height_any": 156,
+        "all_recorded_violations_are_matching_text_heights": 5
+      },
+      "matching_seats": {
+        "caption": {
+          "style": 143,
+          "style_with_explicit_line_height": 143,
+          "style_width_and_padding": 132,
+          "original_exit_text_height": 143,
+          "original_exit_single_line_short_exactly_1vp": 140,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 130,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 110,
+          "style_with_explicit_line_height": 110,
+          "style_width_and_padding": 76,
+          "original_exit_text_height": 110,
+          "original_exit_single_line_short_exactly_1vp": 41,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 30,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 144,
+          "style_with_explicit_line_height": 144,
+          "style_width_and_padding": 132,
+          "original_exit_text_height": 144,
+          "original_exit_single_line_short_exactly_1vp": 140,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 130,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "matching_text_nodes": {
+        "caption": {
+          "style": 161,
+          "style_with_explicit_line_height": 161,
+          "style_width_and_padding": 138,
+          "original_exit_text_height": 161,
+          "original_exit_single_line_short_exactly_1vp": 155,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 135,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 117,
+          "style_with_explicit_line_height": 117,
+          "style_width_and_padding": 76,
+          "original_exit_text_height": 117,
+          "original_exit_single_line_short_exactly_1vp": 41,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 30,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 278,
+          "style_with_explicit_line_height": 278,
+          "style_width_and_padding": 214,
+          "original_exit_text_height": 278,
+          "original_exit_single_line_short_exactly_1vp": 196,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 165,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "one_vp_sensitivity": {
+        "matching_width_and_padding": {
+          "assigned": 219,
+          "modified_seats": 130,
+          "modified_leaves": 165,
+          "first_pass_original": 0,
+          "first_pass_with_edits": 5,
+          "final_pass_original": 30,
+          "final_pass_with_edits": 28,
+          "first_gained": 5,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 2,
+          "changed_seats_still_failing_first": 125,
+          "changed_seats_still_failing_final": 103,
+          "changed_seats_with_persisting_prior_violation": 125,
+          "changed_seats_with_new_violation": 6,
+          "changed_seats_with_larger_prior_violation": 45,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 2,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 2
+        },
+        "typography_only_any_width": {
+          "assigned": 219,
+          "modified_seats": 140,
+          "modified_leaves": 196,
+          "first_pass_original": 0,
+          "first_pass_with_edits": 5,
+          "final_pass_original": 30,
+          "final_pass_with_edits": 28,
+          "first_gained": 5,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 2,
+          "changed_seats_still_failing_first": 135,
+          "changed_seats_still_failing_final": 113,
+          "changed_seats_with_persisting_prior_violation": 135,
+          "changed_seats_with_new_violation": 20,
+          "changed_seats_with_larger_prior_violation": 51,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 2,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 2
+        }
+      }
+    },
+    "L3": {
+      "coverage_seats": {
+        "assigned": 219,
+        "original_present": 160,
+        "original_exit_measured": 160,
+        "original_exit_unsupported": 0,
+        "original_exit_skipped_source": 0,
+        "independent_geometry_measurable": 160,
+        "exit_text_height_any": 160,
+        "exit_measured_one_line_text_height_any": 157,
+        "all_recorded_violations_are_matching_text_heights": 5
+      },
+      "matching_seats": {
+        "caption": {
+          "style": 147,
+          "style_with_explicit_line_height": 147,
+          "style_width_and_padding": 138,
+          "original_exit_text_height": 147,
+          "original_exit_single_line_short_exactly_1vp": 144,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 135,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 111,
+          "style_with_explicit_line_height": 111,
+          "style_width_and_padding": 84,
+          "original_exit_text_height": 111,
+          "original_exit_single_line_short_exactly_1vp": 40,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 34,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 148,
+          "style_with_explicit_line_height": 148,
+          "style_width_and_padding": 139,
+          "original_exit_text_height": 148,
+          "original_exit_single_line_short_exactly_1vp": 145,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 136,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "matching_text_nodes": {
+        "caption": {
+          "style": 164,
+          "style_with_explicit_line_height": 164,
+          "style_width_and_padding": 144,
+          "original_exit_text_height": 164,
+          "original_exit_single_line_short_exactly_1vp": 156,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 141,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 120,
+          "style_with_explicit_line_height": 120,
+          "style_width_and_padding": 85,
+          "original_exit_text_height": 120,
+          "original_exit_single_line_short_exactly_1vp": 41,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 34,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 284,
+          "style_with_explicit_line_height": 284,
+          "style_width_and_padding": 229,
+          "original_exit_text_height": 284,
+          "original_exit_single_line_short_exactly_1vp": 197,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 175,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "one_vp_sensitivity": {
+        "matching_width_and_padding": {
+          "assigned": 219,
+          "modified_seats": 136,
+          "modified_leaves": 175,
+          "first_pass_original": 0,
+          "first_pass_with_edits": 5,
+          "final_pass_original": 29,
+          "final_pass_with_edits": 26,
+          "first_gained": 5,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 3,
+          "changed_seats_still_failing_first": 131,
+          "changed_seats_still_failing_final": 111,
+          "changed_seats_with_persisting_prior_violation": 131,
+          "changed_seats_with_new_violation": 7,
+          "changed_seats_with_larger_prior_violation": 59,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 3,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 3
+        },
+        "typography_only_any_width": {
+          "assigned": 219,
+          "modified_seats": 145,
+          "modified_leaves": 197,
+          "first_pass_original": 0,
+          "first_pass_with_edits": 5,
+          "final_pass_original": 29,
+          "final_pass_with_edits": 26,
+          "first_gained": 5,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 3,
+          "changed_seats_still_failing_first": 140,
+          "changed_seats_still_failing_final": 120,
+          "changed_seats_with_persisting_prior_violation": 140,
+          "changed_seats_with_new_violation": 15,
+          "changed_seats_with_larger_prior_violation": 65,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 3,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 3
+        }
+      }
+    },
+    "L4": {
+      "coverage_seats": {
+        "assigned": 219,
+        "original_present": 187,
+        "original_exit_measured": 187,
+        "original_exit_unsupported": 0,
+        "original_exit_skipped_source": 0,
+        "independent_geometry_measurable": 187,
+        "exit_text_height_any": 187,
+        "exit_measured_one_line_text_height_any": 184,
+        "all_recorded_violations_are_matching_text_heights": 4
+      },
+      "matching_seats": {
+        "caption": {
+          "style": 161,
+          "style_with_explicit_line_height": 161,
+          "style_width_and_padding": 150,
+          "original_exit_text_height": 161,
+          "original_exit_single_line_short_exactly_1vp": 158,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 147,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 127,
+          "style_with_explicit_line_height": 127,
+          "style_width_and_padding": 83,
+          "original_exit_text_height": 127,
+          "original_exit_single_line_short_exactly_1vp": 47,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 30,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 163,
+          "style_with_explicit_line_height": 163,
+          "style_width_and_padding": 150,
+          "original_exit_text_height": 163,
+          "original_exit_single_line_short_exactly_1vp": 160,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 147,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "matching_text_nodes": {
+        "caption": {
+          "style": 175,
+          "style_with_explicit_line_height": 175,
+          "style_width_and_padding": 153,
+          "original_exit_text_height": 175,
+          "original_exit_single_line_short_exactly_1vp": 167,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 150,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 143,
+          "style_with_explicit_line_height": 143,
+          "style_width_and_padding": 84,
+          "original_exit_text_height": 143,
+          "original_exit_single_line_short_exactly_1vp": 50,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 30,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 318,
+          "style_with_explicit_line_height": 318,
+          "style_width_and_padding": 237,
+          "original_exit_text_height": 318,
+          "original_exit_single_line_short_exactly_1vp": 217,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 180,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "one_vp_sensitivity": {
+        "matching_width_and_padding": {
+          "assigned": 219,
+          "modified_seats": 147,
+          "modified_leaves": 180,
+          "first_pass_original": 0,
+          "first_pass_with_edits": 4,
+          "final_pass_original": 28,
+          "final_pass_with_edits": 28,
+          "first_gained": 4,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 0,
+          "changed_seats_still_failing_first": 143,
+          "changed_seats_still_failing_final": 121,
+          "changed_seats_with_persisting_prior_violation": 143,
+          "changed_seats_with_new_violation": 9,
+          "changed_seats_with_larger_prior_violation": 57,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 0,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 0
+        },
+        "typography_only_any_width": {
+          "assigned": 219,
+          "modified_seats": 160,
+          "modified_leaves": 217,
+          "first_pass_original": 0,
+          "first_pass_with_edits": 4,
+          "final_pass_original": 28,
+          "final_pass_with_edits": 28,
+          "first_gained": 4,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 0,
+          "changed_seats_still_failing_first": 156,
+          "changed_seats_still_failing_final": 133,
+          "changed_seats_with_persisting_prior_violation": 156,
+          "changed_seats_with_new_violation": 28,
+          "changed_seats_with_larger_prior_violation": 64,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 0,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 0
+        }
+      }
+    },
+    "L5": {
+      "coverage_seats": {
+        "assigned": 219,
+        "original_present": 150,
+        "original_exit_measured": 150,
+        "original_exit_unsupported": 0,
+        "original_exit_skipped_source": 0,
+        "independent_geometry_measurable": 150,
+        "exit_text_height_any": 0,
+        "exit_measured_one_line_text_height_any": 0,
+        "all_recorded_violations_are_matching_text_heights": 0
+      },
+      "matching_seats": {
+        "caption": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "matching_text_nodes": {
+        "caption": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "one_vp_sensitivity": {
+        "matching_width_and_padding": {
+          "assigned": 219,
+          "modified_seats": 0,
+          "modified_leaves": 0,
+          "first_pass_original": 150,
+          "first_pass_with_edits": 150,
+          "final_pass_original": 150,
+          "final_pass_with_edits": 150,
+          "first_gained": 0,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 0,
+          "changed_seats_still_failing_first": 0,
+          "changed_seats_still_failing_final": 0,
+          "changed_seats_with_persisting_prior_violation": 0,
+          "changed_seats_with_new_violation": 0,
+          "changed_seats_with_larger_prior_violation": 0,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 0,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 0
+        },
+        "typography_only_any_width": {
+          "assigned": 219,
+          "modified_seats": 0,
+          "modified_leaves": 0,
+          "first_pass_original": 150,
+          "first_pass_with_edits": 150,
+          "final_pass_original": 150,
+          "final_pass_with_edits": 150,
+          "first_gained": 0,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 0,
+          "changed_seats_still_failing_first": 0,
+          "changed_seats_still_failing_final": 0,
+          "changed_seats_with_persisting_prior_violation": 0,
+          "changed_seats_with_new_violation": 0,
+          "changed_seats_with_larger_prior_violation": 0,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 0,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 0
+        }
+      }
+    },
+    "L6": {
+      "coverage_seats": {
+        "assigned": 219,
+        "original_present": 115,
+        "original_exit_measured": 115,
+        "original_exit_unsupported": 0,
+        "original_exit_skipped_source": 0,
+        "independent_geometry_measurable": 115,
+        "exit_text_height_any": 0,
+        "exit_measured_one_line_text_height_any": 0,
+        "all_recorded_violations_are_matching_text_heights": 0
+      },
+      "matching_seats": {
+        "caption": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "matching_text_nodes": {
+        "caption": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        },
+        "value": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 0,
+          "style_with_explicit_line_height": 0,
+          "style_width_and_padding": 0,
+          "original_exit_text_height": 0,
+          "original_exit_single_line_short_exactly_1vp": 0,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 0,
+          "unmeasured_by_original_exit": 0
+        }
+      },
+      "one_vp_sensitivity": {
+        "matching_width_and_padding": {
+          "assigned": 219,
+          "modified_seats": 0,
+          "modified_leaves": 0,
+          "first_pass_original": 115,
+          "first_pass_with_edits": 115,
+          "final_pass_original": 115,
+          "final_pass_with_edits": 115,
+          "first_gained": 0,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 0,
+          "changed_seats_still_failing_first": 0,
+          "changed_seats_still_failing_final": 0,
+          "changed_seats_with_persisting_prior_violation": 0,
+          "changed_seats_with_new_violation": 0,
+          "changed_seats_with_larger_prior_violation": 0,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 0,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 0
+        },
+        "typography_only_any_width": {
+          "assigned": 219,
+          "modified_seats": 0,
+          "modified_leaves": 0,
+          "first_pass_original": 115,
+          "first_pass_with_edits": 115,
+          "final_pass_original": 115,
+          "final_pass_with_edits": 115,
+          "first_gained": 0,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 0,
+          "changed_seats_still_failing_first": 0,
+          "changed_seats_still_failing_final": 0,
+          "changed_seats_with_persisting_prior_violation": 0,
+          "changed_seats_with_new_violation": 0,
+          "changed_seats_with_larger_prior_violation": 0,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 0,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 0
+        }
+      }
+    },
+    "all": {
+      "coverage_seats": {
+        "assigned": 1314,
+        "original_present": 984,
+        "original_exit_measured": 979,
+        "original_exit_unsupported": 2,
+        "original_exit_skipped_source": 3,
+        "independent_geometry_measurable": 980,
+        "exit_text_height_any": 714,
+        "exit_measured_one_line_text_height_any": 706,
+        "all_recorded_violations_are_matching_text_heights": 25
+      },
+      "matching_seats": {
+        "caption": {
+          "style": 593,
+          "style_with_explicit_line_height": 593,
+          "style_width_and_padding": 548,
+          "original_exit_text_height": 592,
+          "original_exit_single_line_short_exactly_1vp": 581,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 537,
+          "unmeasured_by_original_exit": 1
+        },
+        "value": {
+          "style": 459,
+          "style_with_explicit_line_height": 459,
+          "style_width_and_padding": 341,
+          "original_exit_text_height": 459,
+          "original_exit_single_line_short_exactly_1vp": 224,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 178,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 605,
+          "style_with_explicit_line_height": 605,
+          "style_width_and_padding": 551,
+          "original_exit_text_height": 604,
+          "original_exit_single_line_short_exactly_1vp": 592,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 541,
+          "unmeasured_by_original_exit": 1
+        }
+      },
+      "matching_text_nodes": {
+        "caption": {
+          "style": 656,
+          "style_with_explicit_line_height": 656,
+          "style_width_and_padding": 574,
+          "original_exit_text_height": 653,
+          "original_exit_single_line_short_exactly_1vp": 629,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 560,
+          "unmeasured_by_original_exit": 3
+        },
+        "value": {
+          "style": 491,
+          "style_with_explicit_line_height": 491,
+          "style_width_and_padding": 343,
+          "original_exit_text_height": 491,
+          "original_exit_single_line_short_exactly_1vp": 228,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 178,
+          "unmeasured_by_original_exit": 0
+        },
+        "either": {
+          "style": 1147,
+          "style_with_explicit_line_height": 1147,
+          "style_width_and_padding": 917,
+          "original_exit_text_height": 1144,
+          "original_exit_single_line_short_exactly_1vp": 857,
+          "original_exit_width_padding_and_single_line_short_exactly_1vp": 738,
+          "unmeasured_by_original_exit": 3
+        }
+      },
+      "one_vp_sensitivity": {
+        "matching_width_and_padding": {
+          "assigned": 1314,
+          "modified_seats": 541,
+          "modified_leaves": 738,
+          "first_pass_original": 265,
+          "first_pass_with_edits": 289,
+          "final_pass_original": 443,
+          "final_pass_with_edits": 409,
+          "first_gained": 24,
+          "first_lost": 0,
+          "final_gained": 0,
+          "final_lost": 34,
+          "changed_seats_still_failing_first": 517,
+          "changed_seats_still_failing_final": 409,
+          "changed_seats_with_persisting_prior_violation": 517,
+          "changed_seats_with_new_violation": 22,
+          "changed_seats_with_larger_prior_violation": 217,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 34,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 34
+        },
+        "typography_only_any_width": {
+          "assigned": 1314,
+          "modified_seats": 592,
+          "modified_leaves": 857,
+          "first_pass_original": 265,
+          "first_pass_with_edits": 290,
+          "final_pass_original": 443,
+          "final_pass_with_edits": 409,
+          "first_gained": 25,
+          "first_lost": 0,
+          "final_gained": 1,
+          "final_lost": 35,
+          "changed_seats_still_failing_first": 567,
+          "changed_seats_still_failing_final": 458,
+          "changed_seats_with_persisting_prior_violation": 567,
+          "changed_seats_with_new_violation": 76,
+          "changed_seats_with_larger_prior_violation": 243,
+          "lost_final_no_geometry_clean_trial": 0,
+          "lost_final_clean_trial_blocked_by_moved_protected_boxes": 35,
+          "lost_final_clean_trial_moved_an_edited_now_protected_box": 35
+        }
+      }
+    }
+  }
+}
