@@ -1,0 +1,551 @@
+{
+  "scope": "Exploratory conjunction of common technical acceptance, at least 80% reference-value coverage, nonempty fully sourced numeric tokens and no confirmed renderer-added ellipsis on emitted native buttons. No-button artifacts meet the added button condition. Both components are keyed to the same archived artifact.",
+  "inference": "All-assigned paired obtained-rate difference and percentile interval from 10,000 registered-family resamples. The separate finite-cohort bounds allow every unresolved outcome. No joint-equivalence threshold was predeclared. The original complete-delivery endpoint remains separate.",
+  "native_button_evidence": "Two masked AI-assisted readings of original native button pixels. No additional human ratings.",
+  "caption_vote_files_byte_identical": true,
+  "checked_seats": 2628,
+  "cohorts": {
+    "all_assigned": {
+      "tasks": 219,
+      "families": 200,
+      "checkpoints": {
+        "raw_first": {
+          "arms": {
+            "L1": {
+              "states": {
+                "pass": 0,
+                "fail": 213,
+                "missing": 6
+              },
+              "visibilities_among_content_confirmed": {}
+            },
+            "L2": {
+              "states": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {}
+            },
+            "L3": {
+              "states": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 5
+              },
+              "visibilities_among_content_confirmed": {}
+            },
+            "L4": {
+              "states": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {}
+            },
+            "L5": {
+              "states": {
+                "pass": 67,
+                "fail": 148,
+                "missing": 4
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 25,
+                "ellipsis": 4,
+                "no_button": 42
+              }
+            },
+            "L6": {
+              "states": {
+                "pass": 65,
+                "fail": 151,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 25,
+                "no_button": 40
+              }
+            }
+          },
+          "paired": {
+            "L5_minus_L4": {
+              "rows": "L4",
+              "columns": "L5",
+              "difference": "L5_minus_L4",
+              "states": {
+                "pass": {
+                  "pass": 0,
+                  "fail": 0,
+                  "missing": 0
+                },
+                "fail": {
+                  "pass": 65,
+                  "fail": 147,
+                  "missing": 4
+                },
+                "missing": {
+                  "pass": 2,
+                  "fail": 1,
+                  "missing": 0
+                }
+              },
+              "pairs_with_both_states_known": 212,
+              "certified_difference_rate": 0.3059360730593607,
+              "certified_difference_family_percentile_ci95": [
+                0.22488038277511962,
+                0.3964776697554306
+              ],
+              "latent_difference_rate_bounds": [
+                0.2922374429223744,
+                0.3242009132420091
+              ]
+            },
+            "L5_minus_L6": {
+              "rows": "L6",
+              "columns": "L5",
+              "difference": "L5_minus_L6",
+              "states": {
+                "pass": {
+                  "pass": 60,
+                  "fail": 5,
+                  "missing": 0
+                },
+                "fail": {
+                  "pass": 7,
+                  "fail": 143,
+                  "missing": 1
+                },
+                "missing": {
+                  "pass": 0,
+                  "fail": 0,
+                  "missing": 3
+                }
+              },
+              "pairs_with_both_states_known": 215,
+              "certified_difference_rate": 0.0091324200913242,
+              "certified_difference_family_percentile_ci95": [
+                -0.022323930973734786,
+                0.04110060324242805
+              ],
+              "latent_difference_rate_bounds": [
+                -0.0045662100456621,
+                0.0273972602739726
+              ]
+            }
+          }
+        },
+        "after_common_repair": {
+          "arms": {
+            "L1": {
+              "states": {
+                "pass": 47,
+                "fail": 165,
+                "missing": 7
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 11,
+                "no_button": 36
+              }
+            },
+            "L2": {
+              "states": {
+                "pass": 22,
+                "fail": 194,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 2,
+                "no_button": 20
+              }
+            },
+            "L3": {
+              "states": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 5
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 3,
+                "no_button": 19
+              }
+            },
+            "L4": {
+              "states": {
+                "pass": 19,
+                "fail": 197,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {
+                "no_button": 19
+              }
+            },
+            "L5": {
+              "states": {
+                "pass": 67,
+                "fail": 148,
+                "missing": 4
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 25,
+                "ellipsis": 4,
+                "no_button": 42
+              }
+            },
+            "L6": {
+              "states": {
+                "pass": 65,
+                "fail": 151,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 25,
+                "no_button": 40
+              }
+            }
+          },
+          "paired": {
+            "L5_minus_L4": {
+              "rows": "L4",
+              "columns": "L5",
+              "difference": "L5_minus_L4",
+              "states": {
+                "pass": {
+                  "pass": 19,
+                  "fail": 0,
+                  "missing": 0
+                },
+                "fail": {
+                  "pass": 46,
+                  "fail": 147,
+                  "missing": 4
+                },
+                "missing": {
+                  "pass": 2,
+                  "fail": 1,
+                  "missing": 0
+                }
+              },
+              "pairs_with_both_states_known": 212,
+              "certified_difference_rate": 0.2191780821917808,
+              "certified_difference_family_percentile_ci95": [
+                0.16289329685362516,
+                0.2824074074074074
+              ],
+              "latent_difference_rate_bounds": [
+                0.2054794520547945,
+                0.2374429223744292
+              ]
+            },
+            "L5_minus_L6": {
+              "rows": "L6",
+              "columns": "L5",
+              "difference": "L5_minus_L6",
+              "states": {
+                "pass": {
+                  "pass": 60,
+                  "fail": 5,
+                  "missing": 0
+                },
+                "fail": {
+                  "pass": 7,
+                  "fail": 143,
+                  "missing": 1
+                },
+                "missing": {
+                  "pass": 0,
+                  "fail": 0,
+                  "missing": 3
+                }
+              },
+              "pairs_with_both_states_known": 215,
+              "certified_difference_rate": 0.0091324200913242,
+              "certified_difference_family_percentile_ci95": [
+                -0.022323930973734786,
+                0.04110060324242805
+              ],
+              "latent_difference_rate_bounds": [
+                -0.0045662100456621,
+                0.0273972602739726
+              ]
+            }
+          }
+        }
+      }
+    },
+    "original_sources": {
+      "tasks": 217,
+      "families": 198,
+      "checkpoints": {
+        "raw_first": {
+          "arms": {
+            "L1": {
+              "states": {
+                "pass": 0,
+                "fail": 211,
+                "missing": 6
+              },
+              "visibilities_among_content_confirmed": {}
+            },
+            "L2": {
+              "states": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {}
+            },
+            "L3": {
+              "states": {
+                "pass": 0,
+                "fail": 212,
+                "missing": 5
+              },
+              "visibilities_among_content_confirmed": {}
+            },
+            "L4": {
+              "states": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {}
+            },
+            "L5": {
+              "states": {
+                "pass": 67,
+                "fail": 146,
+                "missing": 4
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 25,
+                "ellipsis": 3,
+                "no_button": 42
+              }
+            },
+            "L6": {
+              "states": {
+                "pass": 64,
+                "fail": 150,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 24,
+                "no_button": 40
+              }
+            }
+          },
+          "paired": {
+            "L5_minus_L4": {
+              "rows": "L4",
+              "columns": "L5",
+              "difference": "L5_minus_L4",
+              "states": {
+                "pass": {
+                  "pass": 0,
+                  "fail": 0,
+                  "missing": 0
+                },
+                "fail": {
+                  "pass": 65,
+                  "fail": 145,
+                  "missing": 4
+                },
+                "missing": {
+                  "pass": 2,
+                  "fail": 1,
+                  "missing": 0
+                }
+              },
+              "pairs_with_both_states_known": 210,
+              "certified_difference_rate": 0.3087557603686636,
+              "certified_difference_family_percentile_ci95": [
+                0.22488038277511962,
+                0.3972618028375734
+              ],
+              "latent_difference_rate_bounds": [
+                0.29493087557603687,
+                0.3271889400921659
+              ]
+            },
+            "L5_minus_L6": {
+              "rows": "L6",
+              "columns": "L5",
+              "difference": "L5_minus_L6",
+              "states": {
+                "pass": {
+                  "pass": 60,
+                  "fail": 4,
+                  "missing": 0
+                },
+                "fail": {
+                  "pass": 7,
+                  "fail": 142,
+                  "missing": 1
+                },
+                "missing": {
+                  "pass": 0,
+                  "fail": 0,
+                  "missing": 3
+                }
+              },
+              "pairs_with_both_states_known": 213,
+              "certified_difference_rate": 0.013824884792626729,
+              "certified_difference_family_percentile_ci95": [
+                -0.014925373134328356,
+                0.04411764705882353
+              ],
+              "latent_difference_rate_bounds": [
+                0,
+                0.03225806451612903
+              ]
+            }
+          }
+        },
+        "after_common_repair": {
+          "arms": {
+            "L1": {
+              "states": {
+                "pass": 47,
+                "fail": 163,
+                "missing": 7
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 11,
+                "no_button": 36
+              }
+            },
+            "L2": {
+              "states": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 2,
+                "no_button": 20
+              }
+            },
+            "L3": {
+              "states": {
+                "pass": 22,
+                "fail": 190,
+                "missing": 5
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 3,
+                "no_button": 19
+              }
+            },
+            "L4": {
+              "states": {
+                "pass": 19,
+                "fail": 195,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {
+                "no_button": 19
+              }
+            },
+            "L5": {
+              "states": {
+                "pass": 67,
+                "fail": 146,
+                "missing": 4
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 25,
+                "ellipsis": 3,
+                "no_button": 42
+              }
+            },
+            "L6": {
+              "states": {
+                "pass": 64,
+                "fail": 150,
+                "missing": 3
+              },
+              "visibilities_among_content_confirmed": {
+                "clear": 24,
+                "no_button": 40
+              }
+            }
+          },
+          "paired": {
+            "L5_minus_L4": {
+              "rows": "L4",
+              "columns": "L5",
+              "difference": "L5_minus_L4",
+              "states": {
+                "pass": {
+                  "pass": 19,
+                  "fail": 0,
+                  "missing": 0
+                },
+                "fail": {
+                  "pass": 46,
+                  "fail": 145,
+                  "missing": 4
+                },
+                "missing": {
+                  "pass": 2,
+                  "fail": 1,
+                  "missing": 0
+                }
+              },
+              "pairs_with_both_states_known": 210,
+              "certified_difference_rate": 0.22119815668202766,
+              "certified_difference_family_percentile_ci95": [
+                0.16190476190476188,
+                0.2863849765258216
+              ],
+              "latent_difference_rate_bounds": [
+                0.2073732718894009,
+                0.23963133640552994
+              ]
+            },
+            "L5_minus_L6": {
+              "rows": "L6",
+              "columns": "L5",
+              "difference": "L5_minus_L6",
+              "states": {
+                "pass": {
+                  "pass": 60,
+                  "fail": 4,
+                  "missing": 0
+                },
+                "fail": {
+                  "pass": 7,
+                  "fail": 142,
+                  "missing": 1
+                },
+                "missing": {
+                  "pass": 0,
+                  "fail": 0,
+                  "missing": 3
+                }
+              },
+              "pairs_with_both_states_known": 213,
+              "certified_difference_rate": 0.013824884792626729,
+              "certified_difference_family_percentile_ci95": [
+                -0.014925373134328356,
+                0.04411764705882353
+              ],
+              "latent_difference_rate_bounds": [
+                0,
+                0.03225806451612903
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "private_seat_decisions_sha256": "884fd0e1772e489bbf1cba31100785ec7ab36a2774d25423a2727965fbe89a94",
+  "source_sha256": {
+    "formal_arm_content_yield.json": "a17c377d8dceff1b588a8a0e493138ddd02bce15b229d05b5298f0a08d4d4beb",
+    "six_arm_button_visibility.json": "2d2e90c2855bc5ca91e3df036c4a60dcfaffd79e40d350ffc3eb3ee660cba0d4",
+    "six_arm_evidence_20261128.json": "156512424f5ecafc9695c28dcc3f9d267bb02d2705c62b61bdfbe8e5214657c4"
+  },
+  "new_model_calls": 0,
+  "new_device_runs": 0
+}

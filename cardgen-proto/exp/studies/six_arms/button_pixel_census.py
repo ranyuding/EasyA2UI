@@ -85,7 +85,9 @@ def endpoint(tech, state):
     return (0, 1) if state == "unknown" else (1, 1)
 
 
-def summarize(seats, buttons, readings_a, readings_b, technical, executions):
+def summarize(
+    seats, buttons, readings_a, readings_b, technical, executions, *, on_seat=None
+):
     seat_fields = ("task", "arm", "checkpoint")
     source = indexed(seats, seat_fields)
     tech = indexed(technical, ("task_id", "arm", "checkpoint"))
@@ -138,6 +140,9 @@ def summarize(seats, buttons, readings_a, readings_b, technical, executions):
         missing = run[key[:2]]["status"] in {"callback_failed", "geometry_unknown"}
         require(not (accepted and missing), "Conflicting technical results")
         lo, hi = endpoint(None if missing else accepted, state)
+        if on_seat is not None:
+            disposition = "missing" if missing else "pass" if accepted else "fail"
+            on_seat(key, row["artifact_sha256"], disposition, state)
         states[key], bounds[key] = state, (lo, hi)
         count = groups[cp, arm]
         count.update(

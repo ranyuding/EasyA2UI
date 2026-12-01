@@ -144,7 +144,7 @@ def summarize(rows, roster):
     return result
 
 
-def run(batch, vault):
+def score_checkpoints(batch, vault):
     batch, vault = Path(batch).resolve(), Path(vault).resolve()
     check(
         batch.is_relative_to(vault) and not vault.is_relative_to(ROOT),
@@ -175,7 +175,7 @@ def run(batch, vault):
         )
         for t, ref in refs.items()
     }
-    rows, scores = [], {}
+    rows, scores, artifact_hashes = [], {}, {}
     for s in load_inputs(batch):
         receipt = receipts[s.task, s.arm]
         sha_field = "first_sha256" if s.checkpoint == "raw_first" else "final_sha256"
@@ -184,6 +184,7 @@ def run(batch, vault):
             "Mismatched checkpoint artifact",
         )
         tech = technical(receipt)[s.checkpoint]
+        artifact_hashes[s.task, s.arm, s.checkpoint] = s.artifact_sha256
         key = (s.task, s.artifact_sha256)
         if key not in scores:
             raw = verified(s.path, s.artifact_sha256) if s.path else None
@@ -204,6 +205,10 @@ def run(batch, vault):
                 **score,
             }
         )
+    return rows, roster, artifact_hashes
+
+
+def report(rows, roster):
     result = summarize(rows, roster)
     previous = json.loads(rq2.TABLE.read_bytes())
     # Compare the full set of stage and content marginals, not only the positive totals.
@@ -240,6 +245,11 @@ def run(batch, vault):
         "for the difference in obtained passes. Latent bounds allow every unknown component outcome. "
         "The six-arm composite was added after earlier five-strategy marginals were known.",
     }
+
+
+def run(batch, vault):
+    rows, roster, _ = score_checkpoints(batch, vault)
+    return report(rows, roster)
 
 
 if __name__ == "__main__":
