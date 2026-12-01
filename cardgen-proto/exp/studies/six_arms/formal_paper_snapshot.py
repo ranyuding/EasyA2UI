@@ -38,9 +38,7 @@ def render():
         "checkpoints"
     ][END]
     strict = table("formal_delivery_replay")["cohorts"][str(N)]["phases"][END]
-    extra = table("formal_clock_readout")["cohorts"][f"{N}/{END}"][
-        "delivery"
-    ]
+    extra = table("formal_three_day_forecast")["cohorts"][f"{N}/{END}"]["delivery"]
     intervals = uncertainty.verify_public(
         table("public_paired_uncertainty"),
         table("six_arm_evidence_20261128"),
@@ -111,6 +109,14 @@ def render():
     caps = table("formal_joint_resource_caps")
     (cap,) = [r for r in caps["grid"] if (r["seconds"], r["total_tokens"]) == (5, 4000)]
     resources = table("paired_resource_differences")["cohorts"]["all_assigned"]
+    retained = table("formal_input_gap_sensitivity")["cohorts"][
+        "excluding_documented_clock_and_forecast_gaps"
+    ]
+    retained_technical = retained["terminal_outcomes"]["technical"]["arms"]
+    retained_joint = retained["terminal_outcomes"]["four_item"]["arms"]
+    retained_saved = (
+        retained["paired_resources"]["L6_vs_L5"]["executor_median_ms_saved"] / 1000
+    )
     time_saved = (
         -resources["L6_minus_L5"]["executor_ms"]["paired_median_difference"] / 1000
     )
@@ -132,7 +138,7 @@ def render():
 |---|---:|---:|---:|---:|---:|---:|---:|
 {observed}
 
-预注册完整交付涵盖业务、原生视觉与适用的动态绑定和动作。每档确认完整交付的数量均为 0，区间上限包括待判。三项联合口径要求技术通过、至少覆盖 80% 的参考值、正文含数值且均有出处。四项再要求已生成的按钮在真机上无省略，无按钮的产物可满足这一增项。耗时截止于执行器结束，包含失败和早停。token 包含所有已计量请求，缺回执用量保留为未知。[预注册回放](../out/tables/formal_delivery_replay.json) · [追加证据](../out/tables/formal_clock_readout.json) · [三项联合](../out/tables/formal_arm_content_yield.json) · [四项联合](../out/tables/formal_content_button_exact.json) · [耗时和用量](../out/tables/formal_table_observations.json)
+预注册完整交付涵盖业务、原生视觉与适用的动态绑定和动作。每档确认完整交付的数量均为 0，区间上限包括待判。三项联合口径要求技术通过、至少覆盖 80% 的参考值、正文含数值且均有出处。四项再要求已生成的按钮在真机上无省略，无按钮的产物可满足这一增项。耗时截止于执行器结束，包含失败和早停。token 包含所有已计量请求，缺回执用量保留为未知。[预注册回放](../out/tables/formal_delivery_replay.json) · [追加证据](../out/tables/formal_three_day_forecast.json) · [三项联合](../out/tables/formal_arm_content_yield.json) · [四项联合](../out/tables/formal_content_button_exact.json) · [耗时和用量](../out/tables/formal_table_observations.json)
 
 | 终件同题差值 | 预注册完整交付净差范围（题） | 追加直接证据后的净差范围（题） | 技术通过差（百分点） | 三项联合差（百分点） | 四项联合差（百分点） |
 |---|---:|---:|---:|---:|---:|
@@ -143,6 +149,7 @@ def render():
 - **几何计算。** 固定相同内容与布局树的 {fixed["tasks"]} 题上，模型和程序的技术通过为 {fixed_final["model"]["technical"]["pass"]} 和 {fixed_final["program"]["technical"]["pass"]} 题，三项联合为 {fixed_final["model"]["joint"]["pass"]} 和 {fixed_final["program"]["joint"]["pass"]} 题。程序使用冻结的参考字体测量器。该对照支持把已定结构的尺寸与位置计算交给程序。[同树对照](../out/tables/fixed_geometry_content.json)
 - **结构取舍。** L5 技术通过数最高，L6 逐题中位快 {time_saved:.3f} 秒。事后同时限制执行时间 5 秒及每题 4,000 token 时，L5 和 L6 已确认的四项联合达标分别为 {cap["confirmed"]["L5"]} 和 {cap["confirmed"]["L6"]} 题。预算分析使用既有回执，耗时和用量按当时实际执行计量。[同题耗时](../out/tables/paired_resource_differences.json) · [双上限分析](../out/tables/formal_joint_resource_caps.json)
 - **修复适用范围。** {repair["seats"]} 个由共同程序修复救回的技术通过件中，{repair["post_repair_content_outcomes"]["both_pass"]} 个同时满足参考值覆盖和数值出处。所有救回件的这两项计数及状态在修复前后相同。[修复与内容回执](../out/tables/formal_repair_content_transitions.json)
+- **输入缺口。** 依据原请求及冻结输入，事后排除缺时刻值、缺预报日或日期冲突的题，剩余 {retained["tasks"]} 题。L5、L6 技术通过为 {retained_technical["L5"]["pass"]}、{retained_technical["L6"]["pass"]}，四项联合为 {retained_joint["L5"]["pass"]}、{retained_joint["L6"]["pass"]}，L6 同题中位快 {retained_saved:.3f} 秒。正式分母仍为 219 题。[同题敏感性](../out/tables/formal_input_gap_sensitivity.json)
 
 L5b、L5c 参与的是固定待排版内容的开发对照，单列结果。完整运行记录、样值冲突和真机评审范围见[正式实验结果与进度](正式实验结果与进度.md)。[四档开发对照](四档开发集实验口径.md)
 

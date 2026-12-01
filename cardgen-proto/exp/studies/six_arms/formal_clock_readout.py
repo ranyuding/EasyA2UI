@@ -112,7 +112,7 @@ def screen(batch):
     return selected, dict(counts), dict(shape)
 
 
-def closed_source(graph, samples):
+def closed_components(graph):
     leaves = {}
     for node in graph["components"]:
         kind = node["component"]
@@ -133,6 +133,16 @@ def closed_source(graph, samples):
             return None
         if kind not in {"Text", "Button"}:
             continue
+        leaves[node["id"]] = node
+    return leaves or None
+
+
+def closed_source(graph, samples):
+    leaves = closed_components(graph)
+    if leaves is None:
+        return None
+    for node in leaves.values():
+        kind = node["component"]
         parts = emit.tokens(node["content" if kind == "Text" else "label"])
         if parts is emit.UNKNOWN or any(
             not (
@@ -143,8 +153,7 @@ def closed_source(graph, samples):
             for t, value in parts
         ):
             return None
-        leaves[node["id"]] = kind
-    return leaves or None
+    return {identifier: node["component"] for identifier, node in leaves.items()}
 
 
 def observe(batch, row, input_evidence, frames):
@@ -171,6 +180,13 @@ def observe(batch, row, input_evidence, frames):
     leaves = closed_source(graph, samples)
     if prefix or not leaves or audit["state"] != "all_control_text_matches":
         return "unconfirmed_alternative_or_inventory", None
+    if native_inventory(batch, cap, audit, leaves) is None:
+        return "unconfirmed_alternative_or_inventory", None
+    return "confirmed_clock_absent", (row["artifact_sha256"], cap["screenshot_sha256"])
+
+
+def native_inventory(batch, cap, audit, leaves, *, require_original_box=True):
+    """Resolve a closed inventory of exact, visible Text and Button controls."""
     native = step.countdown.native
     proof = batch / cap["proof_ref"]
     tree = json.loads(
@@ -195,28 +211,33 @@ def observe(batch, row, input_evidence, frames):
         )
         for item in visible
     ):
-        return "unconfirmed_alternative_or_inventory", None
+        return None
     check(
         {leaf["id"]: leaf["kind"] for leaf in audit["leaves"]} == leaves,
         "Native audit does not cover the closed text and button graph",
     )
+    texts = {}
     for identifier, kind in leaves.items():
         controls = index[identifier]
         if len(controls) != 1:
-            return "unconfirmed_alternative_or_inventory", None
+            return None
         (control,) = controls
         if not (
             control.get("type") == kind
             and control.get("visible") == "true"
             and step.repeated.positive_opacity(control)
             and step.repeated.inside(native.box(control.get("bounds")), rect)
-            and step.repeated.inside(native.box(control.get("origBounds")), rect)
+            and (
+                not require_original_box
+                or step.repeated.inside(native.box(control.get("origBounds")), rect)
+            )
         ):
-            return "unconfirmed_alternative_or_inventory", None
-    return "confirmed_clock_absent", (row["artifact_sha256"], cap["screenshot_sha256"])
+            return None
+        texts[identifier] = control["text"]
+    return texts
 
 
-def build(batch):
+def build(batch, *, on_cohort=None):
     expected = json.loads(verified(TABLE, PRIOR_SHA))
     selected, screen_counts, registries = screen(batch)
     frames = step.countdown.frames.load_frame_index(batch)
@@ -262,6 +283,8 @@ def build(batch):
             "delivery": step.countdown.previous.summarize(updated, tasks, phase),
             "equal_outcome_for_matching_cards_bounds": pair_bounds,
         }
+        if on_cohort is not None:
+            on_cohort(key, tasks, phase, grid, updated, cohorts[key])
 
     check(
         step.build(batch, on_cohort=accumulate) == expected, "Prior step audit changed"
