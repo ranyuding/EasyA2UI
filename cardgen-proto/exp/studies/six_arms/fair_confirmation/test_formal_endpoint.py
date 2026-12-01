@@ -281,9 +281,10 @@ def test_registered_loader_checks_proof_files_and_real_scope(
     pid = digest(plan)
     rows = [(CASE, result("L4")), (CASE, result("L5"))]
 
-    def read_completed(directory, plan_sha256, *, run_sha256):
+    def read_completed(directory, plan_sha256, *, run_sha256, include_cache):
         assert (directory, plan_sha256, run_sha256) == (run, pid, RUN)
-        return {"plan": plan, "transport_origin": "synthetic"}, rows
+        assert include_cache
+        return {"plan": plan, "transport_origin": "synthetic"}, rows, {}
 
     monkeypatch.setitem(
         sys.modules,
@@ -367,6 +368,7 @@ def test_registered_loader_requires_the_frozen_evaluation(
             read_completed=lambda *args, **kwargs: (
                 {"plan": plan, "transport_origin": "synthetic"},
                 [],
+                {},
             )
         ),
     )
@@ -428,6 +430,7 @@ def pinned_capture(tmp_path, monkeypatch, plan):
         lambda *args, **kwargs: (
             {"plan": plan, "transport_origin": "official_http"},
             rows,
+            {},
         ),
     )
 

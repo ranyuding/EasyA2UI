@@ -11,7 +11,7 @@ from PIL import features
 
 from ..content_choice import transport
 from ..t06_preflight import inventory, object_fields, separate, sha256, verified_json
-from . import cohort, runner
+from . import assignment, cohort, runner
 
 RELEASE_FIELDS = {
     "schema",
@@ -60,6 +60,8 @@ def evaluation_signature():
         here / "formal_cli.py",
         here / "formal_capture.py",
         here / "formal_visual.py",
+        here / "cache_diagnostics.py",
+        here / "timing_diagnostics.py",
         here / "paired.py",
         here / "runner.py",
         here.parent / "portable_layout_engine.py",
@@ -88,6 +90,7 @@ def implementation_signature(engine):
     files = {
         "formal_prepare.py": Path(__file__),
         "cohort.py": Path(cohort.__file__),
+        "assignment.py": Path(assignment.__file__),
         "formal_execute.py": here / "formal_execute.py",
         "formal_cli.py": here / "formal_cli.py",
         "formal_endpoint.py": here / "formal_endpoint.py",
@@ -226,7 +229,9 @@ def _schedule(engine, input_root, history_file, release_file, release_sha256):
         return preflight, None, None
 
     sources, roster = _verified_sources(engine, input_root, checked["manifest_sha256"])
-    queue = list(engine.trial.balanced_queue(sorted(sources)))
+    queue, design = assignment.assign(
+        {case: source["size"] for case, source in sources.items()}
+    )
     expected = {(case, arm) for case in sources for arm in runner.ARMS}
     if len(queue) != len(expected) or set(queue) != expected:
         raise ValueError("Queue does not cover exactly one seat per case and arm")
@@ -261,7 +266,9 @@ def _schedule(engine, input_root, history_file, release_file, release_sha256):
         or evaluation_signature() != scorer_signature
     ):
         raise ValueError("Runner implementation changed during preflight")
-    preflight.update(seats=len(queue), plan_sha256=runner.digest(plan))
+    preflight.update(
+        seats=len(queue), plan_sha256=runner.digest(plan), order_design=design
+    )
     return preflight, plan, sources
 
 

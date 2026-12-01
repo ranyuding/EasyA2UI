@@ -10,7 +10,7 @@ from dataset.audit_common import unique_object
 from ..formal_stage_timing import distribution
 from ..portable_layout_engine import LayoutEngine
 from ..t06_preflight import SHA, object_fields, sha256, verified_json
-from . import formal_compare, paired, runner
+from . import formal_compare, paired, runner, timing_diagnostics
 
 CHECKPOINTS = ("first", "final")
 REQUIREMENTS = ("facts", "actions")
@@ -506,7 +506,9 @@ def load_registered_adjudication(
             )
         return verified_json(path, pin)
 
-    execution, outcomes = read_completed(run, plan_sha256, run_sha256=run_sha256)
+    execution, outcomes, cache = read_completed(
+        run, plan_sha256, run_sha256=run_sha256, include_cache=True
+    )
     plan = execution["plan"]
     origin = execution["transport_origin"]
     expected_origin = {"confirmation": "official_http", "rehearsal": "synthetic"}
@@ -558,6 +560,8 @@ def load_registered_adjudication(
         evidence_verified=req_ledger is not None or review_ledger is not None,
         transport_origin=origin,
         evaluation_sha256=frozen_evaluation,
+        cache_diagnostics=cache,
+        terminal_diagnostics=timing_diagnostics.summarize(plan["roster"], graded),
     )
     ready = req_ledger is not None and review_ledger is not None
     report["comparisons_status"] = (

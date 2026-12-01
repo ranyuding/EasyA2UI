@@ -135,6 +135,7 @@ def test_rehearsal_stays_private_balanced_and_same_source(bundle):
     assert "case-1" not in json.dumps(receipt)
     assert "new-family" not in json.dumps(receipt)
     assert Counter(arm for _, arm in plan["queue"]) == dict.fromkeys(runner.ARMS, 2)
+    assert receipt["order_design"]["balance"]["all"]["L4_before_L5"] == 1
     with pytest.raises(ValueError, match="No eligible queue"):
         load(bundle, pin, receipt["plan_sha256"])
     regenerated, sources = load(bundle, pin, receipt["plan_sha256"], rehearsal=True)

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..content_choice import transport
 from ..t06_preflight import separate, unique_object
-from . import cohort, formal_prepare, runner
+from . import cache_diagnostics, cohort, formal_prepare, runner
 
 EXECUTION_SCHEMA = "six-arm-confirmation-execution-v1"
 
@@ -217,7 +217,7 @@ def _recorded_seat(folder, identity, *, recover=False):
         _write(seal_path, seal)
     elif _read(seal_path) != seal:
         raise ValueError("Seat result or ledger differs from its execution seal")
-    return result, runner.digest(seal)
+    return result, runner.digest(seal), ledger
 
 
 def _execute_seat(engine, folder, identity, source, issue):
@@ -248,17 +248,31 @@ def _complete(execution, seals):
     }
 
 
-def read_completed(output, plan_sha256, *, run_sha256=None):
-    """Verify recorded outcomes without loading cohort inputs or calling a provider."""
+def read_completed(output, plan_sha256, *, run_sha256=None, include_cache=False):
+    """Verify sealed outcomes and optionally tally cache usage from the same ledgers."""
+    if include_cache and run_sha256 is None:
+        raise ValueError("Cache diagnostics require the externally supplied run digest")
     output = _canonical(output)
     execution = _load_execution(output, plan_sha256)
     rows, seals = [], []
+    cache = (
+        cache_diagnostics.CacheDiagnostics(execution["transport_origin"])
+        if include_cache
+        else None
+    )
+    positions = {}
     for case, arm in execution["plan"]["queue"]:
+        if cache is not None:
+            positions[case] = positions.get(case, 0) + 1
         folder = _canonical(output / "seats" / case / arm)
         if (folder / "seal.json").exists():
-            result, digest = _recorded_seat(folder, _identity(execution, case, arm))
+            result, digest, ledger = _recorded_seat(
+                folder, _identity(execution, case, arm)
+            )
             rows.append((case, result))
             seals.append(digest)
+            if cache is not None:
+                cache.record(arm, positions[case], ledger["records"])
     completion = output / "complete.json"
     if run_sha256 is not None or completion.exists():
         expected = _complete(execution, seals)
@@ -271,6 +285,8 @@ def read_completed(output, plan_sha256, *, run_sha256=None):
             raise ValueError(
                 "Completed run differs from the externally supplied digest"
             )
+    if cache is not None:
+        return execution, rows, cache.report()
     return execution, rows
 
 
@@ -370,7 +386,7 @@ def run_registered(
                     )
                 _write(attempt, {**identity, "started_utc": transport.utc()})
                 _execute_seat(engine, folder, identity, source, issue)
-            result, digest = _recorded_seat(folder, identity, recover=True)
+            result, digest, _ = _recorded_seat(folder, identity, recover=True)
             seals.append(digest)
             if (
                 fresh

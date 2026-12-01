@@ -167,5 +167,13 @@ def test_real_engine_offline_queue_reaches_paired_endpoint(bundle, tmp_path: Pat
     assert report["pairs"]["assigned_cases"] == 2
     assert all(arm["assigned"] == 2 for arm in report["pairs"]["arms"].values())
     assert report["delivery_count_bounds"]["L4"]["final"] == [1, 2]
+    assert report["cache_diagnostics"]["official"] is False
+    assert report["cache_diagnostics"]["all"]["missing_cache_usage"] == 32
+    assert (
+        report["terminal_diagnostics"]["by_arm"]["L4"]["terminal_by_final_delivery"][
+            "pass"
+        ]["observed"]
+        == 1
+    )
     assert report["comparisons"]["focus"]["state"] == "rehearsal_only"
     assert not any(case in json.dumps(report) for case in plan["roster"])
