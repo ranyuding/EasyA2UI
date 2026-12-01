@@ -40,6 +40,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/fixed_tree_native_supplement.json": "同树真机缺图补拍后的完整配对、控件文案与几何",
     "paper/out/tables/formal_prompt_controls.json": "六档冻结提示、上游输入和测量工具",
     "paper/out/tables/formal_format_burden.json": "正式请求中各阶段的输入用量、输出字段数与嵌套深度",
+    "paper/out/tables/t08_controlled_text_dev8.json": "T08 八道开发题的受控文本格式、用量和对照结果",
     "paper/out/tables/example_geometry_audit.json": "共同示例的文字高度及正式首件的局部改动回放",
     "paper/out/tables/dev10_demo_height_sensitivity.json": "开发题原示例与修正示例的同期配对结果",
     "paper/out/tables/dev10_original_candidate_gates.json": "原候选在商用组件与共同渲染器中的独立检查",

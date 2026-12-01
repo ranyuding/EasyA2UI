@@ -1,0 +1,96 @@
+{
+  "scope": "8 historical development requests; model output collected in two periods",
+  "input_sizes": {
+    "2x2": 4,
+    "2x4": 4
+  },
+  "verified_round_trip_only": {
+    "real": 8,
+    "simulated": 2
+  },
+  "receipt_sha256": "689be1771607113e3fb9a493e33475d37356fe1734ddcbd41bb7f47dc9194a4f",
+  "registration_sha256": "f4f10d4a3a98080ab22a4e3a42452c7a6bc77ede7a7ff5d3b1be7c76dd0afff0",
+  "direct_historical": {
+    "provider_calls_observed": 8,
+    "source_checks_passed": 7,
+    "native_first_pass": 0,
+    "native_final_pass": 1,
+    "technical_status": {
+      "accepted": 1,
+      "artifact_checks_rejected": 1,
+      "geometry_unresolved": 6
+    },
+    "input_output_usage": {
+      "prompt_tokens": {
+        "sum": 15557,
+        "median": 1948.5
+      },
+      "completion_tokens": {
+        "sum": 5880,
+        "median": 645.0
+      },
+      "total_tokens": {
+        "sum": 21437,
+        "median": 2563.5
+      },
+      "prompt_cache_hit_tokens": {
+        "sum": 10240,
+        "median": 1280.0
+      },
+      "prompt_cache_miss_tokens": {
+        "sum": 5317,
+        "median": 668.5
+      }
+    },
+    "provider_ms_median": 3862.378,
+    "written_json_value_depth_median": 8.0
+  },
+  "controlled_text": {
+    "provider_calls_observed": 8,
+    "source_checks_passed": 7,
+    "native_first_pass": 0,
+    "native_final_pass": 0,
+    "technical_status": {
+      "artifact_checks_rejected": 1,
+      "geometry_unresolved": 7
+    },
+    "input_output_usage": {
+      "prompt_tokens": {
+        "sum": 15141,
+        "median": 1896.5
+      },
+      "completion_tokens": {
+        "sum": 5690,
+        "median": 616.0
+      },
+      "total_tokens": {
+        "sum": 20831,
+        "median": 2482.5
+      },
+      "prompt_cache_hit_tokens": {
+        "sum": 8448,
+        "median": 1152.0
+      },
+      "prompt_cache_miss_tokens": {
+        "sum": 6693,
+        "median": 787.0
+      }
+    },
+    "provider_ms_median": 4665.3885,
+    "written_json_value_depth_median": 3.5,
+    "converted": 8,
+    "compiler_ms_median": 0.4647,
+    "reference_gate_initial_violations_by_case": {
+      "container_height": 5,
+      "exceeds_parent_height": 5,
+      "lines": 5,
+      "text_height": 7
+    }
+  },
+  "paired_final_technical": {
+    "both_pass": 0,
+    "direct_only": 1,
+    "controlled_text_only": 0,
+    "both_fail": 7
+  }
+}
