@@ -1,0 +1,503 @@
+{
+  "analysis": "Comparison after fixing the original chosen content and component tree. Program geometry replay is compared with the original L4 geometry; offline text pixels are measured on the sealed documents before and after the same downstream repair.",
+  "sources": {
+    "formal_plan": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+    "fixed_tree_pairs": "8beb265f91a2e9ca98d18ce1ad50acb40ad1ccd10736b701b3c26c028ac3df1c",
+    "roster": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2",
+    "index": "ad93c89d80c90b3dde29cd8c4327bfc952442a487bef6bc1fc6631b57c659968",
+    "pixel_observations": "c697514b6a550d56858164eb293faad1ef1184498f4f27c342076af5c90c0952"
+  },
+  "unique_size_digest_pairs": 350,
+  "unique_pixel_outcomes": {
+    "clean": 210,
+    "confirmed_clip": 140
+  },
+  "verified_same_content_tree_and_theme_font_comparison": {
+    "raw_first": {
+      "program_smaller_on_at_least_one_text": 152
+    },
+    "after_common_repair": {
+      "program_smaller_on_at_least_one_text": 152
+    }
+  },
+  "cohorts": {
+    "all_assigned": {
+      "raw_first": {
+        "assigned": 219,
+        "family_count": 200,
+        "paired_obtained_clean": {
+          "both_fail": 62,
+          "right_only": 114,
+          "left_only": 2,
+          "both_pass": 41
+        },
+        "obtained_clean_difference": 0.5114155251141552,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.43564136413641363,
+            0.583732057416268
+          ],
+          "ci95": [
+            0.43564136413641363,
+            0.583732057416268
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 152,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 41,
+          "confirmed_clip/clean": 111
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 43,
+              "confirmed_clip": 144,
+              "no_artifact": 32
+            },
+            "technical_and_pixel_clean": 0
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 155,
+              "no_artifact": 64
+            },
+            "technical_and_pixel_clean": 155
+          }
+        }
+      },
+      "after_common_repair": {
+        "assigned": 219,
+        "family_count": 200,
+        "paired_obtained_clean": {
+          "both_fail": 62,
+          "right_only": 93,
+          "left_only": 2,
+          "both_pass": 62
+        },
+        "obtained_clean_difference": 0.4155251141552511,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.3384507042253521,
+            0.49760765550239233
+          ],
+          "ci95": [
+            0.3384507042253521,
+            0.49760765550239233
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 152,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 62,
+          "confirmed_clip/clean": 90
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 64,
+              "confirmed_clip": 123,
+              "no_artifact": 32
+            },
+            "technical_and_pixel_clean": 28
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 155,
+              "no_artifact": 64
+            },
+            "technical_and_pixel_clean": 155
+          }
+        }
+      }
+    },
+    "same_content_tree": {
+      "raw_first": {
+        "assigned": 190,
+        "family_count": 173,
+        "paired_obtained_clean": {
+          "both_fail": 33,
+          "right_only": 114,
+          "left_only": 2,
+          "both_pass": 41
+        },
+        "obtained_clean_difference": 0.5894736842105263,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.5108695652173914,
+            0.6616933713784021
+          ],
+          "ci95": [
+            0.5108695652173914,
+            0.6616933713784021
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 152,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 41,
+          "confirmed_clip/clean": 111
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 43,
+              "confirmed_clip": 144,
+              "no_artifact": 3
+            },
+            "technical_and_pixel_clean": 0
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 155,
+              "no_artifact": 35
+            },
+            "technical_and_pixel_clean": 155
+          }
+        }
+      },
+      "after_common_repair": {
+        "assigned": 190,
+        "family_count": 173,
+        "paired_obtained_clean": {
+          "both_fail": 33,
+          "right_only": 93,
+          "left_only": 2,
+          "both_pass": 62
+        },
+        "obtained_clean_difference": 0.4789473684210526,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.3891625615763547,
+            0.569060773480663
+          ],
+          "ci95": [
+            0.3891625615763547,
+            0.569060773480663
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 152,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 62,
+          "confirmed_clip/clean": 90
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 64,
+              "confirmed_clip": 123,
+              "no_artifact": 3
+            },
+            "technical_and_pixel_clean": 28
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 155,
+              "no_artifact": 35
+            },
+            "technical_and_pixel_clean": 155
+          }
+        }
+      }
+    },
+    "same_tree_original_sources": {
+      "raw_first": {
+        "assigned": 188,
+        "family_count": 171,
+        "paired_obtained_clean": {
+          "both_fail": 32,
+          "right_only": 113,
+          "left_only": 2,
+          "both_pass": 41
+        },
+        "obtained_clean_difference": 0.5904255319148937,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.5112359550561798,
+            0.6629229002421007
+          ],
+          "ci95": [
+            0.5112359550561798,
+            0.6629229002421007
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 151,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 41,
+          "confirmed_clip/clean": 110
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 43,
+              "confirmed_clip": 142,
+              "no_artifact": 3
+            },
+            "technical_and_pixel_clean": 0
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 154,
+              "no_artifact": 34
+            },
+            "technical_and_pixel_clean": 154
+          }
+        }
+      },
+      "after_common_repair": {
+        "assigned": 188,
+        "family_count": 171,
+        "paired_obtained_clean": {
+          "both_fail": 32,
+          "right_only": 92,
+          "left_only": 2,
+          "both_pass": 62
+        },
+        "obtained_clean_difference": 0.4787234042553192,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.3917513896147085,
+            0.5675710867117116
+          ],
+          "ci95": [
+            0.3917513896147085,
+            0.5675710867117116
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 151,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 62,
+          "confirmed_clip/clean": 89
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 64,
+              "confirmed_clip": 121,
+              "no_artifact": 3
+            },
+            "technical_and_pixel_clean": 28
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 154,
+              "no_artifact": 34
+            },
+            "technical_and_pixel_clean": 154
+          }
+        }
+      }
+    },
+    "same_tree_2x2": {
+      "raw_first": {
+        "assigned": 155,
+        "family_count": 138,
+        "paired_obtained_clean": {
+          "both_fail": 24,
+          "right_only": 98,
+          "left_only": 1,
+          "both_pass": 32
+        },
+        "obtained_clean_difference": 0.6258064516129033,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.5399969325153374,
+            0.7032258064516129
+          ],
+          "ci95": [
+            0.5399969325153374,
+            0.7032258064516129
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 127,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 32,
+          "confirmed_clip/clean": 95
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 33,
+              "confirmed_clip": 119,
+              "no_artifact": 3
+            },
+            "technical_and_pixel_clean": 0
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 130,
+              "no_artifact": 25
+            },
+            "technical_and_pixel_clean": 130
+          }
+        }
+      },
+      "after_common_repair": {
+        "assigned": 155,
+        "family_count": 138,
+        "paired_obtained_clean": {
+          "both_fail": 24,
+          "right_only": 78,
+          "left_only": 1,
+          "both_pass": 52
+        },
+        "obtained_clean_difference": 0.4967741935483871,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.3961038961038961,
+            0.5973154362416108
+          ],
+          "ci95": [
+            0.3961038961038961,
+            0.5973154362416108
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 127,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 52,
+          "confirmed_clip/clean": 75
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 53,
+              "confirmed_clip": 99,
+              "no_artifact": 3
+            },
+            "technical_and_pixel_clean": 26
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 130,
+              "no_artifact": 25
+            },
+            "technical_and_pixel_clean": 130
+          }
+        }
+      }
+    },
+    "same_tree_2x4": {
+      "raw_first": {
+        "assigned": 35,
+        "family_count": 35,
+        "paired_obtained_clean": {
+          "both_fail": 9,
+          "right_only": 16,
+          "left_only": 1,
+          "both_pass": 9
+        },
+        "obtained_clean_difference": 0.42857142857142855,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.2571428571428571,
+            0.6
+          ],
+          "ci95": [
+            0.2571428571428571,
+            0.6
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 25,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 9,
+          "confirmed_clip/clean": 16
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 10,
+              "confirmed_clip": 25
+            },
+            "technical_and_pixel_clean": 0
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 25,
+              "no_artifact": 10
+            },
+            "technical_and_pixel_clean": 25
+          }
+        }
+      },
+      "after_common_repair": {
+        "assigned": 35,
+        "family_count": 35,
+        "paired_obtained_clean": {
+          "both_fail": 9,
+          "right_only": 15,
+          "left_only": 1,
+          "both_pass": 10
+        },
+        "obtained_clean_difference": 0.4,
+        "pointwise_bootstrap": {
+          "reps": 10000,
+          "seed": 20261124,
+          "quantile_method": "linear_type_7",
+          "empirical_percentiles": [
+            0.22857142857142856,
+            0.5714285714285714
+          ],
+          "ci95": [
+            0.22857142857142856,
+            0.5714285714285714
+          ],
+          "precision_status": "estimated"
+        },
+        "both_emitted": 25,
+        "both_emitted_pixel_pairs": {
+          "clean/clean": 10,
+          "confirmed_clip/clean": 15
+        },
+        "arms": {
+          "model": {
+            "pixel_outcomes": {
+              "clean": 11,
+              "confirmed_clip": 24
+            },
+            "technical_and_pixel_clean": 2
+          },
+          "program": {
+            "pixel_outcomes": {
+              "clean": 25,
+              "no_artifact": 10
+            },
+            "technical_and_pixel_clean": 25
+          }
+        }
+      }
+    }
+  }
+}

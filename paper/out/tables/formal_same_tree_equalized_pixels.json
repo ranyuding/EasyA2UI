@@ -1,0 +1,83 @@
+{
+  "analysis": "Program and model Text font sizes are both raised to the original per-node maximum. Every other field, including all original boxes and line-height choices, is retained. Only the 152 pairs with both original terminal artifacts are included.",
+  "source": {
+    "formal_plan": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+    "paired_artifacts": "8beb265f91a2e9ca98d18ce1ad50acb40ad1ccd10736b701b3c26c028ac3df1c",
+    "equalized_index": "20ab01c108a954cbe7d5559909b621d8c8746ac916baa4af4819eba7157ca4d7",
+    "equalized_pixels": "4ea476703084428c9f3d33c2e3f39d66fd15bba6775903b10ea8714657d6369c"
+  },
+  "transform": {
+    "paired_text_controls": 656,
+    "model_artifact_font_changed": 19,
+    "model_text_font_increased": 24,
+    "program_artifact_font_changed": 152,
+    "program_text_font_increased": 480
+  },
+  "unique_equalized_size_digest_pairs": 288,
+  "equalized_confirmed_clip_by_axis": {
+    "model": {"horizontal": 84, "vertical": 18},
+    "program": {"horizontal": 67, "vertical": 80}
+  },
+  "on_original_fonts": {
+    "assigned": 152,
+    "family_count": 136,
+    "paired_obtained_clean": {
+      "both_fail": 0,
+      "right_only": 90,
+      "left_only": 0,
+      "both_pass": 62
+    },
+    "obtained_clean_difference": 0.5921052631578947,
+    "pointwise_bootstrap": {
+      "reps": 10000,
+      "seed": 20261124,
+      "quantile_method": "linear_type_7",
+      "empirical_percentiles": [
+        0.4829496473354232,
+        0.6971830985915493
+      ],
+      "ci95": [
+        0.4829496473354232,
+        0.6971830985915493
+      ],
+      "precision_status": "estimated"
+    },
+    "both_emitted": 152,
+    "both_emitted_pixel_pairs": {
+      "clean/clean": 62,
+      "confirmed_clip/clean": 90
+    }
+  },
+  "on_equalized_fonts": {
+    "assigned": 152,
+    "family_count": 136,
+    "paired_obtained_clean": {
+      "both_fail": 79,
+      "right_only": 13,
+      "left_only": 28,
+      "both_pass": 32
+    },
+    "obtained_clean_difference": -0.09868421052631579,
+    "pointwise_bootstrap": {
+      "reps": 10000,
+      "seed": 20261124,
+      "quantile_method": "linear_type_7",
+      "empirical_percentiles": [
+        -0.21764705882352942,
+        0.013888888888888888
+      ],
+      "ci95": [
+        -0.21764705882352942,
+        0.013888888888888888
+      ],
+      "precision_status": "estimated"
+    },
+    "both_emitted": 152,
+    "both_emitted_pixel_pairs": {
+      "clean/clean": 32,
+      "clean/confirmed_clip": 28,
+      "confirmed_clip/clean": 13,
+      "confirmed_clip/confirmed_clip": 79
+    }
+  }
+}
