@@ -1,0 +1,135 @@
+{
+  "scope": "Native v0.9 compatibility checked on the same five DEV92 L5c/L6 pairs, separately from the frozen selector comparisons",
+  "single_factor": {
+    "scope": "Single-factor protocol compatibility on archived developer artifacts; no overlay on formal results",
+    "host_rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+    "host_assignment_sha256": "b590ea99bc6c27578624c5ec96569435c45bf6d161f685cbbb6934d479d4fb05",
+    "parent_registration_sha256": "776ab7bac7ef4e9c1235c74cb03a51d4b931c5d1ab6dac5943b4fe9f3051c505",
+    "capture_helper_sha256": "0c8fce8ca7760115a8986540d7616a23ef3da7f1febbca625243f9bdf52bee5b",
+    "model_calls": 0,
+    "action_invocations": 0,
+    "conditions": {
+      "row_intended": {
+        "artifacts": 8,
+        "rgb_identical": 4,
+        "control_bounds_unchanged": 4,
+        "exact_tree_text_preserved": 8,
+        "all_leaf_boxes_inside_without_overlap": 8,
+        "warning_transitions": {
+          "2/1": 1,
+          "5/3": 1,
+          "4/3": 1,
+          "3/2": 2,
+          "5/4": 1,
+          "6/4": 1,
+          "5/2": 1
+        },
+        "first_warning_after": {
+          "text_content_invalid_expression_reference": 8
+        }
+      },
+      "row_explicit_default": {
+        "artifacts": 1,
+        "rgb_identical": 1,
+        "control_bounds_unchanged": 1,
+        "exact_tree_text_preserved": 1,
+        "all_leaf_boxes_inside_without_overlap": 1,
+        "warning_transitions": {
+          "2/1": 1
+        },
+        "first_warning_after": {
+          "text_content_invalid_expression_reference": 1
+        }
+      },
+      "dot_binding": {
+        "artifacts": 2,
+        "rgb_identical": 2,
+        "control_bounds_unchanged": 2,
+        "exact_tree_text_preserved": 2,
+        "all_leaf_boxes_inside_without_overlap": 2,
+        "warning_transitions": {
+          "2/1": 1,
+          "1/0": 1
+        },
+        "first_warning_after": {
+          "row_align_items_start_reset_to_default": 1,
+          "none": 1
+        }
+      }
+    },
+    "receipt_sha256": [
+      "92f3bfe6ac4110a91df52bc9e1bc9e084f93546342a026c011c4c8be746007eb",
+      "d0ed0306409a273823d90bab4740b44dab10645205e19ad2f856ac4a0e564ef8",
+      "db01e0907494c6ea43a99c1f94fe0f9352d7a1c68098215f437b1a52a851220e",
+      "2817dd709092aca6d2d6e12af4e1cf5fa768be30b1d8a47ed6b2e903ae0db361",
+      "86e5ef7e0b1c573169de5b9eaeb06be0410abda6a200667c5f776c45143d4849",
+      "cb40bba2770a38fb91de8dc18ece4b3b26d3e5a7acd0bdc97c599ca116abc0b5",
+      "6c027fc9720e895c20aa45bde12ad9b81c6772c87cb7ce193152cf9403b47e95",
+      "25cbd8488df911d5fd6ed6e81cd5e9c583513302dc839f2060dc7adbaae0c1a3",
+      "a6e362b49f0b41eb830db2f0da9e2b7b9976fdc3002b89b268ea4126b8df9126",
+      "81cbc4dbb56a0afe8bd1cb55cbb53f2c1f62ef3d4c5b2b693f924f6948119ed5",
+      "67b717e091783658af357bd609c2b0f657a9e4f2f0977d1f4838503c5874cd85"
+    ]
+  },
+  "combined": {
+    "scope": "Both protocol fixes applied symmetrically to the five staged developer pairs",
+    "host_rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+    "host_assignment_sha256": "b590ea99bc6c27578624c5ec96569435c45bf6d161f685cbbb6934d479d4fb05",
+    "parent_registration_sha256": "776ab7bac7ef4e9c1235c74cb03a51d4b931c5d1ab6dac5943b4fe9f3051c505",
+    "capture_helper_sha256": "0c8fce8ca7760115a8986540d7616a23ef3da7f1febbca625243f9bdf52bee5b",
+    "model_calls": 0,
+    "action_invocations": 0,
+    "conditions": {
+      "combined": {
+        "artifacts": 10,
+        "rgb_identical": 6,
+        "control_bounds_unchanged": 6,
+        "exact_tree_text_preserved": 10,
+        "all_leaf_boxes_inside_without_overlap": 10,
+        "warning_transitions": {
+          "2/0": 2,
+          "1/0": 1,
+          "5/0": 3,
+          "4/0": 1,
+          "3/0": 2,
+          "6/0": 1
+        },
+        "first_warning_after": {
+          "none": 10
+        }
+      }
+    },
+    "receipt_sha256": [
+      "149a3e48c6ba82f04c233399eeffcbf9d0e995968584e6b030d4f8c58be3f168",
+      "2817dd709092aca6d2d6e12af4e1cf5fa768be30b1d8a47ed6b2e903ae0db361",
+      "334679c332c344ade1b4d4520e1f0c80e352c6e8e4f53ee06684aaa643bb83d9",
+      "f9981e860534a3c07715b9e9f6c5916ed0f0498c06c76a8fe578a4b94dd8e18a",
+      "cc8cdea3c6554fdee80a489ba01d907ad2b852c072c5d37ea26e46669a86cc58",
+      "c1012bc9a73b9103b9ca13b6198be64eb9d4321d3bc6c4fb95b7461544b31112",
+      "f05d67d396aaa54a63475e469d06be38906674437d63d6cc1118813718afb2fc",
+      "4633c293e5843a2aaff008405dec2d12671e1fbd890aa3a44da9dfcbc301f040",
+      "8c116bc2a6fc31bc0521332c83006cf4fbff58274245459f776f17d0cbbce45e",
+      "30cf049a2ad3ab280a09b1d8fdbc607ae16f56072b5bc228e657987b361b4519"
+    ],
+    "reused_device_frames": 1,
+    "new_device_frames": 9,
+    "normalized_pair_measurements": {
+      "paired": 5,
+      "distinct_rgb": 5,
+      "same_rgb": 0
+    }
+  },
+  "new_device_frames": 20,
+  "observations_of_dynamic_update_in_same_instance": 0,
+  "blind_review": {
+    "corrected_pairs": 5,
+    "mirrored_panels": 2,
+    "independent_returns": 0
+  },
+  "source_sha256": {
+    "single_registration.private.json": "67cbe0db2342f00b584da0ad69c694a530b7ee2bc11929c0b4d564bf0c74fa25",
+    "single_comparison.public.json": "6159befb91d971f4bd55fe0139b7130271811ae0fd4d09d70078fb5b31d70d0c",
+    "combined_registration.private.json": "4288c301faf31751104d8af535d226392d9e02b0d5bdedacfb2e2c240b72f049",
+    "combined_comparison.public.json": "9cf1ed0cd43fb85e483cbad90b09e426995e8d4db6c8caff07fb191a44d070b7"
+  }
+}
