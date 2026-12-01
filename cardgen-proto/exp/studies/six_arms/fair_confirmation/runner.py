@@ -22,8 +22,8 @@ class ModelReply:
     text: str
     model: str
     provider_receipt: str
-    input_tokens: int
-    output_tokens: int
+    input_tokens: int | None
+    output_tokens: int | None
 
     def __post_init__(self):
         if not isinstance(self.text, str) or not all(
@@ -36,8 +36,17 @@ class ModelReply:
         if any(
             type(value) is not int or value < 0
             for value in (self.input_tokens, self.output_tokens)
+            if value is not None
         ):
             raise ValueError("Model usage must be nonnegative provider counts")
+
+    def receipt_fields(self):
+        fields = {"model": self.model, "provider_receipt": self.provider_receipt}
+        if self.input_tokens is not None:
+            fields["input_tokens"] = self.input_tokens
+        if self.output_tokens is not None:
+            fields["output_tokens"] = self.output_tokens
+        return fields
 
 
 def digest(value):
@@ -99,12 +108,7 @@ def execute_stage(engine, arm, stage, source, call_model, *, content=None, prior
             if not isinstance(reply, ModelReply):
                 raise TypeError("The model transport must return a ModelReply")
             raw = reply.text
-            receipt.update(
-                model=reply.model,
-                provider_receipt=reply.provider_receipt,
-                input_tokens=reply.input_tokens,
-                output_tokens=reply.output_tokens,
-            )
+            receipt.update(reply.receipt_fields())
         else:
             if stage == "structure":
                 stage_content = group_selected_entities(stage_content)

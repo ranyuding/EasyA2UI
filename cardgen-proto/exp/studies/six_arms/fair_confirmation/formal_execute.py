@@ -120,18 +120,26 @@ def _reply(raw, receipt, origin):
     model = receipt["returned_model"]
     if origin == "official_http" and (
         model != transport.MODEL
+        or receipt["requested_model"] != transport.MODEL
         or receipt["http_status"] != 200
         or receipt["physical_attempts"] != 1
     ):
         raise ValueError(
             "Reply does not match the registered provider and request count"
         )
+    # The ledger preserves raw usage. Missing counters do not invalidate a
+    # received answer or become an observed zero.
+    usage = receipt.get("usage")
+    usage = usage if isinstance(usage, dict) else {}
+    counts = [
+        value if type(value) is int and value >= 0 else None
+        for value in (usage.get("prompt_tokens"), usage.get("completion_tokens"))
+    ]
     return runner.ModelReply(
         raw,
         model,
         receipt["request_id"],
-        receipt["usage"]["prompt_tokens"],
-        receipt["usage"]["completion_tokens"],
+        *counts,
     )
 
 
@@ -142,12 +150,7 @@ def _receipt_fields(item, origin):
         reply = _reply("", item["receipt"], origin)
     except (KeyError, TypeError, ValueError):
         return {}
-    return {
-        "model": reply.model,
-        "provider_receipt": reply.provider_receipt,
-        "input_tokens": reply.input_tokens,
-        "output_tokens": reply.output_tokens,
-    }
+    return reply.receipt_fields()
 
 
 def _interrupted(identity, ledger):
