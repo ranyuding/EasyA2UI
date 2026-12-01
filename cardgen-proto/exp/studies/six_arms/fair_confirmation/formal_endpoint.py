@@ -2,6 +2,7 @@
 
 import json
 from collections import Counter
+from functools import cache
 from itertools import pairwise
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
@@ -9,7 +10,7 @@ from dataset.audit_common import unique_object
 
 from ..formal_stage_timing import distribution
 from ..portable_layout_engine import LayoutEngine
-from ..t06_preflight import SHA, object_fields, sha256, verified_json
+from ..t06_preflight import ID, SHA, object_fields, sha256, verified_json
 from . import formal_compare, paired, runner, timing_diagnostics
 
 CHECKPOINTS = ("first", "final")
@@ -18,6 +19,7 @@ DIMENSIONS = ("facts", "native_frame", "visual", "actions")
 REQUIREMENTS_SCHEMA = "six-arm-confirmation-requirements-v1"
 REVIEWS_SCHEMA = "six-arm-confirmation-reviews-v1"
 SCOPE_SCHEMA = "six-arm-confirmation-shared-evidence-v1"
+VISUAL_IMPORT_SCHEMA = "six-arm-visual-import-proof-v2"
 INDEPENDENT = {"independent_review", "independent_adjudication"}
 KINDS = {
     "facts": INDEPENDENT,
@@ -423,6 +425,64 @@ def _check_capture_proof(record, raw, capture_root, manifest_sha, rows, evidence
                 raise ValueError(
                     "Native frame verdict differs from the verified capture receipt"
                 )
+    return proof if visual else None
+
+
+def _check_visual_lineage(record, proof, reviews, originals, blind_image_sha256):
+    if proof.get("schema") != VISUAL_IMPORT_SCHEMA:
+        raise ValueError(
+            "Visual vote lacks a sealed blind packet and original submission"
+        )
+    pins = tuple(
+        proof.get(name)
+        for name in ("packet_sha256", "binding_sha256", "submission_sha256")
+    )
+    vote = object_fields(
+        proof["vote"],
+        {"id", "status", "reason", "allow_exact_reuse"},
+        "Visual vote proof",
+    )
+    reviewer = proof.get("reviewer_id")
+    ticket = vote.get("id")
+    if (
+        not all(map(_is_sha, pins))
+        or not isinstance(ticket, str)
+        or not ID.fullmatch(ticket)
+        or not isinstance(reviewer, str)
+        or not ID.fullmatch(reviewer)
+    ):
+        raise ValueError("Visual vote lacks a valid ticket, reviewer or source digest")
+    folder = "visual-" + pins[2]
+    if record["evidence"]["ref"] != f"{folder}/{ticket}.json":
+        raise ValueError("Visual vote proof is outside the sealed submission directory")
+    binding, submitted, items, votes = originals(folder, *pins)
+    target = {
+        **proof["capture_subject"],
+        "screenshot_sha256": proof["capture_image_sha256"],
+        "tree_sha256": proof["capture_tree_sha256"],
+    }
+    if (
+        binding["plan_sha256"] != reviews["plan_sha256"]
+        or binding["run_sha256"] != reviews["run_sha256"]
+        or binding["capture_manifest_sha256"] != proof["capture_manifest_sha256"]
+        or binding["bindings"].get(ticket) != target
+        or submitted["reviewer_id"] != reviewer
+        or votes.get(ticket) != vote
+        or type(vote.get("allow_exact_reuse")) is not bool
+        or not isinstance(vote.get("reason"), str)
+        or (vote["status"] != "pass" and not vote["reason"].strip())
+    ):
+        raise ValueError(
+            "Visual vote differs from the sealed submission or its binding"
+        )
+    expected_image = proof.get("blind_image_sha256")
+    if (
+        not _is_sha(expected_image)
+        or items.get(ticket)
+        != {"id": ticket, "image": ticket + ".png", "image_sha256": expected_image}
+        or blind_image_sha256() != expected_image
+    ):
+        raise ValueError("Visual vote blind image differs from its verified capture")
 
 
 def _check_proof_files(root, requirements, reviews, *, captures=None):
@@ -435,6 +495,94 @@ def _check_proof_files(root, requirements, reviews, *, captures=None):
             raise ValueError("Evidence file differs from the independent review ledger")
         return raw
 
+    @cache
+    def originals(folder, packet_sha, binding_sha, submission_sha):
+        from . import formal_visual
+
+        def read(name, sha):
+            try:
+                return json.loads(
+                    load({"ref": f"{folder}/{name}", "sha256": sha}),
+                    object_pairs_hook=unique_object,
+                )
+            except (OSError, ValueError) as exc:
+                raise ValueError(f"Visual vote needs its original {name}") from exc
+
+        def index(rows):
+            result = {}
+            if not isinstance(rows, list):
+                raise TypeError("Visual vote source needs a ticket list")
+            for row in rows:
+                ticket = row.get("id") if isinstance(row, dict) else None
+                if (
+                    not isinstance(ticket, str)
+                    or not ID.fullmatch(ticket)
+                    or ticket in result
+                ):
+                    raise ValueError(
+                        "Visual vote source has an invalid or duplicate ticket"
+                    )
+                result[ticket] = row
+            return result
+
+        packet = object_fields(
+            read("packet-manifest.json", packet_sha),
+            {"schema", "rubric", "items"},
+            "visual packet",
+        )
+        binding = object_fields(
+            read("binding.json", binding_sha),
+            {
+                "schema",
+                "purpose",
+                "plan_sha256",
+                "run_sha256",
+                "capture_manifest_sha256",
+                "packet_sha256",
+                "bindings",
+            },
+            "visual binding",
+        )
+        submitted = object_fields(
+            read("submission.json", submission_sha),
+            {
+                "schema",
+                "packet_sha256",
+                "reviewer_id",
+                "independent",
+                "votes",
+            },
+            "visual submission",
+        )
+        items, votes = index(packet["items"]), index(submitted["votes"])
+        if (
+            packet["schema"] != formal_visual.PACKET_SCHEMA
+            or packet["rubric"] != formal_visual.RUBRIC
+            or binding["schema"] != formal_visual.BINDINGS_SCHEMA
+            or binding["purpose"] != "confirmation"
+            or binding["packet_sha256"] != packet_sha
+            or not isinstance(binding["bindings"], dict)
+            or binding["bindings"].keys() != items.keys()
+            or submitted["schema"] != formal_visual.VOTES_SCHEMA
+            or submitted["packet_sha256"] != packet_sha
+            or submitted["independent"] is not True
+            or votes.keys() - items.keys()
+        ):
+            raise ValueError(
+                "Visual vote sources are not one independent blind submission"
+            )
+        return binding, submitted, items, votes
+
+    @cache
+    def blinded_sha(capture_root, screenshot_ref, screenshot_sha256):
+        from . import formal_visual
+
+        screenshot = formal_visual._screenshot(
+            capture_root,
+            {"screenshot_ref": screenshot_ref, "screenshot_sha256": screenshot_sha256},
+        )
+        return sha256(formal_visual._anonymous_image(screenshot))
+
     if requirements is not None:
         for case in requirements["cases"].values():
             for dim in REQUIREMENTS:
@@ -445,7 +593,20 @@ def _check_proof_files(root, requirements, reviews, *, captures=None):
     for record in reviews["checks"]:
         raw = load(record["evidence"])
         if captures is not None and record["dimension"] in {"native_frame", "visual"}:
-            _check_capture_proof(record, raw, *captures, root)
+            proof = _check_capture_proof(record, raw, *captures, root)
+            if proof is not None:
+                capture_root, _, rows = captures
+                target = record["targets"][0]
+                row = rows[record["case_id"], target["arm"], target["checkpoint"]]
+                _check_visual_lineage(
+                    record,
+                    proof,
+                    reviews,
+                    originals,
+                    lambda row=row, capture_root=capture_root: blinded_sha(
+                        capture_root, row["screenshot_ref"], row["screenshot_sha256"]
+                    ),
+                )
         if record["scope_evidence"] is not None:
             expected = {
                 "schema": SCOPE_SCHEMA,

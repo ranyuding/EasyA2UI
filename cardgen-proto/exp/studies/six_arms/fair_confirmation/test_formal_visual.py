@@ -90,7 +90,7 @@ def fixture(tmp_path, monkeypatch):
     return run, capture, plan, rows, captures
 
 
-def packet(tmp_path, fixture):
+def packet(tmp_path, fixture, *, separate_checkpoints=False):
     packet_root, mapping = tmp_path / "packet", tmp_path / "private.json"
     run, capture, _, _, captures = fixture
     receipt = formal_visual.build_packet(
@@ -101,6 +101,7 @@ def packet(tmp_path, fixture):
         plan_sha256=captures["plan_sha256"],
         run_sha256=captures["run_sha256"],
         capture_manifest_sha256=runner.digest("mock verified capture"),
+        separate_checkpoints=separate_checkpoints,
     )
     public = json.loads((packet_root / "manifest.json").read_bytes())
     private = json.loads(mapping.read_bytes())
@@ -116,9 +117,11 @@ def test_public_packet_has_no_assignments_and_exact_reuse_is_case_scoped(
         fixture[2]["roster"]
     )
     assert all(len(row["targets"]) == 2 for row in private["bindings"].values())
-    shown = json.dumps(public)
+    shown = (packet_root / "开始评审.html").read_text(encoding="utf-8")
     assert (
-        "test-private" not in shown and "L4" not in shown and "checkpoint" not in shown
+        "test-private" not in shown
+        and "L4" not in shown
+        and "capture_subject" not in shown
     )
     for item in public["items"]:
         with Image.open(packet_root / item["image"]) as image:
@@ -154,8 +157,7 @@ def _submit(tmp_path, data, *, consent):
 
 def test_only_independent_explicit_votes_become_scoped_evidence(tmp_path, fixture):
     data = packet(tmp_path, fixture)
-    with pytest.raises(ValueError, match="reuse approval"):
-        _submit(tmp_path, data, consent=False)
+    assert _submit(tmp_path, data, consent=False)["checks"] == []
     ledger = _submit(tmp_path, data, consent=True)
     assert len(ledger["checks"]) == 1
     row = ledger["checks"][0]
@@ -170,6 +172,16 @@ def test_only_independent_explicit_votes_become_scoped_evidence(tmp_path, fixtur
         estimate_interval=False,
     )
     assert report["delivery_count_bounds"]["L4"]["final"] == [0, 2]
+
+
+def test_checkpoints_can_be_reviewed_separately_without_reuse(tmp_path, fixture):
+    data = packet(tmp_path, fixture, separate_checkpoints=True)
+    receipt, _, _, _, private = data
+    assert receipt["tickets"] == receipt["checkpoints_covered"] == 4
+    assert all(len(row["targets"]) == 1 for row in private["bindings"].values())
+    ledger = _submit(tmp_path, data, consent=False)
+    assert len(ledger["checks"]) == 1
+    assert ledger["checks"][0]["scope_evidence"] is None
 
 
 def test_review_image_change_cannot_create_evidence(tmp_path, fixture):
@@ -193,6 +205,14 @@ def test_formal_export_keeps_capture_and_subject_private(tmp_path, fixture):
     assert recorded["capture_subject"] == {
         key: row[key] for key in formal_endpoint.SUBJECT_FIELDS
     }
+    originals = (tmp_path / "evidence" / row["evidence"]["ref"]).parent
+    assert (originals / "packet-manifest.json").read_bytes() == (
+        packet_data[1] / "manifest.json"
+    ).read_bytes()
+    assert (originals / "binding.json").read_bytes() == packet_data[2].read_bytes()
+    assert (originals / "submission.json").read_bytes() == (
+        tmp_path / "votes-True.json"
+    ).read_bytes()
     assert private["capture_manifest_sha256"] not in json.dumps(public)
     assert "capture_subject" not in json.dumps(public)
 

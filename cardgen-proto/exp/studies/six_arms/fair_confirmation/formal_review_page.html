@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡片视觉盲评</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 52rem; padding: 1.5rem; background: #f5f7fa; color: #17253a; font: 1rem/1.55 system-ui, sans-serif; }
+  h1 { margin: 0 0 .5rem; font-size: 1.6rem; }
+  p { margin: .5rem 0; }
+  fieldset, article { margin: 1rem 0; padding: 1rem; border: 1px solid #b9c6d6; border-radius: .55rem; background: white; }
+  label { display: block; margin-block: .5rem; }
+  nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+  nav label { margin: 0; }
+  input, button, select, textarea { font: inherit; }
+  button, select, input[type=text], textarea { color: inherit; background: white; border: 1px solid #7d8da1; border-radius: .35rem; padding: .35rem .6rem; }
+  button:disabled { opacity: .5; }
+  button:not(:disabled) { cursor: pointer; }
+  #export { background: #164f76; border-color: #164f76; color: white; }
+  figure { margin: .8rem 0; min-height: 8rem; display: grid; place-items: center; }
+  #picture { display: block; width: auto; max-width: 100%; max-height: 52vh; object-fit: contain; }
+  textarea { display: block; width: 100%; }
+  #notice { min-height: 1.6rem; margin-top: .7rem; }
+</style>
+<main>
+  <h1>卡片视觉盲评</h1>
+  <p id="rubric"></p>
+  <fieldset>
+    <legend>评审身份</legend>
+    <label>评审代号 <input id="reviewer" type="text" maxlength="80" autocomplete="off" aria-describedby="identity-format"></label>
+    <p id="identity-format">以英文字母或数字开头，可用英文字母、数字、连字符和下划线。使用原代号可恢复本页草稿。</p>
+    <label><input id="independent" type="checkbox"> 我独立完成本次评审。</label>
+    <label><input id="reuse" type="checkbox"> 我允许同题、同产物且截图与控件树完全一致时复用本卷判定。</label>
+  </fieldset>
+  <nav aria-label="题目导航">
+    <button id="previous" type="button">上一张</button>
+    <label>图 <select id="position" aria-label="选择图片"></select></label>
+    <button id="next" type="button">下一张</button>
+    <button id="next-unanswered" type="button">下一张未完成</button>
+    <button id="export" type="button">导出已填回卷</button>
+  </nav>
+  <p id="progress" aria-live="polite"></p>
+  <article id="card">
+    <figure><img id="picture" alt="待评卡片。若图片打不开，请在判定中选无法判断。"></figure>
+    <label>视觉判定
+      <select id="status">
+        <option value="">未填写</option>
+        <option value="pass">合格</option>
+        <option value="fail">不合格</option>
+        <option value="unknown">无法判断</option>
+      </select>
+    </label>
+    <label>原因<textarea id="reason" rows="2" aria-describedby="reason-hint"></textarea></label>
+    <p id="reason-hint">选择不合格或无法判断时，请简述依据。</p>
+  </article>
+  <p id="notice" role="status"></p>
+</main>
+<script type="application/json" id="review-packet">__REVIEW_PACKET__</script>
+<script>
+  "use strict";
+  const get = id => document.getElementById(id);
+  const packet = JSON.parse(get("review-packet").textContent);
+  const items = packet.items;
+  const validIdentity = /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
+  const statuses = new Set(["pass", "fail", "unknown"]);
+  let index = 0;
+  let identity = "";
+  let entries = {};
+  const storageKey = name => `six-arm-visual:${packet.packet_sha256}:${name}`;
+  const notice = message => { get("notice").textContent = message; };
+  const complete = vote => vote && statuses.has(vote.status) &&
+    (vote.status === "pass" || (typeof vote.reason === "string" && vote.reason.trim()));
+
+  get("rubric").textContent = packet.rubric;
+  items.forEach((item, position) => get("position").add(new Option(position + 1, position)));
+
+  function updateProgress() {
+    const done = items.filter(item => complete(entries[item.id])).length;
+    get("progress").textContent = `已完成 ${done} / ${items.length} 张`;
+    get("next-unanswered").disabled = done === items.length;
+  }
+
+  function show(position) {
+    index = position;
+    const item = items[index];
+    get("card").hidden = !item;
+    get("position").disabled = !item;
+    get("previous").disabled = !item || index === 0;
+    get("next").disabled = !item || index === items.length - 1;
+    get("export").disabled = !item;
+    if (item) {
+      const vote = entries[item.id];
+      get("position").value = index;
+      get("picture").src = `./${item.image}`;
+      get("status").value = vote?.status || "";
+      get("reason").value = vote?.reason || "";
+    }
+    updateProgress();
+  }
+
+  function save() {
+    if (!identity) return;
+    try {
+      localStorage.setItem(storageKey(identity), JSON.stringify({
+        entries, reuse: get("reuse").checked,
+      }));
+    } catch {
+      notice("浏览器无法保存在本机。请及时导出回卷。");
+    }
+  }
+
+  get("reviewer").addEventListener("change", () => {
+    const name = get("reviewer").value.trim();
+    if (!validIdentity.test(name) || name === identity) return;
+    if (identity) entries = {};
+    identity = name;
+    let saved;
+    try {
+      saved = JSON.parse(localStorage.getItem(storageKey(identity)));
+    } catch {
+      notice("浏览器无法读取本机草稿。请及时导出回卷。");
+    }
+    if (saved) entries = saved.entries || {};
+    get("reuse").checked = saved?.reuse === true;
+    get("independent").checked = false;
+    save();
+    show(index);
+  });
+  get("reuse").addEventListener("change", save);
+  function record() {
+    entries[items[index].id] = { status: get("status").value, reason: get("reason").value };
+    notice("");
+    save();
+    updateProgress();
+  }
+  get("status").addEventListener("change", record);
+  get("reason").addEventListener("input", record);
+  get("position").addEventListener("change", event => show(Number(event.target.value)));
+  get("previous").addEventListener("click", () => show(index - 1));
+  get("next").addEventListener("click", () => show(index + 1));
+  get("next-unanswered").addEventListener("click", () => {
+    const pending = items.findIndex((item, position) => position > index && !complete(entries[item.id]));
+    show(pending < 0 ? items.findIndex(item => !complete(entries[item.id])) : pending);
+  });
+
+  get("export").addEventListener("click", () => {
+    const reviewerId = get("reviewer").value.trim();
+    if (!validIdentity.test(reviewerId) || !get("independent").checked) {
+      notice("请填写有效评审代号，并确认独立完成。");
+      return;
+    }
+    const votes = items.filter(item => complete(entries[item.id])).map(item => ({
+      id: item.id,
+      status: entries[item.id].status,
+      reason: entries[item.id].reason.trim(),
+      allow_exact_reuse: get("reuse").checked,
+    }));
+    if (!votes.length) {
+      notice("请先完成至少一张图的判定。");
+      return;
+    }
+    const result = {
+      schema: "six-arm-visual-votes-v1",
+      packet_sha256: packet.packet_sha256,
+      reviewer_id: reviewerId,
+      independent: true,
+      votes,
+    };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${reviewerId}-visual-votes.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notice(`已导出 ${votes.length} / ${items.length} 张的判定。`);
+  });
+  show(index);
+</script>
+</html>

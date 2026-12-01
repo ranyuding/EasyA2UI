@@ -55,7 +55,17 @@ def _anonymous_image(raw):
         return result.getvalue()
 
 
-def _publish(captures, capture_root, packet_root, binding_path, manifest_sha256):
+def _publish(
+    captures,
+    capture_root,
+    packet_root,
+    binding_path,
+    manifest_sha256,
+    *,
+    separate_checkpoints,
+):
+    from .formal_review_page import write_review_page
+
     groups = {}
     for row in captures["rows"]:
         if row["status"] != "verified_capture":
@@ -70,6 +80,8 @@ def _publish(captures, capture_root, packet_root, binding_path, manifest_sha256)
                 "tree_sha256",
             )
         )
+        if separate_checkpoints:
+            key += (row["arm"], row["checkpoint"])
         groups.setdefault(key, []).append(row)
     items, bindings, images = [], {}, {}
     for matches in groups.values():
@@ -117,6 +129,7 @@ def _publish(captures, capture_root, packet_root, binding_path, manifest_sha256)
     }
     mapping_sha = _write(binding_path, wire(mapping))
     _write(packet_root / "manifest.json", packet_raw)
+    write_review_page(packet_root, packet_sha256=packet_sha)
     return {
         "packet_sha256": packet_sha,
         "binding_sha256": mapping_sha,
@@ -134,6 +147,7 @@ def build_packet(
     plan_sha256,
     run_sha256,
     capture_manifest_sha256,
+    separate_checkpoints=False,
 ):
     """Seal an unlabeled visual book and keep its private bindings apart."""
     from .formal_capture import read_captures
@@ -154,7 +168,12 @@ def build_packet(
         captures, plan, plan_sha256, run_sha256, artifacts
     )
     return _publish(
-        captures, capture_root, packet_root, binding_path, capture_manifest_sha256
+        captures,
+        capture_root,
+        packet_root,
+        binding_path,
+        capture_manifest_sha256,
+        separate_checkpoints=separate_checkpoints,
     )
 
 
@@ -165,6 +184,17 @@ def _proof(folder, evidence_root, name, value, kind):
         "sha256": _write(path, wire(value)),
         "kind": kind,
     }
+
+
+def _seal_originals(folder, sources):
+    originals = {}
+    for name, source, digest in sources:
+        raw = source.read_bytes()
+        if sha256(raw) != digest:
+            raise ValueError(f"Verified visual evidence changed before sealing {name}")
+        originals[name] = raw
+    for name, raw in originals.items():
+        _write(folder / name, raw)
 
 
 def import_votes(
@@ -178,7 +208,7 @@ def import_votes(
     reviewer_id,
     requirements_sha256,
 ):
-    """Turn pinned visual votes into the visual portion of the independent ledger."""
+    """Bind pinned votes. Shared tickets without consent stay unscored."""
     packet_root, binding_path, submission, evidence_root = map(
         _path, (packet_root, binding_path, submission, evidence_root)
     )
@@ -228,11 +258,6 @@ def import_votes(
             or type(vote["allow_exact_reuse"]) is not bool
         ):
             raise ValueError("Visual submission has an invalid vote")
-        targets = mapping["bindings"][ticket]["targets"]
-        if len(targets) > 1 and vote["allow_exact_reuse"] is not True:
-            raise ValueError(
-                "A shared visual judgment needs explicit exact-frame reuse approval"
-            )
         item = items[ticket]
         image = _path(packet_root / item["image"])
         if (
@@ -244,16 +269,34 @@ def import_votes(
 
     folder = evidence_root / ("visual-" + submission_sha256)
     folder.mkdir(parents=True, exist_ok=False)
+    confirmation = mapping["purpose"] == "confirmation"
+    if confirmation:
+        _seal_originals(
+            folder,
+            (
+                (
+                    "packet-manifest.json",
+                    packet_root / "manifest.json",
+                    mapping["packet_sha256"],
+                ),
+                ("submission.json", submission, submission_sha256),
+                ("binding.json", binding_path, binding_sha256),
+            ),
+        )
     checks = []
     for ticket, vote in sorted(declared.items()):
         private = mapping["bindings"][ticket]
         subject = {key: private[key] for key in formal_endpoint.SUBJECT_FIELDS}
+        if len(subject["targets"]) > 1 and vote["allow_exact_reuse"] is not True:
+            continue
         captured_subject = (
             {
+                "schema": formal_endpoint.VISUAL_IMPORT_SCHEMA,
+                "binding_sha256": binding_sha256,
                 "capture_manifest_sha256": mapping["capture_manifest_sha256"],
                 "capture_subject": subject,
             }
-            if mapping["purpose"] == "confirmation"
+            if confirmation
             else {}
         )
         evidence = _proof(
@@ -315,6 +358,7 @@ def main():
     parser.add_argument("--captures-sha", required=True)
     parser.add_argument("--packet", type=Path, required=True)
     parser.add_argument("--private-binding", type=Path, required=True)
+    parser.add_argument("--separate-checkpoints", action="store_true")
     args = parser.parse_args()
     receipt = build_packet(
         args.run,
@@ -324,6 +368,7 @@ def main():
         plan_sha256=args.plan_sha,
         run_sha256=args.run_sha,
         capture_manifest_sha256=args.captures_sha,
+        separate_checkpoints=args.separate_checkpoints,
     )
     print(json.dumps(receipt, sort_keys=True))
 

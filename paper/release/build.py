@@ -205,6 +205,7 @@ STUDY_ASSETS = {
     STUDIES / "fixed_layout/review.html",
     STUDIES / "genui71/external-demo.patch",
     STUDIES / "six_arms/fixtures/synthetic.json",
+    STUDIES / "six_arms/fair_confirmation/formal_review_page.html",
     STUDIES / "six_arms/read_masked_native_captions.ps1",
 }
 EXCLUDE_DIRS = {"__pycache__", "runs", "logs", "out", ".cache", ".slidep", "专利材料"}

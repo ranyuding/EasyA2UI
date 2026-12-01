@@ -134,7 +134,7 @@ def main():
             )
     elif args.command in {"visual-votes", "native-checks"}:
         from ..content_choice.transport import wire
-        from ..t06_preflight import SHA, sha256
+        from ..t06_preflight import SHA, sha256, verified_json
 
         root = args.evidence_root.resolve(strict=True)
         destination = args.checks_output.absolute()
@@ -162,7 +162,6 @@ def main():
                 requirements_sha256=args.requirements_sha,
             )
         else:
-            from ..t06_preflight import verified_json
             from .formal_capture import native_frame_checks
             from .formal_endpoint import REVIEWS_SCHEMA
 
@@ -180,6 +179,10 @@ def main():
         with destination.open("xb") as stream:
             stream.write(raw)
         receipt = {"checks": len(ledger["checks"]), "ledger_sha256": sha256(raw)}
+        if args.command == "visual-votes":
+            submitted = len(verified_json(args.votes, args.votes_sha)["votes"])
+            receipt["submitted_votes"] = submitted
+            receipt["pending_exact_reuse_votes"] = submitted - receipt["checks"]
     else:
         from .formal_endpoint import load_registered_adjudication
 

@@ -6,10 +6,12 @@ from copy import deepcopy
 from types import SimpleNamespace
 
 import pytest
+from PIL import Image
 from six_arms.fair_confirmation import (
     formal_capture,
     formal_execute,
     formal_prepare,
+    formal_visual,
     runner,
     test_formal_prepare,
 )
@@ -410,12 +412,15 @@ def pinned_capture(tmp_path, monkeypatch, plan):
     )
     receipt = b"independently sealed native capture receipt"
     (capture_root / "receipt.json").write_bytes(receipt)
+    screenshot = capture_root / "capture.png"
+    Image.new("RGB", (4, 4), "navy").save(screenshot)
     observed.update(
         status="verified_capture",
         receipt_ref="receipt.json",
         receipt_sha256=sha256(receipt),
         native_text_state="all_control_text_matches",
-        screenshot_sha256="4" * 64,
+        screenshot_ref=screenshot.name,
+        screenshot_sha256=sha256(screenshot.read_bytes()),
         tree_sha256="5" * 64,
     )
     manifest = {
@@ -443,18 +448,50 @@ def pinned_capture(tmp_path, monkeypatch, plan):
     native["evidence"].update(
         ref="captures/receipt.json", sha256=observed["receipt_sha256"]
     )
-    visual = review("visual")
-    vote = {
-        "capture_manifest_sha256": capture_pin,
-        "capture_subject": {key: visual[key] for key in endpoint.SUBJECT_FIELDS},
-        "capture_image_sha256": observed["screenshot_sha256"],
-        "capture_tree_sha256": observed["tree_sha256"],
-        "vote": {"status": "pass"},
-    }
+    packet_root, binding = tmp_path / "packet", tmp_path / "binding.json"
+    packet = formal_visual._publish(
+        manifest,
+        capture_root,
+        packet_root,
+        binding,
+        capture_pin,
+        separate_checkpoints=False,
+    )
+    (ticket,) = json.loads((packet_root / "manifest.json").read_bytes())["items"]
+    submission = tmp_path / "submission.json"
+    submission_raw = json.dumps(
+        {
+            "schema": formal_visual.VOTES_SCHEMA,
+            "reviewer_id": "reviewer-a",
+            "independent": True,
+            "packet_sha256": packet["packet_sha256"],
+            "votes": [
+                {
+                    "id": ticket["id"],
+                    "status": "pass",
+                    "reason": "",
+                    "allow_exact_reuse": False,
+                }
+            ],
+        }
+    ).encode()
+    submission.write_bytes(submission_raw)
+    (visual,) = formal_visual.import_votes(
+        packet_root,
+        binding,
+        submission,
+        evidence,
+        binding_sha256=packet["binding_sha256"],
+        submission_sha256=sha256(submission_raw),
+        reviewer_id="reviewer-a",
+        requirements_sha256=None,
+    )["checks"]
+    vote_file = evidence / visual["evidence"]["ref"]
+    vote = json.loads(vote_file.read_bytes())
 
     def adjudicate_captures(*, use_pin=True):
         vote_bytes = json.dumps(vote).encode()
-        (evidence / visual["evidence"]["ref"]).write_bytes(vote_bytes)
+        vote_file.write_bytes(vote_bytes)
         visual["evidence"]["sha256"] = sha256(vote_bytes)
         review_bytes = json.dumps(ledger(plan, None, [native, visual])).encode()
         review_path = evidence / "reviews.json"
@@ -477,6 +514,7 @@ def pinned_capture(tmp_path, monkeypatch, plan):
         manifest=manifest,
         pin=capture_pin,
         capture_root=capture_root,
+        import_folder=vote_file.parent,
     )
 
 
@@ -494,6 +532,55 @@ def test_formal_native_and_visual_require_pinned_captures_and_keep_failed_slots(
     }
     assert report["dimensions"]["L4"]["final"]["visual"] == {"pass": 1, "unknown": 1}
     assert report["delivery_count_bounds"]["L4"]["final"] == [0, 2]
+
+
+def test_formal_visual_rejects_capture_only_proof(pinned_capture):
+    for field in (
+        "schema",
+        "reviewer_id",
+        "packet_sha256",
+        "binding_sha256",
+        "submission_sha256",
+        "blind_image_sha256",
+    ):
+        pinned_capture.vote.pop(field)
+    pinned_capture.vote["vote"] = {"status": "pass"}
+    with pytest.raises(ValueError, match="sealed blind packet and original submission"):
+        pinned_capture.run()
+
+
+@pytest.mark.parametrize(
+    "source", ["packet-manifest.json", "binding.json", "submission.json"]
+)
+def test_formal_visual_rejects_lost_original_even_with_valid_ticket_proof(
+    pinned_capture, source
+):
+    (pinned_capture.import_folder / source).unlink()
+    with pytest.raises(ValueError, match="Visual vote needs its original"):
+        pinned_capture.run()
+
+
+def test_formal_visual_rejects_altered_review_even_when_ticket_proof_is_rehashed(
+    pinned_capture,
+):
+    pinned_capture.vote["reviewer_id"] = "reviewer-b"
+    with pytest.raises(ValueError, match="sealed submission or its binding"):
+        pinned_capture.run()
+
+
+def test_formal_visual_rederives_the_blind_image_from_sealed_capture(
+    pinned_capture, monkeypatch
+):
+    original = formal_visual._anonymous_image
+
+    def independently_derived(raw):
+        return original(raw) + b"mismatched blind image bytes"
+
+    monkeypatch.setattr(formal_visual, "_anonymous_image", independently_derived)
+    with pytest.raises(
+        ValueError, match="blind image differs from its verified capture"
+    ):
+        pinned_capture.run()
 
 
 def test_formal_native_cannot_override_failed_or_changed_capture(pinned_capture):
@@ -523,6 +610,7 @@ def test_formal_native_requires_the_original_receipt_even_if_an_alias_has_equal_
         "capture_subject",
         "capture_image_sha256",
         "capture_tree_sha256",
+        "blind_image_sha256",
     ],
 )
 def test_visual_proof_rejects_other_capture_or_image_even_when_rehashed(
