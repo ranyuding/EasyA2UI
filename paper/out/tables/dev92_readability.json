@@ -1,0 +1,50 @@
+{
+  "scope": "Post-hoc DEV92 candidate generation and a guarded reselection of one prior L6 wide fallback. The original four-arm results remain frozen.",
+  "roster": 92,
+  "layout_ready": 79,
+  "layout_ready_wide": 17,
+  "eligible_for_complete_owner_wide_layout": 10,
+  "cases_with_technical_candidate": 6,
+  "technical_artifacts_across_eligible_cases": 264,
+  "technical_artifacts_by_first_method": {
+    "owner_bands": 170,
+    "value_width_in_owner_bands": 28,
+    "value_width_in_existing_search": 66
+  },
+  "researched_fallback": {
+    "qualified_before": true,
+    "old_program_candidates": 15,
+    "new_program_candidates": 66,
+    "artifacts_measured_by_character_position": 81,
+    "no_field_regression_candidates": 8,
+    "no_field_regression_candidates_passing_pixel_gate": 5,
+    "selected_method": "owner_bands",
+    "browser": "Edg/157.0.4341.42",
+    "before": {"split_protected_spans": 1, "single_glyph_vertical_fields": 0, "extra_text_lines": 9},
+    "after": {"split_protected_spans": 0, "single_glyph_vertical_fields": 0, "extra_text_lines": 1},
+    "matched_native_old_frames_reused": 1,
+    "new_native_frames": 1,
+    "native_rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+    "native_after_state": "READY",
+    "native_after_warning_count": 0,
+    "native_after_matched_text_nodes": 9,
+    "native_after_boxes_inside_no_overlap": true,
+    "native_main_date_lines": {"before": 3, "after": 1},
+    "native_air_quality_lines": {"before": 3, "after": 1},
+    "native_event_start_date_lines": {"before": 4, "after": 2},
+    "native_clicks": 0
+  },
+  "original_replay_success_artifacts_byte_identical": {"L5": 41, "L5b": 37, "L5c": 38, "L6": 45},
+  "alternate_fallback_counts_unchanged": {"pass": 48, "fail": 31, "unknown": 13},
+  "new_model_calls": 0,
+  "source_sha256": {
+    "deterministic_candidate_manifest": "38db8f9964dfe8c0cfd46318407f871fc3be88b6da7ded32228cd2066125f919",
+    "measured_run_receipts": "563b24caed8cc18ca04b161886d357a925d5a99170b8461bd594bc9a301aa0ee",
+    "per_field_browser_results": "d8bd85880a32e2462fd052b51d07efb8c64670031d618da0fb95fd3c89e5f89d",
+    "independent_ink_checker_receipts": "2397f66063b823fc889c76a436109b32b4f17ce732f1e9a20805c1787263bf91",
+    "reused_native_before_receipt": "f4b08951c56a4a07e51db80ad4b9bb518d37b017aebeb236740dd42ff8d0c783",
+    "new_native_registration": "db2d5b164ebe42a9866b005f474bb6babe0a93a63b2257608c0c73951de48f71",
+    "new_native_audit": "316265c87204c91252de043326ff198281a3cf56317eba7ce67770e891740e9c",
+    "new_native_card_crop": "2bbb5e61c489f49dea86097299b7ecb0f9b07f2d3246c1b1193fb5e14561e501"
+  }
+}

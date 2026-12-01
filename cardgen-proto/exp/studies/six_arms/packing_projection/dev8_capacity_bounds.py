@@ -55,7 +55,7 @@ def pareto(boxes):
     return tuple(out)
 
 
-def leaf_boxes(stage, node, entries, width, canvas_height):
+def leaf_boxes(stage, node, entries, width, canvas_height, *, minimum_width=0):
     text = stage._leaf_text(node, entries)
     size, weight = stage._font_style(node, entries, False)
     button = node["kind"] == "button"
@@ -76,9 +76,10 @@ def leaf_boxes(stage, node, entries, width, canvas_height):
             "Zero-ink-only leaf requires a strict-width boundary treatment"
         )
     options = []
+    minimum = round(minimum_width * Q)
     for advance in widths:
         w = advance + (4 + inset) * Q
-        if w > width * Q:
+        if w < minimum or w > width * Q:
             continue
         try:
             m = oracle.text(

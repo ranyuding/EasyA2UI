@@ -4,6 +4,7 @@ import base64
 import json
 import re
 import time
+from functools import partial
 from io import BytesIO
 from itertools import count
 from pathlib import Path
@@ -99,7 +100,7 @@ def prepare(card):
     return (body, text, metadata), expected
 
 
-JS = """async (index) => {
+JS = """async (index, withCharacterLines) => {
   const cards = Array.from(document.querySelectorAll('.card'));
   const card = cards[index];
   cards.forEach((element,i) => {element.style.display = index===i ? '' : 'none';});
@@ -110,17 +111,34 @@ JS = """async (index) => {
       const bounds = leaf.getBoundingClientRect(), range = document.createRange();
       range.selectNodeContents(leaf);
       const rects = Array.from(range.getClientRects()).filter(r=>r.width>0 && r.height>0);
-      return {id:leaf.dataset.cid, role:leaf.dataset.button?'Button':'Text', text:leaf.textContent,
+      const observed = {id:leaf.dataset.cid, role:leaf.dataset.button?'Button':'Text', text:leaf.textContent,
         box:[bounds.x-frame.x, bounds.y-frame.y, bounds.width, bounds.height],
         lines:rects.length ? new Set(rects.map(r=>Math.round(r.y*64))).size : null,
         font_size:parseFloat(getComputedStyle(leaf).fontSize),
         scroll:[leaf.scrollWidth-leaf.clientWidth,leaf.scrollHeight-leaf.clientHeight]};
+      if (withCharacterLines) {
+        const characters = [];
+        const walker = document.createTreeWalker(leaf, NodeFilter.SHOW_TEXT);
+        for (let node=walker.nextNode(); node; node=walker.nextNode()) {
+          let start = 0;
+          for (const character of node.nodeValue) {
+            range.setStart(node,start);
+            start += character.length;
+            range.setEnd(node,start);
+            const lines = Array.from(range.getClientRects()).filter(r=>r.width>0 && r.height>0)
+              .map(r=>Math.round((r.y-frame.y)*64));
+            characters.push([character, Array.from(new Set(lines))]);
+          }
+        }
+        observed.characters = characters;
+      }
+      return observed;
     })};
 }"""
 READY = "[location.href, document.readyState, document.fonts.status, document.querySelectorAll('.card').length]"
 
 
-def _measure(ws, page_url, deadline, runtime):
+def _measure(ws, page_url, deadline, runtime, *, character_lines=False):
     sequence = count(1)
 
     def call(method, params=None, session=None):
@@ -167,7 +185,11 @@ def _measure(ws, page_url, deadline, runtime):
     for i in range(card_count):
         result = call(
             "Runtime.evaluate",
-            {"expression": f"({JS})({i})", "returnByValue": True, "awaitPromise": True},
+            {
+                "expression": f"({JS})({i}, {json.dumps(character_lines)})",
+                "returnByValue": True,
+                "awaitPromise": True,
+            },
             sid,
         )
         web.need("exceptionDetails" not in result, "layout_probe_failed")
@@ -197,7 +219,7 @@ def _measure(ws, page_url, deadline, runtime):
     return captures
 
 
-def capture(cards, scratch: Path, *, batch_size=16):
+def capture(cards, scratch: Path, *, batch_size=16, character_lines=False):
     prepared, expected = zip(*(prepare(card) for card in cards), strict=True)
     # Repeat one card in a separate page session at the identical capture origin.
     payloads = [*prepared, prepared[0]]
@@ -209,7 +231,9 @@ def capture(cards, scratch: Path, *, batch_size=16):
                 web.document(payloads[start : start + batch_size]), encoding="utf-8"
             )
             current = {}
-            with patch.object(edge, "measurement", _measure):
+            with patch.object(
+                edge, "measurement", partial(_measure, character_lines=character_lines)
+            ):
                 output.extend(
                     edge.read_report(
                         page, temp / "edge", web.EDGE, timeout_s=100, runtime=current

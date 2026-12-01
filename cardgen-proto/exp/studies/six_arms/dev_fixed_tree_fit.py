@@ -42,7 +42,7 @@ def topology(node):
     return kind, tuple(map(topology, node["children"]))
 
 
-def candidates(stage, structures, content):
+def candidates(stage, structures, content, *, protect_values=False):
     """Use common reference typography, spacing and layout bounds."""
     entries, actions = stage._index(content)
     canvas_w, canvas_h = stage._canvas(content["size"])
@@ -51,11 +51,21 @@ def candidates(stage, structures, content):
     @cache
     def visit(kind, value):
         if kind in {"text", "button"}:
+            node = {"kind": kind, "ref": value}
+            if protect_values:
+                options = bounds.leaf_boxes(
+                    stage,
+                    node,
+                    entries,
+                    width,
+                    canvas_h,
+                    minimum_width=search.value_width(stage, node, entries),
+                )
+            else:
+                options = bounds.leaf_boxes(stage, node, entries, width, canvas_h)
             return search.frontier(
                 search.Box(ceil(w / bounds.Q), h, kind, value)
-                for w, h in bounds.leaf_boxes(
-                    stage, {"kind": kind, "ref": value}, entries, width, canvas_h
-                )
+                for w, h in options
                 if h <= height
             )
         return container_frontier(kind, (visit(*c) for c in value), width, height)

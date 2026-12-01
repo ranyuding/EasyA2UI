@@ -5,6 +5,7 @@ from functools import lru_cache
 from itertools import groupby
 from math import ceil
 
+from . import small_layout_scoped as reading
 from .packing_projection import dev8_capacity_bounds as bounds
 from .portable_layout_menus import leaf_sequence
 
@@ -68,7 +69,21 @@ def _column(parent, children):
     )
 
 
-def candidates(stage, content, *, spare_width="balanced"):
+def value_width(stage, node, entries):
+    """Return the reference width of the widest complete value or attached unit."""
+    if node["kind"] != "text":
+        return 0
+    field = entries[node["ref"]]
+    text = stage._leaf_text(node, entries)
+    spans = reading._value_spans(text, field, stage)
+    if not spans:
+        return 0
+    size, weight = stage._font_style(node, entries, False)
+    font = stage._measure()._font(size, weight >= 600)
+    return 4 + max(font.getlength(text[start:end]) / 4 for start, end in spans)
+
+
+def candidates(stage, content, *, spare_width="balanced", protect_values=False):
     """Construct standard-font sized trees without model trees or candidate answers.
 
     Titles occupy their own row. Siblings share a reading order and a named
@@ -97,9 +112,18 @@ def candidates(stage, content, *, spare_width="balanced"):
 
     leaves = {}
     for kind, ref in sequence:
-        options = bounds.leaf_boxes(
-            stage, {"kind": kind, "ref": ref}, entries, width, canvas_h
-        )
+        node = {"kind": kind, "ref": ref}
+        if protect_values:
+            options = bounds.leaf_boxes(
+                stage,
+                node,
+                entries,
+                width,
+                canvas_h,
+                minimum_width=value_width(stage, node, entries),
+            )
+        else:
+            options = bounds.leaf_boxes(stage, node, entries, width, canvas_h)
         leaves[ref] = frontier(
             Box(ceil(w / bounds.Q), h, kind, ref) for w, h in options if h <= height
         )
