@@ -50,6 +50,35 @@ def verify_native_development() -> None:
         raise RuntimeError("Published DEV10 native-prompt aggregate does not reconcile")
 
 
+def verify_native_cost() -> None:
+    result = json.loads((TABLES / "dev10_native_prompt_cost.json").read_bytes())
+    rates = result["price_card"]["rates"]["off_peak"]
+    known = result["all_recorded_tokens"]
+    if (
+        result["all_observed_count"] != 36
+        or result["all_metered_count"] != 35
+        or sum(known.values()) != 113668
+        or sum(known[k] * rates[k] for k in rates)
+        != result["all_recorded_usage_nanodollars"]
+        or result["matched"]["all"]["complete_pairs"] != 17
+    ):
+        raise RuntimeError("Published DEV10 estimated usage does not reconcile")
+    for paired in result["matched"].values():
+        control, native = (
+            sum(paired[f"{v}_tokens"][k] * rates[k] for k in rates)
+            for v in ("control", "native")
+        )
+        if [control, native, native - control] != [
+            paired[k]
+            for k in (
+                "control_nanodollars",
+                "native_nanodollars",
+                "native_minus_control_nanodollars",
+            )
+        ]:
+            raise RuntimeError("Published matched DEV10 cost does not reconcile")
+
+
 def verify(with_fonts: bool) -> None:
     env = {
         name: value
@@ -81,6 +110,8 @@ def verify(with_fonts: bool) -> None:
     run("Six-arm paper result", ARMS / "formal_paper_snapshot.py", "--check")
     verify_native_development()
     print("DEV10 native-prompt aggregate", flush=True)
+    verify_native_cost()
+    print("DEV10 matched cost and cache scenarios", flush=True)
     run(
         "Confirmation design scenarios",
         ARMS / "confirmation_design_sensitivity.py",

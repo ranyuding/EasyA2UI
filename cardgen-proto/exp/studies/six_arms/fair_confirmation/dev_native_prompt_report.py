@@ -303,7 +303,17 @@ def disposition(status):
     )
 
 
-def report(engine, archive, baseline, root, *, plan_pin, initial_pin, suffix_pin=None):
+def report(
+    engine,
+    archive,
+    baseline,
+    root,
+    *,
+    plan_pin,
+    initial_pin,
+    suffix_pin=None,
+    observe_pair=None,
+):
     plan, targets = pair.register(engine, archive, baseline)
     raw_plan = (root / "plan.json").read_bytes()
     REQUIRE(
@@ -347,6 +357,8 @@ def report(engine, archive, baseline, root, *, plan_pin, initial_pin, suffix_pin
     for target in targets:
         arm, kind, index = (target[key] for key in ("arm", "kind", "index"))
         values = [rows[index, variant] for variant in pair.VARIANTS]
+        if observe_pair is not None:
+            observe_pair(target, values)
         for variant, value in zip(pair.VARIANTS, values, strict=True):
             by_arm[arm, variant].append(value)
             by_kind[kind, arm, variant].append(value)

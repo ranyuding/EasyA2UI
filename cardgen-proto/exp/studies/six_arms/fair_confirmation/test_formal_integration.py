@@ -6,6 +6,7 @@ from pathlib import Path
 from six_arms.fair_confirmation import (
     formal_endpoint,
     formal_execute,
+    resource_costs,
     runner,
     test_formal_prepare,
 )
@@ -169,6 +170,19 @@ def test_real_engine_offline_queue_reaches_paired_endpoint(bundle, tmp_path: Pat
     assert report["delivery_count_bounds"]["L4"]["final"] == [1, 2]
     assert report["cache_diagnostics"]["official"] is False
     assert report["cache_diagnostics"]["all"]["missing_cache_usage"] == 32
+    req, rev = evidence / "requirements.json", evidence / "reviews.json"
+    costs = resource_costs.replay(
+        output,
+        runner.digest(plan),
+        run_sha256,
+        evidence_root=evidence,
+        requirements=(req, sha256(req.read_bytes())),
+        reviews=(rev, sha256(rev.read_bytes())),
+    )
+    assert costs["adjudication_sha256"] == runner.digest(report)
+    assert costs["origin"] == "synthetic" and costs["price_card"] is None
+    assert sum(v["request_intents"] for v in costs["by_arm"].values()) == 32
+    assert all("uniform_tariff_nanodollars" not in v for v in costs["by_arm"].values())
     assert (
         report["terminal_diagnostics"]["by_arm"]["L4"]["terminal_by_final_delivery"][
             "pass"
@@ -187,3 +201,4 @@ def test_real_engine_offline_queue_reaches_paired_endpoint(bundle, tmp_path: Pat
             for arm in point["arms"].values()
         )
     assert not any(case in json.dumps(report) for case in plan["roster"])
+    assert not any(case in json.dumps(costs) for case in plan["roster"])

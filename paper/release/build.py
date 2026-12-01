@@ -32,6 +32,7 @@ SUPPLEMENT_REPORTS = {
 }
 SUPPLEMENT_TABLES = {
     "paper/out/tables/dev10_native_prompt_pair.json": "已曝光开发题的官网同批对齐提示、回执和技术结果",
+    "paper/out/tables/dev10_native_prompt_cost.json": "同批开发配对的费率估算和缓存命中敏感性",
     "paper/out/tables/dev92_four_layout_results.json": "四档开发集的分层计数、同题胜负和请求账本",
     "paper/out/tables/dev92_width_allocation.json": "四档开发集的列宽试排、像素复查及选型目录覆盖",
     "paper/out/tables/dev92_alternate_width.json": "开发集不同列宽余量分配的浏览器裁切复查",

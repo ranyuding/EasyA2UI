@@ -1,0 +1,255 @@
+{
+  "all_metered_count": 35,
+  "all_observed_count": 36,
+  "all_recorded_tokens": {
+    "completion_tokens": 25723,
+    "prompt_cache_hit_tokens": 68729,
+    "prompt_cache_miss_tokens": 19216
+  },
+  "all_recorded_usage_nanodollars": 18522387,
+  "cache_sensitivity": "Equal-cache endpoints use the same hypothetical cache hit fraction for both prompts while retaining observed total input and output. The endpoints span every common hit fraction from zero to one. This isolates the billing effect of observed cache allocation without changing model decisions.",
+  "matched": {
+    "L1": {
+      "complete_pairs": 9,
+      "control_nanodollars": 4261575,
+      "control_tokens": {
+        "completion_tokens": 6593,
+        "prompt_cache_hit_tokens": 19325,
+        "prompt_cache_miss_tokens": 1652
+      },
+      "delta_if_common_cache_hit_rate": {
+        "all_hit_nanodollars": -205860,
+        "all_miss_nanodollars": -179400
+      },
+      "native_minus_control_nanodollars": 459903,
+      "native_minus_control_tokens": {
+        "completion_tokens": -344,
+        "prompt_cache_hit_tokens": -4349,
+        "prompt_cache_miss_tokens": 4529
+      },
+      "native_nanodollars": 4721478,
+      "native_tokens": {
+        "completion_tokens": 6249,
+        "prompt_cache_hit_tokens": 14976,
+        "prompt_cache_miss_tokens": 6181
+      },
+      "paired_higher_equal_lower": [
+        6,
+        0,
+        3
+      ],
+      "paired_median_delta_nanodollars": 59448
+    },
+    "L2": {
+      "complete_pairs": 8,
+      "control_nanodollars": 3946926,
+      "control_tokens": {
+        "completion_tokens": 6111,
+        "prompt_cache_hit_tokens": 20092,
+        "prompt_cache_miss_tokens": 1467
+      },
+      "delta_if_common_cache_hit_rate": {
+        "all_hit_nanodollars": 1728,
+        "all_miss_nanodollars": 86400
+      },
+      "native_minus_control_nanodollars": 951348,
+      "native_minus_control_tokens": {
+        "completion_tokens": 0,
+        "prompt_cache_hit_tokens": -5884,
+        "prompt_cache_miss_tokens": 6460
+      },
+      "native_nanodollars": 4898274,
+      "native_tokens": {
+        "completion_tokens": 6111,
+        "prompt_cache_hit_tokens": 14208,
+        "prompt_cache_miss_tokens": 7927
+      },
+      "paired_higher_equal_lower": [
+        8,
+        0,
+        0
+      ],
+      "paired_median_delta_nanodollars": 104880
+    },
+    "all": {
+      "complete_pairs": 17,
+      "control_nanodollars": 8208501,
+      "control_tokens": {
+        "completion_tokens": 12704,
+        "prompt_cache_hit_tokens": 39417,
+        "prompt_cache_miss_tokens": 3119
+      },
+      "delta_if_common_cache_hit_rate": {
+        "all_hit_nanodollars": -204132,
+        "all_miss_nanodollars": -93000
+      },
+      "native_minus_control_nanodollars": 1411251,
+      "native_minus_control_tokens": {
+        "completion_tokens": -344,
+        "prompt_cache_hit_tokens": -10233,
+        "prompt_cache_miss_tokens": 10989
+      },
+      "native_nanodollars": 9619752,
+      "native_tokens": {
+        "completion_tokens": 12360,
+        "prompt_cache_hit_tokens": 29184,
+        "prompt_cache_miss_tokens": 14108
+      },
+      "paired_higher_equal_lower": [
+        14,
+        0,
+        3
+      ],
+      "paired_median_delta_nanodollars": 82080
+    },
+    "control_then_native": {
+      "complete_pairs": 8,
+      "control_nanodollars": 3511044,
+      "control_tokens": {
+        "completion_tokens": 5379,
+        "prompt_cache_hit_tokens": 18048,
+        "prompt_cache_miss_tokens": 1530
+      },
+      "delta_if_common_cache_hit_rate": {
+        "all_hit_nanodollars": -24096,
+        "all_miss_nanodollars": 30000
+      },
+      "native_minus_control_nanodollars": 669744,
+      "native_minus_control_tokens": {
+        "completion_tokens": -42,
+        "prompt_cache_hit_tokens": -4352,
+        "prompt_cache_miss_tokens": 4720
+      },
+      "native_nanodollars": 4180788,
+      "native_tokens": {
+        "completion_tokens": 5337,
+        "prompt_cache_hit_tokens": 13696,
+        "prompt_cache_miss_tokens": 6250
+      },
+      "paired_higher_equal_lower": [
+        7,
+        0,
+        1
+      ],
+      "paired_median_delta_nanodollars": 84072
+    },
+    "historical": {
+      "complete_pairs": 14,
+      "control_nanodollars": 7293951,
+      "control_tokens": {
+        "completion_tokens": 11336,
+        "prompt_cache_hit_tokens": 33017,
+        "prompt_cache_miss_tokens": 2622
+      },
+      "delta_if_common_cache_hit_rate": {
+        "all_hit_nanodollars": -201624,
+        "all_miss_nanodollars": -114600
+      },
+      "native_minus_control_nanodollars": 1201491,
+      "native_minus_control_tokens": {
+        "completion_tokens": -339,
+        "prompt_cache_hit_tokens": -8953,
+        "prompt_cache_miss_tokens": 9545
+      },
+      "native_nanodollars": 8495442,
+      "native_tokens": {
+        "completion_tokens": 10997,
+        "prompt_cache_hit_tokens": 24064,
+        "prompt_cache_miss_tokens": 12167
+      },
+      "paired_higher_equal_lower": [
+        11,
+        0,
+        3
+      ],
+      "paired_median_delta_nanodollars": 93480
+    },
+    "native_then_control": {
+      "complete_pairs": 9,
+      "control_nanodollars": 4697457,
+      "control_tokens": {
+        "completion_tokens": 7325,
+        "prompt_cache_hit_tokens": 21369,
+        "prompt_cache_miss_tokens": 1589
+      },
+      "delta_if_common_cache_hit_rate": {
+        "all_hit_nanodollars": -180036,
+        "all_miss_nanodollars": -123000
+      },
+      "native_minus_control_nanodollars": 741507,
+      "native_minus_control_tokens": {
+        "completion_tokens": -302,
+        "prompt_cache_hit_tokens": -5881,
+        "prompt_cache_miss_tokens": 6269
+      },
+      "native_nanodollars": 5438964,
+      "native_tokens": {
+        "completion_tokens": 7023,
+        "prompt_cache_hit_tokens": 15488,
+        "prompt_cache_miss_tokens": 7858
+      },
+      "paired_higher_equal_lower": [
+        7,
+        0,
+        2
+      ],
+      "paired_median_delta_nanodollars": 78264
+    },
+    "simulated": {
+      "complete_pairs": 3,
+      "control_nanodollars": 914550,
+      "control_tokens": {
+        "completion_tokens": 1368,
+        "prompt_cache_hit_tokens": 6400,
+        "prompt_cache_miss_tokens": 497
+      },
+      "delta_if_common_cache_hit_rate": {
+        "all_hit_nanodollars": -2508,
+        "all_miss_nanodollars": 21600
+      },
+      "native_minus_control_nanodollars": 209760,
+      "native_minus_control_tokens": {
+        "completion_tokens": -5,
+        "prompt_cache_hit_tokens": -1280,
+        "prompt_cache_miss_tokens": 1444
+      },
+      "native_nanodollars": 1124310,
+      "native_tokens": {
+        "completion_tokens": 1363,
+        "prompt_cache_hit_tokens": 5120,
+        "prompt_cache_miss_tokens": 1941
+      },
+      "paired_higher_equal_lower": [
+        3,
+        0,
+        0
+      ],
+      "paired_median_delta_nanodollars": 67248
+    }
+  },
+  "price_card": {
+    "model": "deepseek-flash",
+    "rates": {
+      "off_peak": {
+        "completion_tokens": 600,
+        "prompt_cache_hit_tokens": 3,
+        "prompt_cache_miss_tokens": 150
+      },
+      "peak": {
+        "completion_tokens": 1200,
+        "prompt_cache_hit_tokens": 6,
+        "prompt_cache_miss_tokens": 300
+      }
+    },
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "unit": "USD nanodollars per token",
+    "verified_on": "2026-12-01"
+  },
+  "replay_model_requests": 0,
+  "scope": "Exposed DEV10 matched native-prompt diagnostics. Recorded model usage priced at the checked public off-peak rate. All metered calls were outside peak windows. The 401 has no meter. This is a tariff estimate, not a provider invoice.",
+  "source_sha256": {
+    "initial_pin": "4994923ae41ef517cfc93069fd41eb3a803bc95b136989ad109b7dd997c95092",
+    "plan_pin": "76182e18e829199456c19f65e613cb31ed231117edadf30ceca8d43984d645b8",
+    "suffix_pin": "85d1bb47ea3753537b2c86c6bd8027bfaf95dc78caa14eac5314929260f87b42"
+  }
+}
