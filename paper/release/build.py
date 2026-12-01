@@ -17,6 +17,7 @@ OUT = Path(__file__).resolve().parent / "复现包.zip"
 STUDIES = Path("cardgen-proto/exp/studies")
 CODE_DIRS = ("cardgen-proto/src", "cardgen-proto/rules", "cardgen-proto/exp", "cardgen-proto/tests")
 SUPPLEMENT_REPORTS = {
+    "paper/方案/六档论文结果主表.md": "预注册终点、技术与联合质量及六档资源的论文主表",
     "paper/方案/四档开发集实验口径.md": "92 道真实开发题的四档布局、配对覆盖与耗时",
     "paper/方案/开发十题布局筛选与槽位补强.md": "开发十题的布局筛选与槽位补强",
     "paper/方案/开发八题布局选型对照.md": "另取八个开发题组检验先筛与先选",

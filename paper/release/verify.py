@@ -44,6 +44,7 @@ def verify(with_fonts: bool) -> None:
         print(label, flush=True)
 
     run("Formal counts, runtime and tokens", ARMS / "public_formal_table.py")
+    run("Six-arm paper result", ARMS / "formal_paper_snapshot.py", "--check")
     run("Tariff bounds", ARMS / "cache_token_cost.py", "tariff-check")
     run("Direct delivery evidence", ARMS / "formal_delivery_evidence_union.py")
     run(
