@@ -80,13 +80,11 @@ def before(row, endpoint, seconds):
     return row[endpoint] and row["second"] is not None and row["second"] <= seconds
 
 
-def point_comparison(tasks, grid, seconds, left, right):
+def point_comparison(tasks, grid, seconds, left, right, endpoint="native_control"):
     groups = defaultdict(lambda: [0, 0])
     pairs = Counter()
     for t, row in tasks.items():
-        a, b = (
-            before(grid[t, arm], "native_control", seconds) for arm in (left, right)
-        )
+        a, b = (before(grid[t, arm], endpoint, seconds) for arm in (left, right))
         pairs[a, b] += 1
         group = groups[row["family"]]
         group[0] += int(b) - int(a)
