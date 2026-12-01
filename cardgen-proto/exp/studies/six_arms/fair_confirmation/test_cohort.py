@@ -188,12 +188,28 @@ def test_history_keeps_collisions_even_without_original_snapshots(package):
     assert receipt["known_overlaps"][0]["matches"] == ["family_id"]
     assert receipt["history_fingerprint_coverage"]["prior"] == {
         "cases": 1,
+        "family_id": 1,
         "snapshot_sha256": 0,
         "actions_sha256": 0,
     }
     old["request_sha256"] = None
     with pytest.raises(ValueError, match="Invalid historical identity fingerprint"):
         inspect(package)
+
+
+def test_unmapped_historical_family_remains_unresolved_and_still_matches_exact_inputs(
+    package,
+):
+    _, _, intake, history = package
+    old = history["runs"][0]["cases"][0]
+    old["family_id"] = None
+    receipt = inspect(package)
+    assert receipt["status"] == "incomplete_history_family_coverage"
+    assert receipt["history_fingerprint_coverage"]["prior"]["family_id"] == 0
+    old["request_sha256"] = intake["cases"][0]["request_sha256"]
+    receipt = inspect(package)
+    assert receipt["status"] == "rejected_known_overlap"
+    assert receipt["known_overlaps"][0]["matches"] == ["request_sha256"]
 
 
 def test_rejects_duplicate_within_new_cohort(package):

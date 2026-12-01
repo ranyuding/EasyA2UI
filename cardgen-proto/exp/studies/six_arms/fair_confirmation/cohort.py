@@ -69,13 +69,14 @@ def _checked_history(history, expected_run_ids):
         fields = {field: set() for field in IDENTITY_FIELDS}
         counted = {
             "cases": len(run["cases"]),
+            "family_id": 0,
             "snapshot_sha256": 0,
             "actions_sha256": 0,
         }
         for value in run["cases"]:
             row = object_fields(value, IDENTITY_FIELDS, "historical case identity")
             for field, fingerprint in row.items():
-                if field in OPTIONAL_HISTORY_HASHES:
+                if field in OPTIONAL_HISTORY_HASHES or field == "family_id":
                     if fingerprint is None:
                         continue
                     counted[field] += 1
@@ -218,6 +219,8 @@ def check_cohort(
                 )
     if overlaps:
         status = "rejected_known_overlap"
+    elif any(run["family_id"] != run["cases"] for run in history_coverage.values()):
+        status = "incomplete_history_family_coverage"
     elif intake["evidence_kind"] == "synthetic":
         status = "synthetic_only"
     else:

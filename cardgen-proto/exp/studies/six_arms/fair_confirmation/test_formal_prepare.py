@@ -199,6 +199,13 @@ def test_rejects_known_overlap_without_producing_partial_queue(bundle):
     assert plan is None
 
 
+def test_unresolved_history_family_cannot_be_released(bundle):
+    bundle.history["runs"][0]["cases"][0]["family_id"] = None
+    receipt, plan = prepare(bundle, release(bundle, "rehearsal"))
+    assert receipt["status"] == "incomplete_history_family_coverage"
+    assert receipt["seats"] == 0 and plan is None
+
+
 def test_loader_reverifies_frozen_input_and_plan(bundle):
     pin = release(bundle, "rehearsal")
     receipt, _ = prepare(bundle, pin)

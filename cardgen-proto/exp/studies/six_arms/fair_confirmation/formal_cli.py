@@ -27,6 +27,39 @@ def main():
     execute.add_argument("--answers-root", type=Path, required=True)
     execute.add_argument("--dispatch", action="store_true", required=True)
 
+    for command in ("capture-plan", "capture-execute"):
+        camera = commands.add_parser(
+            command, help="Register or execute sealed native capture"
+        )
+        for name in ("input", "history", "release", "run", "output"):
+            camera.add_argument("--" + name, type=Path, required=True)
+        for name in ("release-sha", "plan-sha", "run-sha"):
+            camera.add_argument("--" + name, required=True)
+        if command == "capture-plan":
+            camera.add_argument("--host", type=Path, required=True)
+            camera.add_argument("--host-sha", required=True)
+        else:
+            camera.add_argument("--assignment-sha", required=True)
+            camera.add_argument("--serial", required=True)
+            camera.add_argument("--dispatch", action="store_true", required=True)
+
+    votes = commands.add_parser(
+        "visual-votes", help="Bind a blind vote export to the private key"
+    )
+    for name in ("packet", "binding", "votes", "evidence-root", "checks-output"):
+        votes.add_argument("--" + name, type=Path, required=True)
+    for name in ("binding-sha", "votes-sha", "reviewer"):
+        votes.add_argument("--" + name, required=True)
+    votes.add_argument("--requirements-sha")
+
+    native = commands.add_parser(
+        "native-checks", help="Project verified first-frame evidence"
+    )
+    for name in ("captures", "evidence-root", "checks-output"):
+        native.add_argument("--" + name, type=Path, required=True)
+    native.add_argument("--captures-sha", required=True)
+    native.add_argument("--requirements-sha")
+
     score = commands.add_parser(
         "score", help="Recompute the independently pinned endpoint"
     )
@@ -54,6 +87,86 @@ def main():
             answers_root=args.answers_root,
             dispatch=args.dispatch,
         )
+    elif args.command in {"capture-plan", "capture-execute"}:
+        from ..portable_layout_engine import load_engine
+        from ..t06_preflight import verified_json
+        from .formal_capture import capture_registered, prepare_capture
+
+        engine = load_engine()
+        inputs = {
+            "input_root": args.input,
+            "history_file": args.history,
+            "release_file": args.release,
+            "release_sha256": args.release_sha,
+            "plan_sha256": args.plan_sha,
+            "run_sha256": args.run_sha,
+        }
+        if args.command == "capture-plan":
+            receipt = prepare_capture(
+                engine,
+                args.run,
+                args.output,
+                host=verified_json(args.host, args.host_sha),
+                **inputs,
+            )
+        else:
+            receipt = capture_registered(
+                engine,
+                args.run,
+                args.output,
+                assignment_sha256=args.assignment_sha,
+                dispatch=args.dispatch,
+                serial=args.serial,
+                **inputs,
+            )
+    elif args.command in {"visual-votes", "native-checks"}:
+        from ..content_choice.transport import wire
+        from ..t06_preflight import SHA, sha256
+
+        root = args.evidence_root.resolve(strict=True)
+        destination = args.checks_output.absolute()
+        if (
+            not destination.is_relative_to(root)
+            or destination != destination.resolve()
+            or destination.exists()
+        ):
+            raise ValueError("Use a new file under the independent evidence directory")
+        if args.requirements_sha is not None and not SHA.fullmatch(
+            args.requirements_sha
+        ):
+            raise ValueError("Supply the canonical required-item ledger digest")
+        if args.command == "visual-votes":
+            from .formal_visual import import_votes
+
+            ledger = import_votes(
+                args.packet,
+                args.binding,
+                args.votes,
+                root,
+                binding_sha256=args.binding_sha,
+                submission_sha256=args.votes_sha,
+                reviewer_id=args.reviewer,
+                requirements_sha256=args.requirements_sha,
+            )
+        else:
+            from ..t06_preflight import verified_json
+            from .formal_capture import native_frame_checks
+            from .formal_endpoint import REVIEWS_SCHEMA
+
+            manifest = verified_json(args.captures / "captures.json", args.captures_sha)
+            ledger = {
+                "schema": REVIEWS_SCHEMA,
+                "plan_sha256": manifest["plan_sha256"],
+                "run_sha256": manifest["run_sha256"],
+                "requirements_sha256": args.requirements_sha,
+                "checks": native_frame_checks(
+                    args.captures, root, manifest_sha256=args.captures_sha
+                ),
+            }
+        raw = wire(ledger)
+        with destination.open("xb") as stream:
+            stream.write(raw)
+        receipt = {"checks": len(ledger["checks"]), "ledger_sha256": sha256(raw)}
     else:
         from .formal_endpoint import load_registered_adjudication
 

@@ -58,14 +58,20 @@ def evaluation_signature():
         here / "formal_compare.py",
         here / "formal_execute.py",
         here / "formal_cli.py",
+        here / "formal_capture.py",
+        here / "formal_visual.py",
         here / "paired.py",
         here / "runner.py",
         here.parent / "portable_layout_engine.py",
+        here.parent / "native_text_audit.py",
         here.parent / "formal_stage_timing.py",
         here.parent / "public_layout_distributions.py",
         here.parent / "content_choice" / "transport.py",
         here.parent / "t06_preflight.py",
         here.parent.parent / "dataset" / "audit_common.py",
+        here.parent.parent / "fixed_layout" / "capture.py",
+        here.parent.parent / "fixed_layout" / "evidence.py",
+        here.parent.parent / "fixed_layout" / "run.py",
     )
     return runner.digest(
         {
@@ -118,6 +124,7 @@ def implementation_signature(engine):
         {
             "files": {role: sha256(path.read_bytes()) for role, path in files.items()},
             "runtime": runtime_profile(),
+            "evaluation_sha256": evaluation_signature(),
         }
     )
 
@@ -208,7 +215,10 @@ def _schedule(engine, input_root, history_file, release_file, release_sha256):
         "plan_sha256": None,
     }
     if checked["status"] != STATUS_FOR_PURPOSE[purpose]:
-        if checked["status"] != "rejected_known_overlap":
+        if checked["status"] not in {
+            "rejected_known_overlap",
+            "incomplete_history_family_coverage",
+        }:
             preflight["status"] = "rejected_release_purpose"
         return preflight, None, None
 
