@@ -1,0 +1,92 @@
+{
+  "checkpoints": {
+    "after_common_repair": {
+      "by_arm": {
+        "L1": {
+          "both_visible_order_supported": 5
+        },
+        "L2": {
+          "both_visible_order_supported": 2,
+          "no_capture": 3
+        },
+        "L3": {
+          "both_visible_order_supported": 2,
+          "no_capture": 3
+        },
+        "L4": {
+          "both_visible_order_supported": 5
+        },
+        "L5": {
+          "both_visible_order_supported": 3,
+          "no_capture": 2
+        },
+        "L6": {
+          "both_visible_order_supported": 3,
+          "no_capture": 2
+        }
+      },
+      "distinct_supported_artifact_image_pairs": 20,
+      "native_support_pair_L5_L6": {
+        "L5_only": 1,
+        "L6_only": 1,
+        "both": 2,
+        "neither_confirmed": 1
+      },
+      "requests": 5,
+      "supported_complete_delivery_states": {
+        "fail": 1,
+        "unknown": 19
+      }
+    },
+    "raw_first": {
+      "by_arm": {
+        "L1": {
+          "both_visible_order_supported": 5
+        },
+        "L2": {
+          "both_visible_order_supported": 2,
+          "no_capture": 3
+        },
+        "L3": {
+          "both_visible_order_supported": 2,
+          "no_capture": 3
+        },
+        "L4": {
+          "both_visible_order_supported": 5
+        },
+        "L5": {
+          "both_visible_order_supported": 3,
+          "no_capture": 2
+        },
+        "L6": {
+          "both_visible_order_supported": 3,
+          "no_capture": 2
+        }
+      },
+      "distinct_supported_artifact_image_pairs": 20,
+      "native_support_pair_L5_L6": {
+        "L5_only": 1,
+        "L6_only": 1,
+        "both": 2,
+        "neither_confirmed": 1
+      },
+      "requests": 5,
+      "supported_complete_delivery_states": {
+        "fail": 1,
+        "unknown": 19
+      }
+    }
+  },
+  "confirmed_negative_seats_across_checkpoints": 0,
+  "distinct_negative_artifact_image_pairs": 0,
+  "new_device_runs": 0,
+  "new_human_reviews": 0,
+  "new_model_requests": 0,
+  "scope": "Exploratory audit of affirmative requests to show both left and right earbud battery values. Uses sealed native same-seat control strings and source associations in the original assigned cases. Does not independently certify visual glyphs, later dynamic updates, every mandatory fact, or full delivery.",
+  "source_sha256": {
+    "direct_delivery": "19eeafecb016e5e696d2df293fe05b0ed2ddd14f446b59c7f4aeb3bff6fe5add",
+    "frozen_inputs": "7c83b20e01f4eb1c0cb5bcc8d06916e862b1585ab6c8594f026f12e77a8a43bb",
+    "native_observations": "28e95fa792d7b1f4612b2f69930adce719449ea306d7f690d552b5b0fd535600",
+    "original_requests": "4c40977e54fff56bdea35b0179cc4adc2da5915bcb5950516f0610fb6686bf44"
+  }
+}

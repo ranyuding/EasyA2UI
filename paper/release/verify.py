@@ -120,6 +120,7 @@ def verify(with_fonts: bool) -> None:
     run("Tariff bounds", ARMS / "cache_token_cost.py", "tariff-check")
     run("Direct delivery evidence", ARMS / "formal_delivery_evidence_union.py")
     run("Proxy and direct delivery agreement", "-m", "six_arms.formal_proxy_delivery_agreement")
+    run("Bilateral values and native controls", "-m", "six_arms.formal_bilateral_value")
     run(
         "Paired outcome intervals",
         ARMS / "public_paired_uncertainty.py",
@@ -146,6 +147,7 @@ def verify(with_fonts: bool) -> None:
         TABLES / "formal_joint_delivery_tradeoff.json",
     )
     run("Same-card outcome bounds", "-m", "six_arms.formal_same_card_bounds")
+    run("Current blind review workload", "-m", "six_arms.formal_current_review_workload")
     run("Subday countdown evidence", "-m", "six_arms.formal_subday_countdown")
     run(
         "Same-card countdown bounds", "-m", "six_arms.formal_same_card_countdown_bounds"

@@ -1,0 +1,131 @@
+{
+  "schema": "formal-date-evidence-visual-workload-v1",
+  "denominator": "Original 219 assigned tasks, six arms, two checkpoints. Only seats still unknown after the sealed direct evidence through current-date readout enter this workload.",
+  "interpretation": "Per reviewer, potential absolute visual judgments. Reuse requires the same request, input, registry, A2UI and PNG, and the reviewer's permission. This count neither grants permission nor transfers preferences, human scores, action outcomes or business judgments. Missing captures cannot be visually rated.",
+  "source_sha256": {
+    "direct_evidence": "19eeafecb016e5e696d2df293fe05b0ed2ddd14f446b59c7f4aeb3bff6fe5add",
+    "original_visual_inventory": "458f16d0a77f20a4126ef135df51ece92c33dd10096796510a246fc28c00ecf7",
+    "canonical_private_unit_map": "10df71efdf1d217021922a8e8565bcf0d37800018e59a0db48d0da50c7d6644a"
+  },
+  "scopes": {
+    "all_six": {
+      "raw_first": {
+        "positions": 840,
+        "captured_positions": 824,
+        "positions_without_capture": 16,
+        "unique_case_arm_artifact_and_image": 824,
+        "unique_case_artifact_and_image": 798,
+        "cross_checkpoint_reuse_positions": 0,
+        "additional_cross_arm_reuse_positions": 26
+      },
+      "after_common_repair": {
+        "positions": 840,
+        "captured_positions": 824,
+        "positions_without_capture": 16,
+        "unique_case_arm_artifact_and_image": 824,
+        "unique_case_artifact_and_image": 798,
+        "cross_checkpoint_reuse_positions": 0,
+        "additional_cross_arm_reuse_positions": 26
+      },
+      "both_checkpoints": {
+        "positions": 1680,
+        "captured_positions": 1648,
+        "positions_without_capture": 32,
+        "unique_case_arm_artifact_and_image": 970,
+        "unique_case_artifact_and_image": 944,
+        "cross_checkpoint_reuse_positions": 678,
+        "additional_cross_arm_reuse_positions": 26
+      }
+    },
+    "planned_l5_l4": {
+      "raw_first": {
+        "positions": 284,
+        "captured_positions": 280,
+        "positions_without_capture": 4,
+        "unique_case_arm_artifact_and_image": 280,
+        "unique_case_artifact_and_image": 280,
+        "cross_checkpoint_reuse_positions": 0,
+        "additional_cross_arm_reuse_positions": 0
+      },
+      "after_common_repair": {
+        "positions": 284,
+        "captured_positions": 280,
+        "positions_without_capture": 4,
+        "unique_case_arm_artifact_and_image": 280,
+        "unique_case_artifact_and_image": 280,
+        "cross_checkpoint_reuse_positions": 0,
+        "additional_cross_arm_reuse_positions": 0
+      },
+      "both_checkpoints": {
+        "positions": 568,
+        "captured_positions": 560,
+        "positions_without_capture": 8,
+        "unique_case_arm_artifact_and_image": 302,
+        "unique_case_artifact_and_image": 302,
+        "cross_checkpoint_reuse_positions": 258,
+        "additional_cross_arm_reuse_positions": 0
+      }
+    },
+    "secondary_l5_l6": {
+      "raw_first": {
+        "positions": 212,
+        "captured_positions": 211,
+        "positions_without_capture": 1,
+        "unique_case_arm_artifact_and_image": 211,
+        "unique_case_artifact_and_image": 187,
+        "cross_checkpoint_reuse_positions": 0,
+        "additional_cross_arm_reuse_positions": 24
+      },
+      "after_common_repair": {
+        "positions": 212,
+        "captured_positions": 211,
+        "positions_without_capture": 1,
+        "unique_case_arm_artifact_and_image": 211,
+        "unique_case_artifact_and_image": 187,
+        "cross_checkpoint_reuse_positions": 0,
+        "additional_cross_arm_reuse_positions": 24
+      },
+      "both_checkpoints": {
+        "positions": 424,
+        "captured_positions": 422,
+        "positions_without_capture": 2,
+        "unique_case_arm_artifact_and_image": 211,
+        "unique_case_artifact_and_image": 187,
+        "cross_checkpoint_reuse_positions": 211,
+        "additional_cross_arm_reuse_positions": 24
+      }
+    },
+    "both_pairs": {
+      "raw_first": {
+        "positions": 374,
+        "captured_positions": 370,
+        "positions_without_capture": 4,
+        "unique_case_arm_artifact_and_image": 370,
+        "unique_case_artifact_and_image": 346,
+        "cross_checkpoint_reuse_positions": 0,
+        "additional_cross_arm_reuse_positions": 24
+      },
+      "after_common_repair": {
+        "positions": 374,
+        "captured_positions": 370,
+        "positions_without_capture": 4,
+        "unique_case_arm_artifact_and_image": 370,
+        "unique_case_artifact_and_image": 346,
+        "cross_checkpoint_reuse_positions": 0,
+        "additional_cross_arm_reuse_positions": 24
+      },
+      "both_checkpoints": {
+        "positions": 748,
+        "captured_positions": 740,
+        "positions_without_capture": 8,
+        "unique_case_arm_artifact_and_image": 392,
+        "unique_case_artifact_and_image": 368,
+        "cross_checkpoint_reuse_positions": 348,
+        "additional_cross_arm_reuse_positions": 24
+      }
+    }
+  },
+  "new_human_reviews": 0,
+  "new_model_calls": 0,
+  "new_device_runs": 0
+}
