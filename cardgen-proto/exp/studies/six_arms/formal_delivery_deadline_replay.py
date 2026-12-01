@@ -19,7 +19,7 @@ def replay_original(batch, vault):
     timing = reference.signed_times(batch, artifacts)
     results = {}
 
-    def add(key, tasks, phase, states):
+    def add(key, tasks, phase, _grid, states):
         if phase != reference.FINAL:
             return
         final_states = {}

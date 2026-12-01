@@ -119,6 +119,7 @@ def verify(with_fonts: bool) -> None:
     )
     run("Tariff bounds", ARMS / "cache_token_cost.py", "tariff-check")
     run("Direct delivery evidence", ARMS / "formal_delivery_evidence_union.py")
+    run("Proxy and direct delivery agreement", "-m", "six_arms.formal_proxy_delivery_agreement")
     run(
         "Paired outcome intervals",
         ARMS / "public_paired_uncertainty.py",

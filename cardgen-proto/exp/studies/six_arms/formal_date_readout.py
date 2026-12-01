@@ -161,7 +161,7 @@ def build(batch, *, on_cohort=None):
             "equal_outcome_for_matching_cards_bounds": pair_bounds,
         }
         if on_cohort is not None:
-            on_cohort(key, tasks, phase, updated)
+            on_cohort(key, tasks, phase, grid, updated)
 
     check(
         clock.build(batch, on_cohort=accumulate)

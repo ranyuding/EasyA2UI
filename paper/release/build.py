@@ -47,6 +47,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/dev92_joint_capacity.json": "共同失败题的容量、对象分组和完整值宽度复算",
     "paper/out/tables/formal_content_button_bounds.json": "六档内容与真机按钮联合判据的可识别范围",
     "paper/out/tables/formal_content_button_exact.json": "六档同一产物的内容和真机按钮配对结果",
+    "paper/out/tables/formal_proxy_delivery_agreement.json": "六档同一终件的技术、四项指标与交付失败核对",
     "paper/out/tables/formal_caption_corroboration.json": "正式按钮文案的匿名再判、离线 OCR 与缺测敏感性",
     "paper/out/tables/dev92_external_reference_overlap.json": "1201 开发参考与 DEV92 冻结样值的复核",
     "paper/out/tables/formal_joint_delivery_tradeoff.json": "六档联合质量的逐秒配对与单位成本",

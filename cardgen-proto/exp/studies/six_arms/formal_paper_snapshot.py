@@ -8,6 +8,7 @@ from pathlib import Path
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from six_arms import formal_proxy_delivery_agreement as agreement
 from six_arms import public_formal_table as formal
 from six_arms import public_paired_uncertainty as uncertainty
 
@@ -143,6 +144,15 @@ def render():
             for x in exact["paired"]["L5_minus_L6"]["latent_difference_rate_bounds"]
         ]
     )
+    paired_checks = agreement.verify_public(
+        table("formal_proxy_delivery_agreement"), *agreement.published_sources()
+    )[f"{N}/{END}"]
+    rejected_tech = paired_checks["technical_pass_with_confirmed_delivery_failure"]
+    rejected_proxy = sum(
+        paired_checks["proxy_pass_with_confirmed_delivery_failure"].values()
+    )
+    pair_proxy = paired_checks["retained_proxy_pairs"]["L5-L6"]
+    proxy_bounds = span(pair_proxy["missingness_bounds"])
     return f"""# L1–L6 论文结果主表
 
 同一批 219 道原始请求分配给六档，每个检查点有 1,314 个席位，覆盖 200 个题组。原计划 250 道，实际少 31 道。L1 直接生成整卡，L2 拆分为五个模型阶段，之后依次把协议输出、主题、几何和布局结构交给程序。L6 仍由模型选择内容。预注册主比较为 L5 对 L4。[实验方案与样本范围](论文实验方案.md#201-数据与比较范围)
@@ -158,6 +168,8 @@ def render():
 {paired}
 
 完整交付两列为缺测允许的范围。预注册终件共有 {primary_unknown} 席待判，追加直接证据后为 {added_unknown} 席。后三列按全部 219 题计算已确认通过率之差，括号为题组配对的 95% 区间。四项联合计入未知结果后，L5 减 L6 的净差为 {l5_l6_joint_bounds} 题。独立留出复验和正式主终点排名仍需补证。[技术与三项联合配对](../out/tables/public_paired_uncertainty.json) · [四项联合配对](../out/tables/formal_content_button_exact.json)
+
+逐张核对同一终件，L5 有 {rejected_tech["L5"]} 张技术通过卡已被直接证据判定交付失败，L6 有 {rejected_tech["L6"]} 张。已通过四项的终件中，确认交付失败的共 {rejected_proxy} 张。对这项事后指标额外排除已有明确交付失败的席位后，L5 减 L6 的已确认净差为 {pair_proxy["obtained_difference"]:+d} 题。对仍待判的席位取上下界，固定这 219 题的净差范围为 {proxy_bounds} 题。四项通过卡的完整交付仍待判。[终件逐席核对汇总](../out/tables/formal_proxy_delivery_agreement.json)
 
 在六档实验之前，同一题单的 {prior_registered} 题已进入另一次固定内容排版实验，{prior_calls} 题有模型结构请求记录，另外 {no_prior_calls} 题止于当时的共同输入转换。后一组的敏感性分析保留该前序接触，独立留出继续单列。[前序记录与分层复算](../out/tables/formal_prior_exposure.json)
 

@@ -1,0 +1,281 @@
+{
+  "cohorts": {
+    "217/after_common_repair": {
+      "cross": {
+        "L1": {
+          "fail/fail": 27,
+          "fail/unknown": 136,
+          "missing/fail": 1,
+          "missing/unknown": 6,
+          "pass/unknown": 47
+        },
+        "L2": {
+          "fail/fail": 84,
+          "fail/unknown": 108,
+          "missing/unknown": 3,
+          "pass/unknown": 22
+        },
+        "L3": {
+          "fail/fail": 78,
+          "fail/unknown": 112,
+          "missing/unknown": 5,
+          "pass/unknown": 22
+        },
+        "L4": {
+          "fail/fail": 57,
+          "fail/unknown": 138,
+          "missing/unknown": 3,
+          "pass/unknown": 19
+        },
+        "L5": {
+          "fail/fail": 95,
+          "fail/unknown": 51,
+          "missing/fail": 2,
+          "missing/unknown": 2,
+          "pass/unknown": 67
+        },
+        "L6": {
+          "fail/fail": 127,
+          "fail/unknown": 23,
+          "missing/fail": 2,
+          "missing/unknown": 1,
+          "pass/unknown": 64
+        }
+      },
+      "retained_pairs": {
+        "L5-L4": {
+          "fail/fail": 147,
+          "fail/unknown": 1,
+          "pass/fail": 46,
+          "pass/pass": 19,
+          "pass/unknown": 2,
+          "unknown/fail": 2
+        },
+        "L5-L6": {
+          "fail/fail": 144,
+          "fail/pass": 4,
+          "pass/fail": 7,
+          "pass/pass": 60,
+          "unknown/fail": 1,
+          "unknown/unknown": 1
+        }
+      }
+    },
+    "217/raw_first": {
+      "cross": {
+        "L1": {
+          "fail/fail": 28,
+          "fail/unknown": 183,
+          "missing/unknown": 6
+        },
+        "L2": {
+          "fail/fail": 84,
+          "fail/unknown": 130,
+          "missing/unknown": 3
+        },
+        "L3": {
+          "fail/fail": 78,
+          "fail/unknown": 134,
+          "missing/unknown": 5
+        },
+        "L4": {
+          "fail/fail": 57,
+          "fail/unknown": 157,
+          "missing/unknown": 3
+        },
+        "L5": {
+          "fail/fail": 95,
+          "fail/unknown": 51,
+          "missing/fail": 2,
+          "missing/unknown": 2,
+          "pass/unknown": 67
+        },
+        "L6": {
+          "fail/fail": 127,
+          "fail/unknown": 23,
+          "missing/fail": 2,
+          "missing/unknown": 1,
+          "pass/unknown": 64
+        }
+      },
+      "retained_pairs": {
+        "L5-L4": {
+          "fail/fail": 147,
+          "fail/unknown": 1,
+          "pass/fail": 65,
+          "pass/unknown": 2,
+          "unknown/fail": 2
+        },
+        "L5-L6": {
+          "fail/fail": 144,
+          "fail/pass": 4,
+          "pass/fail": 7,
+          "pass/pass": 60,
+          "unknown/fail": 1,
+          "unknown/unknown": 1
+        }
+      }
+    },
+    "219/after_common_repair": {
+      "cross": {
+        "L1": {
+          "fail/fail": 27,
+          "fail/unknown": 138,
+          "missing/fail": 1,
+          "missing/unknown": 6,
+          "pass/unknown": 47
+        },
+        "L2": {
+          "fail/fail": 85,
+          "fail/unknown": 109,
+          "missing/unknown": 3,
+          "pass/unknown": 22
+        },
+        "L3": {
+          "fail/fail": 78,
+          "fail/unknown": 114,
+          "missing/unknown": 5,
+          "pass/unknown": 22
+        },
+        "L4": {
+          "fail/fail": 57,
+          "fail/unknown": 140,
+          "missing/unknown": 3,
+          "pass/unknown": 19
+        },
+        "L5": {
+          "fail/fail": 95,
+          "fail/unknown": 53,
+          "missing/fail": 2,
+          "missing/unknown": 2,
+          "pass/unknown": 67
+        },
+        "L6": {
+          "fail/fail": 127,
+          "fail/unknown": 24,
+          "missing/fail": 2,
+          "missing/unknown": 1,
+          "pass/unknown": 65
+        }
+      },
+      "retained_pairs": {
+        "L5-L4": {
+          "fail/fail": 149,
+          "fail/unknown": 1,
+          "pass/fail": 46,
+          "pass/pass": 19,
+          "pass/unknown": 2,
+          "unknown/fail": 2
+        },
+        "L5-L6": {
+          "fail/fail": 145,
+          "fail/pass": 5,
+          "pass/fail": 7,
+          "pass/pass": 60,
+          "unknown/fail": 1,
+          "unknown/unknown": 1
+        }
+      }
+    },
+    "219/raw_first": {
+      "cross": {
+        "L1": {
+          "fail/fail": 28,
+          "fail/unknown": 185,
+          "missing/unknown": 6
+        },
+        "L2": {
+          "fail/fail": 85,
+          "fail/unknown": 131,
+          "missing/unknown": 3
+        },
+        "L3": {
+          "fail/fail": 78,
+          "fail/unknown": 136,
+          "missing/unknown": 5
+        },
+        "L4": {
+          "fail/fail": 57,
+          "fail/unknown": 159,
+          "missing/unknown": 3
+        },
+        "L5": {
+          "fail/fail": 95,
+          "fail/unknown": 53,
+          "missing/fail": 2,
+          "missing/unknown": 2,
+          "pass/unknown": 67
+        },
+        "L6": {
+          "fail/fail": 127,
+          "fail/unknown": 24,
+          "missing/fail": 2,
+          "missing/unknown": 1,
+          "pass/unknown": 65
+        }
+      },
+      "retained_pairs": {
+        "L5-L4": {
+          "fail/fail": 149,
+          "fail/unknown": 1,
+          "pass/fail": 65,
+          "pass/unknown": 2,
+          "unknown/fail": 2
+        },
+        "L5-L6": {
+          "fail/fail": 145,
+          "fail/pass": 5,
+          "pass/fail": 7,
+          "pass/pass": 60,
+          "unknown/fail": 1,
+          "unknown/unknown": 1
+        }
+      }
+    }
+  },
+  "direct_delivery_sha256": "19eeafecb016e5e696d2df293fe05b0ed2ddd14f446b59c7f4aeb3bff6fe5add",
+  "four_item_sha256": "dd9d5ceb487a81cd779ccf2e03e28476b209a3af88383872b943ff2912c51cf3",
+  "scope": "Retrospective check on the original assigned cases. A retained four-item proxy pass is a confirmed proxy pass with no documented complete-delivery failure in the separate direct evidence. Direct evidence is incomplete, so a retained proxy pass supplies no independent complete-delivery judgment.",
+  "technical_receipts_sha256": "2d2e90c2855bc5ca91e3df036c4a60dcfaffd79e40d350ffc3eb3ee660cba0d4",
+  "terminal_technical_cross": {
+    "L1": {
+      "fail/fail": 13,
+      "fail/unknown": 109,
+      "missing/unknown": 6,
+      "pass/fail": 15,
+      "pass/unknown": 76
+    },
+    "L2": {
+      "fail/fail": 79,
+      "fail/unknown": 107,
+      "missing/unknown": 3,
+      "pass/fail": 6,
+      "pass/unknown": 24
+    },
+    "L3": {
+      "fail/fail": 73,
+      "fail/unknown": 112,
+      "missing/unknown": 5,
+      "pass/fail": 5,
+      "pass/unknown": 24
+    },
+    "L4": {
+      "fail/fail": 51,
+      "fail/unknown": 137,
+      "missing/unknown": 3,
+      "pass/fail": 6,
+      "pass/unknown": 22
+    },
+    "L5": {
+      "fail/fail": 68,
+      "missing/unknown": 1,
+      "pass/fail": 29,
+      "pass/unknown": 121
+    },
+    "L6": {
+      "fail/fail": 104,
+      "pass/fail": 25,
+      "pass/unknown": 90
+    }
+  }
+}
