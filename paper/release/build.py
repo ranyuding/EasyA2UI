@@ -46,6 +46,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_joint_delivery_tradeoff.json": "六档联合质量的逐秒配对与单位成本",
     "paper/out/tables/formal_joint_resource_caps.json": "六档原始时间与 token 双上限下的联合质量及同题缺测范围",
     "paper/out/tables/formal_joint_coverage_sensitivity.json": "六档联合判据的参考覆盖门槛、双上限及原输入可用性敏感性",
+    "paper/out/tables/formal_requested_size.json": "219 道正式题按原请求尺寸分层的技术与联合达标、耗时和用量",
     "paper/out/tables/t08_formal_roundtrip.json": "正式 L1 全量回包的受控文本离线保真",
     "paper/out/tables/t08_formal_preflight.json": "T08 逐题双格式提示与预排顺序的核对",
     "paper/out/tables/t08_first_live_segment.json": "T08 同题双格式首段真实调用与连接中断回执",
