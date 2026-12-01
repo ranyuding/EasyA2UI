@@ -58,6 +58,7 @@ def test_primary_bounds_use_every_assignment_and_keep_unknown_cells_distinct():
     assert result["primary"]["paired_observed"] == 2
     joint = result["comparisons"]["L5-L4"]["final_delivery"]["joint_status"]
     assert joint["unknown/pass"] == joint["unknown/unknown"] == 1
+    assert result["primary"]["exact_group_sign"] is None
     assert result["focus"]["state"] == "confirmation_no_supported_dominance"
     assert result["focus"]["not_ruled_out"] is None
 
@@ -98,6 +99,7 @@ def test_censored_incomplete_or_replayed_clocks_cannot_support_ranking(overrides
     assert terminal["observed_pair_delta_ms"]["unknown"] == 1
     assert terminal["observed_pair_mean_delta_ms"] == -9
     assert terminal["simultaneous_interval_ms"] is None
+    assert terminal["exact_group_sign"] is None
     assert result["focus"]["supported_dominance"] == []
 
 
@@ -122,12 +124,10 @@ def test_early_terminations_use_execution_to_end_and_keep_shared_exit_time():
     assert result["comparisons"]["L5-L4"]["terminal_time"][
         "simultaneous_interval_ms"
     ] == [-3.5, -3]
-    assert result["focus"] == {
-        "state": "confirmation_partial_order",
-        "supported_dominance": [{"preferred": "L5", "dominated": "L4"}],
-        "not_ruled_out": ["L1", "L2", "L3", "L5", "L6"],
-        "unique_focus": None,
-    }
+    signs = result["comparisons"]["L5-L4"]["terminal_time"]["exact_group_sign"]
+    assert signs["negative_groups"] == 2
+    assert signs["two_sided_p_value"] == 0.5
+    assert result["focus"]["supported_dominance"] == []
 
 
 def test_superior_quality_and_slower_terminal_time_stay_a_tradeoff():
@@ -149,15 +149,36 @@ def test_superior_quality_and_slower_terminal_time_stay_a_tradeoff():
     assert result["focus"]["supported_dominance"] == []
 
 
-def test_single_remaining_arm_requires_supported_evidence_and_confirmation():
-    rows = complete("L6")
-    result = analyze(plan("a", "a", "b", "b"), rows)
+@pytest.mark.parametrize("positive", [10, 11])
+def test_focus_requires_both_intervals_and_the_adjusted_exact_group_directions(
+    positive,
+):
+    groups = [f"group{i}" for i in range(positive + 1)]
+    rows = [
+        seat(
+            f"q{i}",
+            arm,
+            arm == "L6" and i < positive,
+            generation=10 + i % 2 if arm == "L6" else 20,
+        )
+        for i in range(positive + 1)
+        for arm in ARMS
+    ]
+    result = analyze(plan(*groups), rows)
     assert len(result["comparisons"]) == 15
     assert result["method"]["supplementary_bonferroni_intervals"] == 30
-    assert len(result["focus"]["supported_dominance"]) == 5
-    assert result["focus"]["unique_focus"] == "L6"
-    assert result["focus"]["not_ruled_out"] == ["L6"]
-    rehearsal = analyze(plan("a", "a", "b", "b", purpose="rehearsal"), rows)
+    quality = result["comparisons"]["L6-L5"]["final_delivery"]
+    assert quality["simultaneous_outer_interval_pp"][0] > 0
+    signs = quality["exact_group_sign"]
+    assert signs["tied_groups"] == 1
+    assert signs["two_sided_p_value"] == 2 ** (1 - positive)
+    assert result["focus"]["unique_focus"] == ("L6" if positive == 11 else None)
+    if positive == 11:
+        assert len(result["focus"]["supported_dominance"]) == 5
+        assert result["focus"]["not_ruled_out"] == ["L6"]
+    else:
+        assert result["focus"]["supported_dominance"] == []
+    rehearsal = analyze(plan(*groups, purpose="rehearsal"), rows)
     assert rehearsal["comparisons"] == result["comparisons"]
     assert rehearsal["focus"]["state"] == "rehearsal_only"
     assert rehearsal["focus"]["unique_focus"] is None

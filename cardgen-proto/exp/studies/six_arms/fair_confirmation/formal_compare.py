@@ -117,6 +117,30 @@ def _precision(empirical, known_reason):
     return "estimated"
 
 
+def _group_signs(groups, column, alpha):
+    """Test equal conditional signs across independent, non-tied groups."""
+    positive = sum(group[column] > 0 for group in groups.values())
+    negative = sum(group[column] < 0 for group in groups.values())
+    nonzero = positive + negative
+    p_value = min(
+        1.0,
+        2
+        * sum(math.comb(nonzero, k) for k in range(min(positive, negative) + 1))
+        / (1 << nonzero),
+    )
+    direction = None
+    if p_value <= alpha:
+        direction = "right_higher" if positive > negative else "left_higher"
+    return {
+        "positive_groups": positive,
+        "negative_groups": negative,
+        "tied_groups": len(groups) - nonzero,
+        "two_sided_p_value": p_value,
+        "alpha": alpha,
+        "direction": direction,
+    }
+
+
 def _pair(roster, observed, left, right):
     groups = defaultdict(lambda: [0, 0, 0, 0.0])
     timing = []
@@ -165,8 +189,10 @@ def _pair(roster, observed, left, right):
         timing_empirical = _outer_interval(times, times, alpha)
     quality_precision = _precision(quality_empirical, quality_reason)
     timing_precision = _precision(timing_empirical, timing_reason)
+    observed_delivery = sum(n for pair, n in joint.items() if "unknown" not in pair)
+    complete_delivery = observed_delivery == len(roster)
     delivery = {
-        "paired_observed": sum(n for pair, n in joint.items() if "unknown" not in pair),
+        "paired_observed": observed_delivery,
         "joint_status": {
             f"{x}/{y}": joint[x, y]
             for x in ("pass", "fail", "unknown")
@@ -178,6 +204,9 @@ def _pair(roster, observed, left, right):
             quality_empirical if quality_precision == "estimated" else None
         ),
         "precision_status": quality_precision,
+        "exact_group_sign": _group_signs(groups, 1, alpha)
+        if complete_delivery
+        else None,
     }
     terminal = {
         "paired_observed": len(timing),
@@ -190,6 +219,7 @@ def _pair(roster, observed, left, right):
             timing_empirical if timing_precision == "estimated" else None
         ),
         "precision_status": timing_precision,
+        "exact_group_sign": _group_signs(groups, 3, alpha) if complete_timing else None,
     }
     primary = None
     if (left, right) == PRIMARY:
@@ -208,6 +238,9 @@ def _pair(roster, observed, left, right):
                 primary_empirical if primary_precision == "estimated" else None
             ),
             "precision_status": primary_precision,
+            "exact_group_sign": (
+                _group_signs(groups, 1, FAMILYWISE_ALPHA) if complete_delivery else None
+            ),
         }
     return delivery, terminal, primary
 
@@ -222,9 +255,19 @@ def _dominance(delivery, terminal, assigned, left, right):
         or terminal["paired_observed"] != assigned
     ):
         return None
-    if quality[0] >= 0 >= time[1] and (quality[0] > 0 or time[1] < 0):
+    quality_direction = delivery["exact_group_sign"]["direction"]
+    time_direction = terminal["exact_group_sign"]["direction"]
+    if (
+        quality[0] >= 0 >= time[1]
+        and quality_direction == "right_higher"
+        and time_direction == "left_higher"
+    ):
         return {"preferred": right, "dominated": left}
-    if quality[1] <= 0 <= time[0] and (quality[1] < 0 or time[0] > 0):
+    if (
+        quality[1] <= 0 <= time[0]
+        and quality_direction == "left_higher"
+        and time_direction == "right_higher"
+    ):
         return {"preferred": left, "dominated": right}
     return None
 
@@ -296,5 +339,11 @@ def analyze(plan, outcomes):
             "bootstrap_replicates": BOOTSTRAP_REPLICATES,
             "supplementary_familywise_alpha": FAMILYWISE_ALPHA,
             "supplementary_bonferroni_intervals": SUPPLEMENTARY_INTERVALS,
+            "focus_direction_check": (
+                "Both axes must agree with their two-sided exact conditional sign tests "
+                f"at alpha divided by {SUPPLEMENTARY_INTERVALS}. Independent groups contribute one sign from "
+                "their paired sum; zero sums are ties. The test concerns conditional "
+                "signs, not the case-weighted mean effect or the bootstrap's coverage."
+            ),
         },
     }
