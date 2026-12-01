@@ -25,6 +25,7 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/L5与L6动态和动作验证补充.md": "L5 与 L6 的动态绑定和动作去向",
     "paper/方案/六档输出格式负担.md": "六档模型输入用量与实际输出结构",
     "paper/方案/T06留出题封存与预检.md": "20 道新措辞题的封存、去重与运行预检",
+    "paper/方案/独立复验的题组数与证据覆盖.md": "独立六档的题组数、可辨质量差异和缺测设计情景",
     "paper/方案/T07第二模型离线登记与核验.md": "第二模型 20 道扩展题的请求登记和离线联调",
 }
 SUPPLEMENT_TABLES = {
@@ -73,6 +74,8 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_step_readability_delivery.json": "输入明确要求的步数在原真机画面的直接遗漏复算",
     "paper/out/tables/formal_clock_readout.json": "当前时刻请求的冻结输入、同件漏显与完整交付敏感性",
     "paper/out/tables/formal_three_day_forecast.json": "三天预报的输入缺口、同件读数与完整交付敏感性",
+    "paper/out/tables/formal_date_readout.json": "明确要求当前日期时的原生首帧与新增直接证据",
+    "paper/out/tables/confirmation_design_sensitivity.json": "独立六档样本、取证完整度和区间校准的计算",
     "paper/out/tables/formal_input_gap_sensitivity.json": "排除时刻和预报已确认输入缺口后的同题质量与资源对照",
     "paper/out/tables/formal_l56_content_match.json": "原正式 L5 与 L6 内容完全相同的同题技术、质量与计时",
     "paper/out/tables/formal_l56_double_failure.json": "原正式 L5/L6 同内容双失败的几何复算与结构诊断",
