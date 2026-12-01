@@ -56,6 +56,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_pixel_deadline.json": "六档正式正文裁切、真机控件与生成时限的配对复算",
     "paper/out/tables/formal_same_tree_pixels.json": "固定内容和树的模型几何与程序几何正文像素对照",
     "paper/out/tables/formal_same_tree_equalized_pixels.json": "同树终件对应文字统一到较大原字号时的正文像素对照",
+    "paper/out/tables/fixed_font_reflow.json": "字号固定后程序重新分配文字框的同题像素结果",
     "paper/out/tables/dev10_packing_supplement.json": "开发十题的配对结果与计时",
     "paper/out/tables/dev10_per_skeleton_commercial.json": "两种选型策略逐骨架分别使用相同填法的复算",
     "paper/out/tables/dev80_input_eligibility.json": "排除先导题组后的开发输入及首帧样值来源",

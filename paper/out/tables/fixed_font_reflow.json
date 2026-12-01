@@ -1,0 +1,113 @@
+{
+  "scope": "One-sided deterministic program reflow at the prior per-Text maximum size, with program weights and line-height retained. Equal-size model and program retained boxes are references; the model is not re-solved.",
+  "source_sha256": {
+    "seed": "9b61207eae10ce9ecd134a529d6a8f0ec5ca015c76212dcdc3f0e07a3f964726",
+    "manifest": "ea5ded329b975fd65c847632a9bbe67b93e00d990ff3aaa6150cec808baec248",
+    "browser_index": "3587db8df04bece72e3da03bcd76d2e36a31d794a6885b6ff3e4975a6c2f847e",
+    "browser_pixels": "e867ae8bc34caf13f684501b50164f2be5ed8273da528fe6afd6ef9035d72801",
+    "original_equalized_index": "20ab01c108a954cbe7d5559909b621d8c8746ac916baa4af4819eba7157ca4d7",
+    "original_equalized_pixels": "4ea476703084428c9f3d33c2e3f39d66fd15bba6775903b10ea8714657d6369c"
+  },
+  "assigned": 152,
+  "unique_model_and_reflow_pixels": 230,
+  "new_model_calls": 0,
+  "program_executor_status": {
+    "accepted": 92,
+    "reference_capacity": 60
+  },
+  "pixel_counts": {
+    "model_fixed": {
+      "clean": 60,
+      "confirmed_clip": 92
+    },
+    "program_fixed": {
+      "clean": 45,
+      "confirmed_clip": 107
+    },
+    "program_reflow": {
+      "clean": 92,
+      "no_artifact": 60
+    }
+  },
+  "program_reflow_technical_and_clean": 92,
+  "fixed_boxes_clean_but_reflow_absent": {
+    "cases": 3,
+    "reference_exit": {"unresolved": 3},
+    "remaining_reference_issues_by_case": {"lines": 2, "text_height": 3}
+  },
+  "reflow_minus_program_fixed": {
+    "assigned": 152,
+    "families": 136,
+    "table": {
+      "both_fail": 57,
+      "right_only": 50,
+      "left_only": 3,
+      "both_pass": 42
+    },
+    "difference": 0.3092105263157895,
+    "pointwise_bootstrap": {
+      "reps": 10000,
+      "seed": 20261124,
+      "quantile_method": "linear_type_7",
+      "empirical_percentiles": [
+        0.2127659574468085,
+        0.4069767441860465
+      ],
+      "ci95": [
+        0.2127659574468085,
+        0.4069767441860465
+      ],
+      "precision_status": "estimated"
+    }
+  },
+  "reflow_minus_model_fixed": {
+    "assigned": 152,
+    "families": 136,
+    "table": {
+      "both_fail": 60,
+      "right_only": 32,
+      "left_only": 0,
+      "both_pass": 60
+    },
+    "difference": 0.21052631578947367,
+    "pointwise_bootstrap": {
+      "reps": 10000,
+      "seed": 20261124,
+      "quantile_method": "linear_type_7",
+      "empirical_percentiles": [
+        0.14093959731543623,
+        0.2847222222222222
+      ],
+      "ci95": [
+        0.14093959731543623,
+        0.2847222222222222
+      ],
+      "precision_status": "estimated"
+    }
+  },
+  "reflow_minus_program_fixed_original_sources": {
+    "assigned": 151,
+    "families": 135,
+    "table": {
+      "both_fail": 56,
+      "right_only": 50,
+      "left_only": 3,
+      "both_pass": 42
+    },
+    "difference": 0.31125827814569534,
+    "pointwise_bootstrap": {
+      "reps": 10000,
+      "seed": 20261124,
+      "quantile_method": "linear_type_7",
+      "empirical_percentiles": [
+        0.21378160919540232,
+        0.4069767441860465
+      ],
+      "ci95": [
+        0.21378160919540232,
+        0.4069767441860465
+      ],
+      "precision_status": "estimated"
+    }
+  }
+}
