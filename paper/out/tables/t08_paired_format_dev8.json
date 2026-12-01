@@ -1,0 +1,47 @@
+{
+  "scope": "Eight real DEV8 requests with sixteen new adjacent paired official requests; held-out and formal answers excluded.",
+  "pairs": 8,
+  "sizes": {"2x2": 4, "2x4": 4},
+  "direct_first_by_size": {"2x2": 2, "2x4": 2},
+  "controlled_text_first_by_size": {"2x2": 2, "2x4": 2},
+  "requested_and_returned_model": "deepseek-flash",
+  "first_request_started_utc": "2026-12-01T06:25:07.452600+00:00",
+  "last_request_started_utc": "2026-12-01T06:26:34.137234+00:00",
+  "provider_intents": 16,
+  "physical_attempts": 16,
+  "replies_with_usage_and_distinct_request_ids": 16,
+  "arms": {
+    "direct": {
+      "decoded": 8, "source_check_pass": 7, "first_technical_pass": 0, "final_technical_pass": 0,
+      "prompt_tokens": 15557, "completion_tokens": 5731, "total_tokens": 21288,
+      "cache_hit_tokens": 10752, "cache_miss_tokens": 4805,
+      "median_written_fields": 99.5, "median_written_value_depth": 8,
+      "median_compiled_json_fields": 99.5, "median_compiled_json_depth": 8,
+      "median_http_ms": 5616.587, "median_local_conversion_ms": null
+    },
+    "controlled_text": {
+      "decoded": 8, "source_check_pass": 7, "first_technical_pass": 0, "final_technical_pass": 0,
+      "prompt_tokens": 15141, "completion_tokens": 5558, "total_tokens": 20699,
+      "cache_hit_tokens": 13566, "cache_miss_tokens": 1575,
+      "median_written_fields": 71, "median_written_value_depth": 3.5,
+      "median_compiled_json_fields": 99.5, "median_compiled_json_depth": 8,
+      "median_http_ms": 4756.987, "median_local_conversion_ms": 0.4086
+    }
+  },
+  "paired_final_technical": {"both_pass": 0, "direct_only": 0, "controlled_text_only": 0, "both_fail": 8},
+  "paired_failure_stage": {"both_reference_geometry": 7, "both_independent_output_check": 1},
+  "pairs_with_fewer_controlled_tokens": 8,
+  "pairs_with_shorter_controlled_http_time": 5,
+  "controlled_minus_direct_median": {"total_tokens": -76, "http_ms": -674.303, "cache_miss_tokens": -436},
+  "tariff_estimate_usd": {
+    "method": "Apply published API rates uniformly within each scenario to metered cache-hit input, cache-missed input, and output tokens. No billing invoice was obtained.",
+    "official_pricing_date": "2026-12-01",
+    "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "all_off_peak": {"direct": 0.004191606, "controlled_text": 0.003611748},
+    "all_peak": {"direct": 0.008383212, "controlled_text": 0.007223496}
+  },
+  "source_sha256": {
+    "registration": "ac266112a5066e6fabab5fade40c49687886bad92ff1d2da0f7dbf035c1ba13d",
+    "completion": "63ada89cc6617d0eee31d76ae27f0910db0a834168286d4af5f61aea4f78f5e3"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "DEV92 shadow run for the six wide development cases with emitted alternatives. Archived four-arm answers and original program artifacts remain unchanged.",
+  "layout_seats": 92,
+  "cases_with_program_alternatives_tested": 6,
+  "alternatives": 264,
+  "artifacts_scored_including_incumbents": 270,
+  "choices_frozen_before_browser": true,
+  "cases_with_qualified_alternative": 3,
+  "qualified_alternatives_selected_by_reference": 3,
+  "identical_reference_and_browser_best_choices": 6,
+  "no_change_cases": 3,
+  "independent_pixel_checks_including_old_and_clipped_control": 34,
+  "browser_extra_lines_for_improved_cases_before": [3, 9, 2],
+  "browser_extra_lines_for_improved_cases_after": [0, 1, 0],
+  "exact_artifact_field_profiles": 134,
+  "cases_of_overprediction_of_total_protected_splits_per_artifact": 101,
+  "cases_of_underprediction_of_total_protected_splits_per_artifact": 5,
+  "scoring_ms_per_case_median": 19.2766,
+  "scoring_ms_per_case_max": 37.8171,
+  "scoring_time_excludes": ["generation of candidate structures and geometry", "file verification and loading", "browser", "device"],
+  "native_confirmation": {
+    "new_paired_cases": 2,
+    "previously_confirmed_alternate_reused": 1,
+    "archived_original_frames_reused_for_new_pairs": 2,
+    "new_ready_without_warning": 2,
+    "new_matching_native_text_or_button_nodes": 13,
+    "new_frames_with_no_detected_box_overflow_or_overlap": 2,
+    "old_button_label_ellipsis_visible_on_native": 1,
+    "new_button_labels_ellipsis_visible_on_native": 0,
+    "native_action_clicks": 0,
+    "native_rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)"
+  },
+  "new_model_calls": 0,
+  "source_sha256": {
+    "reference_choices_before_browser": "ba7b0fbe276024129d44f838b3c22ea7ec3af3aafb7e289274d53f7bd7dbf69d",
+    "per_field_browser": "9768b096f6e9c883f1df8d0af6dac5a2c16279651e3af6c9dbb95cc3b9d26528",
+    "pixel_comparison_receipts": "a264f9f3c522d7257e8cefa5d0050c3feaa8e5922c8cde1582d03719444b9c4c",
+    "native_registration": "fb4b080268196c36281be0deed0b96eebffce806a9b6f85e68371d6efc385d1a",
+    "native_audit": "dc20ee0eb4e4332e68536da31fc095401f4d41d61347ee930d15a7502813089d"
+  }
+}

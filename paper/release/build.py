@@ -29,6 +29,8 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/dev92_alternate_width.json": "开发集不同列宽余量分配的浏览器裁切复查",
     "paper/out/tables/dev92_fixed_tree_sizing.json": "模型树与程序树采用同一固定结构尺寸搜索的开发对照",
     "paper/out/tables/dev92_readability.json": "完整对象分行及数值不断行的浏览器和同机真机对照",
+    "paper/out/tables/dev92_reference_readability.json": "参考字体预排序与浏览器逐字符及真机复查",
+    "paper/out/tables/t08_paired_format_dev8.json": "T08 八道开发题的同批交错格式对照",
     "paper/out/tables/dev92_expanded_selector.json": "扩展选型目录的真实回执、同题技术结果与文本裁切复查",
     "paper/out/tables/dev92_selector_visual_pairs.json": "L5c 与 L6 的首次整卡像素、控件几何和同机对照",
     "paper/out/tables/dev92_native_compatibility.json": "共享发射协议的真机单因素和组合验证",
