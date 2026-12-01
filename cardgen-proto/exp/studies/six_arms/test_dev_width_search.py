@@ -24,6 +24,47 @@ def test_width_frontier_keeps_layout_tradeoff_and_order(search):
     assert search.ordered_boxes([(left,), (right,)], 90, 60) == ()
 
 
+def test_fixed_tree_sizes_every_child_without_regrouping(search, monkeypatch):
+    from six_arms import dev_fixed_tree_fit as fixed
+    from six_arms.portable_layout_menus import stage
+
+    content = {
+        "size": "2x2",
+        "title": "",
+        "items": [
+            {"id": ref, "text": ref, "role": "support", "entity": "same"}
+            for ref in ("a", "b", "c")
+        ],
+        "actions": [],
+    }
+    tree = {
+        "root": {
+            "kind": "row",
+            "children": [{"kind": "text", "ref": ref} for ref in ("a", "b", "c")],
+        }
+    }
+    monkeypatch.setattr(
+        search.bounds, "leaf_boxes", lambda *_: [(20 * search.bounds.Q, 18)]
+    )
+    monkeypatch.setattr(
+        stage,
+        "_measure",
+        lambda: SimpleNamespace(
+            text=lambda *_args, **_opts: SimpleNamespace(height=18, lines=1)
+        ),
+    )
+    results = list(fixed.candidates(stage, [tree], content))
+    assert len(results) == 3
+    assert all(
+        index == 0 and fixed.topology(result["root"]) == fixed.topology(tree["root"])
+        for index, result in results
+    )
+    assert [
+        [n["style"]["width"] for n in result["root"]["children"]]
+        for _, result in results
+    ] == [[40, 41, 41], [82, 20, 20], [20, 20, 82]]
+
+
 @pytest.mark.parametrize(
     ("spare_width", "expected_widths"),
     [("balanced", [73, 53]), ("left", [101, 25]), ("right", [45, 81])],

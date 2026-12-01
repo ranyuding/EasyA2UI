@@ -145,7 +145,9 @@ def candidates(stage, content, *, spare_width="balanced"):
             yield tree
 
 
-def _geometry(stage, entries, root, inner_width, canvas_h, spare_width):
+def _geometry(
+    stage, entries, root, inner_width, canvas_h, spare_width, *, wrap_root_leaf=True
+):
     oracle = stage._measure()
 
     def place(box, width):
@@ -174,30 +176,29 @@ def _geometry(stage, entries, root, inner_width, canvas_h, spare_width):
             if button:
                 style["borderRadius"] = 16
         else:
-            a, b = box.children
             if box.kind == "row":
-                # Share spare width. Both children retain their measured minimum.
-                spare = width - a.width - b.width - bounds.GAP
-                extra_left = {"balanced": spare // 2, "left": spare, "right": 0}[
-                    spare_width
-                ]
-                widths = a.width + extra_left, b.width + spare - extra_left
+                widths = row_widths(box.children, width, spare_width)
             else:
-                widths = width, width
-            children = node["children"] = [place(a, widths[0]), place(b, widths[1])]
+                widths = [width] * len(box.children)
+            children = node["children"] = [
+                place(child, child_width)
+                for child, child_width in zip(box.children, widths, strict=True)
+            ]
             heights = [child["style"]["height"] for child in children]
             style.update(
                 itemMargin=bounds.GAP,
                 alignItems="start",
                 justifyContent="start",
-                height=max(heights) if box.kind == "row" else sum(heights) + bounds.GAP,
+                height=max(heights)
+                if box.kind == "row"
+                else sum(heights) + bounds.GAP * (len(children) - 1),
             )
         if style["height"] > box.height:
             raise ValueError("Measured box exceeded the width witness")
         return node
 
     node = place(root, inner_width)
-    if root.ref is not None:
+    if root.ref is not None and wrap_root_leaf:
         node = {
             "kind": "column",
             "children": [node],
@@ -211,3 +212,18 @@ def _geometry(stage, entries, root, inner_width, canvas_h, spare_width):
         clip=True,
     )
     return {"root": node}
+
+
+def row_widths(children, width, spare_width):
+    widths = [child.width for child in children]
+    spare = width - sum(widths) - bounds.GAP * (len(widths) - 1)
+    if spare_width == "left":
+        widths[0] += spare
+    elif spare_width == "right":
+        widths[-1] += spare
+    else:
+        share, remainder = divmod(spare, len(widths))
+        widths = [w + share for w in widths]
+        for i in range(1, remainder + 1):
+            widths[-i] += 1
+    return widths

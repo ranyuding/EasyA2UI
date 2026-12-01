@@ -1,0 +1,26 @@
+{
+  "scope": "DEV92 post-hoc common geometry check. Both arms keep their original trees, selected content, node order, typography and spacing.",
+  "cases": 92,
+  "ready_for_layout": 79,
+  "original_successes_replayed_byte_identical": {"L5": 41, "L6": 45},
+  "prior_rejection_trees_resized": {"L5": 37, "L6": 156},
+  "prior_rejection_cases_with_tree": {"L5": 37, "L6": 34},
+  "prior_L5_rejections_without_legal_tree": 1,
+  "cases_with_new_technical_candidates": {"L5": 1, "L6": 0},
+  "unique_candidate_browser_images": 6,
+  "passing_candidate_browser_images": 3,
+  "correctly_classified_browser_controls": 2,
+  "technical_pass_after_identical_sizing_fallback": {"L5": 42, "L6": 45},
+  "matched_technical_counts_after_identical_sizing_fallback": {"both_pass": 41, "only_L5": 1, "only_L6": 4, "both_fail": 33, "unknown": 13},
+  "matched_technical_counts_with_previous_L6_additional_width_trees": {"both_pass": 42, "only_L5": 0, "only_L6": 6, "both_fail": 31, "unknown": 13},
+  "distinct_cases_with_no_confirmed_browser_clipping_after_identical_sizing_fallback": {"L5": 40, "L6": 45},
+  "local_sizing_ms_among_replayed_rejections_median": {"L5": 19.0464, "L6": 22.9089},
+  "timing_scope": "Full local sizing search on rejected legal trees without browser capture, model calls or device time.",
+  "new_model_calls": 0,
+  "new_device_runs": 0,
+  "source_sha256": {
+    "replay_seats": "dac3e5b616676108c21a072efd3ba3e568d0ca910caac9a2a0d938f2b68bbc38",
+    "pixel_audit": "d939277eb45430c1bd11fe1aac093313ffbf50ceb64e60ff8b310dae1aa9c158",
+    "browser_passing_seats": "e8b59f2d6d53b3ec9e79df54fef86795b03c16c3a7a5926ee1e8da308d6fc1f8"
+  }
+}
