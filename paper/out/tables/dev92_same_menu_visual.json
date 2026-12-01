@@ -1,0 +1,257 @@
+{
+  "scope": "The 16 distinct-native-byte pairs from 45 common-pass DEV92 cases. Identical frozen content and legal L5c menus. Left is program-first, right archived model choice. Objective Blink first-frame measurements only.",
+  "both_pass_total": 45,
+  "excluded_identical_native_bytes": 29,
+  "unique_artifacts_rendered": 32,
+  "browser_runtime": "Edg/157.0.4341.42",
+  "capture_origin_css_px": [
+    20,
+    20
+  ],
+  "same_artifact_repeat_pixels_equal": true,
+  "table": {
+    "all": {
+      "paired": 16,
+      "identical_native_bytes": 0,
+      "identical_full_rgb": 12,
+      "different_native_bytes_identical_full_rgb": 12,
+      "different_full_rgb": 4,
+      "rgb_difference_fraction_bands": {
+        "at_least_10_percent": 3,
+        "equal": 12,
+        "1_to_under_10_percent": 1
+      }
+    },
+    "2x2": {
+      "paired": 14,
+      "identical_native_bytes": 0,
+      "identical_full_rgb": 12,
+      "different_native_bytes_identical_full_rgb": 12,
+      "different_full_rgb": 2,
+      "rgb_difference_fraction_bands": {
+        "at_least_10_percent": 2,
+        "equal": 12
+      }
+    },
+    "2x4": {
+      "paired": 2,
+      "identical_native_bytes": 0,
+      "identical_full_rgb": 0,
+      "different_native_bytes_identical_full_rgb": 0,
+      "different_full_rgb": 2,
+      "rgb_difference_fraction_bands": {
+        "at_least_10_percent": 1,
+        "1_to_under_10_percent": 1
+      }
+    }
+  },
+  "geometry": {
+    "all": {
+      "cases": 16,
+      "with_button": 0,
+      "visible_text_multiset_mismatches": 0,
+      "text_box_changes": {
+        "cases_measured": 16,
+        "cases_changed": 4,
+        "changed_leaves_or_relations": 11
+      },
+      "text_side_by_side_relations_changed": {
+        "cases_measured": 16,
+        "cases_changed": 4,
+        "changed_leaves_or_relations": 7
+      },
+      "text_leaves_with_line_count_change": {
+        "cases_measured": 16,
+        "cases_changed": 2,
+        "changed_leaves_or_relations": 3
+      },
+      "button_box_changes": {
+        "cases_measured": 0,
+        "cases_changed": 0,
+        "changed_leaves_or_relations": 0
+      },
+      "leaves_outside_canvas": {
+        "cases_measured": 16,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 16,
+        "model_higher": 0
+      },
+      "overlapping_button_pairs": {
+        "cases_measured": 16,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 16,
+        "model_higher": 0
+      },
+      "extra_text_lines": {
+        "cases_measured": 16,
+        "program_positive": 7,
+        "model_positive": 8,
+        "model_lower": 0,
+        "equal": 14,
+        "model_higher": 2
+      },
+      "minimum_button_width": {
+        "cases_measured": 0,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 0,
+        "model_higher": 0
+      },
+      "minimum_button_height": {
+        "cases_measured": 0,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 0,
+        "model_higher": 0
+      }
+    },
+    "2x2": {
+      "cases": 14,
+      "with_button": 0,
+      "visible_text_multiset_mismatches": 0,
+      "text_box_changes": {
+        "cases_measured": 14,
+        "cases_changed": 2,
+        "changed_leaves_or_relations": 4
+      },
+      "text_side_by_side_relations_changed": {
+        "cases_measured": 14,
+        "cases_changed": 2,
+        "changed_leaves_or_relations": 2
+      },
+      "text_leaves_with_line_count_change": {
+        "cases_measured": 14,
+        "cases_changed": 2,
+        "changed_leaves_or_relations": 3
+      },
+      "button_box_changes": {
+        "cases_measured": 0,
+        "cases_changed": 0,
+        "changed_leaves_or_relations": 0
+      },
+      "leaves_outside_canvas": {
+        "cases_measured": 14,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 14,
+        "model_higher": 0
+      },
+      "overlapping_button_pairs": {
+        "cases_measured": 14,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 14,
+        "model_higher": 0
+      },
+      "extra_text_lines": {
+        "cases_measured": 14,
+        "program_positive": 7,
+        "model_positive": 8,
+        "model_lower": 0,
+        "equal": 12,
+        "model_higher": 2
+      },
+      "minimum_button_width": {
+        "cases_measured": 0,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 0,
+        "model_higher": 0
+      },
+      "minimum_button_height": {
+        "cases_measured": 0,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 0,
+        "model_higher": 0
+      }
+    },
+    "2x4": {
+      "cases": 2,
+      "with_button": 0,
+      "visible_text_multiset_mismatches": 0,
+      "text_box_changes": {
+        "cases_measured": 2,
+        "cases_changed": 2,
+        "changed_leaves_or_relations": 7
+      },
+      "text_side_by_side_relations_changed": {
+        "cases_measured": 2,
+        "cases_changed": 2,
+        "changed_leaves_or_relations": 5
+      },
+      "text_leaves_with_line_count_change": {
+        "cases_measured": 2,
+        "cases_changed": 0,
+        "changed_leaves_or_relations": 0
+      },
+      "button_box_changes": {
+        "cases_measured": 0,
+        "cases_changed": 0,
+        "changed_leaves_or_relations": 0
+      },
+      "leaves_outside_canvas": {
+        "cases_measured": 2,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 2,
+        "model_higher": 0
+      },
+      "overlapping_button_pairs": {
+        "cases_measured": 2,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 2,
+        "model_higher": 0
+      },
+      "extra_text_lines": {
+        "cases_measured": 2,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 2,
+        "model_higher": 0
+      },
+      "minimum_button_width": {
+        "cases_measured": 0,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 0,
+        "model_higher": 0
+      },
+      "minimum_button_height": {
+        "cases_measured": 0,
+        "program_positive": 0,
+        "model_positive": 0,
+        "model_lower": 0,
+        "equal": 0,
+        "model_higher": 0
+      }
+    }
+  },
+  "grouping_rule": "Two nonoverlapping-horizontal Text boxes share a band when their vertical overlap is at least half the shorter box. Pairs with duplicate same-role leaf strings are unmeasured for per-leaf alignment; only Text leaf line counts with a rendered positive DOM line count are compared.",
+  "button_scope": "Visible DOM control bounds only. No judgment of button text clipping, touch targets, action behavior, native frames or design preference.",
+  "new_provider_calls": 0,
+  "new_device_runs": 0,
+  "source_sha256": {
+    "selection": "bdd4287e7737c26f6ae5f37b66b7610dcb8bda94efa8c6d9b7c2428bbaf1e97c",
+    "reference_browser": "d8ac03c8167e46b4e4450d83bc8a3fc2deeecd4f1b8a41583f87decb161f6531",
+    "reference_artifacts": "841bdac7114bd604ed3904ade21c8d84a73c49f85ad65929a8809d1f80649670",
+    "renderer": "820db2c95f988e02e12ef7ebb24bd0d9b0d65ecad4bfd6a947d192ff3142c956",
+    "pairs": "8c3e9224386aca13fd0cf1e4723ba3dfc7ef64da51e45fe13f6d60e60aa38a4f",
+    "frames": "f1455b5a5625dd18effd73bdd4df6f7299341759756edd61813d89f0b4f458fe"
+  }
+}
