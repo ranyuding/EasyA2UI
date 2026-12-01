@@ -7,13 +7,13 @@ from . import dev_width_search as search
 from .packing_projection import dev8_capacity_bounds as bounds
 
 
-def container_frontier(kind, children, width, height):
+def container_frontier(kind, children, width, height, *, item_gap=bounds.GAP):
     """Fold children in order and keep the non-dominated width/height pairs."""
     partial = (search.Box(0, 0, kind),)
     for choices in children:
         combined = []
         for prefix in partial:
-            gap = bounds.GAP if prefix.children else 0
+            gap = item_gap if prefix.children else 0
             for child in choices:
                 if kind == "row":
                     w, h = (

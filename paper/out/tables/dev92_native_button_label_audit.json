@@ -1,0 +1,24 @@
+{
+  "scope": "Existing DEV92 wide-card device captures. Each button uses 14fp and weight 500, with one declared label line. One unblinded visual reading.",
+  "button_observations": 21,
+  "distinct_requests": 2,
+  "distinct_labels": 3,
+  "distinct_rgb_crops": 12,
+  "visual_verdicts_with_repeats": {"ellipsis": 12, "full": 9},
+  "verdicts_by_unique_crop": {"ellipsis": 7, "full": 5},
+  "controls_reported_original_full_label": 21,
+  "observed_widths_vp": [
+    {"reference_label_width": 56, "button_width": 72, "unique_ellipsis": 5, "unique_full": 0},
+    {"reference_label_width": 56, "button_width": 89, "unique_ellipsis": 0, "unique_full": 2},
+    {"reference_label_width": 56, "button_width": 204, "unique_ellipsis": 0, "unique_full": 1},
+    {"reference_label_width": 84, "button_width": 100, "unique_ellipsis": 2, "unique_full": 0},
+    {"reference_label_width": 84, "button_width": 142, "unique_ellipsis": 0, "unique_full": 1},
+    {"reference_label_width": 84, "button_width": 280, "unique_ellipsis": 0, "unique_full": 1}
+  ],
+  "new_model_calls": 0,
+  "new_device_runs": 0,
+  "source_sha256": {
+    "audit_summary": "8e8e8585e56694105f1bb9869563c8d59f091122c3d6c1f61022f4e8e728d2d4",
+    "crop_observations": "130c3bfb330dae70ef6e69b1a95a22ed3b3ad02cd8f8e6c052f87a84a439269d"
+  }
+}

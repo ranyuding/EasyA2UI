@@ -1,0 +1,49 @@
+{
+  "scope": "T08 development-only replay of both formats with original topology, data, actions and typography. The original paired result is unchanged.",
+  "available_paired_cases": 8,
+  "registered_seats": 16,
+  "geometry_eligible": {"direct": 7, "controlled_text": 7},
+  "excluded_by_upstream_source_check": {"direct": 1, "controlled_text": 1},
+  "authored_spacing_height_lower_bound_vp": [151, 216],
+  "geometry_excluded_with_authored_spacing": 14,
+  "optimistic_zero_spacing_height_lower_bound_vp": [99, 150],
+  "browser_clean_successes_by_spacing": {
+    "authored": {"direct": 0, "controlled_text": 0},
+    "normal_caps_10_and_4": {"direct": 2, "controlled_text": 2},
+    "compact_caps_8_and_2": {"direct": 3, "controlled_text": 4}
+  },
+  "geometry_result_by_spacing": {
+    "normal_caps_10_and_4": {
+      "direct": {"accepted": 2, "excluded_by_height": 4, "no_verified_layout": 1},
+      "controlled_text": {"accepted": 2, "excluded_by_height": 3, "no_verified_layout": 2}
+    },
+    "compact_caps_8_and_2": {
+      "direct": {"accepted": 3, "excluded_by_height": 2, "no_verified_layout": 2},
+      "controlled_text": {"accepted": 4, "excluded_by_height": 2, "no_verified_layout": 1}
+    }
+  },
+  "unique_technical_artifacts_checked_in_browser": 11,
+  "unique_technical_artifacts_passing_text_ink": 11,
+  "browser_controls": 2,
+  "browser_clean_after_either_spacing": {"both": 3, "direct_only": 0, "controlled_text_only": 1, "neither": 4},
+  "native": {
+    "first_frames": {"direct": 3, "controlled_text": 4},
+    "pair_selection": "First browser-clean version in usual then compact spacing order.",
+    "host_rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+    "ready_with_warnings": 7,
+    "expression_warnings": 9,
+    "controls_matching_registered_text": 35,
+    "frames_with_no_reported_overlap_or_overflow": 7,
+    "visible_button_labels_reviewed": 7,
+    "visible_button_labels_with_ellipsis": 0,
+    "new_action_clicks": 0
+  },
+  "new_model_calls": 0,
+  "source_sha256": {
+    "t08_completion": "63ada89cc6617d0eee31d76ae27f0910db0a834168286d4af5f61aea4f78f5e3",
+    "replay": "980a2ca4e06289aa1b59d09f6783ae3d0a47ab5673f4ce6e17169ae02c040556",
+    "ink": "308f9e0de64dce759ae8ec9a006789bbdda1ffb0bceb30dc60e08aa316f98e3c",
+    "native_registration": "8cc0f840d8ada02f2b0a90a75d86eb6017a6191f752c56e7346c59f4e6a012bd",
+    "native_registered_text_audit": "2c3d26bf516ac76043b6ab3a1b9773a464a2498308d46458b51481bb9937f60f"
+  }
+}
