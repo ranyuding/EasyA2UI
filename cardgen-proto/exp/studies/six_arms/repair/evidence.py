@@ -311,8 +311,8 @@ def compare_candidate(original: bytes, candidate: bytes, source: dict) -> dict:
     }
 
 
-def replay_changes(original, roundlog):
-    msgs = native.parse(original)
+def replay_changes(original, roundlog, *, native_alignment=False):
+    msgs = native.parse(original, native_alignment=native_alignment)
     ns = {n["id"]: n for n in msgs[1]["updateComponents"]["components"]}
     for change in roundlog["actions"]:
         n = ns[change["id"]]

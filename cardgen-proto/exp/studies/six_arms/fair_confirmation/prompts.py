@@ -9,6 +9,16 @@ from ..harness_v2.program_stages import PRIMARY_ROLES
 
 _HINT = "fontSize=16、lineHeight=1.35、height=23。"
 _CORRECTED_HINT = "fontSize=16、lineHeight=1.35、height=24。"
+_DECLARATIVE_ALIGNMENT = "alignItems(start/center/end)"
+_NATIVE_ALIGNMENT = (
+    "原生 Row 的 alignItems 为 top/center/bottom（默认 center），"
+    "Column 为 start/center/end（默认 start）"
+)
+_EMIT_ALIGNMENT = (
+    "中间树 Row 的 alignItems 按 start→top、center→center、end→bottom"
+    "序列化为原生属性；树中未指定时显式写 top。Column 的 alignItems、"
+    "justifyContent 和 textAlign 均沿用原规则。"
+)
 _THEME_RULE = (
     "颜色字段只在主题及终产物出现：fontColor、backgroundColor、"
     'linearGradient={direction:"RightBottom",colors:[[色值,0],[色值,1]]}。'
@@ -102,7 +112,14 @@ def stage_content(content):
 
 
 def build_messages(
-    model, stage, source, content=None, tree=None, *, theme_catalog=None
+    model,
+    stage,
+    source,
+    content=None,
+    tree=None,
+    *,
+    theme_catalog=None,
+    native_alignment=False,
 ):
     """Keep the registered prompt shape, correct its example, and apply stage visibility."""
     messages = model.build_messages(
@@ -123,6 +140,16 @@ def build_messages(
     )
     if stage in _STAGE_RULES:
         system += "\n" + _STAGE_RULES[stage]
+    if native_alignment and stage in {"one_shot", "emit"}:
+        if system.count(_DECLARATIVE_ALIGNMENT) != 1:
+            raise ValueError(
+                "Registered alignment guidance differs from the confirmation baseline"
+            )
+        system = system.replace(_DECLARATIVE_ALIGNMENT, _NATIVE_ALIGNMENT, 1)
+        if stage == "emit":
+            system += "\n" + _EMIT_ALIGNMENT
+    if native_alignment and stage in {"geometry", "theme"}:
+        system += "\n中间树 Row 使用逻辑 start/center/end，缺省视为 start。"
     return [{**messages[0], "content": system}, messages[1]]
 
 

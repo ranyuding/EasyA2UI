@@ -77,7 +77,7 @@ def main():
         from .formal_execute import run_registered
 
         receipt = run_registered(
-            load_engine(),
+            load_engine(native_alignment=True),
             args.input,
             args.history,
             args.release,
@@ -92,7 +92,7 @@ def main():
         from ..t06_preflight import verified_json
         from .formal_capture import capture_registered, prepare_capture
 
-        engine = load_engine()
+        engine = load_engine(native_alignment=True)
         inputs = {
             "input_root": args.input,
             "history_file": args.history,

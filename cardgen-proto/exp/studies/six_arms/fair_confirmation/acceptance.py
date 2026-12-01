@@ -73,7 +73,7 @@ def _check_native(engine, stage, product, source, content, prior, requirements):
         raise ValueError("Required binding is not registered")
     try:
         native = engine.trial.inspect_card(product, source)
-    except (KeyError, IndexError, TypeError, RecursionError) as exc:
+    except (KeyError, IndexError, TypeError, AttributeError, RecursionError) as exc:
         return {
             "status": "fail",
             "issues": ["invalid_native_shape"],
@@ -84,6 +84,19 @@ def _check_native(engine, stage, product, source, content, prior, requirements):
     failures = [
         code for code in issue_codes if code != "MISSING_TRUSTED_INITIAL_SAMPLE"
     ]
+    native_alignment = getattr(engine, "native_alignment", False)
+    if native_alignment:
+        for node in product[1]["updateComponents"]["components"]:
+            kind = node.get("component")
+            style = node.get("styles")
+            if not isinstance(kind, str) or not isinstance(style, dict):
+                failures.append("invalid_native_shape")
+                continue
+            if kind in {"Row", "Column"}:
+                try:
+                    engine.native.cross_alignment(kind, style, native_alignment=True)
+                except engine.native.Unsupported:
+                    failures.append("invalid_native_cross_alignment")
     observed = Counter(native["action_handlers"])
     present = []
     for ref, count in required_ids.items():
@@ -93,8 +106,10 @@ def _check_native(engine, stage, product, source, content, prior, requirements):
         observed[handler] -= matches
     failures.extend(_required_items(requirements, native["bound_paths"], present))
     dimensions = None
-    if stage == "emit":
-        fidelity = engine.native.fidelity.audit(content, prior, product, source)
+    if stage == "emit" and "invalid_native_shape" not in failures:
+        fidelity = engine.native.fidelity.audit(
+            content, prior, product, source, native_alignment=native_alignment
+        )
         dimensions = fidelity["dimensions"]
         failures.extend(
             f"emit_{name}_changed"

@@ -33,6 +33,7 @@ class LayoutEngine:
     program: ModuleType
     native: ModuleType
     evidence: ModuleType
+    native_alignment: bool = False
     STAGE_ERRORS = STAGE_ERRORS
 
     def _program_wire(self, phase, content, tree, source):
@@ -46,6 +47,13 @@ class LayoutEngine:
             rows = self.program.program_emit(
                 tree, content, self.trial.context_for(source)
             )
+            if self.native_alignment:
+                for node in rows[1]["updateComponents"]["components"]:
+                    if node["component"] == "Row":
+                        style = node["styles"]
+                        style["alignItems"] = self.native.fidelity.ROW_WIRE_ALIGNMENT[
+                            style.get("alignItems", "start")
+                        ]
             return "\n".join(self.trial.signature(row) for row in rows)
         else:
             raise ValueError(f"Unknown program stage: {phase}")
@@ -89,10 +97,14 @@ class LayoutEngine:
                 exit={"status": "skipped_source_check", "rounds": []},
             )
             return
-        final_raw, report = self.native.repair(raw)
+        final_raw, report = self.native.repair(
+            raw, native_alignment=self.native_alignment
+        )
         result["exit"] = report
         for attempt in report["rounds"]:
-            restored = self.evidence.replay_changes(raw, attempt)
+            restored = self.evidence.replay_changes(
+                raw, attempt, native_alignment=self.native_alignment
+            )
             candidate = self._native_wire(restored, "\n")
             attempt["candidate"] = self._artifact(candidate, source)
             if attempt["accepted"] and candidate != final_raw:
@@ -118,7 +130,7 @@ class LayoutEngine:
             )
 
 
-def load_engine():
+def load_engine(*, native_alignment=False):
     """Construct the existing public stages with their original shared repair."""
     # The published harness uses sibling top-level imports in both CLI and tests.
     sys.path.insert(0, str(HERE))
@@ -135,7 +147,7 @@ def load_engine():
         ]
     finally:
         sys.path.remove(str(HERE))
-    engine = LayoutEngine(*modules)
+    engine = LayoutEngine(*modules, native_alignment=native_alignment)
     if any(
         not Path(mod.__file__).resolve().is_relative_to(HERE)
         for mod in modules + [engine.native.fidelity]

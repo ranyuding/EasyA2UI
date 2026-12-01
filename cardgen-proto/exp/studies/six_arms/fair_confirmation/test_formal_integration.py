@@ -157,7 +157,7 @@ def _review_one_checkpoint(output, evidence, plan, run_sha256):
 
 
 def test_real_engine_offline_queue_reaches_paired_endpoint(bundle, tmp_path: Path):
-    engine = load_engine()
+    engine = load_engine(native_alignment=True)
     output, evidence = tmp_path / "generated", tmp_path / "answers"
     evidence.mkdir()
     (evidence / "sentinel.txt").write_text("answers-vault-marker", encoding="utf-8")

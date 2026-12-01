@@ -82,7 +82,13 @@ def execute_stage(engine, arm, stage, source, call_model, *, content=None, prior
                 engine.program.EASY / "rules" / "themes.json"
             )
             messages = prompts.build_messages(
-                engine.model, stage, source, content, prior, theme_catalog=theme_catalog
+                engine.model,
+                stage,
+                source,
+                content,
+                prior,
+                theme_catalog=theme_catalog,
+                native_alignment=engine.native_alignment,
             )
             receipt.update(prompt_sha256=digest(messages), model_intents=1)
             call_start = perf_counter_ns()
@@ -212,7 +218,9 @@ def execute_case(engine, arm, source, call_model, *, requirements=None):
         if finishing["first_native"]["checks"]["errors"]:
             result["first_technical"] = False
     if report["status"] == "repaired":
-        final = engine.native.parse(result["final_native"].encode())
+        final = engine.native.parse(
+            result["final_native"].encode(), native_alignment=engine.native_alignment
+        )
         if engine.native.material(final) != engine.native.material(
             result["first_native"]
         ):

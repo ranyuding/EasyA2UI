@@ -160,7 +160,10 @@ def leaf_stream(node):
     return UNKNOWN
 
 
-def audit(content, theme, messages, source):
+ROW_WIRE_ALIGNMENT = {"start": "top", "center": "center", "end": "bottom"}
+
+
+def audit(content, theme, messages, source, *, native_alignment=False):
     findings = []
     verified = Counter()
     def flag(category, issue, at, detail, **values):
@@ -194,6 +197,9 @@ def audit(content, theme, messages, source):
             equal("text", fmt(expected), fmt(stream), at, f"{ref} 的可见文案及绑定位置")
     def compare_styles(want, got, at):
         a, b = dict(want.get("style", {})), dict(got["styles"])
+        if native_alignment and want["kind"] == "row":
+            a["alignItems"] = ROW_WIRE_ALIGNMENT[a.get("alignItems", "start")]
+            b.setdefault("alignItems", "center")
         # 原生组件显式 0 间距与无指定间距等价。
         if got["kind"] in ("row", "column") and "itemMargin" not in a and b.get("itemMargin") == 0:
             b.pop("itemMargin")

@@ -22,13 +22,15 @@ def engine():
     return load_engine()
 
 
-def fixture_callback(engine, source, content, *, bad_height=False):
+def fixture_callback(engine, source, content, *, bad_height=False, legacy_wire=False):
     """Script model reply bytes independently of model sampling and transport."""
     structure = engine.program.program_route(content)
     geometry = engine.program.program_geometry(structure, content)
     theme = engine.program.program_theme(geometry, content)
-    artifact = engine.program.program_emit(
-        theme, content, engine.trial.context_for(source)
+    wire_engine = load_engine() if legacy_wire else engine
+    artifact = engine.native.parse(
+        wire_engine._program_wire("emit", content, theme, source).encode(),
+        native_alignment=engine.native_alignment and not legacy_wire,
     )
     if bad_height:
         artifact[1]["updateComponents"]["components"][1]["styles"]["height"] -= 1
@@ -50,7 +52,11 @@ def fixture_callback(engine, source, content, *, bad_height=False):
     return reply
 
 
-def test_all_six_routes_share_endpoints_but_call_only_their_registered_stages(engine):
+@pytest.mark.parametrize("native_alignment", [False, True])
+def test_all_six_routes_share_endpoints_but_call_only_their_registered_stages(
+    native_alignment,
+):
+    engine = load_engine(native_alignment=native_alignment)
     cases = list(samples(engine))
     roster = {}
     outcomes = []
@@ -76,6 +82,93 @@ def test_all_six_routes_share_endpoints_but_call_only_their_registered_stages(en
     ]
     assert table["adjacent"]["L5/L6"]["final_technical"]["right_minus_left"] == [0, 0]
     assert table["adjacent"]["L5/L6"]["final_delivery"]["fully_determined"] == 0
+
+
+def test_native_alignment_rejects_legacy_model_wire_without_rewriting_first_item():
+    engine = load_engine(native_alignment=True)
+    source, content = list(samples(engine))[1]
+    reply = fixture_callback(engine, source, content, legacy_wire=True)
+    for arm in ("L1", "L2"):
+        result = execute_case(engine, arm, source, reply)
+        assert result["first_technical"] is result["final_technical"] is False
+        assert result["final_native"] is None
+        assert (
+            "invalid_native_cross_alignment"
+            in result["stages"][-1]["contract"]["issues"]
+        )
+        rows = result["first_native"][1]["updateComponents"]["components"]
+        assert any(
+            row["component"] == "Row" and row["styles"]["alignItems"] == "start"
+            for row in rows
+        )
+
+
+@pytest.mark.parametrize("replace_with_list", [False, True])
+@pytest.mark.parametrize("component", ["Row", "Column"])
+def test_native_contract_marks_malformed_styles_as_definite_failure(
+    replace_with_list, component
+):
+    engine = load_engine(native_alignment=True)
+    source, content = list(samples(engine))[1]
+    reply = fixture_callback(engine, source, content)
+
+    def broken(arm, stage, messages):
+        response = reply(arm, stage, messages)
+        if stage not in {"emit", "one_shot"}:
+            return response
+        packet = engine.native.parse(response.text.encode(), native_alignment=True)
+        node = next(
+            node
+            for node in packet[1]["updateComponents"]["components"]
+            if node["component"] == component
+        )
+        if replace_with_list:
+            node["styles"] = []
+        else:
+            node.pop("styles")
+        return ModelReply(
+            engine._native_wire(packet, "\n").decode(),
+            response.model,
+            response.provider_receipt,
+            1,
+            1,
+        )
+
+    for arm in ("L1", "L2"):
+        result = execute_case(engine, arm, source, broken)
+        assert result["first_technical"] is result["final_technical"] is False
+        assert result["status"] in {"contract_rejected", "stage_rejected"}
+
+
+def test_reference_uses_native_row_positions_and_keeps_column_enums():
+    engine = load_engine(native_alignment=True)
+    source, content = list(samples(engine))[1]
+    result = execute_case(
+        engine, "L1", source, fixture_callback(engine, source, content)
+    )
+    artifact = result["first_native"]
+    nodes = artifact[1]["updateComponents"]["components"]
+    row = next(node for node in nodes if node["component"] == "Row")
+    children = [node for node in nodes if node["id"] in row["children"]]
+    row["styles"]["height"] = max(node["styles"]["height"] for node in children) + 12
+    first = children[0]["id"]
+    positions = {}
+    for alignment in ("top", "center", "bottom", None):
+        if alignment is None:
+            row["styles"].pop("alignItems")
+        else:
+            row["styles"]["alignItems"] = alignment
+        native = engine.native.parse(
+            engine._native_wire(artifact, "\n"), native_alignment=True
+        )
+        _, rects, _ = engine.native.inspect(native, native_alignment=True)
+        positions[alignment] = rects[first][1]
+    assert positions["center"] == positions[None] == positions["top"] + 6
+    assert positions["bottom"] == positions["top"] + 12
+    column = next(node for node in nodes if node["component"] == "Column")
+    column["styles"]["alignItems"] = "top"
+    with pytest.raises(engine.native.Unsupported, match="对齐"):
+        engine.native.parse(engine._native_wire(artifact, "\n"), native_alignment=True)
 
 
 def test_technical_failure_repair_and_transport_keep_distinct_denominators(engine):

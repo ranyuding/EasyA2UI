@@ -61,7 +61,18 @@ def unique(pairs):
     return result
 
 
-def parse(raw):
+def cross_alignment(kind, style, *, native_alignment=False):
+    if native_alignment and kind == "Row":
+        value = style.get("alignItems", "center")
+        meanings = {"top": "start", "center": "center", "bottom": "end"}
+    else:
+        value = style.get("alignItems", "start")
+        meanings = {"start": "start", "center": "center", "end": "end"}
+    demand(isinstance(value, str) and value in meanings, "未知容器/对齐参数")
+    return meanings[value]
+
+
+def parse(raw, *, native_alignment=False):
     messages = [
         json.loads(line, object_pairs_hook=unique)
         for line in raw.decode("utf8").splitlines()
@@ -119,11 +130,11 @@ def parse(raw):
                 and n["children"]
                 and finite(n.get("itemMargin", 0))
                 and n.get("itemMargin", 0) >= 0
-                and s.get("alignItems", "start") in ("start", "center", "end")
                 and s.get("justifyContent", "start")
                 in ("start", "center", "end", "spaceBetween"),
                 "未知容器/对齐参数",
             )
+            cross_alignment(kind, s, native_alignment=native_alignment)
     demand(
         nodes[root]["component"] in ("Row", "Column")
         and nodes[root]["styles"].get("clip") is True,
@@ -148,7 +159,7 @@ def render_text(n, data):
     return "".join(parts)
 
 
-def inspect(messages):
+def inspect(messages, *, native_alignment=False):
     update = messages[1]["updateComponents"]
     nodes = {n["id"]: n for n in update["components"]}
     root = update.get("root", "root")
@@ -201,6 +212,7 @@ def inspect(messages):
         )
         if justify == "spaceBetween" and len(children) > 1:
             gap += remain / (len(children) - 1)
+        align = cross_alignment(n["component"], s, native_alignment=native_alignment)
         for child in children:
             st = nodes[child]["styles"]
             free = s[cross] - 2 * p - st[cross]
@@ -212,7 +224,6 @@ def inspect(messages):
                     "exceeds_parent_" + main,
                     offset + st[main] - (s[main] - 2 * p),
                 )
-            align = s.get("alignItems", "start")
             cross_off = free / 2 if align == "center" else free if align == "end" else 0
             cx, cy = (offset, cross_off) if row else (cross_off, offset)
             walk(child, x + p + cx, y + p + cy)
@@ -372,7 +383,7 @@ def propose(original, initial, rounds):
     return messages, actions
 
 
-def balance_gaps(trial, original_rects, protected, actions):
+def balance_gaps(trial, original_rects, protected, actions, *, native_alignment=False):
     """只调已有同级间距。在每个试值上核对真实参考文本约束与完好矩形位置。"""
     packet = trial[1]["updateComponents"]
     nodes = {n["id"]: n for n in packet["components"]}
@@ -385,7 +396,7 @@ def balance_gaps(trial, original_rects, protected, actions):
     ]
 
     def score():
-        defects, rects, _ = inspect(trial)
+        defects, rects, _ = inspect(trial, native_alignment=native_alignment)
         distances = [
             max(abs(a - b) for a, b in zip(original_rects[i], rects[i], strict=True))
             for i in protected
@@ -437,10 +448,10 @@ def balance_gaps(trial, original_rects, protected, actions):
             )
 
 
-def repair(raw):
+def repair(raw, *, native_alignment=False):
     try:
-        original = parse(raw)
-        before, positions, _ = inspect(original)
+        original = parse(raw, native_alignment=native_alignment)
+        before, positions, _ = inspect(original, native_alignment=native_alignment)
         frozen = material(original)
     except (KeyError, ValueError, TypeError, RecursionError) as exc:
         return raw, {
@@ -465,8 +476,10 @@ def repair(raw):
     for round_no in range(1, MAX_ROUNDS + 1):
         trial, actions = propose(original, before, round_no)
         if round_no == 2:
-            balance_gaps(trial, positions, clean, actions)
-        trial_issues, coords, _ = inspect(trial)
+            balance_gaps(
+                trial, positions, clean, actions, native_alignment=native_alignment
+            )
+        trial_issues, coords, _ = inspect(trial, native_alignment=native_alignment)
         introduced = {k: v for k, v in trial_issues.items() if k not in before}
         worsened = {
             k: v for k, v in trial_issues.items() if k in before and v > before[k] + EPS
@@ -500,8 +513,8 @@ def repair(raw):
                 )
                 + "\n"
             ).encode("utf8")
-            confirmed = parse(encoded)
-            final, _, _ = inspect(confirmed)
+            confirmed = parse(encoded, native_alignment=native_alignment)
+            final, _, _ = inspect(confirmed, native_alignment=native_alignment)
             demand(not final and material(confirmed) == frozen, "序列化后核验失败")
             log.update(status="repaired", after=[], accepted_round=round_no)
             return encoded, log

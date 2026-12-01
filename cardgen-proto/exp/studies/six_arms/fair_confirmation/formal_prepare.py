@@ -125,6 +125,9 @@ def implementation_signature(engine):
             "files": {role: sha256(path.read_bytes()) for role, path in files.items()},
             "runtime": runtime_profile(),
             "evaluation_sha256": evaluation_signature(),
+            "alignment_contract": "native_v0.9"
+            if getattr(engine, "native_alignment", False)
+            else "logical_v1",
         }
     )
 
@@ -312,7 +315,7 @@ def main():
     args = cli.parse_args()
     from ..portable_layout_engine import load_engine
 
-    engine = load_engine()
+    engine = load_engine(native_alignment=True)
     if args.command == "fingerprint":
         receipt = {
             "implementation_sha256": implementation_signature(engine),
