@@ -8,6 +8,7 @@ from pathlib import Path
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from six_arms import formal_city_identity as city
 from six_arms import formal_proxy_delivery_agreement as agreement
 from six_arms import public_formal_table as formal
 from six_arms import public_paired_uncertainty as uncertainty
@@ -39,7 +40,9 @@ def render():
         "checkpoints"
     ][END]
     strict = table("formal_delivery_replay")["cohorts"][str(N)]["phases"][END]
-    extra = table("formal_date_readout")["cohorts"][f"{N}/{END}"]["delivery"]
+    city_evidence = json.loads(city.verified(city.TABLE, city.TABLE_SHA))
+    city.verify_public(city_evidence)
+    extra = city_evidence["checkpoints"][END]["delivery_sensitivity"]
     intervals = uncertainty.verify_public(
         table("public_paired_uncertainty"),
         table("six_arm_evidence_20261128"),
@@ -161,7 +164,7 @@ def render():
 |---|---:|---:|---:|---:|---:|---:|---:|
 {observed}
 
-预注册完整交付涵盖业务、原生视觉与适用的动态绑定和动作。每档确认完整交付的数量均为 0，区间上限包括待判。三项联合口径要求技术通过、至少覆盖 80% 的参考值、正文含数值且均有出处。四项再要求已生成的按钮在真机上无省略，无按钮的产物可满足这一增项。耗时截止于执行器结束，包含失败和早停。token 包含所有已计量请求，缺回执用量保留为未知。[预注册回放](../out/tables/formal_delivery_replay.json) · [追加证据](../out/tables/formal_date_readout.json) · [三项联合](../out/tables/formal_arm_content_yield.json) · [四项联合](../out/tables/formal_content_button_exact.json) · [耗时和用量](../out/tables/formal_table_observations.json)
+预注册完整交付涵盖业务、原生视觉与适用的动态绑定和动作。每档确认完整交付的数量均为 0，区间上限包括待判。追加直接证据列采用含两城归属检查的事后敏感性分析。三项联合口径要求技术通过、至少覆盖 80% 的参考值、正文含数值且均有出处。四项再要求已生成的按钮在真机上无省略，无按钮的产物可满足这一增项。耗时截止于执行器结束，包含失败和早停。token 包含所有已计量请求，缺回执用量保留为未知。[预注册回放](../out/tables/formal_delivery_replay.json) · [追加证据](../out/tables/formal_city_identity.json) · [三项联合](../out/tables/formal_arm_content_yield.json) · [四项联合](../out/tables/formal_content_button_exact.json) · [耗时和用量](../out/tables/formal_table_observations.json)
 
 | 终件同题差值 | 预注册完整交付净差范围（题） | 追加直接证据后的净差范围（题） | 技术通过差（百分点） | 三项联合差（百分点） | 四项联合差（百分点） |
 |---|---:|---:|---:|---:|---:|

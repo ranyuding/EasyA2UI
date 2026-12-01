@@ -1,21 +1,20 @@
-"""Count unresolved visual-review units using the sealed original images and date evidence."""
+"""Count unresolved visual-review units after verifying the direct city-identity evidence."""
 
 import argparse
 import json
 from functools import cache
 from pathlib import Path
 
-from . import formal_date_readout as date
+from . import formal_city_identity as city
 from . import formal_visual_review_units as visual
 from .fixed_content_repeats import canonical, check, digest
-from .formal_delivery_deadline_replay import DATE_SHA
 from .packing_projection.dev8_capacity_bounds import verified
 
-TABLE = date.TABLE.with_name("formal_current_review_workload.json")
+TABLE = city.TABLE.with_name("formal_current_review_workload.json")
 ORIGINAL_UNITS = TABLE.with_name("formal_visual_review_units.json")
 ORIGINAL_UNITS_SHA = "458f16d0a77f20a4126ef135df51ece92c33dd10096796510a246fc28c00ecf7"
 MAP_SHA = "10df71efdf1d217021922a8e8565bcf0d37800018e59a0db48d0da50c7d6644a"
-COUNTS_SHA = "be6a90d789af5cf3164320621e868a560a3f07c90af8b2d3be69ec35a153e852"
+COUNTS_SHA = "1c49ceec4d2969d0e0f7cab71c041aa63fe0dd1c955dc475dc735b7575c97c8e"
 PHASES = (*visual.POINTS, "both_checkpoints")
 METRICS = {
     "positions",
@@ -30,11 +29,11 @@ METRICS = {
 
 def envelope(scopes):
     return {
-        "schema": "formal-date-evidence-visual-workload-v1",
-        "denominator": "Original 219 assigned tasks, six arms, two checkpoints. Only seats still unknown after the sealed direct evidence through current-date readout enter this workload.",
+        "schema": "formal-city-evidence-visual-workload-v2",
+        "denominator": "Original 219 assigned tasks, six arms, two checkpoints. This workload covers seats still unknown after the sealed direct evidence through the two-city identity audit.",
         "interpretation": "Per reviewer, potential absolute visual judgments. Reuse requires the same request, input, registry, A2UI and PNG, and the reviewer's permission. This count neither grants permission nor transfers preferences, human scores, action outcomes or business judgments. Missing captures cannot be visually rated.",
         "source_sha256": {
-            "direct_evidence": DATE_SHA,
+            "direct_evidence": city.TABLE_SHA,
             "original_visual_inventory": ORIGINAL_UNITS_SHA,
             "canonical_private_unit_map": MAP_SHA,
         },
@@ -47,7 +46,7 @@ def envelope(scopes):
 
 def verify_public(data):
     """Verify anonymous counts, denominators and deduplication relationships with public inputs."""
-    direct = json.loads(verified(date.TABLE, DATE_SHA))["cohorts"]
+    direct = json.loads(verified(city.TABLE, city.TABLE_SHA))["checkpoints"]
     previous = json.loads(verified(ORIGINAL_UNITS, ORIGINAL_UNITS_SHA))
     check(
         previous["private_review_map_sha256"] == MAP_SHA,
@@ -64,7 +63,7 @@ def verify_public(data):
         for period, counts in periods.items():
             active = visual.POINTS if period == "both_checkpoints" else (period,)
             expected = sum(
-                direct[f"219/{ph}"]["delivery"]["arms"][arm]["unknown"]
+                direct[ph]["delivery_sensitivity"]["arms"][arm]["unknown"]
                 for ph in active
                 for arm in arms
             )
@@ -77,7 +76,7 @@ def verify_public(data):
                 counts["positions"]
                 == expected
                 == counts["captured_positions"] + counts["positions_without_capture"],
-                "Unresolved seats differ from date evidence",
+                "Unresolved seats differ from city-identity evidence",
             )
             within = counts["unique_case_arm_artifact_and_image"]
             shared = counts["unique_case_artifact_and_image"]
@@ -180,9 +179,9 @@ def build(batch, units_path, *, on_positions=None):
                         "Original receipt differs from its sealed review unit",
                     )
 
-    reproduced = date.build(batch, on_cohort=collect)
+    reproduced = city.build(batch, on_cohort=collect)
     check(
-        reproduced == json.loads(verified(date.TABLE, DATE_SHA)),
+        reproduced == json.loads(verified(city.TABLE, city.TABLE_SHA)),
         "Direct evidence failed to reproduce",
     )
     check(

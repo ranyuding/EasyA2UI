@@ -18,6 +18,7 @@ from .paired_delivery_bounds import verified
 from .reference_content import surface_data
 
 TABLE = date.TABLE.with_name("formal_city_identity.json")
+TABLE_SHA = "80a54f10c18be31bfdffdf1a7f34b572c4fe9e7a2da307b19ee56ff1c28b8215"
 SCOPE = (
     "Exploratory closed native-control audit of requests that affirmatively name two distinct "
     "cities and register exactly two ViewWeather calls for those cities. A name observation "
@@ -170,7 +171,7 @@ def observe(batch, row, registered, frames):
     return MISSING, (case["id"], row["artifact_sha256"], cap["screenshot_sha256"])
 
 
-def build(batch):
+def build(batch, *, on_cohort=None):
     cases, calls = screen(batch)
     frames = date.COUNTDOWN.frames.load_frame_index(batch)
     cohorts, negatives = {}, set()
@@ -206,6 +207,8 @@ def build(batch):
             "prior_failure_overlap_by_arm": dict(sorted(overlap.items())),
             "delivery_sensitivity": summarize(updated, tasks, phase),
         }
+        if on_cohort is not None:
+            on_cohort(label, tasks, phase, grid, updated)
 
     check(
         date.build(batch, on_cohort=consume)
