@@ -135,6 +135,92 @@ def test_synthetic_clean_receipt_is_anonymous_and_never_eligible(package):
     assert QUERY not in json.dumps(receipt, ensure_ascii=False)
 
 
+def test_diagnostic_checks_each_verified_directory_and_reports_anonymous_codes(package):
+    root, _, intake, _ = package
+    cases = root / "cases"
+    for ordinal in range(2, 6):
+        intake["cases"].append(put_case(root, ordinal, query=f"合成原始需求 {ordinal}"))
+    (cases / "case-1" / "snapshot.json").unlink()
+    actions_file = cases / "case-2" / "actions.json"
+    actions = json.loads(actions_file.read_bytes())
+    actions["parameters"][ACTION_PATH] = "有意不同的样值"
+    intake["cases"][1]["actions_sha256"] = write_json(actions_file, actions)
+    (cases / "case-3" / "request.json").write_bytes(b"changed after sealing")
+    snapshot_file = cases / "case-4" / "snapshot.json"
+    snapshot = json.loads(snapshot_file.read_bytes())
+    snapshot["sample_data"]["data"]["events"][0].pop("title")
+    intake["cases"][3]["snapshot_sha256"] = write_json(snapshot_file, snapshot)
+
+    receipt = inspect(package, expected_count=5, diagnose=True)
+    assert receipt["status"] == "rejected_invalid_input"
+    assert receipt["cases_with_verified_inputs"] == 1
+    assert receipt["input_issues"] == [
+        {"case_ordinal": 1, "code": "case_files_invalid"},
+        {"case_ordinal": 2, "code": "action_parameter_value_mismatch"},
+        {"case_ordinal": 3, "code": "request_file_unverified"},
+        {"case_ordinal": 4, "code": "display_value_missing"},
+    ]
+    public = json.dumps(receipt, ensure_ascii=False)
+    assert all(
+        value not in public
+        for value in ("case-1", QUERY, ACTION_PATH, "有意不同的样值")
+    )
+    with pytest.raises(ValueError, match="case 1"):
+        inspect(package, expected_count=5)
+
+
+def test_diagnosis_does_not_open_sources_when_case_inventory_is_unregistered(package):
+    root, _, _, _ = package
+    (root / "cases" / "unexpected-private.txt").write_bytes(b"not an input")
+    receipt = inspect(package, diagnose=True)
+    assert receipt["status"] == "rejected_invalid_input"
+    assert receipt["input_issues"] == [{"code": "case_inventory_invalid"}]
+    assert receipt["cases_with_verified_inputs"] == 0
+
+
+@pytest.mark.parametrize("payload", ["candidate", "snapshot", "business_answer"])
+def test_embedded_research_exports_cannot_reach_a_registered_cohort(package, payload):
+    root, _, intake, _ = package
+    row = intake["cases"][0]
+    folder = root / "cases" / row["case_id"]
+    request, snapshot, actions = (
+        json.loads((folder / filename).read_bytes())
+        for filename in ("request.json", "snapshot.json", "actions.json")
+    )
+    if payload == "candidate":
+        request["content"]["candidateDataBindings"][0]["golden_result"] = {
+            "secret": "hidden-layout"
+        }
+    elif payload == "snapshot":
+        snapshot["sample_data"]["data"]["events"][0]["reference_artifacts"] = {
+            "secret": "hidden-layout"
+        }
+    else:
+        request["content"]["candidateEventCandidates"][0]["action"]["args"][
+            "answer"
+        ] = "legitimate business input"
+    row["request_sha256"] = write_json(folder / "request.json", request)
+    snapshot["request_sha256"] = row["request_sha256"]
+    row["snapshot_sha256"] = write_json(folder / "snapshot.json", snapshot)
+    actions.update(
+        request_sha256=row["request_sha256"], snapshot_sha256=row["snapshot_sha256"]
+    )
+    row["actions_sha256"] = write_json(folder / "actions.json", actions)
+
+    receipt = inspect(package, diagnose=True)
+    if payload == "business_answer":
+        assert receipt["status"] == "synthetic_only"
+        assert receipt["input_issues"] == []
+    else:
+        assert receipt["status"] == "rejected_invalid_input"
+        assert receipt["input_issues"] == [
+            {"case_ordinal": 1, "code": "export_metadata_in_input"}
+        ]
+        assert "hidden-layout" not in json.dumps(receipt)
+        with pytest.raises(ValueError, match="Invalid registered input or provenance"):
+            inspect(package)
+
+
 def test_declared_capture_is_conditional_even_when_checks_pass(package):
     root, _, intake, _ = package
     row = intake["cases"][0]

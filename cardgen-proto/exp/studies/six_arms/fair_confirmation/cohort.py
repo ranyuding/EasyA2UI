@@ -7,6 +7,7 @@ from ..t06_preflight import (
     CASE_FILES,
     ID,
     SHA,
+    EvidenceIssue,
     checked_samples,
     inventory,
     object_fields,
@@ -144,16 +145,30 @@ def _checked_intake(intake, expected_count, frozen_at):
 
 
 def _verified_identity(folder, row, evidence_kind):
-    inventory(folder, CASE_FILES)
-    request, snapshot, actions = (
-        verified_json(folder / filename, row[role])
-        for role, filename in FILE_HASHES.items()
-    )
+    try:
+        inventory(folder, CASE_FILES)
+    except (OSError, ValueError) as exc:
+        raise EvidenceIssue(
+            "case_files_invalid", "Invalid case file inventory"
+        ) from exc
+    parts = {}
+    for role, filename in FILE_HASHES.items():
+        try:
+            parts[filename] = verified_json(folder / filename, row[role])
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            raise EvidenceIssue(
+                filename.removesuffix(".json") + "_file_unverified",
+                "A registered case file cannot be verified",
+            ) from exc
+    request, snapshot, actions = (parts[name] for name in FILE_HASHES.values())
     facts = checked_samples(request, snapshot, actions, row, evidence_kind)
     if _timestamp(snapshot["captured_at_utc"]) > _timestamp(
         row["first_available_to_experiment_at_utc"]
     ):
-        raise ValueError("Snapshot postdates the declared intake availability")
+        raise EvidenceIssue(
+            "snapshot_postdates_availability",
+            "Snapshot postdates the declared intake availability",
+        )
     return {
         **{field: row[field] for field in ("family_id", *FILE_HASHES)},
         "query_fingerprint": facts["query_fingerprint"],
@@ -169,6 +184,7 @@ def check_cohort(
     expected_count,
     expected_history_run_ids,
     implementation_frozen_at_utc,
+    diagnose=False,
 ):
     """Return an anonymous receipt. Pins and custody claims require external trust.
 
@@ -189,22 +205,50 @@ def check_cohort(
         intake, expected_count, _timestamp(implementation_frozen_at_utc)
     )
     case_root = input_root / "cases"
-    inventory(case_root, {row["case_id"] for row in cases})
-
+    issue_rows = []
     observed_queries = set()
     sizes = {"2x2": 0, "2x4": 0}
     overlaps = []
-    for ordinal, row in enumerate(cases, 1):
+    readable_cases = cases
+    try:
+        inventory(case_root, {row["case_id"] for row in cases})
+    except (OSError, ValueError):
+        if not diagnose:
+            raise
+        issue_rows.append({"code": "case_inventory_invalid"})
+        readable_cases = ()
+    for ordinal, row in enumerate(readable_cases, 1):
         try:
             identity, size = _verified_identity(
                 case_root / row["case_id"], row, intake["evidence_kind"]
             )
-        except (KeyError, OSError, TypeError, ValueError):
-            raise ValueError(
-                f"Invalid registered input or provenance for case {ordinal}"
-            ) from None
+        except (
+            AttributeError,
+            IndexError,
+            KeyError,
+            OSError,
+            TypeError,
+            ValueError,
+        ) as exc:
+            if not diagnose:
+                raise ValueError(
+                    f"Invalid registered input or provenance for case {ordinal}"
+                ) from None
+            issue_rows.append(
+                {
+                    "case_ordinal": ordinal,
+                    "code": exc.code
+                    if isinstance(exc, EvidenceIssue)
+                    else "input_or_provenance_invalid",
+                }
+            )
+            continue
         if identity["query_fingerprint"] in observed_queries:
-            raise ValueError(f"Duplicate normalized request in case {ordinal}")
+            if not diagnose:
+                raise ValueError(f"Duplicate normalized request in case {ordinal}")
+            issue_rows.append(
+                {"case_ordinal": ordinal, "code": "duplicate_normalized_request"}
+            )
         observed_queries.add(identity["query_fingerprint"])
         sizes[size] += 1
         for run_id, fingerprints in sorted(index.items()):
@@ -217,7 +261,9 @@ def check_cohort(
                 overlaps.append(
                     {"case_ordinal": ordinal, "run_id": run_id, "matches": matches}
                 )
-    if overlaps:
+    if issue_rows:
+        status = "rejected_invalid_input"
+    elif overlaps:
         status = "rejected_known_overlap"
     elif any(run["family_id"] != run["cases"] for run in history_coverage.values()):
         status = "incomplete_history_family_coverage"
@@ -225,7 +271,7 @@ def check_cohort(
         status = "synthetic_only"
     else:
         status = "conditional_on_custodian_attestation"
-    return {
+    receipt = {
         "schema": "six-arm-cohort-preflight-v1",
         "status": status,
         "manifest_sha256": manifest_sha256,
@@ -238,3 +284,7 @@ def check_cohort(
         "history_fingerprint_coverage": history_coverage,
         "known_overlaps": overlaps,
     }
+    if diagnose:
+        receipt["input_issues"] = issue_rows
+        receipt["cases_with_verified_inputs"] = sum(sizes.values())
+    return receipt

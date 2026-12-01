@@ -159,6 +159,22 @@ def test_synthetic_releases_cannot_claim_confirmation(bundle):
     assert receipt["seats"] == 0 and receipt["plan_sha256"] is None
 
 
+def test_intake_diagnosis_never_schedules_even_when_the_packet_is_clean(bundle):
+    pin = release(bundle, "rehearsal")
+    receipt, plan = formal_prepare.prepare(
+        bundle.engine,
+        bundle.root,
+        bundle.history_file,
+        bundle.release_file,
+        release_sha256=pin,
+        diagnose=True,
+    )
+    assert receipt["status"] == "synthetic_only"
+    assert receipt["input_issues"] == []
+    assert receipt["cases_with_verified_inputs"] == 2
+    assert plan is receipt["plan_sha256"] is None and receipt["seats"] == 0
+
+
 def test_conditional_confirmation_requires_release_and_custody(bundle):
     # The fixtures stay synthetic, even while probing the real-capture schema branch.
     bundle.intake["evidence_kind"] = "actual_capture"

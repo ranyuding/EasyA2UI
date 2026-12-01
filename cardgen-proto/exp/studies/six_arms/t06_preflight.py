@@ -49,6 +49,15 @@ ANSWER_KEYS = {
     "evaluation",
     "layout_inputs",
 }
+EXPORT_KEYS = {"golden_result", "reference_artifacts", "layout_inputs"}
+
+
+class EvidenceIssue(ValueError):
+    """A stable diagnostic code that contains no case data."""
+
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
 
 
 def sha256(raw):
@@ -171,6 +180,21 @@ def sample_value(tree, path):
     return value
 
 
+def _reject_embedded_exports(value):
+    pending = [value]
+    while pending:
+        item = pending.pop()
+        if isinstance(item, dict):
+            if EXPORT_KEYS & item.keys():
+                raise EvidenceIssue(
+                    "export_metadata_in_input",
+                    "Embedded research export metadata in model input",
+                )
+            pending.extend(item.values())
+        elif isinstance(item, list):
+            pending.extend(item)
+
+
 def request_fingerprint(request, content):
     utterance = request.get("utterance", {})
     if not isinstance(utterance, dict):
@@ -194,10 +218,15 @@ def request_fingerprint(request, content):
 
 def checked_samples(request, snapshot, actions, row, evidence_kind):
     if not isinstance(request, dict) or ANSWER_KEYS & request.keys():
-        raise ValueError("Unexpected answer metadata in request")
+        raise EvidenceIssue(
+            "request_payload_invalid", "Unexpected answer metadata in request"
+        )
     content = request.get("content", request)
     if not isinstance(content, dict) or ANSWER_KEYS & content.keys():
-        raise ValueError("Unexpected answer metadata in request content")
+        raise EvidenceIssue(
+            "request_payload_invalid", "Unexpected answer metadata in request content"
+        )
+    _reject_embedded_exports(request)
     size = content.get("size")
     if size not in {"2x2", "2x4"}:
         raise ValueError("Unsupported card size")
@@ -217,7 +246,10 @@ def checked_samples(request, snapshot, actions, row, evidence_kind):
         snapshot["request_sha256"] != row["request_sha256"]
         or snapshot["source_kind"] != evidence_kind
     ):
-        raise ValueError("Snapshot provenance does not match the registered request")
+        raise EvidenceIssue(
+            "snapshot_provenance_mismatch",
+            "Snapshot provenance does not match the registered request",
+        )
     validate_timestamp(snapshot["captured_at_utc"])
     if (
         not isinstance(snapshot["capture_ref"], str)
@@ -227,9 +259,15 @@ def checked_samples(request, snapshot, actions, row, evidence_kind):
     tree = snapshot["sample_data"]
     if not isinstance(tree, dict):
         raise TypeError("Snapshot must contain a data object")
+    _reject_embedded_exports(tree)
     display = declared_paths(content)
     for path in display:
-        sample_value(tree, path)
+        try:
+            sample_value(tree, path)
+        except (KeyError, IndexError, TypeError, ValueError) as exc:
+            raise EvidenceIssue(
+                "display_value_missing", "Missing concrete sample value"
+            ) from exc
     actions = object_fields(
         actions,
         {"request_sha256", "snapshot_sha256", "parameters"},
@@ -239,7 +277,10 @@ def checked_samples(request, snapshot, actions, row, evidence_kind):
         actions["request_sha256"] != row["request_sha256"]
         or actions["snapshot_sha256"] != row["snapshot_sha256"]
     ):
-        raise ValueError("Action parameters are unrelated to this request or snapshot")
+        raise EvidenceIssue(
+            "action_provenance_mismatch",
+            "Action parameters are unrelated to this request or snapshot",
+        )
     paths = set()
     for event in content.get("candidateEventCandidates", []):
         handler = event.get("action")
@@ -248,15 +289,28 @@ def checked_samples(request, snapshot, actions, row, evidence_kind):
             or not handler.get("call")
             or not isinstance(handler.get("args"), dict)
         ):
-            raise ValueError("Incomplete registered action handler")
+            raise EvidenceIssue(
+                "action_handler_invalid", "Incomplete registered action handler"
+            )
         paths.update(path for _, path in bindings(handler["args"]))
     bank = actions["parameters"]
     if not isinstance(bank, dict) or paths != bank.keys():
-        raise ValueError("Action parameter paths do not match the request")
+        raise EvidenceIssue(
+            "action_parameter_paths_mismatch",
+            "Action parameter paths do not match the request",
+        )
     for path in paths:
-        value = sample_value(tree, path)
+        try:
+            value = sample_value(tree, path)
+        except (KeyError, IndexError, TypeError, ValueError) as exc:
+            raise EvidenceIssue(
+                "action_parameter_value_missing", "Missing concrete sample value"
+            ) from exc
         if canonical(value) != canonical(bank[path]):
-            raise ValueError("Action parameter value does not match snapshot")
+            raise EvidenceIssue(
+                "action_parameter_value_mismatch",
+                "Action parameter value does not match snapshot",
+            )
     return {
         "query_fingerprint": fingerprint,
         "size": size,

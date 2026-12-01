@@ -173,7 +173,9 @@ def _verified_sources(engine, root, intake_sha256):
     return sources, roster
 
 
-def _schedule(engine, input_root, history_file, release_file, release_sha256):
+def _schedule(
+    engine, input_root, history_file, release_file, release_sha256, *, diagnose=False
+):
     input_root, history_file, release_file = (
         Path(path).absolute() for path in (input_root, history_file, release_file)
     )
@@ -210,6 +212,7 @@ def _schedule(engine, input_root, history_file, release_file, release_sha256):
         expected_count=release["expected_cases"],
         expected_history_run_ids=release["expected_history_run_ids"],
         implementation_frozen_at_utc=release["implementation_frozen_at_utc"],
+        diagnose=diagnose,
     )
     preflight = {
         **checked,
@@ -224,8 +227,11 @@ def _schedule(engine, input_root, history_file, release_file, release_sha256):
         if checked["status"] not in {
             "rejected_known_overlap",
             "incomplete_history_family_coverage",
+            "rejected_invalid_input",
         }:
             preflight["status"] = "rejected_release_purpose"
+        return preflight, None, None
+    if diagnose:
         return preflight, None, None
 
     sources, roster = _verified_sources(engine, input_root, checked["manifest_sha256"])
@@ -272,10 +278,17 @@ def _schedule(engine, input_root, history_file, release_file, release_sha256):
     return preflight, plan, sources
 
 
-def prepare(engine, input_root, history_file, release_file, *, release_sha256):
+def prepare(
+    engine, input_root, history_file, release_file, *, release_sha256, diagnose=False
+):
     """Return an anonymous receipt and, when eligible, its private queue plan."""
     receipt, plan, _ = _schedule(
-        engine, input_root, history_file, release_file, release_sha256
+        engine,
+        input_root,
+        history_file,
+        release_file,
+        release_sha256,
+        diagnose=diagnose,
     )
     return receipt, plan
 
@@ -319,7 +332,14 @@ def main():
     preflight.add_argument("--release", type=Path, required=True)
     preflight.add_argument("--release-sha", required=True)
     preflight.add_argument("--private-plan", type=Path)
+    preflight.add_argument(
+        "--diagnose",
+        action="store_true",
+        help="Report anonymous case issues without scheduling",
+    )
     args = cli.parse_args()
+    if args.command == "preflight" and args.diagnose and args.private_plan is not None:
+        cli.error("A diagnostic preflight does not write a private plan")
     from ..portable_layout_engine import load_engine
 
     engine = load_engine(native_alignment=True)
@@ -349,6 +369,7 @@ def main():
             args.history,
             args.release,
             release_sha256=args.release_sha,
+            diagnose=args.diagnose,
         )
         if args.private_plan is not None and plan is not None:
             with plan_out.open("xb") as stream:
