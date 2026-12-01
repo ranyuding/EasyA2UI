@@ -1,0 +1,80 @@
+{
+  "archived_physical_observations": {
+    "L1": {
+      "destination_not_observed": 19
+    },
+    "L2": {
+      "destination_not_observed": 17
+    },
+    "L3": {
+      "destination_not_observed": 15
+    },
+    "L4": {
+      "destination_not_observed": 20
+    },
+    "L5": {
+      "destination_not_observed": 16,
+      "handler_rejection_observed": 48
+    },
+    "L6": {
+      "destination_not_observed": 11,
+      "handler_rejection_observed": 19
+    }
+  },
+  "formerly_excluded_without_an_observation": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0,
+    "L5": 18,
+    "L6": 10
+  },
+  "new_delivery_judgments": 0,
+  "new_device_taps": 0,
+  "physical_observations_on_unresolved_terminal_cards": {
+    "L1": {
+      "destination_not_observed": 16
+    },
+    "L2": {
+      "destination_not_observed": 14
+    },
+    "L3": {
+      "destination_not_observed": 12
+    },
+    "L4": {
+      "destination_not_observed": 17
+    },
+    "L5": {
+      "destination_not_observed": 13,
+      "handler_rejection_observed": 44
+    },
+    "L6": {
+      "destination_not_observed": 8,
+      "handler_rejection_observed": 19
+    }
+  },
+  "private_index_sha256": "a0fa85ca040bf2b5815b7c593ce60f6631954b98ff3a0ae5f389c6e8ebb4491e",
+  "scope": "Reuse inventory of physical destination probes on original archived cards. An exact callback probe can be reused only for the same source, checkpoint, card, screenshot, target and full callback. Independent required-action and alternative-route assessment is still needed before a complete-delivery verdict.",
+  "source_sha256": {
+    "alarm_tab_queue": "c59abaa95f4ed2d819a1418eb0d0fd64d87f436322d871300231f909c11cf44e",
+    "alarm_tap_dossier": "fc753f995cb94ca22f7a989b7b330ebe029aab05bacecc9486996421fb877cbb",
+    "battery_inventory": "fc39a6f8bb86965f864dc5f3f1e2f12b0dc19b18ef76cbeda268061b624277cc",
+    "battery_nine_summary": "fc3c6aa10452f367554a345d4a4e0215d0fe685a46f82f54d0d4365bd855dce6",
+    "battery_nine_tap_receipt_map": "67830f58ffd27bac983d1546bcc1e1f01d991b95a7fc4ec9281ce54b1a7aa804",
+    "battery_tenth_capture": "afb0a00eac72e86ab961d9e261f7df9d0dbd3f4f508b075d231ff6e195af609f",
+    "battery_tenth_intent": "00bbcf82f59003e5d41fb790e0e0f84600573286adaee1e7bf32ff068f523a98",
+    "battery_tenth_observation": "661fcc9622a7c232a3fb85ffc34474835880828b6c0931450d348be17bb32841",
+    "battery_tenth_registration": "eb7afca3ef08dbde54c44d0ef020ce128fff51d38876afd9eae8031fbdad44bc",
+    "clock_receipt_index": "a4116c07ea87d811cf86368f9df5d0c1b7f1c083b40ef1fe307c2ea9446b3b41",
+    "direct_evidence": "19eeafecb016e5e696d2df293fe05b0ed2ddd14f446b59c7f4aeb3bff6fe5add",
+    "original_action_inventory": "8eeb2212ac901697017564c589a95dd0fe27424224e097ebb97a68d7762efebb"
+  },
+  "unresolved_terminal_cards_with_physical_observation": {
+    "L1": 16,
+    "L2": 14,
+    "L3": 12,
+    "L4": 17,
+    "L5": 47,
+    "L6": 26
+  }
+}
