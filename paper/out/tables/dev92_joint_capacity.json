@@ -1,0 +1,132 @@
+{
+  "scope": "Development-only retrospective audit under fixed selected content, reference typography, original canvas, 10vp inset, 4vp gap and slicing Row/Column trees. Preserves the original four-arm results.",
+  "original_common_outcome": {
+    "pass": 45,
+    "fail": 34,
+    "upstream_unknown": 13
+  },
+  "recomputed_common_failure_categories": {
+    "total_area_lower_bound_exceeds_viewport": 21,
+    "excluded_arbitrary_slicing": 5,
+    "excluded_title_full_row_only": 2,
+    "optimistically_feasible_with_full_title_row": 5,
+    "no_legal_leaf_box": 1
+  },
+  "dispositions_after_owner_and_value_constraints": {
+    "total_area_lower_bound_exceeds_viewport": 21,
+    "excluded_arbitrary_slicing": 5,
+    "excluded_title_full_row_only": 2,
+    "excluded_with_distinct_owners": 2,
+    "fits_only_when_complete_values_may_wrap": 2,
+    "no_legal_leaf_box": 1,
+    "within_protected_capacity": 1
+  },
+  "formerly_unresolved_capacity_cases": [
+    {
+      "size": "2x2",
+      "optimistic_vp": 148,
+      "grouped_vp": 148,
+      "grouped_with_protected_values_vp": 154,
+      "browser_width_witness": true,
+      "disposition": "fits_only_when_complete_values_may_wrap"
+    },
+    {
+      "size": "2x2",
+      "optimistic_vp": 148,
+      "grouped_vp": 148,
+      "grouped_with_protected_values_vp": 154,
+      "browser_width_witness": true,
+      "disposition": "fits_only_when_complete_values_may_wrap"
+    },
+    {
+      "size": "2x2",
+      "optimistic_vp": 147,
+      "grouped_vp": 157,
+      "grouped_with_protected_values_vp": 182,
+      "browser_width_witness": false,
+      "disposition": "excluded_with_distinct_owners"
+    },
+    {
+      "size": "2x4",
+      "optimistic_vp": 121,
+      "grouped_vp": 131,
+      "grouped_with_protected_values_vp": 131,
+      "browser_width_witness": true,
+      "disposition": "within_protected_capacity"
+    },
+    {
+      "size": "2x4",
+      "optimistic_vp": 138,
+      "grouped_vp": 155,
+      "grouped_with_protected_values_vp": 155,
+      "browser_width_witness": false,
+      "disposition": "excluded_with_distinct_owners"
+    }
+  ],
+  "upstream_stops": {
+    "missing selected action parameters": 2,
+    "missing entity ownership": 6,
+    "ValueError: missing/duplicate sample": 5
+  },
+  "upstream_projected_content_check": [
+    {
+      "size": "2x4",
+      "frozen_upstream_reason": "missing entity ownership",
+      "relaxation": "optimistically_feasible_with_full_title_row",
+      "height_vp": 96
+    },
+    {
+      "size": "2x2",
+      "frozen_upstream_reason": "missing entity ownership",
+      "relaxation": "optimistically_feasible_with_full_title_row",
+      "height_vp": 96
+    },
+    {
+      "size": "2x4",
+      "frozen_upstream_reason": "missing entity ownership",
+      "relaxation": "optimistically_feasible_with_full_title_row",
+      "height_vp": 96
+    },
+    {
+      "size": "2x4",
+      "frozen_upstream_reason": "missing entity ownership",
+      "relaxation": "optimistically_feasible_with_full_title_row",
+      "height_vp": 102
+    },
+    {
+      "size": "2x2",
+      "frozen_upstream_reason": "missing entity ownership",
+      "relaxation": "optimistically_feasible_with_full_title_row",
+      "height_vp": 148
+    },
+    {
+      "size": "2x2",
+      "frozen_upstream_reason": "missing entity ownership",
+      "relaxation": "total_area_lower_bound_exceeds_viewport",
+      "height_vp": 188
+    },
+    {
+      "size": "2x4",
+      "frozen_upstream_reason": "missing selected action parameters",
+      "relaxation": "optimistically_feasible_with_full_title_row",
+      "height_vp": 104
+    },
+    {
+      "size": "2x2",
+      "frozen_upstream_reason": "missing selected action parameters",
+      "relaxation": "optimistically_feasible_with_full_title_row",
+      "height_vp": 140
+    }
+  ],
+  "interpretation": "Grouped constraints require each entity and its actions in one subtree and a full-width independent title. Protected values require enough available width for the measured date, numeric value or unit span; this is a necessary width, and even a fitting bound does not prove an unbroken rendered string. An upstream projection is not a complete answer. Browser witnesses concern selected text, while native legibility and complete request delivery remain separate.",
+  "model_calls": 0,
+  "device_runs": 0,
+  "evidence_sha256": {
+    "layout_4arm_dev92_20261201/posthoc_v2_capacity_diagnostic/diagnostic.private.json": "2868d052d7434da11bb78b640bcd7b4793bdd5383de899b6f321d3b0e7fe1aed",
+    "dev92_alternate_width_20261201/pixel_audit/qualified_additions.private.json": "86f87d98e84a0279447dfac3a7643fb80e326c8cc8fcce883531f7fac0a5ce7a",
+    "completion": "fca4df03be4b10b47cb8e619057f5825ca1001df8c92a5fffe16aaf24676104d",
+    "regular_font": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1",
+    "bold_font": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01",
+    "measurement": "c5ebc7d13c94a73f2e48af6df51a045b8dd8b61c68a40c2dfc0ec69e16526f17"
+  }
+}

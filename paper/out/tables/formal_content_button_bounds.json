@@ -1,0 +1,234 @@
+{
+  "scope": "Exploratory combination of published six-arm aggregates. A content-confirmed card has common technical acceptance, at least 80% reference-value coverage and at least one numeric token with all tokens sourced. The other check requires technical acceptance and no observed renderer-added ellipsis on any emitted native button, with an empty button set satisfying this check. Cohort 219 at each checkpoint.",
+  "method": "Within the technical-pass universe T, with confirmed marginal sets of sizes A and B, the intersection ranges from max(0,A+B−T) to min(A,B). These are identification bounds from the published marginals, not confidence intervals. The outer bounds allow additional successes among unresolved evidence and are conservative. No case-level intersections are imputed.",
+  "scope_limits": "The post-hoc conjunction does not assess independently required semantics, native body text, actual action destinations or overall delivery. Confirmed cases and unresolved cases are counted separately.",
+  "checkpoints": {
+    "after_common_repair": {
+      "arms": {
+        "L1": {
+          "technical_pass": 91,
+          "confirmed_technical_and_content": 47,
+          "confirmed_technical_and_button": 91,
+          "confirmed_technical_and_button_with_no_emitted_button": 70,
+          "joint_confirmed_marginal_bounds": [
+            47,
+            47
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            47,
+            54
+          ]
+        },
+        "L2": {
+          "technical_pass": 30,
+          "confirmed_technical_and_content": 22,
+          "confirmed_technical_and_button": 30,
+          "confirmed_technical_and_button_with_no_emitted_button": 28,
+          "joint_confirmed_marginal_bounds": [
+            22,
+            22
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            22,
+            25
+          ]
+        },
+        "L3": {
+          "technical_pass": 29,
+          "confirmed_technical_and_content": 22,
+          "confirmed_technical_and_button": 29,
+          "confirmed_technical_and_button_with_no_emitted_button": 26,
+          "joint_confirmed_marginal_bounds": [
+            22,
+            22
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            22,
+            27
+          ]
+        },
+        "L4": {
+          "technical_pass": 28,
+          "confirmed_technical_and_content": 19,
+          "confirmed_technical_and_button": 28,
+          "confirmed_technical_and_button_with_no_emitted_button": 28,
+          "joint_confirmed_marginal_bounds": [
+            19,
+            19
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            19,
+            22
+          ]
+        },
+        "L5": {
+          "technical_pass": 150,
+          "confirmed_technical_and_content": 71,
+          "confirmed_technical_and_button": 139,
+          "confirmed_technical_and_button_with_no_emitted_button": 80,
+          "joint_confirmed_marginal_bounds": [
+            60,
+            71
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            60,
+            75
+          ]
+        },
+        "L6": {
+          "technical_pass": 115,
+          "confirmed_technical_and_content": 65,
+          "confirmed_technical_and_button": 115,
+          "confirmed_technical_and_button_with_no_emitted_button": 76,
+          "joint_confirmed_marginal_bounds": [
+            65,
+            65
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            65,
+            68
+          ]
+        }
+      },
+      "contrasts_in_tasks": {
+        "L5_minus_L4": {
+          "joint_confirmed_marginal_bounds": [
+            41,
+            52
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            38,
+            56
+          ]
+        },
+        "L5_minus_L6": {
+          "joint_confirmed_marginal_bounds": [
+            -5,
+            6
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            -8,
+            10
+          ]
+        }
+      }
+    },
+    "raw_first": {
+      "arms": {
+        "L1": {
+          "technical_pass": 0,
+          "confirmed_technical_and_content": 0,
+          "confirmed_technical_and_button": 0,
+          "confirmed_technical_and_button_with_no_emitted_button": 0,
+          "joint_confirmed_marginal_bounds": [
+            0,
+            0
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            0,
+            6
+          ]
+        },
+        "L2": {
+          "technical_pass": 0,
+          "confirmed_technical_and_content": 0,
+          "confirmed_technical_and_button": 0,
+          "confirmed_technical_and_button_with_no_emitted_button": 0,
+          "joint_confirmed_marginal_bounds": [
+            0,
+            0
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            0,
+            3
+          ]
+        },
+        "L3": {
+          "technical_pass": 0,
+          "confirmed_technical_and_content": 0,
+          "confirmed_technical_and_button": 0,
+          "confirmed_technical_and_button_with_no_emitted_button": 0,
+          "joint_confirmed_marginal_bounds": [
+            0,
+            0
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            0,
+            5
+          ]
+        },
+        "L4": {
+          "technical_pass": 0,
+          "confirmed_technical_and_content": 0,
+          "confirmed_technical_and_button": 0,
+          "confirmed_technical_and_button_with_no_emitted_button": 0,
+          "joint_confirmed_marginal_bounds": [
+            0,
+            0
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            0,
+            3
+          ]
+        },
+        "L5": {
+          "technical_pass": 150,
+          "confirmed_technical_and_content": 71,
+          "confirmed_technical_and_button": 139,
+          "confirmed_technical_and_button_with_no_emitted_button": 80,
+          "joint_confirmed_marginal_bounds": [
+            60,
+            71
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            60,
+            75
+          ]
+        },
+        "L6": {
+          "technical_pass": 115,
+          "confirmed_technical_and_content": 65,
+          "confirmed_technical_and_button": 115,
+          "confirmed_technical_and_button_with_no_emitted_button": 76,
+          "joint_confirmed_marginal_bounds": [
+            65,
+            65
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            65,
+            68
+          ]
+        }
+      },
+      "contrasts_in_tasks": {
+        "L5_minus_L4": {
+          "joint_confirmed_marginal_bounds": [
+            60,
+            71
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            57,
+            75
+          ]
+        },
+        "L5_minus_L6": {
+          "joint_confirmed_marginal_bounds": [
+            -5,
+            6
+          ],
+          "joint_allowing_unassessed_outer_bounds": [
+            -8,
+            10
+          ]
+        }
+      }
+    }
+  },
+  "new_model_calls": 0,
+  "new_device_runs": 0,
+  "source_sha256": {
+    "formal_arm_content_yield.json": "a17c377d8dceff1b588a8a0e493138ddd02bce15b229d05b5298f0a08d4d4beb",
+    "six_arm_button_visibility.json": "2d2e90c2855bc5ca91e3df036c4a60dcfaffd79e40d350ffc3eb3ee660cba0d4",
+    "six_arm_evidence_20261128.json": "156512424f5ecafc9695c28dcc3f9d267bb02d2705c62b61bdfbe8e5214657c4"
+  }
+}

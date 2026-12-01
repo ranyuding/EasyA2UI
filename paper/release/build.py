@@ -35,6 +35,8 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/t08_joined_binding_compatibility.json": "T08 多路径拼接写法的同机首帧及逐路径变值核验",
     "paper/out/tables/dev92_native_button_label_audit.json": "宽卡真机按钮完整文案的裁图复核",
     "paper/out/tables/dev92_paired_button_pixels.json": "L5c 与 L6 同内容动作卡的真机按钮首帧",
+    "paper/out/tables/dev92_joint_capacity.json": "共同失败题的容量、对象分组和完整值宽度复算",
+    "paper/out/tables/formal_content_button_bounds.json": "六档内容与真机按钮联合判据的可识别范围",
     "paper/out/tables/dev92_expanded_selector.json": "扩展选型目录的真实回执、同题技术结果与文本裁切复查",
     "paper/out/tables/dev92_selector_visual_pairs.json": "L5c 与 L6 的首次整卡像素、控件几何和同机对照",
     "paper/out/tables/dev92_native_compatibility.json": "共享发射协议的真机单因素和组合验证",
