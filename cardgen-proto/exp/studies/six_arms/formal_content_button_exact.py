@@ -97,7 +97,7 @@ def arm_summary(rows):
     }
 
 
-def exact(batch, vault):
+def joined_decisions(batch, vault):
     batch, vault = batch.resolve(), vault.resolve()
     if not batch.is_relative_to(vault) or vault.is_relative_to(ROOT):
         raise ValueError("Formal inputs must remain in the sealed custody directory")
@@ -109,6 +109,28 @@ def exact(batch, vault):
         raise ValueError("The sealed content scores no longer match their publication")
     captions = caption_states(batch, frozen_captions)
     joint = join(rows, roster, artifacts, captions)
+    return roster, artifacts, joint, frozen_captions
+
+
+def decision_digest(artifacts, joint):
+    return content.digest(
+        encode(
+            [
+                {
+                    "task": t,
+                    "arm": arm,
+                    "phase": phase,
+                    "artifact_sha256": artifacts[t, arm, phase],
+                    **joint[t, arm, phase],
+                }
+                for t, arm, phase in sorted(joint)
+            ]
+        )
+    )
+
+
+def exact(batch, vault):
+    roster, artifacts, joint, frozen_captions = joined_decisions(batch, vault)
     old_bounds = margins.bounds(TABLES)["checkpoints"]
     cohorts = {}
     for label, tasks in (
@@ -150,20 +172,6 @@ def exact(batch, vault):
             "families": len({roster[t]["family"] for t in tasks}),
             "checkpoints": checkpoints,
         }
-    seat_digest = content.digest(
-        encode(
-            [
-                {
-                    "task": t,
-                    "arm": arm,
-                    "phase": phase,
-                    "artifact_sha256": artifacts[t, arm, phase],
-                    **joint[t, arm, phase],
-                }
-                for t, arm, phase in sorted(joint)
-            ]
-        )
-    )
     return {
         "scope": "Exploratory conjunction of common technical acceptance, at least 80% reference-value coverage, nonempty fully sourced numeric tokens and no confirmed renderer-added ellipsis on emitted native buttons. No-button artifacts meet the added button condition. Both components are keyed to the same archived artifact.",
         "inference": "All-assigned paired obtained-rate difference and percentile interval from 10,000 registered-family resamples. The separate finite-cohort bounds allow every unresolved outcome. No joint-equivalence threshold was predeclared. The original complete-delivery endpoint remains separate.",
@@ -174,7 +182,7 @@ def exact(batch, vault):
         == frozen_captions["source_sha256"]["second_read"],
         "checked_seats": len(joint),
         "cohorts": cohorts,
-        "private_seat_decisions_sha256": seat_digest,
+        "private_seat_decisions_sha256": decision_digest(artifacts, joint),
         "source_sha256": margins.PINS,
         "new_model_calls": 0,
         "new_device_runs": 0,

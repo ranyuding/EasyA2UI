@@ -40,6 +40,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_content_button_exact.json": "六档同一产物的内容和真机按钮配对结果",
     "paper/out/tables/formal_caption_corroboration.json": "正式按钮文案的匿名再判、离线 OCR 与缺测敏感性",
     "paper/out/tables/dev92_external_reference_overlap.json": "1201 开发参考与 DEV92 冻结样值的复核",
+    "paper/out/tables/formal_joint_delivery_tradeoff.json": "六档联合质量的逐秒配对与单位成本",
     "paper/out/tables/dev92_expanded_selector.json": "扩展选型目录的真实回执、同题技术结果与文本裁切复查",
     "paper/out/tables/dev92_selector_visual_pairs.json": "L5c 与 L6 的首次整卡像素、控件几何和同机对照",
     "paper/out/tables/dev92_native_compatibility.json": "共享发射协议的真机单因素和组合验证",
@@ -158,6 +159,7 @@ FIGURES = (
     "paper/out/figures/six_arm_cost_frontier.png",
     "paper/out/figures/formal_deadline_yield.png",
     "paper/out/figures/formal_stage_ownership.png",
+    "paper/out/figures/formal_joint_deadline.png",
 )
 PUBLIC_FILES = (*REPORTS, *TABLES, *FIGURES, "paper/data/dev/pointer.json")
 STUDY_ASSETS = {
@@ -270,6 +272,7 @@ def _readme(anonymous: bool) -> str:
 - [各档终止原因及 L5/L6 同题交叉表]({TABLES[3]})
 - [同题成本与两种通过率]({TABLES[4]}) · [六档对比图]({FIGURES[0]}) · [六档限时技术通过曲线]({FIGURES[1]})
 - [图 1　六档阶段分工与实际到达题数]({FIGURES[2]})
+- [联合达标终件逐秒曲线与题组配对同时置信带]({FIGURES[3]})
 
 ### 布局筛选与动作补充
 
