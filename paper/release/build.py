@@ -22,6 +22,7 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/扩展开发八题共同渲染器诊断.md": "相同几何与字号检查下的选树对照",
     "paper/方案/L5与L6动态和动作验证补充.md": "L5 与 L6 的动态绑定和动作去向",
     "paper/方案/六档输出格式负担.md": "六档模型输入用量与实际输出结构",
+    "paper/方案/T06留出题封存与预检.md": "20 道新措辞题的封存、去重与运行预检",
 }
 SUPPLEMENT_TABLES = {
     "paper/out/tables/dev92_four_layout_results.json": "四档开发集的分层计数、同题胜负和请求账本",
