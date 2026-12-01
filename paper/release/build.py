@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from io import BytesIO
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -179,7 +180,7 @@ FIGURES = (
     "paper/out/figures/formal_joint_deadline.png",
     "paper/out/figures/formal_joint_resource_caps.png",
 )
-PUBLIC_FILES = (*REPORTS, *TABLES, *FIGURES, "paper/data/dev/pointer.json")
+PUBLIC_FILES = (*REPORTS, *TABLES, *FIGURES, "paper/data/dev/pointer.json", "paper/release/verify.py")
 STUDY_ASSETS = {
     STUDIES / ".gitattributes",
     STUDIES / "dataset/form.html",
@@ -205,7 +206,9 @@ def study_release_files(repo: Path, paths: tuple[str, ...] = (STUDIES.as_posix()
 def collect() -> list[tuple[Path, str]]:
     """只遍历 Git 登记的代码和明确公开的文件，保留正文链接使用的仓库路径。"""
     pairs = []
-    for path in sorted(study_release_files(REPO, (*CODE_DIRS, *PUBLIC_FILES))):
+    for path in sorted(
+        study_release_files(REPO, (*CODE_DIRS, *PUBLIC_FILES)), key=Path.as_posix
+    ):
         relative = path.relative_to(REPO)
         name = relative.as_posix()
         if name not in PUBLIC_FILES:
@@ -220,8 +223,31 @@ def collect() -> list[tuple[Path, str]]:
     return pairs
 
 
-def missing_material(pairs: list[tuple[Path, str]]) -> list[str]:
-    names = {name for _, name in pairs}
+def release_blobs(pairs: list[tuple[Path, str]]) -> dict[str, bytes]:
+    names = [name for _, name in pairs]
+    if any("\n" in name for name in names):
+        raise ValueError("发布路径不能含换行")
+    queries = "".join(f":{name}\n" for name in names).encode("utf-8")
+    stream = BytesIO(
+        subprocess.check_output(
+            ["git", "-C", str(REPO), "cat-file", "--batch"], input=queries
+        )
+    )
+    blobs = {}
+    for name in names:
+        header = stream.readline().split()
+        if len(header) != 3 or header[1] != b"blob":
+            raise ValueError(f"无法读取已登记的 Git 文件 {name}")
+        size = int(header[2])
+        data = stream.read(size)
+        if len(data) != size or stream.read(1) != b"\n":
+            raise ValueError(f"Git 文件记录不完整 {name}")
+        blobs[name] = data
+    return blobs
+
+
+def missing_material(blobs: dict[str, bytes]) -> list[str]:
+    names = set(blobs)
     required = {
         *PUBLIC_FILES,
         "cardgen-proto/exp/studies/six_arms/study.py",
@@ -233,7 +259,7 @@ def missing_material(pairs: list[tuple[Path, str]]) -> list[str]:
     for report in REPORTS:
         if report not in names:
             continue
-        content = (REPO / report).read_text(encoding="utf-8")
+        content = blobs[report].decode("utf-8")
         prose = re.sub(r"^```.*?^```[^\n]*", "", content, flags=re.MULTILINE | re.DOTALL)
         for link in re.findall(r"\[[^\]\n]+\]\(([^)\s]+)\)", prose):
             target = link.partition("#")[0]
@@ -298,6 +324,8 @@ def _readme(anonymous: bool) -> str:
 {supplement_links}
 
 ## 用公开材料离线演练
+
+在解压目录用 Python 3.11 或更新版本运行 `python paper/release/verify.py`，可一次核对公开计数、配对区间、限时技术通过率、协议注错和四档合成回放。安装 Pillow 后加 `--with-fonts`，同时核对六档合成回放与两种尺寸的排版。合成文件写入临时目录。这些步骤只读取公开材料，保管方仍可按下文从原记录逐题核验。
 
 在解压目录运行 `python -I -S cardgen-proto/exp/studies/six_arms/public_formal_table.py`。它使用随包匿名计数复算 1,314 个正式席位的首终件技术通过数、全部题与通过题的耗时中位数、已计量 token 和缺回执请求数，并校对既有机读表中的对应数值。
 
@@ -381,47 +409,53 @@ python cardgen-proto/exp/studies/six_arms/protocol_mutations.py --check
 在公开包根目录运行 `python cardgen-proto/exp/studies/six_arms/public_paired_uncertainty.py paper/out/tables/public_paired_uncertainty.json`，可复算 L5 对 L4 和 L5 对 L6 在全部 219 题上的技术及联合通过率差。程序根据原抽样的差值频数复核发表区间，并从匿名题组频数独立重抽。
 保管方可运行 `python cardgen-proto/exp/studies/six_arms/build_public_paired_uncertainty.py <六档正式批保管目录> <保管库根目录>` 从封存原件重建频数，逐项与公开表比对。
 
-宽卡同菜单的待排版内容和首选回执保存在保管侧。使用登记的 HarmonyOS 字体、Pillow 12.3.0 和 FreeType 2.14.3，在 `cardgen-proto/exp/studies/six_arms/` 下运行 `wide_menu_outcomes.py <宽卡保管目录> --cohort-sha <题单摘要> --program-sha <程序首选摘要> --model-sha <模型首选摘要>` 即可离线复算。三个摘要见[宽卡汇总]({TABLES[38]})的 `evidence_sha256`。原始选择流程由 `wide_menu_selection.py` 冻结候选，Windows 上的 `menu_model_runner.py` 留存每次实际请求。复算已有成绩无需再次调用模型。
+宽卡同菜单的待排版内容和首选回执保存在保管侧。使用登记的 HarmonyOS 字体、Pillow 12.3.0 和 FreeType 2.14.3，在 `cardgen-proto/exp/studies/six_arms/` 下运行 `python wide_menu_outcomes.py <宽卡保管目录> --cohort-sha <题单摘要> --program-sha <程序首选摘要> --model-sha <模型首选摘要>` 即可离线复算。三个摘要见[宽卡汇总]({TABLES[38]})的 `evidence_sha256`。原始选择流程由 `wide_menu_selection.py` 冻结候选，Windows 上的 `menu_model_runner.py` 留存每次实际请求。复算已有成绩无需再次调用模型。
 
 保管方运行 `python cardgen-proto/exp/studies/six_arms/fixed_tree_density.py <正式批保管目录>`，可重放 12 题共 120 份布局树，核对字号与留白的四格结果。该表按文件摘要核验原实验的字体和测量器。请分别用 `SIX_ARMS_FONT_REGULAR`、`SIX_ARMS_FONT_BOLD` 和 `SIX_ARMS_MEASURE_PY` 指向冻结版本。上面六档合成演练使用的 `reference_text_measure.py` 有独立的文件摘要。
 
 同样的测量环境可运行 `python cardgen-proto/exp/studies/six_arms/formal_repair_b5.py <正式批保管目录>`。复算需要六档的原件、终件、逐轮候选和独立修复实验的归档回包。程序核对证据摘要，使用原字号与测量器，分别计数候选产生的几何违规和真正提交到终件的违规。
 
-A2 文字越界复测入口为 `cardgen-proto/exp/studies/six_arms/formal_web_geometry.py <正式批保管目录>`。Windows 上使用本机 Edge，实测依赖 websockets 17.0.1。完整 Git 检出可直接读取固定版本的排版代码。单独使用发布包时，把 `EASY_A2UI_RENDERER_SOURCE` 指向历史提交 `7680f7a7` 的 `cardgen-proto/tools/gen_card_compare.py`，保留源文件字节，程序会核验 SHA-256。
+A2 文字越界复测入口为 `python cardgen-proto/exp/studies/six_arms/formal_web_geometry.py <正式批保管目录>`。Windows 上使用本机 Edge，实测依赖 websockets 17.0.1。完整 Git 检出可直接读取固定版本的排版代码。单独使用发布包时，把 `EASY_A2UI_RENDERER_SOURCE` 指向历史提交 `7680f7a7` 的 `cardgen-proto/tools/gen_card_compare.py`，保留源文件字节，程序会核验 SHA-256。
 
-演练全部六档时，将 `SIX_ARMS_MEASURE_PY` 设为本包 `cardgen-proto/exp/studies/six_arms/reference_text_measure.py` 的绝对路径，并用 `SIX_ARMS_FONT_REGULAR` 和 `SIX_ARMS_FONT_BOLD` 指定两款字体。去掉第一条命令中的 `--arms L1 L2 L3 L4`，三条命令另用新的批次与回放目录。使用原参考字体的独立发布包已复现六个合成席位，六个匹配，新增物理请求零次。与正式批逐字节比对还需匹配冻结字体和 Pillow、FreeType 版本。运行回归测试另需 pytest。另行实发模型请求需要 httpx、获授权的 API 密钥和联网环境。论文中的首次调用耗时来自历史实测。
+正式批逐字节比对需匹配冻结字体和 Pillow、FreeType 版本。运行回归测试另需 pytest。另行实发模型请求需要 httpx、获授权的 API 密钥和联网环境。论文中的首次调用耗时来自历史实测。
 """
 
 
+def write_entry(archive: zipfile.ZipFile, name: str, data: bytes) -> None:
+    entry = zipfile.ZipInfo(name)
+    entry.create_system = 3
+    entry.external_attr = 0o100644 << 16
+    archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+
+
 def build(anonymous: bool = False) -> Path:
-    pairs = collect()
-    missing = missing_material(pairs)
+    blobs = release_blobs(collect())
+    missing = missing_material(blobs)
     if missing:
         raise ValueError("缺少已登记的发布材料或正文引用：" + "、".join(missing))
     with tempfile.TemporaryDirectory(dir=OUT.parent) as tmp:
         archive = Path(tmp) / "release.zip"
-        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
-            for source, name in pairs:
-                zf.write(source, name)
-            zf.writestr("README.md", _readme(anonymous))
+        with zipfile.ZipFile(archive, "w") as zf:
+            for name, data in blobs.items():
+                write_entry(zf, name, data)
+            write_entry(zf, "README.md", _readme(anonymous).encode("utf-8"))
         archive.replace(OUT)
     return OUT
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, epilog="文件按 Git 索引中的原始字节打包。")
     parser.add_argument("--anonymous", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
-    if args.check:
-        pairs = collect()
-        print(f"发布清单共 {len(pairs) + 1} 个文件（含 README）")
-        missing = missing_material(pairs)
-        if missing:
-            print("缺少已登记的发布材料或正文引用：" + "、".join(missing))
-            return 1
-        return 0
     try:
+        if args.check:
+            blobs = release_blobs(collect())
+            print(f"发布清单共 {len(blobs) + 1} 个文件（含 README）")
+            missing = missing_material(blobs)
+            if missing:
+                raise ValueError("缺少已登记的发布材料或正文引用：" + "、".join(missing))
+            return 0
         out = build(args.anonymous)
     except ValueError as exc:
         print(exc, file=sys.stderr)
