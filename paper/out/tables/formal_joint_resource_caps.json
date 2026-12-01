@@ -1,0 +1,2026 @@
+{
+  "scope": "Retrospective caps on the original formal executor time and full-seat provider tokens. The exploratory joint proxy combines technical acceptance, reference content and emitted-button evidence. No capped execution or cancellation was performed.",
+  "assigned_per_arm": 219,
+  "families": 200,
+  "caps_are_inclusive": true,
+  "null_cap_means_unrestricted": true,
+  "paired_order": [
+    "L5",
+    "L6"
+  ],
+  "uncertainty_scope": "Deterministic finite-cohort bounds. Possible counts admit any unresolved quality or resource compatible with the checked evidence. No uncertainty interval for new requests is implied.",
+  "resource_scope": "Executor time stops before native capture. Tokens sum the original provider usage for the seat, including unsuccessful stages. Missing metering under a finite token cap stays unresolved unless its known subtotal already exceeds the cap.",
+  "grid": [
+    {
+      "seconds": 3,
+      "total_tokens": 2000,
+      "confirmed": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 18
+      },
+      "possible": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0,
+        "L6": 19
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 200,
+        "fail/missing": 1,
+        "fail/pass": 18
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        18,
+        19
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 3,
+      "total_tokens": 3000,
+      "confirmed": {
+        "L1": 4,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 48
+      },
+      "possible": {
+        "L1": 6,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0,
+        "L6": 51
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 168,
+        "fail/missing": 3,
+        "fail/pass": 48
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        48,
+        51
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 3,
+      "total_tokens": 4000,
+      "confirmed": {
+        "L1": 4,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 49
+      },
+      "possible": {
+        "L1": 6,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0,
+        "L6": 52
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 167,
+        "fail/missing": 3,
+        "fail/pass": 49
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        49,
+        52
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 3,
+      "total_tokens": 5000,
+      "confirmed": {
+        "L1": 4,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 49
+      },
+      "possible": {
+        "L1": 6,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0,
+        "L6": 52
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 167,
+        "fail/missing": 3,
+        "fail/pass": 49
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        49,
+        52
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 3,
+      "total_tokens": 6000,
+      "confirmed": {
+        "L1": 4,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 49
+      },
+      "possible": {
+        "L1": 6,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0,
+        "L6": 52
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 167,
+        "fail/missing": 3,
+        "fail/pass": 49
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        49,
+        52
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 3,
+      "total_tokens": 8000,
+      "confirmed": {
+        "L1": 4,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 49
+      },
+      "possible": {
+        "L1": 6,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0,
+        "L6": 52
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 167,
+        "fail/missing": 3,
+        "fail/pass": 49
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        49,
+        52
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 3,
+      "total_tokens": 10000,
+      "confirmed": {
+        "L1": 4,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 49
+      },
+      "possible": {
+        "L1": 6,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0,
+        "L6": 52
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 167,
+        "fail/missing": 3,
+        "fail/pass": 49
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        49,
+        52
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 3,
+      "total_tokens": null,
+      "confirmed": {
+        "L1": 4,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 49
+      },
+      "possible": {
+        "L1": 6,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0,
+        "L6": 52
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 167,
+        "fail/missing": 3,
+        "fail/pass": 49
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        49,
+        52
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 4,
+      "total_tokens": 2000,
+      "confirmed": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 23
+      },
+      "possible": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 24
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 195,
+        "fail/missing": 1,
+        "fail/pass": 23
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        23,
+        24
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 4,
+      "total_tokens": 3000,
+      "confirmed": {
+        "L1": 32,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 60
+      },
+      "possible": {
+        "L1": 35,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 63
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 156,
+        "fail/missing": 3,
+        "fail/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        60,
+        63
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 4,
+      "total_tokens": 4000,
+      "confirmed": {
+        "L1": 32,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 62
+      },
+      "possible": {
+        "L1": 35,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 65
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 154,
+        "fail/missing": 3,
+        "fail/pass": 62
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        62,
+        65
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 4,
+      "total_tokens": 5000,
+      "confirmed": {
+        "L1": 32,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 62
+      },
+      "possible": {
+        "L1": 35,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 65
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 154,
+        "fail/missing": 3,
+        "fail/pass": 62
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        62,
+        65
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 4,
+      "total_tokens": 6000,
+      "confirmed": {
+        "L1": 32,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 62
+      },
+      "possible": {
+        "L1": 35,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 65
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 154,
+        "fail/missing": 3,
+        "fail/pass": 62
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        62,
+        65
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 4,
+      "total_tokens": 8000,
+      "confirmed": {
+        "L1": 32,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 62
+      },
+      "possible": {
+        "L1": 35,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 65
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 154,
+        "fail/missing": 3,
+        "fail/pass": 62
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        62,
+        65
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 4,
+      "total_tokens": 10000,
+      "confirmed": {
+        "L1": 32,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 62
+      },
+      "possible": {
+        "L1": 35,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 65
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 154,
+        "fail/missing": 3,
+        "fail/pass": 62
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        62,
+        65
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 4,
+      "total_tokens": null,
+      "confirmed": {
+        "L1": 32,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 62
+      },
+      "possible": {
+        "L1": 35,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 65
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 154,
+        "fail/missing": 3,
+        "fail/pass": 62
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        62,
+        65
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 5,
+      "total_tokens": 2000,
+      "confirmed": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 24
+      },
+      "possible": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 25
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 194,
+        "fail/missing": 1,
+        "fail/pass": 24
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        24,
+        25
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 5,
+      "total_tokens": 3000,
+      "confirmed": {
+        "L1": 44,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 63
+      },
+      "possible": {
+        "L1": 48,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 66
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 153,
+        "fail/missing": 3,
+        "fail/pass": 63
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        63,
+        66
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 5,
+      "total_tokens": 4000,
+      "confirmed": {
+        "L1": 45,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 15,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 49,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 16,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 50,
+        "missing/missing": 1,
+        "pass/pass": 15
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        49,
+        53
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 5,
+      "total_tokens": 5000,
+      "confirmed": {
+        "L1": 45,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 25,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 49,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 26,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 40,
+        "missing/missing": 1,
+        "pass/pass": 25
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        39,
+        43
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 5,
+      "total_tokens": 6000,
+      "confirmed": {
+        "L1": 45,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 25,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 49,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 26,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 40,
+        "missing/missing": 1,
+        "pass/pass": 25
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        39,
+        43
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 5,
+      "total_tokens": 8000,
+      "confirmed": {
+        "L1": 45,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 26,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 49,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 27,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 39,
+        "missing/missing": 1,
+        "pass/pass": 26
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        38,
+        42
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 5,
+      "total_tokens": 10000,
+      "confirmed": {
+        "L1": 45,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 26,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 49,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 27,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 39,
+        "missing/missing": 1,
+        "pass/pass": 26
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        38,
+        42
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 5,
+      "total_tokens": null,
+      "confirmed": {
+        "L1": 45,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 26,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 49,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 27,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 39,
+        "missing/missing": 1,
+        "pass/pass": 26
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        38,
+        42
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 6,
+      "total_tokens": 2000,
+      "confirmed": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 24
+      },
+      "possible": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 25
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 194,
+        "fail/missing": 1,
+        "fail/pass": 24
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        24,
+        25
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 6,
+      "total_tokens": 3000,
+      "confirmed": {
+        "L1": 46,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 63
+      },
+      "possible": {
+        "L1": 50,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 66
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 153,
+        "fail/missing": 3,
+        "fail/pass": 63
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        63,
+        66
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 6,
+      "total_tokens": 4000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 23,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 51,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 24,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 42,
+        "missing/missing": 1,
+        "pass/pass": 23
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        41,
+        45
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 6,
+      "total_tokens": 5000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 58,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 51,
+        "L2": 1,
+        "L3": 2,
+        "L4": 1,
+        "L5": 61,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 146,
+        "fail/pass": 12,
+        "missing/missing": 3,
+        "pass/fail": 5,
+        "pass/pass": 53
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        4,
+        10
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 6,
+      "total_tokens": 6000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 59,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 51,
+        "L2": 1,
+        "L3": 2,
+        "L4": 1,
+        "L5": 62,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 12,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 53
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        3,
+        9
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 6,
+      "total_tokens": 8000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 60,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 51,
+        "L2": 1,
+        "L3": 2,
+        "L4": 1,
+        "L5": 63,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 11,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 54
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        2,
+        8
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 6,
+      "total_tokens": 10000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 60,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 51,
+        "L2": 1,
+        "L3": 2,
+        "L4": 1,
+        "L5": 63,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 11,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 54
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        2,
+        8
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 6,
+      "total_tokens": null,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 60,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 51,
+        "L2": 1,
+        "L3": 2,
+        "L4": 1,
+        "L5": 63,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 11,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 54
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        2,
+        8
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 7,
+      "total_tokens": 2000,
+      "confirmed": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 24
+      },
+      "possible": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 25
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 194,
+        "fail/missing": 1,
+        "fail/pass": 24
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        24,
+        25
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 7,
+      "total_tokens": 3000,
+      "confirmed": {
+        "L1": 46,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 63
+      },
+      "possible": {
+        "L1": 50,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 66
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 153,
+        "fail/missing": 3,
+        "fail/pass": 63
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        63,
+        66
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 7,
+      "total_tokens": 4000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 23,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 24,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 42,
+        "missing/missing": 1,
+        "pass/pass": 23
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        41,
+        45
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 7,
+      "total_tokens": 5000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 63,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 2,
+        "L5": 66,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 146,
+        "fail/pass": 7,
+        "missing/missing": 3,
+        "pass/fail": 5,
+        "pass/pass": 58
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -1,
+        5
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 7,
+      "total_tokens": 6000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 1,
+        "L5": 64,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 3,
+        "L5": 67,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 7,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 58
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -2,
+        4
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 7,
+      "total_tokens": 8000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 1,
+        "L5": 65,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 3,
+        "L5": 68,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 6,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 59
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -3,
+        3
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 7,
+      "total_tokens": 10000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 1,
+        "L5": 65,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 3,
+        "L5": 68,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 6,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 59
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -3,
+        3
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 7,
+      "total_tokens": null,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 1,
+        "L5": 65,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 3,
+        "L5": 68,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 6,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 59
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -3,
+        3
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 8,
+      "total_tokens": 2000,
+      "confirmed": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 24
+      },
+      "possible": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 25
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 194,
+        "fail/missing": 1,
+        "fail/pass": 24
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        24,
+        25
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 8,
+      "total_tokens": 3000,
+      "confirmed": {
+        "L1": 46,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 63
+      },
+      "possible": {
+        "L1": 50,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 66
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 153,
+        "fail/missing": 3,
+        "fail/pass": 63
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        63,
+        66
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 8,
+      "total_tokens": 4000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 24,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 0,
+        "L3": 2,
+        "L4": 2,
+        "L5": 25,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 41,
+        "missing/missing": 1,
+        "pass/pass": 24
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        40,
+        44
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 8,
+      "total_tokens": 5000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 65,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 3,
+        "L5": 68,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 6,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 59
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -3,
+        3
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 8,
+      "total_tokens": 6000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 10,
+        "L5": 66,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 13,
+        "L5": 69,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 144,
+        "fail/pass": 6,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 59
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -4,
+        2
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 8,
+      "total_tokens": 8000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 15,
+        "L5": 67,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 18,
+        "L5": 70,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 144,
+        "fail/pass": 5,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -5,
+        1
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 8,
+      "total_tokens": 10000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 15,
+        "L5": 67,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 18,
+        "L5": 70,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 144,
+        "fail/pass": 5,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -5,
+        1
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 8,
+      "total_tokens": null,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 15,
+        "L5": 67,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 18,
+        "L5": 70,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 144,
+        "fail/pass": 5,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -5,
+        1
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 10,
+      "total_tokens": 2000,
+      "confirmed": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 24
+      },
+      "possible": {
+        "L1": 2,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 25
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 194,
+        "fail/missing": 1,
+        "fail/pass": 24
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        24,
+        25
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 10,
+      "total_tokens": 3000,
+      "confirmed": {
+        "L1": 46,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 63
+      },
+      "possible": {
+        "L1": 50,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 0,
+        "L6": 66
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 153,
+        "fail/missing": 3,
+        "fail/pass": 63
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        63,
+        66
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 10,
+      "total_tokens": 4000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 24,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 0,
+        "L3": 2,
+        "L4": 2,
+        "L5": 25,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 151,
+        "fail/missing": 2,
+        "fail/pass": 41,
+        "missing/missing": 1,
+        "pass/pass": 24
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        40,
+        44
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": 10,
+      "total_tokens": 5000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 65,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 3,
+        "L5": 68,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 145,
+        "fail/pass": 6,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 59
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -3,
+        3
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 10,
+      "total_tokens": 6000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 11,
+        "L5": 66,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 14,
+        "L5": 69,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 144,
+        "fail/pass": 6,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 59
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -4,
+        2
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 10,
+      "total_tokens": 8000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 19,
+        "L5": 67,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 4,
+        "L4": 22,
+        "L5": 70,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 144,
+        "fail/pass": 5,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -5,
+        1
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 10,
+      "total_tokens": 10000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 7,
+        "L4": 19,
+        "L5": 67,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 11,
+        "L4": 22,
+        "L5": 70,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 144,
+        "fail/pass": 5,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -5,
+        1
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": 10,
+      "total_tokens": null,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 7,
+        "L4": 19,
+        "L5": 67,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 2,
+        "L3": 11,
+        "L4": 22,
+        "L5": 70,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 144,
+        "fail/pass": 5,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -5,
+        1
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": null,
+      "total_tokens": 2000,
+      "confirmed": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 24
+      },
+      "possible": {
+        "L1": 4,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 1,
+        "L6": 25
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 193,
+        "fail/missing": 1,
+        "fail/pass": 24,
+        "missing/fail": 1
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        23,
+        25
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": null,
+      "total_tokens": 3000,
+      "confirmed": {
+        "L1": 46,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 0,
+        "L6": 63
+      },
+      "possible": {
+        "L1": 52,
+        "L2": 0,
+        "L3": 2,
+        "L4": 1,
+        "L5": 1,
+        "L6": 66
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 152,
+        "fail/missing": 3,
+        "fail/pass": 63,
+        "missing/fail": 1
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        62,
+        66
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": null,
+      "total_tokens": 4000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 24,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 54,
+        "L2": 0,
+        "L3": 2,
+        "L4": 2,
+        "L5": 26,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 150,
+        "fail/missing": 2,
+        "fail/pass": 41,
+        "missing/fail": 1,
+        "missing/missing": 1,
+        "pass/pass": 24
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        39,
+        44
+      ],
+      "strict_leader_under_all_unresolved_completions": "L6"
+    },
+    {
+      "seconds": null,
+      "total_tokens": 5000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 0,
+        "L5": 65,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 54,
+        "L2": 2,
+        "L3": 4,
+        "L4": 3,
+        "L5": 69,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 144,
+        "fail/pass": 6,
+        "missing/fail": 1,
+        "missing/missing": 3,
+        "pass/fail": 6,
+        "pass/pass": 59
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -4,
+        3
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": null,
+      "total_tokens": 6000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 11,
+        "L5": 66,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 54,
+        "L2": 2,
+        "L3": 4,
+        "L4": 14,
+        "L5": 70,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 143,
+        "fail/pass": 6,
+        "missing/fail": 1,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 59
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -5,
+        2
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": null,
+      "total_tokens": 8000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 0,
+        "L4": 19,
+        "L5": 67,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 54,
+        "L2": 2,
+        "L3": 4,
+        "L4": 22,
+        "L5": 71,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 143,
+        "fail/pass": 5,
+        "missing/fail": 1,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -6,
+        1
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": null,
+      "total_tokens": 10000,
+      "confirmed": {
+        "L1": 47,
+        "L2": 0,
+        "L3": 21,
+        "L4": 19,
+        "L5": 67,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 54,
+        "L2": 3,
+        "L3": 26,
+        "L4": 22,
+        "L5": 71,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 143,
+        "fail/pass": 5,
+        "missing/fail": 1,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -6,
+        1
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    },
+    {
+      "seconds": null,
+      "total_tokens": null,
+      "confirmed": {
+        "L1": 47,
+        "L2": 22,
+        "L3": 22,
+        "L4": 19,
+        "L5": 67,
+        "L6": 65
+      },
+      "possible": {
+        "L1": 54,
+        "L2": 25,
+        "L3": 27,
+        "L4": 22,
+        "L5": 71,
+        "L6": 68
+      },
+      "paired_l5_l6_states": {
+        "fail/fail": 143,
+        "fail/pass": 5,
+        "missing/fail": 1,
+        "missing/missing": 3,
+        "pass/fail": 7,
+        "pass/pass": 60
+      },
+      "l6_minus_l5_missingness_bounds_tasks": [
+        -6,
+        1
+      ],
+      "strict_leader_under_all_unresolved_completions": null
+    }
+  ],
+  "source_sha256": {
+    "joint_tradeoff": "1e23d86a17adeb4aa88c90e74dd0403d7e267f65ade11aef1bdb6b8de7852809",
+    "joint_quality": "dd9d5ceb487a81cd779ccf2e03e28476b209a3af88383872b943ff2912c51cf3",
+    "cost_aggregate": "b4cfbca1d68a6b1a35d4612a5944527bc923c808de3f23c5fedddc6b6e8de902",
+    "analysis/roster.jsonl": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2",
+    "tech_metrics/continuation_final/seats.private.jsonl": "8a14e60a953e8b7e445df7985c7512ceefff94f0fcc404cc62bf6a6c51f83e72",
+    "objective_quality_20261128/joined_checkpoints.private.json": "a4ceaee6a1b502865a9628362ed19c5f9c52f443470d63316ed5d5ffc18b5432",
+    "pre_score_evidence/endpoint/observations.private.jsonl": "620c51e4c95436dfa15b0cf2bd429ece8cd873b88716d481a3f7f3afc047fad2"
+  },
+  "new_model_calls": 0,
+  "new_device_runs": 0
+}

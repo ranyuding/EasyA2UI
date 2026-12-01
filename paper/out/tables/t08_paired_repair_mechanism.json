@@ -1,0 +1,151 @@
+{
+  "scope": "Same-input terminal and common reference-geometry repair replay on the existing T08 roster. This diagnostic does not infer visual or business quality or hold generated layouts fixed.",
+  "assigned_pairs": 219,
+  "new_model_requests": 0,
+  "new_device_runs": 0,
+  "arms": {
+    "direct": {
+      "terminal_class": {
+        "round_1_pass": 49,
+        "geometry_unresolved": 116,
+        "round_2_pass": 45,
+        "geometry_unsupported": 5,
+        "independent_artifact_gate": 2,
+        "unexecuted": 1,
+        "provider_receipt_unavailable": 1
+      },
+      "initial_geometry_on_measurable_seats": {
+        "text_only": 95,
+        "text_and_container": 115
+      },
+      "common_repair_attempts": 371,
+      "unresolved_with_geometrically_clean_candidate_blocked_by_retained_boxes": 12
+    },
+    "controlled_text": {
+      "terminal_class": {
+        "round_2_pass": 41,
+        "geometry_unresolved": 128,
+        "round_1_pass": 42,
+        "geometry_unsupported": 2,
+        "provider_receipt_unavailable": 3,
+        "independent_artifact_gate": 1,
+        "format_rejected": 1,
+        "unexecuted": 1
+      },
+      "initial_geometry_on_measurable_seats": {
+        "text_only": 96,
+        "text_and_container": 115
+      },
+      "common_repair_attempts": 380,
+      "unresolved_with_geometrically_clean_candidate_blocked_by_retained_boxes": 20
+    }
+  },
+  "paired_terminal_classes": [
+    {
+      "direct": "geometry_unresolved",
+      "controlled_text": "geometry_unresolved",
+      "pairs": 105
+    },
+    {
+      "direct": "geometry_unresolved",
+      "controlled_text": "geometry_unsupported",
+      "pairs": 2
+    },
+    {
+      "direct": "geometry_unresolved",
+      "controlled_text": "round_1_pass",
+      "pairs": 2
+    },
+    {
+      "direct": "geometry_unresolved",
+      "controlled_text": "round_2_pass",
+      "pairs": 7
+    },
+    {
+      "direct": "geometry_unsupported",
+      "controlled_text": "geometry_unresolved",
+      "pairs": 3
+    },
+    {
+      "direct": "geometry_unsupported",
+      "controlled_text": "independent_artifact_gate",
+      "pairs": 1
+    },
+    {
+      "direct": "geometry_unsupported",
+      "controlled_text": "provider_receipt_unavailable",
+      "pairs": 1
+    },
+    {
+      "direct": "independent_artifact_gate",
+      "controlled_text": "geometry_unresolved",
+      "pairs": 2
+    },
+    {
+      "direct": "provider_receipt_unavailable",
+      "controlled_text": "unexecuted",
+      "pairs": 1
+    },
+    {
+      "direct": "round_1_pass",
+      "controlled_text": "geometry_unresolved",
+      "pairs": 4
+    },
+    {
+      "direct": "round_1_pass",
+      "controlled_text": "provider_receipt_unavailable",
+      "pairs": 1
+    },
+    {
+      "direct": "round_1_pass",
+      "controlled_text": "round_1_pass",
+      "pairs": 31
+    },
+    {
+      "direct": "round_1_pass",
+      "controlled_text": "round_2_pass",
+      "pairs": 13
+    },
+    {
+      "direct": "round_2_pass",
+      "controlled_text": "format_rejected",
+      "pairs": 1
+    },
+    {
+      "direct": "round_2_pass",
+      "controlled_text": "geometry_unresolved",
+      "pairs": 14
+    },
+    {
+      "direct": "round_2_pass",
+      "controlled_text": "round_1_pass",
+      "pairs": 9
+    },
+    {
+      "direct": "round_2_pass",
+      "controlled_text": "round_2_pass",
+      "pairs": 21
+    },
+    {
+      "direct": "unexecuted",
+      "controlled_text": "provider_receipt_unavailable",
+      "pairs": 1
+    }
+  ],
+  "technical_pair_counts": {
+    "both_pass": 74,
+    "direct_only": 19,
+    "controlled_only": 9,
+    "neither_pass": 107,
+    "unknown_side": 10
+  },
+  "both_reference_geometry_measurable": {
+    "pairs": 206,
+    "byte_identical_first_artifact_pairs": 12,
+    "both_pass": 74,
+    "direct_only": 18,
+    "controlled_only": 9,
+    "neither_pass": 105
+  },
+  "combined_summary_sha256": "531898b74179a37c5e35fa496b57b5957eb7c0dd0a93da37f50980348e212981"
+}

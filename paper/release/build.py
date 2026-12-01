@@ -43,11 +43,13 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_caption_corroboration.json": "正式按钮文案的匿名再判、离线 OCR 与缺测敏感性",
     "paper/out/tables/dev92_external_reference_overlap.json": "1201 开发参考与 DEV92 冻结样值的复核",
     "paper/out/tables/formal_joint_delivery_tradeoff.json": "六档联合质量的逐秒配对与单位成本",
+    "paper/out/tables/formal_joint_resource_caps.json": "六档原始时间与 token 双上限下的联合质量及同题缺测范围",
     "paper/out/tables/t08_formal_roundtrip.json": "正式 L1 全量回包的受控文本离线保真",
     "paper/out/tables/t08_formal_preflight.json": "T08 逐题双格式提示与预排顺序的核对",
     "paper/out/tables/t08_first_live_segment.json": "T08 同题双格式首段真实调用与连接中断回执",
     "paper/out/tables/t08_paired_formal_live.json": "T08 同一正式名单的双格式真实回包与配对技术结果",
     "paper/out/tables/t08_paired_resource_panel.json": "T08 双格式等覆盖用量估价及表示规模",
+    "paper/out/tables/t08_paired_repair_mechanism.json": "T08 同题终止门禁和两轮共同修复复算",
     "paper/out/tables/dev92_expanded_selector.json": "扩展选型目录的真实回执、同题技术结果与文本裁切复查",
     "paper/out/tables/dev92_same_menu_choice.json": "92 道开发题共用可行候选时的程序与模型选型对照",
     "paper/out/tables/dev92_same_menu_visual.json": "同候选选型的不同原件在固定视口的首帧及分组对照",
@@ -60,6 +62,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_subday_countdown.json": "原请求明确要求时分秒时的原件和真机首帧核查",
     "paper/out/tables/six_arm_tariff_estimate.json": "按官网峰谷时段复算六档已计量请求的美元报价",
     "paper/out/tables/formal_same_card_bounds.json": "叠加直接证据后，同件同图的配对范围和剩余可评图数",
+    "paper/out/tables/formal_same_card_countdown_bounds.json": "接入实时倒数直接证据后的同件配对范围",
     "paper/out/tables/dev10_itinerary_capacity.json": "十二项行程的逐项文字测量与容量下界",
     "paper/out/tables/adjacent_continuous.json": "各相邻档的同题耗时、用量及文字越界比较",
     "paper/out/tables/formal_additional_entry_evidence.json": "核对原件全部入口后可追加确认的终点失败",
@@ -170,6 +173,7 @@ FIGURES = (
     "paper/out/figures/formal_deadline_yield.png",
     "paper/out/figures/formal_stage_ownership.png",
     "paper/out/figures/formal_joint_deadline.png",
+    "paper/out/figures/formal_joint_resource_caps.png",
 )
 PUBLIC_FILES = (*REPORTS, *TABLES, *FIGURES, "paper/data/dev/pointer.json")
 STUDY_ASSETS = {
@@ -283,6 +287,7 @@ def _readme(anonymous: bool) -> str:
 - [同题成本与两种通过率]({TABLES[4]}) · [六档对比图]({FIGURES[0]}) · [六档限时技术通过曲线]({FIGURES[1]})
 - [图 1　六档阶段分工与实际到达题数]({FIGURES[2]})
 - [联合达标终件逐秒曲线与题组配对同时置信带]({FIGURES[3]})
+- [同时限制时间与 token 时的同题净差范围]({FIGURES[4]})
 
 ### 布局筛选与动作补充
 
