@@ -1,0 +1,1814 @@
+{
+  "complete_delivery_by_executor_deadline_ms": {
+    "3000": {
+      "L6_strictly_lower_cost_thresholds": {
+        "executor_seconds": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 6,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 6,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 1
+          }
+        },
+        "model_tariff_nanodollars": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 4,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 4,
+            "L2": 1,
+            "L3": 1,
+            "L4": 1,
+            "L5": 1
+          }
+        },
+        "physical_attempts": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 10,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 10,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 1
+          }
+        },
+        "provider_tokens": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 9,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 9,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 1
+          }
+        }
+      },
+      "confirmed_and_possible_deliveries": {
+        "L1": [
+          0,
+          9
+        ],
+        "L2": [
+          0,
+          3
+        ],
+        "L3": [
+          0,
+          5
+        ],
+        "L4": [
+          0,
+          3
+        ],
+        "L5": [
+          0,
+          1
+        ],
+        "L6": [
+          0,
+          70
+        ]
+      },
+      "cost_per_delivery_bounds": {
+        "L1": {
+          "executor_seconds": [
+            108.78806655555555,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            16338510.666666666,
+            null
+          ],
+          "physical_attempts": [
+            23.88888888888889,
+            null
+          ],
+          "provider_tokens": [
+            61856,
+            null
+          ]
+        },
+        "L2": {
+          "executor_seconds": [
+            1058.3331443333334,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            140597605,
+            null
+          ],
+          "physical_attempts": [
+            316,
+            null
+          ],
+          "provider_tokens": [
+            878037,
+            null
+          ]
+        },
+        "L3": {
+          "executor_seconds": [
+            486.86931139999996,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            54359745.6,
+            null
+          ],
+          "physical_attempts": [
+            156.2,
+            null
+          ],
+          "provider_tokens": [
+            415134,
+            null
+          ]
+        },
+        "L4": {
+          "executor_seconds": [
+            591.5819633333333,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            58023479,
+            null
+          ],
+          "physical_attempts": [
+            199,
+            null
+          ],
+          "provider_tokens": [
+            496993.6666666667,
+            null
+          ]
+        },
+        "L5": {
+          "executor_seconds": [
+            1143.004996,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            82310151,
+            null
+          ],
+          "physical_attempts": [
+            405,
+            null
+          ],
+          "provider_tokens": [
+            948575,
+            null
+          ]
+        },
+        "L6": {
+          "executor_seconds": [
+            9.293585257142857,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            774473.9571428571,
+            null
+          ],
+          "physical_attempts": [
+            3.1285714285714286,
+            null
+          ],
+          "provider_tokens": [
+            7306.185714285714,
+            null
+          ]
+        }
+      }
+    },
+    "4000": {
+      "L6_strictly_lower_cost_thresholds": {
+        "executor_seconds": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 51,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 51,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 1
+          }
+        },
+        "model_tariff_nanodollars": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 29,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 29,
+            "L2": 1,
+            "L3": 1,
+            "L4": 1,
+            "L5": 1
+          }
+        },
+        "physical_attempts": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 78,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 78,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 1
+          }
+        },
+        "provider_tokens": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 70,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 70,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 1
+          }
+        }
+      },
+      "confirmed_and_possible_deliveries": {
+        "L1": [
+          0,
+          76
+        ],
+        "L2": [
+          0,
+          3
+        ],
+        "L3": [
+          0,
+          5
+        ],
+        "L4": [
+          0,
+          3
+        ],
+        "L5": [
+          0,
+          1
+        ],
+        "L6": [
+          0,
+          87
+        ]
+      },
+      "cost_per_delivery_bounds": {
+        "L1": {
+          "executor_seconds": [
+            12.882797355263158,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            1934823.6315789474,
+            null
+          ],
+          "physical_attempts": [
+            2.8289473684210527,
+            null
+          ],
+          "provider_tokens": [
+            7325.0526315789475,
+            null
+          ]
+        },
+        "L2": {
+          "executor_seconds": [
+            1058.3331443333334,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            140597605,
+            null
+          ],
+          "physical_attempts": [
+            316,
+            null
+          ],
+          "provider_tokens": [
+            878037,
+            null
+          ]
+        },
+        "L3": {
+          "executor_seconds": [
+            486.86931139999996,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            54359745.6,
+            null
+          ],
+          "physical_attempts": [
+            156.2,
+            null
+          ],
+          "provider_tokens": [
+            415134,
+            null
+          ]
+        },
+        "L4": {
+          "executor_seconds": [
+            591.5819633333333,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            58023479,
+            null
+          ],
+          "physical_attempts": [
+            199,
+            null
+          ],
+          "provider_tokens": [
+            496993.6666666667,
+            null
+          ]
+        },
+        "L5": {
+          "executor_seconds": [
+            1143.004996,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            82310151,
+            null
+          ],
+          "physical_attempts": [
+            405,
+            null
+          ],
+          "provider_tokens": [
+            948575,
+            null
+          ]
+        },
+        "L6": {
+          "executor_seconds": [
+            7.477597333333334,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            623139.9655172414,
+            null
+          ],
+          "physical_attempts": [
+            2.5172413793103448,
+            null
+          ],
+          "provider_tokens": [
+            5878.540229885058,
+            null
+          ]
+        }
+      }
+    },
+    "5000": {
+      "L6_strictly_lower_cost_thresholds": {
+        "executor_seconds": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 98,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 98,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 22
+          }
+        },
+        "model_tariff_nanodollars": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 55,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 55,
+            "L2": 1,
+            "L3": 1,
+            "L4": 1,
+            "L5": 26
+          }
+        },
+        "physical_attempts": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 150,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 150,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 21
+          }
+        },
+        "provider_tokens": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 136,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 136,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 21
+          }
+        }
+      },
+      "confirmed_and_possible_deliveries": {
+        "L1": [
+          0,
+          147
+        ],
+        "L2": [
+          0,
+          3
+        ],
+        "L3": [
+          0,
+          5
+        ],
+        "L4": [
+          0,
+          3
+        ],
+        "L5": [
+          0,
+          38
+        ],
+        "L6": [
+          0,
+          90
+        ]
+      },
+      "cost_per_delivery_bounds": {
+        "L1": {
+          "executor_seconds": [
+            6.660493870748299,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            1000316.9795918367,
+            null
+          ],
+          "physical_attempts": [
+            1.4625850340136055,
+            null
+          ],
+          "provider_tokens": [
+            3787.1020408163267,
+            null
+          ]
+        },
+        "L2": {
+          "executor_seconds": [
+            1058.3331443333334,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            140597605,
+            null
+          ],
+          "physical_attempts": [
+            316,
+            null
+          ],
+          "provider_tokens": [
+            878037,
+            null
+          ]
+        },
+        "L3": {
+          "executor_seconds": [
+            486.86931139999996,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            54359745.6,
+            null
+          ],
+          "physical_attempts": [
+            156.2,
+            null
+          ],
+          "provider_tokens": [
+            415134,
+            null
+          ]
+        },
+        "L4": {
+          "executor_seconds": [
+            591.5819633333333,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            58023479,
+            null
+          ],
+          "physical_attempts": [
+            199,
+            null
+          ],
+          "provider_tokens": [
+            496993.6666666667,
+            null
+          ]
+        },
+        "L5": {
+          "executor_seconds": [
+            30.07907884210526,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            2166056.6052631577,
+            null
+          ],
+          "physical_attempts": [
+            10.657894736842104,
+            null
+          ],
+          "provider_tokens": [
+            24962.5,
+            null
+          ]
+        },
+        "L6": {
+          "executor_seconds": [
+            7.228344088888889,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            602368.6333333333,
+            null
+          ],
+          "physical_attempts": [
+            2.433333333333333,
+            null
+          ],
+          "provider_tokens": [
+            5682.5888888888885,
+            null
+          ]
+        }
+      }
+    },
+    "6000": {
+      "L6_strictly_lower_cost_thresholds": {
+        "executor_seconds": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 117,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 117,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 60
+          }
+        },
+        "model_tariff_nanodollars": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 70,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 65,
+            "L2": 1,
+            "L3": 1,
+            "L4": 1,
+            "L5": 70
+          }
+        },
+        "physical_attempts": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 180,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 180,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 57
+          }
+        },
+        "provider_tokens": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 162,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 162,
+            "L2": 1,
+            "L3": 2,
+            "L4": 2,
+            "L5": 57
+          }
+        }
+      },
+      "confirmed_and_possible_deliveries": {
+        "L1": [
+          0,
+          176
+        ],
+        "L2": [
+          0,
+          3
+        ],
+        "L3": [
+          0,
+          5
+        ],
+        "L4": [
+          0,
+          3
+        ],
+        "L5": [
+          0,
+          105
+        ],
+        "L6": [
+          0,
+          90
+        ]
+      },
+      "cost_per_delivery_bounds": {
+        "L1": {
+          "executor_seconds": [
+            5.563026130681818,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            835492.0227272727,
+            null
+          ],
+          "physical_attempts": [
+            1.2215909090909092,
+            null
+          ],
+          "provider_tokens": [
+            3163.090909090909,
+            null
+          ]
+        },
+        "L2": {
+          "executor_seconds": [
+            1058.3331443333334,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            140597605,
+            null
+          ],
+          "physical_attempts": [
+            316,
+            null
+          ],
+          "provider_tokens": [
+            878037,
+            null
+          ]
+        },
+        "L3": {
+          "executor_seconds": [
+            486.86931139999996,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            54359745.6,
+            null
+          ],
+          "physical_attempts": [
+            156.2,
+            null
+          ],
+          "provider_tokens": [
+            415134,
+            null
+          ]
+        },
+        "L4": {
+          "executor_seconds": [
+            591.5819633333333,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            58023479,
+            null
+          ],
+          "physical_attempts": [
+            199,
+            null
+          ],
+          "provider_tokens": [
+            496993.6666666667,
+            null
+          ]
+        },
+        "L5": {
+          "executor_seconds": [
+            10.885761866666666,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            783906.2,
+            null
+          ],
+          "physical_attempts": [
+            3.857142857142857,
+            null
+          ],
+          "provider_tokens": [
+            9034.047619047618,
+            null
+          ]
+        },
+        "L6": {
+          "executor_seconds": [
+            7.228344088888889,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            602368.6333333333,
+            null
+          ],
+          "physical_attempts": [
+            2.433333333333333,
+            null
+          ],
+          "provider_tokens": [
+            5682.5888888888885,
+            null
+          ]
+        }
+      }
+    },
+    "7000": {
+      "L6_strictly_lower_cost_thresholds": {
+        "executor_seconds": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 124,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 124,
+            "L2": 1,
+            "L3": 2,
+            "L4": 3,
+            "L5": 68
+          }
+        },
+        "model_tariff_nanodollars": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 79,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 69,
+            "L2": 1,
+            "L3": 1,
+            "L4": 2,
+            "L5": 79
+          }
+        },
+        "physical_attempts": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 190,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 190,
+            "L2": 1,
+            "L3": 2,
+            "L4": 3,
+            "L5": 65
+          }
+        },
+        "provider_tokens": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 171,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 171,
+            "L2": 1,
+            "L3": 2,
+            "L4": 3,
+            "L5": 65
+          }
+        }
+      },
+      "confirmed_and_possible_deliveries": {
+        "L1": [
+          0,
+          186
+        ],
+        "L2": [
+          0,
+          3
+        ],
+        "L3": [
+          0,
+          5
+        ],
+        "L4": [
+          0,
+          6
+        ],
+        "L5": [
+          0,
+          119
+        ],
+        "L6": [
+          0,
+          90
+        ]
+      },
+      "cost_per_delivery_bounds": {
+        "L1": {
+          "executor_seconds": [
+            5.263938704301075,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            790573.0967741936,
+            null
+          ],
+          "physical_attempts": [
+            1.1559139784946237,
+            null
+          ],
+          "provider_tokens": [
+            2993.032258064516,
+            null
+          ]
+        },
+        "L2": {
+          "executor_seconds": [
+            1058.3331443333334,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            140597605,
+            null
+          ],
+          "physical_attempts": [
+            316,
+            null
+          ],
+          "provider_tokens": [
+            878037,
+            null
+          ]
+        },
+        "L3": {
+          "executor_seconds": [
+            486.86931139999996,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            54359745.6,
+            null
+          ],
+          "physical_attempts": [
+            156.2,
+            null
+          ],
+          "provider_tokens": [
+            415134,
+            null
+          ]
+        },
+        "L4": {
+          "executor_seconds": [
+            295.79098166666665,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            29011739.5,
+            null
+          ],
+          "physical_attempts": [
+            99.5,
+            null
+          ],
+          "provider_tokens": [
+            248496.83333333334,
+            null
+          ]
+        },
+        "L5": {
+          "executor_seconds": [
+            9.605084,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            691681.9411764706,
+            null
+          ],
+          "physical_attempts": [
+            3.403361344537815,
+            null
+          ],
+          "provider_tokens": [
+            7971.218487394958,
+            null
+          ]
+        },
+        "L6": {
+          "executor_seconds": [
+            7.228344088888889,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            602368.6333333333,
+            null
+          ],
+          "physical_attempts": [
+            2.433333333333333,
+            null
+          ],
+          "provider_tokens": [
+            5682.5888888888885,
+            null
+          ]
+        }
+      }
+    },
+    "8000": {
+      "L6_strictly_lower_cost_thresholds": {
+        "executor_seconds": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 125,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 125,
+            "L2": 1,
+            "L3": 2,
+            "L4": 17,
+            "L5": 70
+          }
+        },
+        "model_tariff_nanodollars": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 81,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 69,
+            "L2": 1,
+            "L3": 1,
+            "L4": 15,
+            "L5": 81
+          }
+        },
+        "physical_attempts": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 191,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 191,
+            "L2": 1,
+            "L3": 2,
+            "L4": 17,
+            "L5": 66
+          }
+        },
+        "provider_tokens": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 172,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 172,
+            "L2": 1,
+            "L3": 2,
+            "L4": 16,
+            "L5": 66
+          }
+        }
+      },
+      "confirmed_and_possible_deliveries": {
+        "L1": [
+          0,
+          187
+        ],
+        "L2": [
+          0,
+          3
+        ],
+        "L3": [
+          0,
+          5
+        ],
+        "L4": [
+          0,
+          46
+        ],
+        "L5": [
+          0,
+          122
+        ],
+        "L6": [
+          0,
+          90
+        ]
+      },
+      "cost_per_delivery_bounds": {
+        "L1": {
+          "executor_seconds": [
+            5.235789299465241,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            786345.4331550802,
+            null
+          ],
+          "physical_attempts": [
+            1.1497326203208555,
+            null
+          ],
+          "provider_tokens": [
+            2977.0267379679144,
+            null
+          ]
+        },
+        "L2": {
+          "executor_seconds": [
+            1058.3331443333334,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            140597605,
+            null
+          ],
+          "physical_attempts": [
+            316,
+            null
+          ],
+          "provider_tokens": [
+            878037,
+            null
+          ]
+        },
+        "L3": {
+          "executor_seconds": [
+            486.86931139999996,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            54359745.6,
+            null
+          ],
+          "physical_attempts": [
+            156.2,
+            null
+          ],
+          "provider_tokens": [
+            415134,
+            null
+          ]
+        },
+        "L4": {
+          "executor_seconds": [
+            38.58143239130435,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            3784139.934782609,
+            null
+          ],
+          "physical_attempts": [
+            12.978260869565217,
+            null
+          ],
+          "provider_tokens": [
+            32412.630434782608,
+            null
+          ]
+        },
+        "L5": {
+          "executor_seconds": [
+            9.368893409836065,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            674673.368852459,
+            null
+          ],
+          "physical_attempts": [
+            3.319672131147541,
+            null
+          ],
+          "provider_tokens": [
+            7775.204918032787,
+            null
+          ]
+        },
+        "L6": {
+          "executor_seconds": [
+            7.228344088888889,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            602368.6333333333,
+            null
+          ],
+          "physical_attempts": [
+            2.433333333333333,
+            null
+          ],
+          "provider_tokens": [
+            5682.5888888888885,
+            null
+          ]
+        }
+      }
+    },
+    "10000": {
+      "L6_strictly_lower_cost_thresholds": {
+        "executor_seconds": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 127,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 127,
+            "L2": 1,
+            "L3": 4,
+            "L4": 52,
+            "L5": 70
+          }
+        },
+        "model_tariff_nanodollars": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": true,
+          "versus_all_others_with_possible_delivery": 81,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 71,
+            "L2": 1,
+            "L3": 3,
+            "L4": 44,
+            "L5": 81
+          }
+        },
+        "physical_attempts": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 194,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 194,
+            "L2": 1,
+            "L3": 4,
+            "L4": 52,
+            "L5": 66
+          }
+        },
+        "provider_tokens": {
+          "all_others_threshold_already_confirmed": false,
+          "all_others_threshold_within_L6_possible_range": false,
+          "versus_all_others_with_possible_delivery": 175,
+          "versus_other_arms_with_possible_delivery": {
+            "L1": 175,
+            "L2": 1,
+            "L3": 4,
+            "L4": 49,
+            "L5": 66
+          }
+        }
+      },
+      "confirmed_and_possible_deliveries": {
+        "L1": [
+          0,
+          190
+        ],
+        "L2": [
+          0,
+          3
+        ],
+        "L3": [
+          0,
+          14
+        ],
+        "L4": [
+          0,
+          140
+        ],
+        "L5": [
+          0,
+          122
+        ],
+        "L6": [
+          0,
+          90
+        ]
+      },
+      "cost_per_delivery_bounds": {
+        "L1": {
+          "executor_seconds": [
+            5.153118942105263,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            773929.4526315789,
+            null
+          ],
+          "physical_attempts": [
+            1.131578947368421,
+            null
+          ],
+          "provider_tokens": [
+            2930.021052631579,
+            null
+          ]
+        },
+        "L2": {
+          "executor_seconds": [
+            1058.3331443333334,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            140597605,
+            null
+          ],
+          "physical_attempts": [
+            316,
+            null
+          ],
+          "provider_tokens": [
+            878037,
+            null
+          ]
+        },
+        "L3": {
+          "executor_seconds": [
+            173.88189692857142,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            19414194.85714286,
+            null
+          ],
+          "physical_attempts": [
+            55.785714285714285,
+            null
+          ],
+          "provider_tokens": [
+            148262.14285714287,
+            null
+          ]
+        },
+        "L4": {
+          "executor_seconds": [
+            12.676756357142857,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            1243360.2642857144,
+            null
+          ],
+          "physical_attempts": [
+            4.264285714285714,
+            null
+          ],
+          "provider_tokens": [
+            10649.864285714286,
+            null
+          ]
+        },
+        "L5": {
+          "executor_seconds": [
+            9.368893409836065,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            674673.368852459,
+            null
+          ],
+          "physical_attempts": [
+            3.319672131147541,
+            null
+          ],
+          "provider_tokens": [
+            7775.204918032787,
+            null
+          ]
+        },
+        "L6": {
+          "executor_seconds": [
+            7.228344088888889,
+            null
+          ],
+          "model_tariff_nanodollars": [
+            602368.6333333333,
+            null
+          ],
+          "physical_attempts": [
+            2.433333333333333,
+            null
+          ],
+          "provider_tokens": [
+            5682.5888888888885,
+            null
+          ]
+        }
+      }
+    }
+  },
+  "complete_delivery_no_deadline": {
+    "L6_strictly_lower_cost_thresholds": {
+      "executor_seconds": {
+        "all_others_threshold_already_confirmed": false,
+        "all_others_threshold_within_L6_possible_range": false,
+        "versus_all_others_with_possible_delivery": 127,
+        "versus_other_arms_with_possible_delivery": {
+          "L1": 127,
+          "L2": 28,
+          "L3": 38,
+          "L4": 60,
+          "L5": 70
+        }
+      },
+      "model_tariff_nanodollars": {
+        "all_others_threshold_already_confirmed": false,
+        "all_others_threshold_within_L6_possible_range": true,
+        "versus_all_others_with_possible_delivery": 81,
+        "versus_other_arms_with_possible_delivery": {
+          "L1": 71,
+          "L2": 18,
+          "L3": 29,
+          "L4": 51,
+          "L5": 81
+        }
+      },
+      "physical_attempts": {
+        "all_others_threshold_already_confirmed": false,
+        "all_others_threshold_within_L6_possible_range": false,
+        "versus_all_others_with_possible_delivery": 195,
+        "versus_other_arms_with_possible_delivery": {
+          "L1": 195,
+          "L2": 31,
+          "L3": 40,
+          "L4": 60,
+          "L5": 66
+        }
+      },
+      "provider_tokens": {
+        "all_others_threshold_already_confirmed": false,
+        "all_others_threshold_within_L6_possible_range": false,
+        "versus_all_others_with_possible_delivery": 176,
+        "versus_other_arms_with_possible_delivery": {
+          "L1": 176,
+          "L2": 27,
+          "L3": 35,
+          "L4": 56,
+          "L5": 66
+        }
+      }
+    },
+    "confirmed_and_possible_deliveries": {
+      "L1": [
+        0,
+        191
+      ],
+      "L2": [
+        0,
+        134
+      ],
+      "L3": [
+        0,
+        141
+      ],
+      "L4": [
+        0,
+        162
+      ],
+      "L5": [
+        0,
+        122
+      ],
+      "L6": [
+        0,
+        90
+      ]
+    },
+    "cost_per_delivery_bounds": {
+      "L1": {
+        "executor_seconds": [
+          5.1261392617801045,
+          null
+        ],
+        "model_tariff_nanodollars": [
+          769877.4659685864,
+          null
+        ],
+        "physical_attempts": [
+          1.12565445026178,
+          null
+        ],
+        "provider_tokens": [
+          2914.6806282722514,
+          null
+        ]
+      },
+      "L2": {
+        "executor_seconds": [
+          23.694025619402986,
+          null
+        ],
+        "model_tariff_nanodollars": [
+          3147707.574626866,
+          null
+        ],
+        "physical_attempts": [
+          7.074626865671642,
+          null
+        ],
+        "provider_tokens": [
+          19657.544776119405,
+          null
+        ]
+      },
+      "L3": {
+        "executor_seconds": [
+          17.264869198581557,
+          null
+        ],
+        "model_tariff_nanodollars": [
+          1927650.5531914893,
+          null
+        ],
+        "physical_attempts": [
+          5.539007092198582,
+          null
+        ],
+        "provider_tokens": [
+          14721.063829787234,
+          null
+        ]
+      },
+      "L4": {
+        "executor_seconds": [
+          10.955221543209875,
+          null
+        ],
+        "model_tariff_nanodollars": [
+          1074508.8703703703,
+          null
+        ],
+        "physical_attempts": [
+          3.685185185185185,
+          null
+        ],
+        "provider_tokens": [
+          9203.586419753086,
+          null
+        ]
+      },
+      "L5": {
+        "executor_seconds": [
+          9.368893409836065,
+          null
+        ],
+        "model_tariff_nanodollars": [
+          674673.368852459,
+          null
+        ],
+        "physical_attempts": [
+          3.319672131147541,
+          null
+        ],
+        "provider_tokens": [
+          7775.204918032787,
+          null
+        ]
+      },
+      "L6": {
+        "executor_seconds": [
+          7.228344088888889,
+          null
+        ],
+        "model_tariff_nanodollars": [
+          602368.6333333333,
+          null
+        ],
+        "physical_attempts": [
+          2.433333333333333,
+          null
+        ],
+        "provider_tokens": [
+          5682.5888888888885,
+          null
+        ]
+      }
+    }
+  },
+  "original_total_resources_lower_upper": {
+    "L1": {
+      "executor_seconds": [
+        979.092599,
+        979.092599
+      ],
+      "model_tariff_nanodollars": [
+        147046596,
+        null
+      ],
+      "physical_attempts": [
+        215,
+        null
+      ],
+      "provider_tokens": [
+        556704,
+        null
+      ]
+    },
+    "L2": {
+      "executor_seconds": [
+        3174.999433,
+        3174.999433
+      ],
+      "model_tariff_nanodollars": [
+        421792815,
+        null
+      ],
+      "physical_attempts": [
+        948,
+        null
+      ],
+      "provider_tokens": [
+        2634111,
+        null
+      ]
+    },
+    "L3": {
+      "executor_seconds": [
+        2434.346557,
+        2434.346557
+      ],
+      "model_tariff_nanodollars": [
+        271798728,
+        null
+      ],
+      "physical_attempts": [
+        781,
+        null
+      ],
+      "provider_tokens": [
+        2075670,
+        null
+      ]
+    },
+    "L4": {
+      "executor_seconds": [
+        1774.74589,
+        1774.74589
+      ],
+      "model_tariff_nanodollars": [
+        174070437,
+        null
+      ],
+      "physical_attempts": [
+        597,
+        null
+      ],
+      "provider_tokens": [
+        1490981,
+        null
+      ]
+    },
+    "L5": {
+      "executor_seconds": [
+        1143.004996,
+        1143.004996
+      ],
+      "model_tariff_nanodollars": [
+        82310151,
+        null
+      ],
+      "physical_attempts": [
+        405,
+        null
+      ],
+      "provider_tokens": [
+        948575,
+        null
+      ]
+    },
+    "L6": {
+      "executor_seconds": [
+        650.550968,
+        650.550968
+      ],
+      "model_tariff_nanodollars": [
+        54213177,
+        54213177
+      ],
+      "physical_attempts": [
+        219,
+        219
+      ],
+      "provider_tokens": [
+        511433,
+        511433
+      ]
+    }
+  },
+  "scope": "Retrospective original 219 assignments per arm, using all observed resource spending, including failed and late seats. Deadline filtering affects only which deliveries may count in the denominator, with no timed cancellation or end-user latency assumption. Zero deliveries leave cost per delivery undefined. A null cost upper indicates unbounded under these data. Historical model tariff estimates exclude unmetered usage, device costs and personnel, and are not actual invoices.",
+  "separate_four_item_proxy": {
+    "L6_strictly_lower_cost_thresholds": {
+      "executor_seconds": {
+        "all_others_threshold_already_confirmed": true,
+        "all_others_threshold_within_L6_possible_range": true,
+        "versus_all_others_with_possible_delivery": 41,
+        "versus_other_arms_with_possible_delivery": {
+          "L1": 36,
+          "L2": 6,
+          "L3": 8,
+          "L4": 9,
+          "L5": 41
+        }
+      },
+      "model_tariff_nanodollars": {
+        "all_others_threshold_already_confirmed": true,
+        "all_others_threshold_within_L6_possible_range": true,
+        "versus_all_others_with_possible_delivery": 47,
+        "versus_other_arms_with_possible_delivery": {
+          "L1": 20,
+          "L2": 4,
+          "L3": 6,
+          "L4": 7,
+          "L5": 47
+        }
+      },
+      "physical_attempts": {
+        "all_others_threshold_already_confirmed": true,
+        "all_others_threshold_within_L6_possible_range": true,
+        "versus_all_others_with_possible_delivery": 56,
+        "versus_other_arms_with_possible_delivery": {
+          "L1": 56,
+          "L2": 6,
+          "L3": 8,
+          "L4": 9,
+          "L5": 39
+        }
+      },
+      "provider_tokens": {
+        "all_others_threshold_already_confirmed": true,
+        "all_others_threshold_within_L6_possible_range": true,
+        "versus_all_others_with_possible_delivery": 50,
+        "versus_other_arms_with_possible_delivery": {
+          "L1": 50,
+          "L2": 5,
+          "L3": 7,
+          "L4": 8,
+          "L5": 39
+        }
+      }
+    },
+    "confirmed_and_possible_deliveries": {
+      "L1": [
+        47,
+        54
+      ],
+      "L2": [
+        22,
+        25
+      ],
+      "L3": [
+        22,
+        27
+      ],
+      "L4": [
+        19,
+        22
+      ],
+      "L5": [
+        67,
+        71
+      ],
+      "L6": [
+        65,
+        68
+      ]
+    },
+    "cost_per_delivery_bounds": {
+      "L1": {
+        "executor_seconds": [
+          18.131344425925924,
+          20.831757425531915
+        ],
+        "model_tariff_nanodollars": [
+          2723085.111111111,
+          null
+        ],
+        "physical_attempts": [
+          3.9814814814814814,
+          null
+        ],
+        "provider_tokens": [
+          10309.333333333334,
+          null
+        ]
+      },
+      "L2": {
+        "executor_seconds": [
+          126.99997732,
+          144.31815604545454
+        ],
+        "model_tariff_nanodollars": [
+          16871712.6,
+          null
+        ],
+        "physical_attempts": [
+          37.92,
+          null
+        ],
+        "provider_tokens": [
+          105364.44,
+          null
+        ]
+      },
+      "L3": {
+        "executor_seconds": [
+          90.16098359259259,
+          110.65211622727271
+        ],
+        "model_tariff_nanodollars": [
+          10066619.555555556,
+          null
+        ],
+        "physical_attempts": [
+          28.925925925925927,
+          null
+        ],
+        "provider_tokens": [
+          76876.66666666667,
+          null
+        ]
+      },
+      "L4": {
+        "executor_seconds": [
+          80.67026772727273,
+          93.40767842105262
+        ],
+        "model_tariff_nanodollars": [
+          7912292.590909091,
+          null
+        ],
+        "physical_attempts": [
+          27.136363636363637,
+          null
+        ],
+        "provider_tokens": [
+          67771.86363636363,
+          null
+        ]
+      },
+      "L5": {
+        "executor_seconds": [
+          16.098661915492958,
+          17.05977605970149
+        ],
+        "model_tariff_nanodollars": [
+          1159297.9014084507,
+          null
+        ],
+        "physical_attempts": [
+          5.704225352112676,
+          null
+        ],
+        "provider_tokens": [
+          13360.211267605633,
+          null
+        ]
+      },
+      "L6": {
+        "executor_seconds": [
+          9.566926,
+          10.008476430769232
+        ],
+        "model_tariff_nanodollars": [
+          797252.6029411765,
+          834048.8769230769
+        ],
+        "physical_attempts": [
+          3.2205882352941178,
+          3.3692307692307693
+        ],
+        "provider_tokens": [
+          7521.073529411765,
+          7868.2
+        ]
+      }
+    }
+  },
+  "source_sha256": {
+    "confirmation_deadline_sensitivity": "d78844e6930230b2c5295bcc892956015386e560c08d5c8e8e0f3492a7f272a9",
+    "formal_content_button_exact": "dd9d5ceb487a81cd779ccf2e03e28476b209a3af88383872b943ff2912c51cf3",
+    "formal_date_readout": "19eeafecb016e5e696d2df293fe05b0ed2ddd14f446b59c7f4aeb3bff6fe5add",
+    "six_arm_cost_frontier": "b4cfbca1d68a6b1a35d4612a5944527bc923c808de3f23c5fedddc6b6e8de902",
+    "six_arm_tariff_estimate": "4198d6e95e0953ce22d957510bd08b1a4915c84e442554c370e84190278b1190"
+  }
+}

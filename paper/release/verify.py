@@ -120,6 +120,7 @@ def verify(with_fonts: bool) -> None:
     run("Tariff bounds", ARMS / "cache_token_cost.py", "tariff-check")
     run("Direct delivery evidence", ARMS / "formal_delivery_evidence_union.py")
     run("Proxy and direct delivery agreement", "-m", "six_arms.formal_proxy_delivery_agreement")
+    run("Complete-delivery unit cost and strict thresholds", "-m", "six_arms.formal_complete_delivery_cost")
     run("Bilateral values and native controls", "-m", "six_arms.formal_bilateral_value")
     run("Offline binding replay and native first-frame evidence", "-m", "six_arms.formal_binding_value_replay")
     run("Reusable native action receipts", "-m", "six_arms.formal_action_receipt_reuse")
