@@ -1,0 +1,184 @@
+{
+  "affirmative_two_city_requests": 3,
+  "checkpoints": {
+    "after_common_repair": {
+      "additional_failures_by_arm": {
+        "L4": 1
+      },
+      "by_arm": {
+        "L1": {
+          "both_names_reported": 2,
+          "unresolved": 1
+        },
+        "L2": {
+          "both_names_reported": 2,
+          "no_capture": 1
+        },
+        "L3": {
+          "both_names_reported": 1,
+          "no_capture": 1,
+          "unresolved": 1
+        },
+        "L4": {
+          "no_capture": 1,
+          "unlabeled_identical_groups": 1,
+          "unresolved": 1
+        },
+        "L5": {
+          "both_names_reported": 2,
+          "no_capture": 1
+        },
+        "L6": {
+          "both_names_reported": 1,
+          "no_capture": 2
+        }
+      },
+      "delivery_sensitivity": {
+        "arms": {
+          "L1": {
+            "fail": 28,
+            "pass": 0,
+            "unknown": 191
+          },
+          "L2": {
+            "fail": 85,
+            "pass": 0,
+            "unknown": 134
+          },
+          "L3": {
+            "fail": 78,
+            "pass": 0,
+            "unknown": 141
+          },
+          "L4": {
+            "fail": 58,
+            "pass": 0,
+            "unknown": 161
+          },
+          "L5": {
+            "fail": 97,
+            "pass": 0,
+            "unknown": 122
+          },
+          "L6": {
+            "fail": 129,
+            "pass": 0,
+            "unknown": 90
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -161,
+            122
+          ],
+          "L5-L6": [
+            -90,
+            122
+          ]
+        },
+        "total": {
+          "fail": 475,
+          "pass": 0,
+          "unknown": 839
+        }
+      },
+      "prior_failure_overlap_by_arm": {}
+    },
+    "raw_first": {
+      "additional_failures_by_arm": {
+        "L4": 1
+      },
+      "by_arm": {
+        "L1": {
+          "both_names_reported": 2,
+          "unresolved": 1
+        },
+        "L2": {
+          "both_names_reported": 2,
+          "no_capture": 1
+        },
+        "L3": {
+          "both_names_reported": 1,
+          "no_capture": 1,
+          "unresolved": 1
+        },
+        "L4": {
+          "no_capture": 1,
+          "unlabeled_identical_groups": 1,
+          "unresolved": 1
+        },
+        "L5": {
+          "both_names_reported": 2,
+          "no_capture": 1
+        },
+        "L6": {
+          "both_names_reported": 1,
+          "no_capture": 2
+        }
+      },
+      "delivery_sensitivity": {
+        "arms": {
+          "L1": {
+            "fail": 28,
+            "pass": 0,
+            "unknown": 191
+          },
+          "L2": {
+            "fail": 85,
+            "pass": 0,
+            "unknown": 134
+          },
+          "L3": {
+            "fail": 78,
+            "pass": 0,
+            "unknown": 141
+          },
+          "L4": {
+            "fail": 58,
+            "pass": 0,
+            "unknown": 161
+          },
+          "L5": {
+            "fail": 97,
+            "pass": 0,
+            "unknown": 122
+          },
+          "L6": {
+            "fail": 129,
+            "pass": 0,
+            "unknown": 90
+          }
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -161,
+            122
+          ],
+          "L5-L6": [
+            -90,
+            122
+          ]
+        },
+        "total": {
+          "fail": 475,
+          "pass": 0,
+          "unknown": 839
+        }
+      },
+      "prior_failure_overlap_by_arm": {}
+    }
+  },
+  "distinct_native_failure_cards": 1,
+  "scope": "Exploratory closed native-control audit of requests that affirmatively name two distinct cities and register exactly two ViewWeather calls for those cities. A name observation does not certify grouping, actions, or complete delivery. A failure requires two separately bound weather columns with identical rendered text and no distinguishing label. No new independent rating, experiment, or native action was performed.",
+  "source_sha256": {
+    "frozen_inputs": "7c83b20e01f4eb1c0cb5bcc8d06916e862b1585ab6c8594f026f12e77a8a43bb",
+    "native_control_text": "06161a0ac6b0571d55ca1fd47b6f31202d30af30122c0e5c031fe4fb1902280d",
+    "original_request_index": "4c40977e54fff56bdea35b0179cc4adc2da5915bcb5950516f0610fb6686bf44",
+    "prior_direct_delivery": "19eeafecb016e5e696d2df293fe05b0ed2ddd14f446b59c7f4aeb3bff6fe5add"
+  },
+  "weather_call_counts": {
+    "0": 134,
+    "1": 82,
+    "2": 3
+  }
+}
