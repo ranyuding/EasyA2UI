@@ -1,0 +1,59 @@
+{
+  "scope": "Post-hoc representability and replay on all archived formal L1 responses. Existing outputs are encoded as controlled text and restored before the identical L1 common exit. This is distinct from asking a model to write the controlled format or interpret unrestricted natural language.",
+  "assigned": 219,
+  "provider_replies_with_usage": 215,
+  "original_wire_shapes": {
+    "readable": 214,
+    "original_provider_bytes_equal": 214,
+    "unreadable": 1
+  },
+  "roundtrip_outcomes": {
+    "exact_document_roundtrip": 214,
+    "missing_provider_reply": 4,
+    "original_native_parser_rejected": 1
+  },
+  "native_parse_accepted_original_terminal_by_conversion": {
+    "accepted/exact_document_roundtrip": 91,
+    "artifact_checks_rejected/exact_document_roundtrip": 3,
+    "geometry_unknown/exact_document_roundtrip": 2,
+    "geometry_unresolved/exact_document_roundtrip": 118
+  },
+  "exact_common_exit_replays": 214,
+  "original_terminal_outcomes": {
+    "accepted": 91,
+    "callback_failed": 4,
+    "geometry_unknown": 2,
+    "geometry_unresolved": 118,
+    "artifact_checks_rejected": 3,
+    "stage_rejected": 1
+  },
+  "restored_terminal_outcomes_within_exact_replays": {
+    "accepted": 91,
+    "geometry_unknown": 2,
+    "geometry_unresolved": 118,
+    "artifact_checks_rejected": 3
+  },
+  "encoding_panel": {
+    "schema": "paired deterministic serialization of the same parsed document, not actual model output lengths in the counterfactual format",
+    "pairs": 214,
+    "median_by_representation_feature": {
+      "historical_native_utf8_bytes": 1969.5,
+      "compact_native_utf8_bytes": 1969.5,
+      "controlled_utf8_bytes": 1880,
+      "native_key_occurrences": 97,
+      "controlled_key_occurrences": 68,
+      "native_container_depth": 8,
+      "controlled_value_depth": 4
+    },
+    "controlled_utf8_shorter_pairs": 181
+  },
+  "new_model_calls": 0,
+  "new_device_runs": 0,
+  "source_sha256": {
+    "formal_plan": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+    "observation_index": "620c51e4c95436dfa15b0cf2bd429ece8cd873b88716d481a3f7f3afc047fad2",
+    "format_burden": "22e391ca36fb05cd59cfc9b138e00dc5cc5fd22be49809362495aebcd2508a4d",
+    "controlled_codec": "6a221663feb31556f8beb34a4ca0155e87b755e3eacd51365f7ad59dd1e0342f",
+    "private_outcome_ledger": "83cc56ec87bf579157b93d3e369a914147f6cd3ac52691ad17b55724aa5ce08a"
+  }
+}

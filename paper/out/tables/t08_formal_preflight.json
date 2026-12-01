@@ -1,0 +1,25 @@
+{
+  "scope": "Prospective paired reruns on the previously used formal roster; not new independent queries.",
+  "assigned_per_format": 219,
+  "stratification": {
+    "2x2": 169,
+    "2x4": 50
+  },
+  "pair_order_counts": {
+    "2x2": {
+      "direct": 85,
+      "controlled_text": 84
+    },
+    "2x4": {
+      "direct": 25,
+      "controlled_text": 25
+    }
+  },
+  "verified_archived_direct_prompts": 219,
+  "pairs_with_identical_business_message": 219,
+  "planned_provider_intents": 438,
+  "sent_provider_intents": 0,
+  "status": "prepared_no_requests",
+  "schedule_sha256": "da38ae2c250cef17a1be624df222e124dd86fa2142d7493c23ee2ae1533949da",
+  "inference": "The two formats share the frozen business source, model and common output gates. Only the declared response format and its example differ. Pair order is randomized within dimension, each pair remains adjacent. No output or independent topic transfers are implied by preflight."
+}
