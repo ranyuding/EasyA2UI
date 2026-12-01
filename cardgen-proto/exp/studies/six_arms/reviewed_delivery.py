@@ -251,7 +251,9 @@ def original_pairs_by_unit(audit):
     ]
 
 
-def evaluate(root, votes, *, reviewers, adjudications=(), applicability=()):
+def evaluate(
+    root, votes, *, reviewers, adjudications=(), applicability=(), on_decisions=None
+):
     name, sha = replay.GRIDS["original"]
     rows = replay.load_rows(root / "followup_evidence_20261128" / name, sha)
     grid = {(r["task_id"], r["arm"], r["checkpoint"]): r for r in rows}
@@ -259,7 +261,10 @@ def evaluate(root, votes, *, reviewers, adjudications=(), applicability=()):
         grid, votes, reviewers, adjudications, applicability
     )
     original_units = original_pairs_by_unit(audit)
-    output = replay.score_observations(root, rows)
+    if on_decisions is None:
+        output = replay.score_observations(root, rows)
+    else:
+        output = replay.score_observations(root, rows, on_decisions=on_decisions)
     output["base_observations_sha256"] = sha
     output["resolution_counts"] = dict(Counter(r["resolution"] for r in audit))
     output["original_ballot_pairs_by_seat"] = cross_tabs

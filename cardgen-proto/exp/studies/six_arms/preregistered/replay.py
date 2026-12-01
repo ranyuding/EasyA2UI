@@ -24,7 +24,7 @@ def load_rows(path, digest):
     return [json.loads(line) for line in verified(path, digest).splitlines()]
 
 
-def score_observations(root, rows):
+def score_observations(root, rows, *, on_decisions=None):
     # The archived modules use sibling imports, which can already be cached.
     for filename, digest in CODE.items():
         verified(DIRECTORY / filename, digest)
@@ -106,6 +106,8 @@ def score_observations(root, rows):
             "families": len({r["family"] for r in members}),
             "phases": phases,
         }
+    if on_decisions is not None:
+        on_decisions(decisions)
     return {
         "code_sha256": CODE,
         "observations": len(rows),
