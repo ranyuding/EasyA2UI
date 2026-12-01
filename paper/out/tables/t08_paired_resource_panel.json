@@ -1,0 +1,60 @@
+{
+  "scope": "Format shape counts parseable response text. Price compares the same tasks with two verified provider replies, under the published tariff, not actual bills.",
+  "arms": {
+    "direct": {
+      "verified_replies": 217,
+      "decoded": 217,
+      "median_written_fields": 98,
+      "median_written_depth": 8,
+      "median_transcription_ms": null,
+      "both_receipts_pairs": 215,
+      "paired_usage_list_price": {
+        "priced_requests": 215,
+        "unmetered_or_unexecuted": 0,
+        "metered_without_classified_clock": 0,
+        "windows": {
+          "peak": {
+            "prompt_cache_hit_tokens": 367450,
+            "prompt_cache_miss_tokens": 43218,
+            "completion_tokens": 145776,
+            "priced_requests": 215
+          },
+          "off_peak": {},
+          "cross_boundary": {}
+        },
+        "estimate_priced_requests_only": {
+          "lower_nanodollars": 190101300,
+          "upper_nanodollars": 190101300
+        }
+      }
+    },
+    "controlled_text": {
+      "verified_replies": 215,
+      "decoded": 214,
+      "median_written_fields": 69.0,
+      "median_written_depth": 4.0,
+      "median_transcription_ms": 0.405,
+      "both_receipts_pairs": 215,
+      "paired_usage_list_price": {
+        "priced_requests": 215,
+        "unmetered_or_unexecuted": 0,
+        "metered_without_classified_clock": 0,
+        "windows": {
+          "peak": {
+            "prompt_cache_hit_tokens": 249856,
+            "prompt_cache_miss_tokens": 149632,
+            "completion_tokens": 138638,
+            "priced_requests": 215
+          },
+          "off_peak": {},
+          "cross_boundary": {}
+        },
+        "estimate_priced_requests_only": {
+          "lower_nanodollars": 212754336,
+          "upper_nanodollars": 212754336
+        }
+      }
+    }
+  },
+  "combined_summary_sha256": "531898b74179a37c5e35fa496b57b5957eb7c0dd0a93da37f50980348e212981"
+}

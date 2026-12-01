@@ -1,0 +1,1433 @@
+{
+  "scope": "Registered response-format rerun on the previously used formal cohort. Technical output only.",
+  "decision_order": [
+    "direct",
+    "controlled_text"
+  ],
+  "metric_difference": "Controlled text minus direct among seats with verified measurements for that metric in both arms.",
+  "latency_scope": "Provider HTTP time and live executor time are distinct clocks. Neither includes native rendering.",
+  "tariff": {
+    "model": "deepseek-flash",
+    "list_price_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "holiday_source": "https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm",
+    "verified_utc_date": "2026-12-01",
+    "estimated_nanodollars_per_token": {
+      "peak": {
+        "prompt_cache_hit_tokens": 6,
+        "prompt_cache_miss_tokens": 300,
+        "completion_tokens": 1200
+      },
+      "off_peak": {
+        "prompt_cache_hit_tokens": 3,
+        "prompt_cache_miss_tokens": 150,
+        "completion_tokens": 600
+      }
+    },
+    "scope": "List-priced measured usage only. Boundary requests contribute both whole-request price limits. Actual billing is unavailable."
+  },
+  "all_assigned": {
+    "families": 200,
+    "technical": {
+      "total_assigned": 219,
+      "complete_pairs": 209,
+      "pairs_with_missing": 10,
+      "both_pass": 74,
+      "both_fail": 107,
+      "all_assigned_point_difference": null,
+      "paired_cluster_percentile_ci95": null,
+      "equal_family_weight_sensitivity_difference": null,
+      "interval_status": "有缺测；仅全队列差值上下界，不把缺测剔除后宣告优效。",
+      "only_direct_pass": 19,
+      "only_controlled_text_pass": 9,
+      "all_assigned_difference_bounds_controlled_minus_direct": [
+        -0.0821917808219178,
+        -0.0228310502283105
+      ]
+    },
+    "arms": {
+      "direct": {
+        "counts": {
+          "pass": 94,
+          "fail": 118,
+          "missing": 7
+        },
+        "accepted_count_range": [
+          94,
+          101
+        ],
+        "technical_status_counts": {
+          "accepted": 94,
+          "artifact_checks_rejected": 2,
+          "geometry_unknown": 5,
+          "geometry_unresolved": 116,
+          "provider_receipt_unavailable": 1,
+          "unexecuted": 1
+        },
+        "list_price": {
+          "priced_requests": 217,
+          "unmetered_or_unexecuted": 2,
+          "metered_without_classified_clock": 0,
+          "windows": {
+            "peak": {
+              "prompt_cache_hit_tokens": 370650,
+              "prompt_cache_miss_tokens": 43656,
+              "completion_tokens": 146784,
+              "priced_requests": 217
+            },
+            "off_peak": {},
+            "cross_boundary": {}
+          },
+          "estimate_priced_requests_only": {
+            "lower_nanodollars": 191461500,
+            "upper_nanodollars": 191461500
+          }
+        }
+      },
+      "controlled_text": {
+        "counts": {
+          "pass": 83,
+          "fail": 130,
+          "missing": 6
+        },
+        "accepted_count_range": [
+          83,
+          89
+        ],
+        "technical_status_counts": {
+          "accepted": 83,
+          "artifact_checks_rejected": 1,
+          "controlled_format_rejected": 1,
+          "geometry_unknown": 2,
+          "geometry_unresolved": 128,
+          "provider_receipt_unavailable": 3,
+          "unexecuted": 1
+        },
+        "list_price": {
+          "priced_requests": 215,
+          "unmetered_or_unexecuted": 4,
+          "metered_without_classified_clock": 0,
+          "windows": {
+            "peak": {
+              "prompt_cache_hit_tokens": 249856,
+              "prompt_cache_miss_tokens": 149632,
+              "completion_tokens": 138638,
+              "priced_requests": 215
+            },
+            "off_peak": {},
+            "cross_boundary": {}
+          },
+          "estimate_priced_requests_only": {
+            "lower_nanodollars": 212754336,
+            "upper_nanodollars": 212754336
+          }
+        }
+      }
+    },
+    "paired_measured_differences": {
+      "http_ms": {
+        "paired": 215,
+        "median_controlled_minus_direct": -173.357,
+        "controlled_lower": 131,
+        "equal": 0,
+        "controlled_higher": 84
+      },
+      "live_execution_ms": {
+        "paired": 215,
+        "median_controlled_minus_direct": -175.965,
+        "controlled_lower": 131,
+        "equal": 0,
+        "controlled_higher": 84
+      },
+      "prompt_tokens": {
+        "paired": 215,
+        "median_controlled_minus_direct": -52,
+        "controlled_lower": 215,
+        "equal": 0,
+        "controlled_higher": 0
+      },
+      "completion_tokens": {
+        "paired": 215,
+        "median_controlled_minus_direct": -35,
+        "controlled_lower": 176,
+        "equal": 1,
+        "controlled_higher": 38
+      },
+      "total_tokens": {
+        "paired": 215,
+        "median_controlled_minus_direct": -87,
+        "controlled_lower": 198,
+        "equal": 0,
+        "controlled_higher": 17
+      },
+      "prompt_cache_hit_tokens": {
+        "paired": 215,
+        "median_controlled_minus_direct": -512,
+        "controlled_lower": 212,
+        "equal": 3,
+        "controlled_higher": 0
+      },
+      "prompt_cache_miss_tokens": {
+        "paired": 215,
+        "median_controlled_minus_direct": 460,
+        "controlled_lower": 3,
+        "equal": 0,
+        "controlled_higher": 212
+      }
+    }
+  },
+  "strata": {
+    "2x2": {
+      "families": 150,
+      "technical": {
+        "total_assigned": 169,
+        "complete_pairs": 163,
+        "pairs_with_missing": 6,
+        "both_pass": 74,
+        "both_fail": 66,
+        "all_assigned_point_difference": null,
+        "paired_cluster_percentile_ci95": null,
+        "equal_family_weight_sensitivity_difference": null,
+        "interval_status": "有缺测；仅全队列差值上下界，不把缺测剔除后宣告优效。",
+        "only_direct_pass": 15,
+        "only_controlled_text_pass": 8,
+        "all_assigned_difference_bounds_controlled_minus_direct": [
+          -0.07100591715976332,
+          -0.01775147928994083
+        ]
+      },
+      "arms": {
+        "direct": {
+          "counts": {
+            "pass": 90,
+            "fail": 75,
+            "missing": 4
+          },
+          "accepted_count_range": [
+            90,
+            94
+          ],
+          "technical_status_counts": {
+            "accepted": 90,
+            "geometry_unknown": 2,
+            "geometry_unresolved": 75,
+            "provider_receipt_unavailable": 1,
+            "unexecuted": 1
+          },
+          "list_price": {
+            "priced_requests": 167,
+            "unmetered_or_unexecuted": 2,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 276698,
+                "prompt_cache_miss_tokens": 33048,
+                "completion_tokens": 94974,
+                "priced_requests": 167
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 125543388,
+              "upper_nanodollars": 125543388
+            }
+          }
+        },
+        "controlled_text": {
+          "counts": {
+            "pass": 82,
+            "fail": 82,
+            "missing": 5
+          },
+          "accepted_count_range": [
+            82,
+            87
+          ],
+          "technical_status_counts": {
+            "accepted": 82,
+            "geometry_unknown": 1,
+            "geometry_unresolved": 82,
+            "provider_receipt_unavailable": 3,
+            "unexecuted": 1
+          },
+          "list_price": {
+            "priced_requests": 165,
+            "unmetered_or_unexecuted": 4,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 192128,
+                "prompt_cache_miss_tokens": 105400,
+                "completion_tokens": 87787,
+                "priced_requests": 165
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 138117168,
+              "upper_nanodollars": 138117168
+            }
+          }
+        }
+      },
+      "paired_measured_differences": {
+        "http_ms": {
+          "paired": 165,
+          "median_controlled_minus_direct": -184.839,
+          "controlled_lower": 105,
+          "equal": 0,
+          "controlled_higher": 60
+        },
+        "live_execution_ms": {
+          "paired": 165,
+          "median_controlled_minus_direct": -195.199,
+          "controlled_lower": 105,
+          "equal": 0,
+          "controlled_higher": 60
+        },
+        "prompt_tokens": {
+          "paired": 165,
+          "median_controlled_minus_direct": -52,
+          "controlled_lower": 165,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "completion_tokens": {
+          "paired": 165,
+          "median_controlled_minus_direct": -37,
+          "controlled_lower": 151,
+          "equal": 0,
+          "controlled_higher": 14
+        },
+        "total_tokens": {
+          "paired": 165,
+          "median_controlled_minus_direct": -89,
+          "controlled_lower": 160,
+          "equal": 0,
+          "controlled_higher": 5
+        },
+        "prompt_cache_hit_tokens": {
+          "paired": 165,
+          "median_controlled_minus_direct": -512,
+          "controlled_lower": 162,
+          "equal": 3,
+          "controlled_higher": 0
+        },
+        "prompt_cache_miss_tokens": {
+          "paired": 165,
+          "median_controlled_minus_direct": 460,
+          "controlled_lower": 3,
+          "equal": 0,
+          "controlled_higher": 162
+        }
+      }
+    },
+    "2x2/controlled_text_first": {
+      "families": 78,
+      "technical": {
+        "total_assigned": 84,
+        "complete_pairs": 81,
+        "pairs_with_missing": 3,
+        "both_pass": 32,
+        "both_fail": 36,
+        "all_assigned_point_difference": null,
+        "paired_cluster_percentile_ci95": null,
+        "equal_family_weight_sensitivity_difference": null,
+        "interval_status": "有缺测；仅全队列差值上下界，不把缺测剔除后宣告优效。",
+        "only_direct_pass": 9,
+        "only_controlled_text_pass": 4,
+        "all_assigned_difference_bounds_controlled_minus_direct": [
+          -0.08333333333333333,
+          -0.03571428571428571
+        ]
+      },
+      "arms": {
+        "direct": {
+          "counts": {
+            "pass": 41,
+            "fail": 41,
+            "missing": 2
+          },
+          "accepted_count_range": [
+            41,
+            43
+          ],
+          "technical_status_counts": {
+            "accepted": 41,
+            "geometry_unknown": 1,
+            "geometry_unresolved": 41,
+            "unexecuted": 1
+          },
+          "list_price": {
+            "priced_requests": 83,
+            "unmetered_or_unexecuted": 1,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 139885,
+                "prompt_cache_miss_tokens": 16541,
+                "completion_tokens": 49283,
+                "priced_requests": 83
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 64941210,
+              "upper_nanodollars": 64941210
+            }
+          }
+        },
+        "controlled_text": {
+          "counts": {
+            "pass": 36,
+            "fail": 46,
+            "missing": 2
+          },
+          "accepted_count_range": [
+            36,
+            38
+          ],
+          "technical_status_counts": {
+            "accepted": 36,
+            "geometry_unknown": 1,
+            "geometry_unresolved": 46,
+            "provider_receipt_unavailable": 1
+          },
+          "list_price": {
+            "priced_requests": 83,
+            "unmetered_or_unexecuted": 1,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 97152,
+                "prompt_cache_miss_tokens": 54958,
+                "completion_tokens": 46215,
+                "priced_requests": 83
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 72528312,
+              "upper_nanodollars": 72528312
+            }
+          }
+        }
+      },
+      "paired_measured_differences": {
+        "http_ms": {
+          "paired": 83,
+          "median_controlled_minus_direct": -163.025,
+          "controlled_lower": 47,
+          "equal": 0,
+          "controlled_higher": 36
+        },
+        "live_execution_ms": {
+          "paired": 83,
+          "median_controlled_minus_direct": -165.348,
+          "controlled_lower": 47,
+          "equal": 0,
+          "controlled_higher": 36
+        },
+        "prompt_tokens": {
+          "paired": 83,
+          "median_controlled_minus_direct": -52,
+          "controlled_lower": 83,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "completion_tokens": {
+          "paired": 83,
+          "median_controlled_minus_direct": -37,
+          "controlled_lower": 74,
+          "equal": 0,
+          "controlled_higher": 9
+        },
+        "total_tokens": {
+          "paired": 83,
+          "median_controlled_minus_direct": -89,
+          "controlled_lower": 79,
+          "equal": 0,
+          "controlled_higher": 4
+        },
+        "prompt_cache_hit_tokens": {
+          "paired": 83,
+          "median_controlled_minus_direct": -512,
+          "controlled_lower": 81,
+          "equal": 2,
+          "controlled_higher": 0
+        },
+        "prompt_cache_miss_tokens": {
+          "paired": 83,
+          "median_controlled_minus_direct": 460,
+          "controlled_lower": 2,
+          "equal": 0,
+          "controlled_higher": 81
+        }
+      }
+    },
+    "2x2/direct_first": {
+      "families": 77,
+      "technical": {
+        "total_assigned": 85,
+        "complete_pairs": 82,
+        "pairs_with_missing": 3,
+        "both_pass": 42,
+        "both_fail": 30,
+        "all_assigned_point_difference": null,
+        "paired_cluster_percentile_ci95": null,
+        "equal_family_weight_sensitivity_difference": null,
+        "interval_status": "有缺测；仅全队列差值上下界，不把缺测剔除后宣告优效。",
+        "only_direct_pass": 6,
+        "only_controlled_text_pass": 4,
+        "all_assigned_difference_bounds_controlled_minus_direct": [
+          -0.058823529411764705,
+          0.0
+        ]
+      },
+      "arms": {
+        "direct": {
+          "counts": {
+            "pass": 49,
+            "fail": 34,
+            "missing": 2
+          },
+          "accepted_count_range": [
+            49,
+            51
+          ],
+          "technical_status_counts": {
+            "accepted": 49,
+            "geometry_unknown": 1,
+            "geometry_unresolved": 34,
+            "provider_receipt_unavailable": 1
+          },
+          "list_price": {
+            "priced_requests": 84,
+            "unmetered_or_unexecuted": 1,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 136813,
+                "prompt_cache_miss_tokens": 16507,
+                "completion_tokens": 45691,
+                "priced_requests": 84
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 60602178,
+              "upper_nanodollars": 60602178
+            }
+          }
+        },
+        "controlled_text": {
+          "counts": {
+            "pass": 46,
+            "fail": 36,
+            "missing": 3
+          },
+          "accepted_count_range": [
+            46,
+            49
+          ],
+          "technical_status_counts": {
+            "accepted": 46,
+            "geometry_unresolved": 36,
+            "provider_receipt_unavailable": 2,
+            "unexecuted": 1
+          },
+          "list_price": {
+            "priced_requests": 82,
+            "unmetered_or_unexecuted": 3,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 94976,
+                "prompt_cache_miss_tokens": 50442,
+                "completion_tokens": 41572,
+                "priced_requests": 82
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 65588856,
+              "upper_nanodollars": 65588856
+            }
+          }
+        }
+      },
+      "paired_measured_differences": {
+        "http_ms": {
+          "paired": 82,
+          "median_controlled_minus_direct": -232.372,
+          "controlled_lower": 58,
+          "equal": 0,
+          "controlled_higher": 24
+        },
+        "live_execution_ms": {
+          "paired": 82,
+          "median_controlled_minus_direct": -224.9175,
+          "controlled_lower": 58,
+          "equal": 0,
+          "controlled_higher": 24
+        },
+        "prompt_tokens": {
+          "paired": 82,
+          "median_controlled_minus_direct": -52.0,
+          "controlled_lower": 82,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "completion_tokens": {
+          "paired": 82,
+          "median_controlled_minus_direct": -37.0,
+          "controlled_lower": 77,
+          "equal": 0,
+          "controlled_higher": 5
+        },
+        "total_tokens": {
+          "paired": 82,
+          "median_controlled_minus_direct": -89.0,
+          "controlled_lower": 81,
+          "equal": 0,
+          "controlled_higher": 1
+        },
+        "prompt_cache_hit_tokens": {
+          "paired": 82,
+          "median_controlled_minus_direct": -512.0,
+          "controlled_lower": 81,
+          "equal": 1,
+          "controlled_higher": 0
+        },
+        "prompt_cache_miss_tokens": {
+          "paired": 82,
+          "median_controlled_minus_direct": 460.0,
+          "controlled_lower": 1,
+          "equal": 0,
+          "controlled_higher": 81
+        }
+      }
+    },
+    "2x4": {
+      "families": 50,
+      "technical": {
+        "total_assigned": 50,
+        "complete_pairs": 46,
+        "pairs_with_missing": 4,
+        "both_pass": 0,
+        "both_fail": 41,
+        "all_assigned_point_difference": null,
+        "paired_cluster_percentile_ci95": null,
+        "equal_family_weight_sensitivity_difference": null,
+        "interval_status": "有缺测；仅全队列差值上下界，不把缺测剔除后宣告优效。",
+        "only_direct_pass": 4,
+        "only_controlled_text_pass": 1,
+        "all_assigned_difference_bounds_controlled_minus_direct": [
+          -0.12,
+          -0.04
+        ]
+      },
+      "arms": {
+        "direct": {
+          "counts": {
+            "pass": 4,
+            "fail": 43,
+            "missing": 3
+          },
+          "accepted_count_range": [
+            4,
+            7
+          ],
+          "technical_status_counts": {
+            "accepted": 4,
+            "artifact_checks_rejected": 2,
+            "geometry_unknown": 3,
+            "geometry_unresolved": 41
+          },
+          "list_price": {
+            "priced_requests": 50,
+            "unmetered_or_unexecuted": 0,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 93952,
+                "prompt_cache_miss_tokens": 10608,
+                "completion_tokens": 51810,
+                "priced_requests": 50
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 65918112,
+              "upper_nanodollars": 65918112
+            }
+          }
+        },
+        "controlled_text": {
+          "counts": {
+            "pass": 1,
+            "fail": 48,
+            "missing": 1
+          },
+          "accepted_count_range": [
+            1,
+            2
+          ],
+          "technical_status_counts": {
+            "accepted": 1,
+            "artifact_checks_rejected": 1,
+            "controlled_format_rejected": 1,
+            "geometry_unknown": 1,
+            "geometry_unresolved": 46
+          },
+          "list_price": {
+            "priced_requests": 50,
+            "unmetered_or_unexecuted": 0,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 57728,
+                "prompt_cache_miss_tokens": 44232,
+                "completion_tokens": 50851,
+                "priced_requests": 50
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 74637168,
+              "upper_nanodollars": 74637168
+            }
+          }
+        }
+      },
+      "paired_measured_differences": {
+        "http_ms": {
+          "paired": 50,
+          "median_controlled_minus_direct": -66.2545,
+          "controlled_lower": 26,
+          "equal": 0,
+          "controlled_higher": 24
+        },
+        "live_execution_ms": {
+          "paired": 50,
+          "median_controlled_minus_direct": -70.122,
+          "controlled_lower": 26,
+          "equal": 0,
+          "controlled_higher": 24
+        },
+        "prompt_tokens": {
+          "paired": 50,
+          "median_controlled_minus_direct": -52.0,
+          "controlled_lower": 50,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "completion_tokens": {
+          "paired": 50,
+          "median_controlled_minus_direct": -1.5,
+          "controlled_lower": 25,
+          "equal": 1,
+          "controlled_higher": 24
+        },
+        "total_tokens": {
+          "paired": 50,
+          "median_controlled_minus_direct": -53.5,
+          "controlled_lower": 38,
+          "equal": 0,
+          "controlled_higher": 12
+        },
+        "prompt_cache_hit_tokens": {
+          "paired": 50,
+          "median_controlled_minus_direct": -704.0,
+          "controlled_lower": 50,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "prompt_cache_miss_tokens": {
+          "paired": 50,
+          "median_controlled_minus_direct": 652.0,
+          "controlled_lower": 0,
+          "equal": 0,
+          "controlled_higher": 50
+        }
+      }
+    },
+    "2x4/controlled_text_first": {
+      "families": 25,
+      "technical": {
+        "total_assigned": 25,
+        "complete_pairs": 24,
+        "pairs_with_missing": 1,
+        "both_pass": 0,
+        "both_fail": 21,
+        "all_assigned_point_difference": null,
+        "paired_cluster_percentile_ci95": null,
+        "equal_family_weight_sensitivity_difference": null,
+        "interval_status": "有缺测；仅全队列差值上下界，不把缺测剔除后宣告优效。",
+        "only_direct_pass": 3,
+        "only_controlled_text_pass": 0,
+        "all_assigned_difference_bounds_controlled_minus_direct": [
+          -0.16,
+          -0.12
+        ]
+      },
+      "arms": {
+        "direct": {
+          "counts": {
+            "pass": 3,
+            "fail": 21,
+            "missing": 1
+          },
+          "accepted_count_range": [
+            3,
+            4
+          ],
+          "technical_status_counts": {
+            "accepted": 3,
+            "artifact_checks_rejected": 1,
+            "geometry_unknown": 1,
+            "geometry_unresolved": 20
+          },
+          "list_price": {
+            "priced_requests": 25,
+            "unmetered_or_unexecuted": 0,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 44928,
+                "prompt_cache_miss_tokens": 5900,
+                "completion_tokens": 26382,
+                "priced_requests": 25
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 33697968,
+              "upper_nanodollars": 33697968
+            }
+          }
+        },
+        "controlled_text": {
+          "counts": {
+            "pass": 0,
+            "fail": 25,
+            "missing": 0
+          },
+          "accepted_count_range": [
+            0,
+            0
+          ],
+          "technical_status_counts": {
+            "controlled_format_rejected": 1,
+            "geometry_unresolved": 24
+          },
+          "list_price": {
+            "priced_requests": 25,
+            "unmetered_or_unexecuted": 0,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 28928,
+                "prompt_cache_miss_tokens": 20600,
+                "completion_tokens": 25244,
+                "priced_requests": 25
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 36646368,
+              "upper_nanodollars": 36646368
+            }
+          }
+        }
+      },
+      "paired_measured_differences": {
+        "http_ms": {
+          "paired": 25,
+          "median_controlled_minus_direct": -94.324,
+          "controlled_lower": 14,
+          "equal": 0,
+          "controlled_higher": 11
+        },
+        "live_execution_ms": {
+          "paired": 25,
+          "median_controlled_minus_direct": -89.65,
+          "controlled_lower": 14,
+          "equal": 0,
+          "controlled_higher": 11
+        },
+        "prompt_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": -52,
+          "controlled_lower": 25,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "completion_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": -20,
+          "controlled_lower": 14,
+          "equal": 0,
+          "controlled_higher": 11
+        },
+        "total_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": -72,
+          "controlled_lower": 22,
+          "equal": 0,
+          "controlled_higher": 3
+        },
+        "prompt_cache_hit_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": -640,
+          "controlled_lower": 25,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "prompt_cache_miss_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": 588,
+          "controlled_lower": 0,
+          "equal": 0,
+          "controlled_higher": 25
+        }
+      }
+    },
+    "2x4/direct_first": {
+      "families": 25,
+      "technical": {
+        "total_assigned": 25,
+        "complete_pairs": 22,
+        "pairs_with_missing": 3,
+        "both_pass": 0,
+        "both_fail": 20,
+        "all_assigned_point_difference": null,
+        "paired_cluster_percentile_ci95": null,
+        "equal_family_weight_sensitivity_difference": null,
+        "interval_status": "有缺测；仅全队列差值上下界，不把缺测剔除后宣告优效。",
+        "only_direct_pass": 1,
+        "only_controlled_text_pass": 1,
+        "all_assigned_difference_bounds_controlled_minus_direct": [
+          -0.08,
+          0.04
+        ]
+      },
+      "arms": {
+        "direct": {
+          "counts": {
+            "pass": 1,
+            "fail": 22,
+            "missing": 2
+          },
+          "accepted_count_range": [
+            1,
+            3
+          ],
+          "technical_status_counts": {
+            "accepted": 1,
+            "artifact_checks_rejected": 1,
+            "geometry_unknown": 2,
+            "geometry_unresolved": 21
+          },
+          "list_price": {
+            "priced_requests": 25,
+            "unmetered_or_unexecuted": 0,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 49024,
+                "prompt_cache_miss_tokens": 4708,
+                "completion_tokens": 25428,
+                "priced_requests": 25
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 32220144,
+              "upper_nanodollars": 32220144
+            }
+          }
+        },
+        "controlled_text": {
+          "counts": {
+            "pass": 1,
+            "fail": 23,
+            "missing": 1
+          },
+          "accepted_count_range": [
+            1,
+            2
+          ],
+          "technical_status_counts": {
+            "accepted": 1,
+            "artifact_checks_rejected": 1,
+            "geometry_unknown": 1,
+            "geometry_unresolved": 22
+          },
+          "list_price": {
+            "priced_requests": 25,
+            "unmetered_or_unexecuted": 0,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 28800,
+                "prompt_cache_miss_tokens": 23632,
+                "completion_tokens": 25607,
+                "priced_requests": 25
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 37990800,
+              "upper_nanodollars": 37990800
+            }
+          }
+        }
+      },
+      "paired_measured_differences": {
+        "http_ms": {
+          "paired": 25,
+          "median_controlled_minus_direct": 50.394,
+          "controlled_lower": 12,
+          "equal": 0,
+          "controlled_higher": 13
+        },
+        "live_execution_ms": {
+          "paired": 25,
+          "median_controlled_minus_direct": 57.126,
+          "controlled_lower": 12,
+          "equal": 0,
+          "controlled_higher": 13
+        },
+        "prompt_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": -52,
+          "controlled_lower": 25,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "completion_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": 9,
+          "controlled_lower": 11,
+          "equal": 1,
+          "controlled_higher": 13
+        },
+        "total_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": -43,
+          "controlled_lower": 16,
+          "equal": 0,
+          "controlled_higher": 9
+        },
+        "prompt_cache_hit_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": -768,
+          "controlled_lower": 25,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "prompt_cache_miss_tokens": {
+          "paired": 25,
+          "median_controlled_minus_direct": 716,
+          "controlled_lower": 0,
+          "equal": 0,
+          "controlled_higher": 25
+        }
+      }
+    },
+    "controlled_text_first": {
+      "families": 103,
+      "technical": {
+        "total_assigned": 109,
+        "complete_pairs": 105,
+        "pairs_with_missing": 4,
+        "both_pass": 32,
+        "both_fail": 57,
+        "all_assigned_point_difference": null,
+        "paired_cluster_percentile_ci95": null,
+        "equal_family_weight_sensitivity_difference": null,
+        "interval_status": "有缺测；仅全队列差值上下界，不把缺测剔除后宣告优效。",
+        "only_direct_pass": 12,
+        "only_controlled_text_pass": 4,
+        "all_assigned_difference_bounds_controlled_minus_direct": [
+          -0.10091743119266056,
+          -0.05504587155963303
+        ]
+      },
+      "arms": {
+        "direct": {
+          "counts": {
+            "pass": 44,
+            "fail": 62,
+            "missing": 3
+          },
+          "accepted_count_range": [
+            44,
+            47
+          ],
+          "technical_status_counts": {
+            "accepted": 44,
+            "artifact_checks_rejected": 1,
+            "geometry_unknown": 2,
+            "geometry_unresolved": 61,
+            "unexecuted": 1
+          },
+          "list_price": {
+            "priced_requests": 108,
+            "unmetered_or_unexecuted": 1,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 184813,
+                "prompt_cache_miss_tokens": 22441,
+                "completion_tokens": 75665,
+                "priced_requests": 108
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 98639178,
+              "upper_nanodollars": 98639178
+            }
+          }
+        },
+        "controlled_text": {
+          "counts": {
+            "pass": 36,
+            "fail": 71,
+            "missing": 2
+          },
+          "accepted_count_range": [
+            36,
+            38
+          ],
+          "technical_status_counts": {
+            "accepted": 36,
+            "controlled_format_rejected": 1,
+            "geometry_unknown": 1,
+            "geometry_unresolved": 70,
+            "provider_receipt_unavailable": 1
+          },
+          "list_price": {
+            "priced_requests": 108,
+            "unmetered_or_unexecuted": 1,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 126080,
+                "prompt_cache_miss_tokens": 75558,
+                "completion_tokens": 71459,
+                "priced_requests": 108
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 109174680,
+              "upper_nanodollars": 109174680
+            }
+          }
+        }
+      },
+      "paired_measured_differences": {
+        "http_ms": {
+          "paired": 108,
+          "median_controlled_minus_direct": -140.984,
+          "controlled_lower": 61,
+          "equal": 0,
+          "controlled_higher": 47
+        },
+        "live_execution_ms": {
+          "paired": 108,
+          "median_controlled_minus_direct": -137.404,
+          "controlled_lower": 61,
+          "equal": 0,
+          "controlled_higher": 47
+        },
+        "prompt_tokens": {
+          "paired": 108,
+          "median_controlled_minus_direct": -52.0,
+          "controlled_lower": 108,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "completion_tokens": {
+          "paired": 108,
+          "median_controlled_minus_direct": -36.5,
+          "controlled_lower": 88,
+          "equal": 0,
+          "controlled_higher": 20
+        },
+        "total_tokens": {
+          "paired": 108,
+          "median_controlled_minus_direct": -88.5,
+          "controlled_lower": 101,
+          "equal": 0,
+          "controlled_higher": 7
+        },
+        "prompt_cache_hit_tokens": {
+          "paired": 108,
+          "median_controlled_minus_direct": -512.0,
+          "controlled_lower": 106,
+          "equal": 2,
+          "controlled_higher": 0
+        },
+        "prompt_cache_miss_tokens": {
+          "paired": 108,
+          "median_controlled_minus_direct": 460.0,
+          "controlled_lower": 2,
+          "equal": 0,
+          "controlled_higher": 106
+        }
+      }
+    },
+    "direct_first": {
+      "families": 102,
+      "technical": {
+        "total_assigned": 110,
+        "complete_pairs": 104,
+        "pairs_with_missing": 6,
+        "both_pass": 42,
+        "both_fail": 50,
+        "all_assigned_point_difference": null,
+        "paired_cluster_percentile_ci95": null,
+        "equal_family_weight_sensitivity_difference": null,
+        "interval_status": "有缺测；仅全队列差值上下界，不把缺测剔除后宣告优效。",
+        "only_direct_pass": 7,
+        "only_controlled_text_pass": 5,
+        "all_assigned_difference_bounds_controlled_minus_direct": [
+          -0.06363636363636363,
+          0.00909090909090909
+        ]
+      },
+      "arms": {
+        "direct": {
+          "counts": {
+            "pass": 50,
+            "fail": 56,
+            "missing": 4
+          },
+          "accepted_count_range": [
+            50,
+            54
+          ],
+          "technical_status_counts": {
+            "accepted": 50,
+            "artifact_checks_rejected": 1,
+            "geometry_unknown": 3,
+            "geometry_unresolved": 55,
+            "provider_receipt_unavailable": 1
+          },
+          "list_price": {
+            "priced_requests": 109,
+            "unmetered_or_unexecuted": 1,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 185837,
+                "prompt_cache_miss_tokens": 21215,
+                "completion_tokens": 71119,
+                "priced_requests": 109
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 92822322,
+              "upper_nanodollars": 92822322
+            }
+          }
+        },
+        "controlled_text": {
+          "counts": {
+            "pass": 47,
+            "fail": 59,
+            "missing": 4
+          },
+          "accepted_count_range": [
+            47,
+            51
+          ],
+          "technical_status_counts": {
+            "accepted": 47,
+            "artifact_checks_rejected": 1,
+            "geometry_unknown": 1,
+            "geometry_unresolved": 58,
+            "provider_receipt_unavailable": 2,
+            "unexecuted": 1
+          },
+          "list_price": {
+            "priced_requests": 107,
+            "unmetered_or_unexecuted": 3,
+            "metered_without_classified_clock": 0,
+            "windows": {
+              "peak": {
+                "prompt_cache_hit_tokens": 123776,
+                "prompt_cache_miss_tokens": 74074,
+                "completion_tokens": 67179,
+                "priced_requests": 107
+              },
+              "off_peak": {},
+              "cross_boundary": {}
+            },
+            "estimate_priced_requests_only": {
+              "lower_nanodollars": 103579656,
+              "upper_nanodollars": 103579656
+            }
+          }
+        }
+      },
+      "paired_measured_differences": {
+        "http_ms": {
+          "paired": 107,
+          "median_controlled_minus_direct": -226.002,
+          "controlled_lower": 70,
+          "equal": 0,
+          "controlled_higher": 37
+        },
+        "live_execution_ms": {
+          "paired": 107,
+          "median_controlled_minus_direct": -224.189,
+          "controlled_lower": 70,
+          "equal": 0,
+          "controlled_higher": 37
+        },
+        "prompt_tokens": {
+          "paired": 107,
+          "median_controlled_minus_direct": -52,
+          "controlled_lower": 107,
+          "equal": 0,
+          "controlled_higher": 0
+        },
+        "completion_tokens": {
+          "paired": 107,
+          "median_controlled_minus_direct": -33,
+          "controlled_lower": 88,
+          "equal": 1,
+          "controlled_higher": 18
+        },
+        "total_tokens": {
+          "paired": 107,
+          "median_controlled_minus_direct": -85,
+          "controlled_lower": 97,
+          "equal": 0,
+          "controlled_higher": 10
+        },
+        "prompt_cache_hit_tokens": {
+          "paired": 107,
+          "median_controlled_minus_direct": -512,
+          "controlled_lower": 106,
+          "equal": 1,
+          "controlled_higher": 0
+        },
+        "prompt_cache_miss_tokens": {
+          "paired": 107,
+          "median_controlled_minus_direct": 460,
+          "controlled_lower": 1,
+          "equal": 0,
+          "controlled_higher": 106
+        }
+      }
+    }
+  },
+  "series_registration_sha256": "f630bd9993914b2106de2c2dd3cdb979c39c5822054501883dfc081ad6d43eb8",
+  "provider_intents": 436,
+  "provider_replies": 432,
+  "known_physical_attempts": 432,
+  "unknown_attempt_count": 4,
+  "unexecuted_intents": 2,
+  "technical_before_common_repair": {
+    "direct": 0,
+    "controlled_text": 0
+  },
+  "segments": [
+    {
+      "status": "stopped_provider_receipt",
+      "provider_intents": 72,
+      "known_physical_attempts": 71,
+      "provider_stop": {
+        "ledger_state": "failed",
+        "http_status": null
+      },
+      "terminal_summary_sha256": "fc102e6db93caf3377d8568b6801679f62fe3fd09739e5c0685c16ab912fd756"
+    },
+    {
+      "status": "stopped_provider_receipt",
+      "provider_intents": 185,
+      "known_physical_attempts": 184,
+      "provider_stop": {
+        "ledger_state": "failed",
+        "http_status": null
+      },
+      "terminal_summary_sha256": "89e4a6ce64f2f0ea45b43a1e736dfd0003b7935bf57e081a459024c3d9bd88ff"
+    },
+    {
+      "status": "stopped_provider_receipt",
+      "provider_intents": 14,
+      "known_physical_attempts": 13,
+      "provider_stop": {
+        "ledger_state": "failed",
+        "http_status": null
+      },
+      "terminal_summary_sha256": "76fef68daa9414aa62c9a11f19c209d767c2139196ad190eb6bc0647f7ce16a3"
+    },
+    {
+      "status": "complete",
+      "provider_intents": 40,
+      "known_physical_attempts": 40,
+      "provider_stop": null,
+      "terminal_summary_sha256": "d7f142161e56121e4b50fb0b02e76ce3c30c9453f38ae6b8325c34dd43932d6f"
+    },
+    {
+      "status": "complete",
+      "provider_intents": 40,
+      "known_physical_attempts": 40,
+      "provider_stop": null,
+      "terminal_summary_sha256": "7aa677cceeab10b6bb571bc0995652095121e33423478f1edbbd4a9bccfc6c06"
+    },
+    {
+      "status": "complete",
+      "provider_intents": 40,
+      "known_physical_attempts": 40,
+      "provider_stop": null,
+      "terminal_summary_sha256": "56ee9e8692dcf712e86e4f468cd5451aca4460fcb3a6c0b6a400f7668e30a024"
+    },
+    {
+      "status": "complete",
+      "provider_intents": 40,
+      "known_physical_attempts": 40,
+      "provider_stop": null,
+      "terminal_summary_sha256": "be40e9cda17be1841ac9eec39a76371f50e935a626b1472ede2386aea2c67fe6"
+    },
+    {
+      "status": "stopped_provider_receipt",
+      "provider_intents": 1,
+      "known_physical_attempts": 0,
+      "provider_stop": {
+        "ledger_state": "failed",
+        "http_status": null
+      },
+      "terminal_summary_sha256": "d40e4cc01aa0fd2a18fa52fb15848d508f82a82a61150cd4eda4fea5fb7b863c"
+    },
+    {
+      "status": "complete",
+      "provider_intents": 4,
+      "known_physical_attempts": 4,
+      "provider_stop": null,
+      "terminal_summary_sha256": "07f65e8e3b7ec7b0b9adc663752c72f43042940594e49e6788af5486ad2f49c4"
+    }
+  ]
+}

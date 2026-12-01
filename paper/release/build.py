@@ -46,6 +46,8 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/t08_formal_roundtrip.json": "正式 L1 全量回包的受控文本离线保真",
     "paper/out/tables/t08_formal_preflight.json": "T08 逐题双格式提示与预排顺序的核对",
     "paper/out/tables/t08_first_live_segment.json": "T08 同题双格式首段真实调用与连接中断回执",
+    "paper/out/tables/t08_paired_formal_live.json": "T08 同一正式名单的双格式真实回包与配对技术结果",
+    "paper/out/tables/t08_paired_resource_panel.json": "T08 双格式等覆盖用量估价及表示规模",
     "paper/out/tables/dev92_expanded_selector.json": "扩展选型目录的真实回执、同题技术结果与文本裁切复查",
     "paper/out/tables/dev92_same_menu_choice.json": "92 道开发题共用可行候选时的程序与模型选型对照",
     "paper/out/tables/dev92_same_menu_visual.json": "同候选选型的不同原件在固定视口的首帧及分组对照",
