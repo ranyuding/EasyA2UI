@@ -24,7 +24,13 @@ def test_width_frontier_keeps_layout_tradeoff_and_order(search):
     assert search.ordered_boxes([(left,), (right,)], 90, 60) == ()
 
 
-def test_geometry_keeps_title_and_preserves_grouped_action(search, monkeypatch):
+@pytest.mark.parametrize(
+    ("spare_width", "expected_widths"),
+    [("balanced", [73, 53]), ("left", [101, 25]), ("right", [45, 81])],
+)
+def test_geometry_distributes_width_and_preserves_grouped_action(
+    search, monkeypatch, spare_width, expected_widths
+):
     from six_arms.portable_layout_menus import nodes, stage
 
     content = {
@@ -54,8 +60,14 @@ def test_geometry_keeps_title_and_preserves_grouped_action(search, monkeypatch):
             )
         ),
     )
-    geometries = list(search.candidates(stage, content))
+    geometries = list(search.candidates(stage, content, spare_width=spare_width))
     assert geometries
+    (row,) = (
+        g["root"]["children"][1]
+        for g in geometries
+        if g["root"]["children"][1]["kind"] == "row"
+    )
+    assert [child["style"]["width"] for child in row["children"]] == expected_widths
     for geometry in geometries:
         root = geometry["root"]
         assert (root["style"]["width"], root["style"]["height"]) == (150, 150)

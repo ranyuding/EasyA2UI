@@ -1,0 +1,28 @@
+{
+  "scope": "Exploratory DEV92 L6 geometry replay. Frozen content, fonts, group ownership, reading order, and original arms unchanged.",
+  "development_cases": 92,
+  "layout_ready_cases": 79,
+  "width_distributions": ["balanced", "left", "right"],
+  "replayed_successes_byte_identical": {"L5": 41, "L5b": 37, "L5c": 38, "L6": 45},
+  "new_geometry_candidates": 21,
+  "cases_with_new_geometry_candidates": 3,
+  "cases_whose_first_candidate_passed_browser_pixel_check": 0,
+  "cases_with_any_new_candidate_passing_browser_pixel_check": 3,
+  "cases_newly_passing_browser_pixel_check_vs_balanced_only": {"2x2": 2, "2x4": 0},
+  "browser_runtime": "Edg/157.0.4341.42",
+  "browser_control_cards": 4,
+  "small_card_change_vp": {"before": [53, 73], "after": [56, 70]},
+  "small_card_date_lines_after": 4,
+  "pixel_gated_L6": {"pass": 48, "fail": 31, "unknown": 13},
+  "L5_vs_pixel_gated_L6": {"both_pass": 41, "L5_only": 0, "L6_only": 7, "both_fail": 31, "unknown": 13},
+  "L6_median_ms": 6.9008,
+  "L6_p95_ms": 883.9822,
+  "latency_method": "Sum of local program trial and cold browser audit, with the browser invoked only for the 3 cases with new technical candidates.",
+  "new_model_calls": 0,
+  "new_native_device_runs": 0,
+  "source_sha256": {
+    "comparison": "415dda83c21f7e980ef9a469b87026f656955d9e29dfbf2865edbd99c3a9b175",
+    "replay_receipts": "45ef70a88dcbbba13efee0ffdb28e32f53d6c1ceb53403910fe879bd76d8d077",
+    "replay_roster": "d4fe68165f156d725850e3825b8b4a90aa242d37ca2edf6328f41bde0ca38c09"
+  }
+}

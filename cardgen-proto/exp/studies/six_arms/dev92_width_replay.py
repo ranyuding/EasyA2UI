@@ -49,7 +49,7 @@ def trial_catalog(run, menu, content, source):
     }
 
 
-def replay(base, output):
+def replay(base, output, *, try_alternate_widths=False):
     for name, digest in PINS.items():
         verified(base / name, digest)
     sys.path.insert(0, str(base / "runner"))
@@ -117,7 +117,19 @@ def replay(base, output):
                     raise ValueError("L6 lost or changed a past artifact")
                 notes["L6_existing_byte_identical" if raw else "L6_same_rejection"] += 1
                 if not artifact and seat["verdict"] == "fail":
-                    for geometry in dev_width_search.candidates(stage, content):
+                    distributions = (
+                        ("balanced", "left", "right")
+                        if try_alternate_widths
+                        else ("balanced",)
+                    )
+                    geometries = (
+                        geometry
+                        for distribution in distributions
+                        for geometry in dev_width_search.candidates(
+                            stage, content, spare_width=distribution
+                        )
+                    )
+                    for geometry in geometries:
                         try:
                             native = run.pilot.native_bytes(
                                 fit(geometry, content, source)
@@ -213,6 +225,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--try-alternate-widths", action="store_true")
     args = parser.parse_args()
     base, output = args.base.resolve(), args.out.resolve()
     if output.is_relative_to(base) or output.is_relative_to(
@@ -221,7 +234,7 @@ def main():
         parser.error(
             "Replay output must use a new private directory outside the baseline and repo"
         )
-    replay(base, output)
+    replay(base, output, try_alternate_widths=args.try_alternate_widths)
 
 
 if __name__ == "__main__":

@@ -68,13 +68,17 @@ def _column(parent, children):
     )
 
 
-def candidates(stage, content):
+def candidates(stage, content, *, spare_width="balanced"):
     """Construct standard-font sized trees without model trees or candidate answers.
 
     Titles occupy their own row. Siblings share a reading order and a named
     record remains a subtree. An action area stays below its own record.
     The search is finite at each leaf because only font-wrap breakpoints matter.
+    The caller can move spare width toward either side while retaining each
+    child's measured minimum.
     """
+    if spare_width not in {"balanced", "left", "right"}:
+        raise ValueError("Unknown spare width distribution")
     entries, actions = stage._index(content)
     canvas_w, canvas_h = stage._canvas(content["size"])
     width, height = canvas_w - 2 * bounds.PAD, canvas_h - 2 * bounds.PAD
@@ -134,14 +138,14 @@ def candidates(stage, content):
         roots = tuple(_column(heading, body) for body in roots)
     for root in sorted(roots, key=lambda box: (box.height, -box.width)):
         if root.height <= height:
-            tree = _geometry(stage, entries, root, width, canvas_h)
+            tree = _geometry(stage, entries, root, width, canvas_h, spare_width)
             stage._check_tree(tree, entries, actions)
             if leaf_sequence(tree["root"]) != sequence:
                 raise ValueError("Width search changed references or reading order")
             yield tree
 
 
-def _geometry(stage, entries, root, inner_width, canvas_h):
+def _geometry(stage, entries, root, inner_width, canvas_h, spare_width):
     oracle = stage._measure()
 
     def place(box, width):
@@ -174,7 +178,10 @@ def _geometry(stage, entries, root, inner_width, canvas_h):
             if box.kind == "row":
                 # Share spare width. Both children retain their measured minimum.
                 spare = width - a.width - b.width - bounds.GAP
-                widths = a.width + spare // 2, b.width + spare - spare // 2
+                extra_left = {"balanced": spare // 2, "left": spare, "right": 0}[
+                    spare_width
+                ]
+                widths = a.width + extra_left, b.width + spare - extra_left
             else:
                 widths = width, width
             children = node["children"] = [place(a, widths[0]), place(b, widths[1])]
