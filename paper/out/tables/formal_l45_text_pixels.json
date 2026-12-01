@@ -1,0 +1,116 @@
+{
+  "scope": "Post-hoc L4/L5 high-contrast browser Text self-clipping only; no gold, model, or device; no substitution for delivery. Color/contrast, native line rasterization, other nodes and ancestor occlusion not assessed. Absent seats retained.",
+  "checked_size_artifact_pairs": 345,
+  "checked_text_controls": 1564,
+  "all_source_and_measurement_rows_covered": true,
+  "provenance": {
+    "registration_sha256": "d31f496daa35f69d8212a52b7410d511d5354e4bd3dd53b008eae95a99dd0306",
+    "verified_measurement_sha256": "0d020ba70f0978a0ccca1292c39a4586a53eaa97ca5fa7bbe6239a43b3925463",
+    "batch_result_sha256": {
+      "batch_000.private.json": "666847f5e631fdf749df0e83717d8fc8e9d1304386d1f56e7a74e35465cfe3cb",
+      "batch_064.private.json": "bfed481e32dffd5a8f9400f863e693079eba02f74eab00470640aad63b67f059",
+      "batch_128.private.json": "2cbb448aef7cbd66433475dfb405fc671c46154a1a4ca3642b7d2bef72b0e49a",
+      "batch_192.private.json": "a76054801c035cabebe6e927f6932695b3c614f07efb2129f3f10b983d56fdc5",
+      "batch_256.private.json": "271a1a91042aef1b8bb7c00147270e4a899719d0cd5b4516cd7e42263e8f6fce",
+      "batch_320.private.json": "b42c34de5b7b6ebc4a7427a40cbb99c3a7cac8325457a7114896b011642f350c"
+    },
+    "large_control_recheck_sha256": "d134801b164362d087b41b13a6fea6ee1723a1200d31a694ac9a176be357f76d",
+    "native_control_ledger_sha256": "a4ceaee6a1b502865a9628362ed19c5f9c52f443470d63316ed5d5ffc18b5432"
+  },
+  "native_control_by_browser_clip_on_same_artifact": {
+    "raw_first": {
+      "L4": {"native_pass_clean": 40, "native_pass_clipped": 96, "native_not_observed_clean": 3, "native_not_observed_clipped": 48},
+      "L5": {"native_pass_clean": 150, "native_pass_clipped": 0, "native_not_observed_clean": 0, "native_not_observed_clipped": 0}
+    },
+    "after_common_repair": {
+      "L4": {"native_pass_clean": 61, "native_pass_clipped": 75, "native_not_observed_clean": 3, "native_not_observed_clipped": 48},
+      "L5": {"native_pass_clean": 150, "native_pass_clipped": 0, "native_not_observed_clean": 0, "native_not_observed_clipped": 0}
+    }
+  },
+  "checkpoints": {
+    "raw_first": {
+      "arms": {
+        "L4": {
+          "assigned": 219,
+          "emitted": 187,
+          "missing": 32,
+          "missing_reasons": {
+            "stage_rejected": 29,
+            "transport_failed": 3
+          },
+          "all_text_ink_clean": 43,
+          "text_clipped_any": 144,
+          "text_clipped_horizontal": 128,
+          "text_clipped_vertical": 37
+        },
+        "L5": {
+          "assigned": 219,
+          "emitted": 150,
+          "missing": 69,
+          "missing_reasons": {
+            "stage_rejected": 68,
+            "transport_failed": 1
+          },
+          "all_text_ink_clean": 150,
+          "text_clipped_any": 0,
+          "text_clipped_horizontal": 0,
+          "text_clipped_vertical": 0
+        }
+      },
+      "paired_all_assigned": {
+        "absent/absent": 26,
+        "absent/clean": 6,
+        "clean/absent": 5,
+        "clean/clean": 38,
+        "clipped/absent": 38,
+        "clipped/clean": 106
+      },
+      "paired_with_both_emitted": {
+        "clean/clean": 38,
+        "clipped/clean": 106
+      }
+    },
+    "after_common_repair": {
+      "arms": {
+        "L4": {
+          "assigned": 219,
+          "emitted": 187,
+          "missing": 32,
+          "missing_reasons": {
+            "stage_rejected": 29,
+            "transport_failed": 3
+          },
+          "all_text_ink_clean": 64,
+          "text_clipped_any": 123,
+          "text_clipped_horizontal": 107,
+          "text_clipped_vertical": 37
+        },
+        "L5": {
+          "assigned": 219,
+          "emitted": 150,
+          "missing": 69,
+          "missing_reasons": {
+            "stage_rejected": 68,
+            "transport_failed": 1
+          },
+          "all_text_ink_clean": 150,
+          "text_clipped_any": 0,
+          "text_clipped_horizontal": 0,
+          "text_clipped_vertical": 0
+        }
+      },
+      "paired_all_assigned": {
+        "absent/absent": 26,
+        "absent/clean": 6,
+        "clean/absent": 5,
+        "clean/clean": 59,
+        "clipped/absent": 38,
+        "clipped/clean": 85
+      },
+      "paired_with_both_emitted": {
+        "clean/clean": 59,
+        "clipped/clean": 85
+      }
+    }
+  }
+}
