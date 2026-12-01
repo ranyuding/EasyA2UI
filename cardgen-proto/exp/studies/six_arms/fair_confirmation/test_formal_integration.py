@@ -116,6 +116,12 @@ def _review_one_checkpoint(output, evidence, plan, run_sha256):
                         "action-requirement.txt", "independent_requirements"
                     ),
                 },
+                "bindings": {
+                    "required_ids": ["/sensor/North"],
+                    "evidence": proof(
+                        "bindings-requirement.txt", "independent_requirements"
+                    ),
+                },
             },
         },
     }
@@ -139,6 +145,7 @@ def _review_one_checkpoint(output, evidence, plan, run_sha256):
             for dimension, item, kind in (
                 ("facts", "sensor-reading", "independent_review"),
                 ("actions", "open-log", "native_action_trace"),
+                ("bindings", "/sensor/North", "native_same_mount_binding_trace"),
                 ("native_frame", None, "native_frame_with_trusted_values"),
                 ("visual", None, "independent_review"),
             )

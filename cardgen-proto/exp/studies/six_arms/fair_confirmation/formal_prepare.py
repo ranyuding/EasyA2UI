@@ -55,6 +55,7 @@ def evaluation_signature():
     here = Path(__file__).resolve().parent
     paths = (
         here / "formal_endpoint.py",
+        here / "formal_binding_update.py",
         here / "formal_compare.py",
         here / "formal_execute.py",
         here / "formal_cli.py",
@@ -69,6 +70,12 @@ def evaluation_signature():
         here.parent / "confirmation_deadline_sensitivity.py",
         here.parent / "portable_layout_engine.py",
         here.parent / "native_text_audit.py",
+        here.parent / "native_repeated_facts.py",
+        here.parent / "selected_bindings.py",
+        here.parent / "reference_content.py",
+        here.parent / "emit_fidelity.py",
+        here.parent / "formal_binding_value_mutations.py",
+        here.parent / "harness_v2" / "program_stages.py",
         here.parent / "formal_stage_timing.py",
         here.parent / "public_layout_distributions.py",
         here.parent / "content_choice" / "transport.py",

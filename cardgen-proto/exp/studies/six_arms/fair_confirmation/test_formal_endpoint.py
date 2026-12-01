@@ -69,7 +69,7 @@ def proof(name, kind):
     return {"ref": name, "kind": kind, "sha256": sha256(name.encode())}
 
 
-def requirements(plan, *, required_actions=(), case=CASE):
+def requirements(plan, *, required_actions=(), required_bindings=(), case=CASE):
     return {
         "schema": endpoint.REQUIREMENTS_SCHEMA,
         "plan_sha256": digest(plan),
@@ -82,6 +82,10 @@ def requirements(plan, *, required_actions=(), case=CASE):
                 },
                 "actions": {
                     "required_ids": list(required_actions),
+                    "evidence": proof("independent.txt", "independent_requirements"),
+                },
+                "bindings": {
+                    "required_ids": list(required_bindings),
                     "evidence": proof("independent.txt", "independent_requirements"),
                 },
             }
@@ -223,6 +227,73 @@ def test_visible_card_does_not_verify_action_or_resolve_unknown_technical(plan):
     invalid = review("actions", "view", kind="independent_adjudication")
     with pytest.raises(ValueError, match="digest or kind"):
         adjudicate(plan, rows, req, grades + [invalid])
+
+
+def test_binding_scope_and_same_mount_grade_are_distinct_from_first_frame(plan):
+    rows = [(CASE, result("L4"))]
+    req = requirements(plan, required_bindings=["/data/balance"])
+    grades = full_reviews()
+    missing = adjudicate(plan, rows, req, grades)
+    assert missing["delivery_count_bounds"]["L4"]["final"] == [0, 2]
+    assert missing["dimensions"]["L4"]["final"]["bindings"] == {"unknown": 2}
+
+    update = review("bindings", "/data/balance", kind="native_same_mount_binding_trace")
+    passed = adjudicate(plan, rows, req, grades + [update])
+    assert passed["delivery_count_bounds"]["L4"]["final"] == [1, 2]
+    failure = adjudicate(plan, rows, req, grades + [{**update, "status": "fail"}])
+    assert failure["delivery_count_bounds"]["L4"]["final"] == [0, 1]
+    with pytest.raises(ValueError, match="digest or kind"):
+        first_frame = review(
+            "bindings", "/data/balance", kind="native_frame_with_trusted_values"
+        )
+        adjudicate(plan, rows, req, grades + [first_frame])
+
+    del req["cases"][CASE]["bindings"]
+    unspecified = adjudicate(plan, rows, req, grades)
+    assert unspecified["delivery_count_bounds"]["L4"]["final"] == [0, 2]
+    req["schema"] = "six-arm-confirmation-requirements-v1"
+    with pytest.raises(ValueError, match="Requirements do not belong"):
+        adjudicate(plan, rows, req, grades)
+
+
+def test_confirmed_omission_fails_even_if_first_frame_has_the_same_literal(plan):
+    surface = "test"
+    final = LayoutEngine._native_wire(
+        [
+            {"createSurface": {"surfaceId": surface}},
+            {
+                "updateComponents": {
+                    "surfaceId": surface,
+                    "root": "label",
+                    "components": [
+                        {"id": "label", "component": "Text", "content": "10%"},
+                    ],
+                }
+            },
+            {
+                "updateDataModel": {
+                    "surfaceId": surface,
+                    "path": "/",
+                    "value": {"balance": "10%"},
+                }
+            },
+        ],
+        "\r\n",
+    )
+    artifact_sha = sha256(final)
+    rows = [
+        (
+            CASE,
+            result("L4", final_native=final.decode(), final_native_sha256=artifact_sha),
+        )
+    ]
+    req = requirements(plan, required_bindings=["/balance"])
+    report = adjudicate(plan, rows, req)
+    assert report["dimensions"]["L4"]["final"]["bindings"] == {"fail": 1, "unknown": 1}
+    assert report["missing_required_binding_references"] == 1
+    passing = review("bindings", "/balance", kind="native_same_mount_binding_trace")
+    with pytest.raises(ValueError, match="missing artifact reference"):
+        adjudicate(plan, rows, req, [{**passing, "artifact_sha256": artifact_sha}])
 
 
 @pytest.mark.parametrize(

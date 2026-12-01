@@ -10,13 +10,14 @@ from dataset.audit_common import unique_object
 
 from ..formal_stage_timing import distribution
 from ..portable_layout_engine import LayoutEngine
+from ..selected_bindings import _pointer, inspect_selected
 from ..t06_preflight import ID, SHA, object_fields, sha256, verified_json
 from . import formal_compare, paired, runner, timing_diagnostics
 
 CHECKPOINTS = ("first", "final")
-REQUIREMENTS = ("facts", "actions")
-DIMENSIONS = ("facts", "native_frame", "visual", "actions")
-REQUIREMENTS_SCHEMA = "six-arm-confirmation-requirements-v1"
+REQUIREMENTS = ("facts", "bindings", "actions")
+DIMENSIONS = ("facts", "native_frame", "visual", "bindings", "actions")
+REQUIREMENTS_SCHEMA = "six-arm-confirmation-requirements-v2"
 REVIEWS_SCHEMA = "six-arm-confirmation-reviews-v1"
 SCOPE_SCHEMA = "six-arm-confirmation-shared-evidence-v1"
 VISUAL_IMPORT_SCHEMA = "six-arm-visual-import-proof-v2"
@@ -25,6 +26,7 @@ KINDS = {
     "facts": INDEPENDENT,
     "native_frame": {"native_frame_with_trusted_values"},
     "visual": INDEPENDENT,
+    "bindings": {"native_same_mount_binding_trace"},
     "actions": {"native_action_trace"},
 }
 SUBJECT_FIELDS = {"case_id", "source_sha256", "artifact_sha256", "targets"}
@@ -103,18 +105,21 @@ def _assignments(plan, outcomes):
     return roster, rows, artifacts
 
 
-def _verified_artifact(row, point):
+def _artifact_bytes(row, point):
     wire = row.get(point + "_native")
+    if isinstance(wire, list) and point == "first":
+        return LayoutEngine._native_wire(wire, "\r\n")
+    return wire.encode("utf-8") if isinstance(wire, str) else wire
+
+
+def _verified_artifact(row, point):
+    wire = _artifact_bytes(row, point)
     expected = row.get(point + "_native_sha256")
     technical = row.get(point + "_technical")
     paired.flag(technical)
     if expected is None and technical is not True:
         # A pre-exit rejection may lack a committed native wire.
         return None
-    if isinstance(wire, list) and point == "first":
-        wire = LayoutEngine._native_wire(wire, "\r\n")
-    elif isinstance(wire, str):
-        wire = wire.encode("utf-8")
     if not isinstance(wire, bytes) or not _is_sha(expected) or sha256(wire) != expected:
         raise ValueError("Native artifact bytes differ from the sealed checkpoint")
     return expected
@@ -149,6 +154,10 @@ def _obligations(roster, plan_sha256, ledger, claims):
                 not isinstance(ids, list)
                 or any(not _is_label(ident) for ident in ids)
                 or len(ids) != len(set(ids))
+                or (
+                    dim == "bindings"
+                    and any(not _pointer(ident) or ident == "/" for ident in ids)
+                )
             ):
                 raise ValueError("Invalid independently required item IDs")
             _proof(
@@ -259,6 +268,28 @@ def _dimension(case, arm, point, dim, obligations, observed):
     )
 
 
+def _register_missing_bindings(rows, artifacts, obligations, observed):
+    """A complete artifact that omits an independently required binding cannot update it."""
+    failures = 0
+    for (case, arm), row in rows.items():
+        required = obligations.get((case, "bindings"))
+        if not required:
+            continue
+        for point in CHECKPOINTS:
+            if artifacts[case, arm, point] is None:
+                continue
+            check = inspect_selected(required, _artifact_bytes(row, point))
+            for path in check["absent"]:
+                key = case, arm, point, "bindings", path
+                if observed.get(key) == "pass":
+                    raise ValueError(
+                        "Passing binding trace conflicts with a missing artifact reference"
+                    )
+                observed[key] = "fail"
+                failures += 1
+    return failures
+
+
 def _adjudicate(plan, outcomes, run_sha256, requirements, reviews, estimate_interval):
     plan_sha256 = runner.digest(plan)
     roster, rows, artifacts = _assignments(plan, outcomes)
@@ -272,6 +303,9 @@ def _adjudicate(plan, outcomes, run_sha256, requirements, reviews, estimate_inte
         else None,
     }
     observed = _observations(roster, artifacts, obligations, reviews, manifest, claims)
+    missing_bindings = _register_missing_bindings(
+        rows, artifacts, obligations, observed
+    )
     dimensions, latency = {}, {}
     terminal_time = formal_compare._terminal_ms
     for arm in runner.ARMS:
@@ -315,7 +349,7 @@ def _adjudicate(plan, outcomes, run_sha256, requirements, reviews, estimate_inte
             differences.append(b - a if a is not None and b is not None else None)
         matched_latency[f"{left}/{right}"] = distribution(differences, signed=True)
     report = {
-        "schema": "six-arm-confirmation-endpoint-v1",
+        "schema": "six-arm-confirmation-endpoint-v2",
         "purpose": plan["purpose"],
         "plan_sha256": plan_sha256,
         "run_sha256": run_sha256,
@@ -324,6 +358,7 @@ def _adjudicate(plan, outcomes, run_sha256, requirements, reviews, estimate_inte
         "pairs": pairs,
         "delivery_count_bounds": bounds,
         "dimensions": dimensions,
+        "missing_required_binding_references": missing_bindings,
         "terminal_wall_ms": latency,
         "terminal_wall_ms_right_minus_left": matched_latency,
     }
@@ -592,6 +627,10 @@ def _check_proof_files(root, requirements, reviews, *, captures=None):
         return
     for record in reviews["checks"]:
         raw = load(record["evidence"])
+        if captures is not None and record["dimension"] == "bindings":
+            from .formal_binding_update import verify_update
+
+            verify_update(record, raw, reviews, captures, load)
         if captures is not None and record["dimension"] in {"native_frame", "visual"}:
             proof = _check_capture_proof(record, raw, *captures, root)
             if proof is not None:
@@ -709,7 +748,7 @@ def load_registered_adjudication(
             capture_context = (capture_root, capture_sha, capture_rows)
         report["capture_manifest_sha256"] = capture_sha
     elif plan["purpose"] == "confirmation" and any(
-        record["dimension"] in {"native_frame", "visual"}
+        record["dimension"] in {"native_frame", "visual", "bindings"}
         for record in (review_ledger or {}).get("checks", ())
     ):
         raise ValueError(
