@@ -279,7 +279,7 @@ def audit(batch, grid):
     return output
 
 
-def build(batch):
+def build(batch, *, on_cohort=None):
     latest = json.loads(verified(previous.TABLE, LATEST_DELIVERY_SHA))["cohorts"]
     matched, _ = countdown.screen(batch)
     ((task, witness),) = matched.items()
@@ -339,6 +339,8 @@ def build(batch):
             "delivery": countdown.previous.summarize(current, tasks, phase),
             "paired": paired,
         }
+        if on_cohort is not None:
+            on_cohort(key, tasks, phase, grid, current, cohorts[key])
     return {
         "scope": "Post-hoc additional direct evidence on the archived input-only explicit step-count subset. This reuses blinded AI-assisted original-size target-control pixel reads, matched to the registered first-frame value and a closed inventory of all other labels. Only number-free CJK alternatives qualify as a direct omission.",
         "limits": "Ordinary CJK phone and open-action button prefixes are allowed. English, spelled or otherwise complex number carriers and incomplete inventories remain unresolved. Independent OCR absence does not establish omission. These observations concern one frozen sample, not runtime refresh or newly generated cards.",

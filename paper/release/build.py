@@ -71,6 +71,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_same_card_countdown_bounds.json": "接入实时倒数直接证据后的同件配对范围",
     "paper/out/tables/formal_visual_review_units.json": "六档首终件精确同图复用和剩余视觉判读工作量",
     "paper/out/tables/formal_step_readability_delivery.json": "输入明确要求的步数在原真机画面的直接遗漏复算",
+    "paper/out/tables/formal_clock_readout.json": "当前时刻请求的冻结输入、同件漏显与完整交付敏感性",
     "paper/out/tables/formal_l1_repeat_stability.json": "L1 原生直写同题同提示的跨批原件和判定稳定性",
     "paper/out/tables/dev10_itinerary_capacity.json": "十二项行程的逐项文字测量与容量下界",
     "paper/out/tables/adjacent_continuous.json": "各相邻档的同题耗时、用量及文字越界比较",
