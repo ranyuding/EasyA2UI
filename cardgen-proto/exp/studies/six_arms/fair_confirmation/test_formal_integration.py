@@ -176,4 +176,14 @@ def test_real_engine_offline_queue_reaches_paired_endpoint(bundle, tmp_path: Pat
         == 1
     )
     assert report["comparisons"]["focus"]["state"] == "rehearsal_only"
+    deadlines = report["comparisons"]["secondary_executor_deadlines"]
+    assert deadlines["assigned_cases"] == 2
+    assert deadlines["curve"][0]["cutoff_ms"] == 3000
+    assert deadlines["curve"][-1]["cutoff_ms"] == 10000
+    for point in deadlines["curve"]:
+        assert len(point["right_minus_left_counts"]) == 15
+        assert all(
+            sum(arm[s] for s in ("pass", "fail", "unknown")) == 2
+            for arm in point["arms"].values()
+        )
     assert not any(case in json.dumps(report) for case in plan["roster"])

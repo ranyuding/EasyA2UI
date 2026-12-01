@@ -64,6 +64,7 @@ def evaluation_signature():
         here / "timing_diagnostics.py",
         here / "paired.py",
         here / "runner.py",
+        here.parent / "confirmation_deadline_sensitivity.py",
         here.parent / "portable_layout_engine.py",
         here.parent / "native_text_audit.py",
         here.parent / "formal_stage_timing.py",
@@ -95,6 +96,8 @@ def implementation_signature(engine):
         "formal_cli.py": here / "formal_cli.py",
         "formal_endpoint.py": here / "formal_endpoint.py",
         "formal_compare.py": here / "formal_compare.py",
+        "confirmation_deadline_sensitivity.py": here.parent
+        / "confirmation_deadline_sensitivity.py",
         "runner.py": Path(runner.__file__),
         "acceptance.py": here / "acceptance.py",
         "prompts.py": here / "prompts.py",

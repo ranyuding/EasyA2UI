@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from statistics import mean
 
+from ..confirmation_deadline_sensitivity import summarize as deadline_sensitivity
 from ..formal_stage_timing import distribution
 from .paired import flag
 from .runner import ARMS
@@ -273,6 +274,7 @@ def analyze(plan, outcomes):
         "assigned_groups": len({item["group"] for item in roster.values()}),
         "primary": primary,
         "comparisons": comparisons,
+        "secondary_executor_deadlines": deadline_sensitivity(roster, observed),
         "focus": {
             "state": state,
             "supported_dominance": support,
