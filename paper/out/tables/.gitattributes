@@ -1,0 +1,2 @@
+# Published tables have SHA-256 references to their Git blob bytes.
+*.json text eol=lf

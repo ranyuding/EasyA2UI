@@ -16,6 +16,40 @@ ARMS = STUDIES / "six_arms"
 TABLES = ROOT / "paper/out/tables"
 
 
+def verify_native_development() -> None:
+    result = json.loads((TABLES / "dev10_native_prompt_pair.json").read_bytes())
+    totals = result["totals"]
+    cells = result["by_provenance_arm_and_variant"]
+    row_control = result["by_arm_and_variant"]["L2/control"]
+    row_native = result["by_arm_and_variant"]["L2/native"]
+    resources = result["paired_resources_native_minus_control"]["all"]
+    if (
+        totals["assigned"] != 36
+        or totals["official_responses"] != 35
+        or totals["tokens"]["total_tokens"] != {"known": 35, "sum": 113668}
+        or result["segments"]["initial"]["stop_http_status"] != 401
+        or any(
+            sum(v[key] for v in cells.values()) != totals[key]
+            for key in ("assigned", "official_responses", "row_invalid")
+        )
+        or sum(result["pair_dispositions_control_then_native"]["all"].values())
+        != result["matched_targets"]
+        or any(resources[key]["known"] != 17 for key in ("http_ms", "total_tokens"))
+        or (row_control["row_nodes"], row_control["row_invalid"]) != (11, 4)
+        or (row_native["row_nodes"], row_native["row_invalid"]) != (11, 0)
+        or any(
+            cells[k]["status"].get("accepted", 0) != n
+            for k, n in {
+                "historical/L1/control": 0,
+                "historical/L1/native": 2,
+                "historical/L2/control": 1,
+                "historical/L2/native": 1,
+            }.items()
+        )
+    ):
+        raise RuntimeError("Published DEV10 native-prompt aggregate does not reconcile")
+
+
 def verify(with_fonts: bool) -> None:
     env = {
         name: value
@@ -45,6 +79,13 @@ def verify(with_fonts: bool) -> None:
 
     run("Formal counts, runtime and tokens", ARMS / "public_formal_table.py")
     run("Six-arm paper result", ARMS / "formal_paper_snapshot.py", "--check")
+    verify_native_development()
+    print("DEV10 native-prompt aggregate", flush=True)
+    run(
+        "Confirmation design scenarios",
+        ARMS / "confirmation_design_sensitivity.py",
+        "--check",
+    )
     run("Tariff bounds", ARMS / "cache_token_cost.py", "tariff-check")
     run("Direct delivery evidence", ARMS / "formal_delivery_evidence_union.py")
     run(

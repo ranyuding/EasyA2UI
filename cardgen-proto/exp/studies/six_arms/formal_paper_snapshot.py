@@ -167,7 +167,7 @@ def render():
 - **原批同内容。** 原 L5、L6 独立运行中有 {exact_content["tasks"]} 题实际选出的内容完全相同。技术通过为 {exact_tech["L5"]}、{exact_tech["L6"]}，四项联合为 {exact_joint["L5"]}、{exact_joint["L6"]}。L6 同题执行中位快 {exact_time:.3f} 秒。L5 的结构阶段仍能读取原请求和候选上下文。[同内容原件与回执](../out/tables/formal_l56_content_match.json)
 - **输入缺口。** 依据原请求及冻结输入，事后排除缺时刻值、缺预报日或日期冲突的题，剩余 {retained["tasks"]} 题。L5、L6 技术通过为 {retained_technical["L5"]["pass"]}、{retained_technical["L6"]["pass"]}，四项联合为 {retained_joint["L5"]["pass"]}、{retained_joint["L6"]["pass"]}，L6 同题中位快 {retained_saved:.3f} 秒。正式分母仍为 219 题。[同题敏感性](../out/tables/formal_input_gap_sensitivity.json)
 
-L5b、L5c 参与的是固定待排版内容的开发对照，单列结果。独立复验的题组数与取证覆盖另做了情景计算。[正式实验结果与进度](正式实验结果与进度.md) · [四档开发对照](四档开发集实验口径.md) · [独立复验设计](独立复验的题组数与证据覆盖.md)
+L5b、L5c 参与的是固定待排版内容的开发对照，单列结果。独立复验的共同规格、开发验收、题组数和取证条件可在同一复现包内核对。[正式实验结果与进度](正式实验结果与进度.md) · [四档开发对照](四档开发集实验口径.md) · [六档共同规格与复验](六档共同规格与复验.md) · [独立复验设计](独立复验的题组数与证据覆盖.md) · [独立复验交接](新六档独立复验交接.md)
 
 用公开材料执行 `python cardgen-proto/exp/studies/six_arms/formal_paper_snapshot.py --check` 可逐字核对本表。
 """

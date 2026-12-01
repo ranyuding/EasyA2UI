@@ -26,9 +26,12 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/六档输出格式负担.md": "六档模型输入用量与实际输出结构",
     "paper/方案/T06留出题封存与预检.md": "20 道新措辞题的封存、去重与运行预检",
     "paper/方案/独立复验的题组数与证据覆盖.md": "独立六档的题组数、可辨质量差异和缺测设计情景",
+    "paper/方案/六档共同规格与复验.md": "六档共同实现、原生对齐及同批开发对照",
+    "paper/方案/新六档独立复验交接.md": "独立题包预检、正式配对、取图和评分交接",
     "paper/方案/T07第二模型离线登记与核验.md": "第二模型 20 道扩展题的请求登记和离线联调",
 }
 SUPPLEMENT_TABLES = {
+    "paper/out/tables/dev10_native_prompt_pair.json": "已曝光开发题的官网同批对齐提示、回执和技术结果",
     "paper/out/tables/dev92_four_layout_results.json": "四档开发集的分层计数、同题胜负和请求账本",
     "paper/out/tables/dev92_width_allocation.json": "四档开发集的列宽试排、像素复查及选型目录覆盖",
     "paper/out/tables/dev92_alternate_width.json": "开发集不同列宽余量分配的浏览器裁切复查",
