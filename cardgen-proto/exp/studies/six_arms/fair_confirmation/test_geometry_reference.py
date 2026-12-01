@@ -226,6 +226,9 @@ def test_program_row_selects_exact_budget_and_is_compared_by_the_same_guard(setu
     assert output["status"] == "fit"
     assert output["required_height_vp"] == min(best)
     assert output == setup.helper.solve_grid(reference, setup.tree)
+    assert output == setup.helper.solve_grid(
+        reference, setup.tree, reuse_row_measures=True
+    )
     assert setup.helper.check_grid_profile(reference, output["geometry"]) == []
     alternative = deepcopy(output["geometry"])
     alternative["root"]["style"]["itemMargin"] = 2

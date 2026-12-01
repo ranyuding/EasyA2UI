@@ -242,7 +242,7 @@ def check_leaf_envelope(reference, geometry):
     return violations
 
 
-def solve_grid(reference, structure):
+def solve_grid(reference, structure, *, reuse_row_measures=False):
     """Find the minimum height under the normal grid profile using only sealed lookups."""
     if _digest(structure) != reference["structure_sha256"]:
         raise ValueError(
@@ -259,6 +259,14 @@ def solve_grid(reference, structure):
             index(child, (*path, i))
 
     index(structure["root"], ())
+
+    def row_options(child, width_limit):
+        for child_width in grid:
+            if child_width > width_limit:
+                break
+            fit = minimum(child, child_width)
+            if fit is not None:
+                yield child_width, fit[0]
 
     @cache
     def minimum(path, width):
@@ -282,18 +290,28 @@ def solve_grid(reference, structure):
         budget = inside - spaces
         allocations = {0: (0, ())}
         for child in children:
+            if not allocations:
+                break
+            measurements = (
+                tuple(row_options(child, budget - min(allocations)))
+                if reuse_row_measures
+                else None
+            )
             options = {}
             for used, (height, widths) in allocations.items():
-                for child_width in grid:
+                candidates = (
+                    measurements
+                    if measurements is not None
+                    else row_options(child, budget - used)
+                )
+                for child_width, child_height in candidates:
                     total = used + child_width
                     if total > budget:
                         break
-                    fit = minimum(child, child_width)
-                    if fit is not None:
-                        combined_height = max(height, fit[0])
-                        current = options.get(total)
-                        if current is None or combined_height < current[0]:
-                            options[total] = (combined_height, (*widths, child_width))
+                    combined_height = max(height, child_height)
+                    current = options.get(total)
+                    if current is None or combined_height < current[0]:
+                        options[total] = (combined_height, (*widths, child_width))
             allocations = options
         fit = allocations.get(budget)
         return (fit[0] + 2 * pad, fit[1]) if fit is not None else None
