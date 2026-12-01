@@ -1,0 +1,61 @@
+{
+  "archived_dependencies_sha256": {
+    "HarmonyOS_Sans_SC_Bold.ttf": "43a424b85e47fb53a17b3b32026a71801f86f8e022ca6798d186b47d39fa5f01",
+    "HarmonyOS_Sans_SC_Regular.ttf": "297b088424be212207df2ce8b98e335468b782aa6b96832af0b8b773d711e2b1",
+    "P6_theme.py": "6c931c38a4cc139204faa7b5cf1495ed14021cf4849c7a30da3b0f4f4944d268",
+    "conditions.py": "731c7522dbf4f42a2358b05e125bade686697dd02221ae0899ae1171e17a5fe9",
+    "emit_fidelity.py": "6530467918800306b2e80924d31e2cddfc2eeda82bd8ce6b34740547cf38f01d",
+    "measure.py": "c5ebc7d13c94a73f2e48af6df51a045b8dd8b61c68a40c2dfc0ec69e16526f17",
+    "model_stages.py": "f12a551d83081933a3ed39eca740bc9b678d4ee59a519ed19fc79124f9808566",
+    "native_repair.py": "c2f2be928932e878a332f76aaea96650f93d954b3510b6fd2993a1dd141458e9",
+    "program_stages.py": "46c02fc7ab8cc84cf29dc69c3014c6780e9a395acab70a94912166a1623a45cc",
+    "themes.json": "a7e338709f87fedde66a3ae4781cfc96df7bbc9bed51ef329f89eebb3bba39c7",
+    "trial.py": "481d3b6a8a21c71147008eb4be25284cbb3760fe685a60bf6521f868f7807feb",
+    "validate.py": "477ca13df088164a290140598ccf6910ce89c8ed1f42ac37629dded9eb28e9af"
+  },
+  "by_size": {
+    "2x2": {
+      "cases": 11,
+      "cases_with_witness": 0,
+      "either_search_cases_with_witness": 0,
+      "geometry_fit_trees": 0,
+      "grouped_title_candidates": 0,
+      "grouped_title_cases_with_witness": 0,
+      "menu_trees": 53,
+      "no_witness_admitted_by_ordered_relaxation": 1,
+      "relaxation_excludes_arbitrary_order": 8,
+      "relaxation_excludes_full_title_row": 10,
+      "relaxation_excludes_input_order": 10,
+      "witness_trees": 0
+    },
+    "2x4": {
+      "cases": 3,
+      "cases_with_witness": 1,
+      "either_search_cases_with_witness": 2,
+      "geometry_fit_trees": 5,
+      "grouped_title_candidates": 20,
+      "grouped_title_cases_with_witness": 2,
+      "menu_trees": 16,
+      "no_witness_admitted_by_ordered_relaxation": 2,
+      "relaxation_excludes_arbitrary_order": 0,
+      "relaxation_excludes_full_title_row": 1,
+      "relaxation_excludes_input_order": 0,
+      "witness_trees": 5
+    }
+  },
+  "endpoint_observations_sha256": "620c51e4c95436dfa15b0cf2bd429ece8cd873b88716d481a3f7f3afc047fad2",
+  "formal_plan_sha256": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+  "limits": "Bounds allow arbitrary widths and depth, fixed leaves and the measured text rules within the stated Row/Column class. Admission by the relaxation does not establish a valid layout. A witness is technical with unchanged common exit; visual quality and device behavior were not evaluated.",
+  "measurement_runtime": {
+    "freetype": "2.14.3",
+    "pillow": "12.3.0"
+  },
+  "new_device_runs": 0,
+  "new_model_requests": 0,
+  "original_geometry_rejections_replayed": 28,
+  "original_terminal_reasons_L5_then_L6": {
+    "geometry/card_height vs geometry/card_height": 11,
+    "geometry/component_lines vs geometry/card_height": 3
+  },
+  "scope": "Retrospective diagnostic of original same-content L5/L6 double geometry failures. Both searches keep all accepted content, standard role fonts, 10vp padding and 4vp gap. The finite menu retains original order; grouped title candidates keep explicit owners together and may reorder leaves. No original scores change."
+}
