@@ -19,7 +19,21 @@
   "L6_p95_ms": 883.9822,
   "latency_method": "Sum of local program trial and cold browser audit, with the browser invoked only for the 3 cases with new technical candidates.",
   "new_model_calls": 0,
-  "new_native_device_runs": 0,
+  "new_native_device_runs_in_geometry_replay": 0,
+  "native_follow_up": {
+    "host_rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+    "paired_cases": 2,
+    "capture_conditions": ["balanced", "alternate"],
+    "terminal_states": {"READY_WITH_WARNINGS": 4},
+    "matching_text_controls": 16,
+    "all_visible_boxes_inside_no_overlap_frames": 4,
+    "frames_where_date_with_label_occupies_four_lines": 4,
+    "frames_with_actual_clock_time": 0,
+    "business_gap": "The original candidates have no clock-time field. The frozen content contains a literal label in place of a clock value.",
+    "clicks": 0,
+    "registration_sha256": "631ab6bcc6313e4bf20132a48da44fc329137babc56d4ee34d2c9cf25c0f5f8d",
+    "audit_sha256": "fc30e058dc5f3e44e94d989f3dd1acdb9a8ba64cf2f9d4441dca98f2c6806b2c"
+  },
   "source_sha256": {
     "comparison": "415dda83c21f7e980ef9a469b87026f656955d9e29dfbf2865edbd99c3a9b175",
     "replay_receipts": "45ef70a88dcbbba13efee0ffdb28e32f53d6c1ceb53403910fe879bd76d8d077",
