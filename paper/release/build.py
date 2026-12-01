@@ -28,7 +28,7 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/独立复验的题组数与证据覆盖.md": "独立六档的题组数、可辨质量差异和缺测设计情景",
     "paper/方案/六档共同规格与复验.md": "六档共同实现、原生对齐及同批开发对照",
     "paper/方案/新六档独立复验交接.md": "独立题包预检、正式配对、取图和评分交接",
-    "paper/方案/T07第二模型离线登记与核验.md": "第二模型 20 道扩展题的请求登记和离线联调",
+    "paper/方案/T07第二模型离线登记与核验.md": "第二模型 20 道扩展题的请求登记、执行与原口径评分",
 }
 SUPPLEMENT_TABLES = {
     "paper/out/tables/dev10_native_prompt_pair.json": "已曝光开发题的官网同批对齐提示、回执和技术结果",
@@ -72,6 +72,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/form_native_local_refresh_probe.json": "正式真机宿主内局部更新入口的合成探针",
     "paper/out/tables/extension20_deepseek_reference.json": "跨模型扩展集 20 题的 DeepSeek 同题基线",
     "paper/out/tables/t07_second_model_preflight.json": "第二模型 40 个配对席位的账本及合成回执预检",
+    "paper/out/tables/matched_geometry_repeats.json": "同提示的真实几何回复及同树程序对照",
     "paper/out/tables/formal_subday_countdown.json": "原请求明确要求时分秒时的原件和真机首帧核查",
     "paper/out/tables/six_arm_tariff_estimate.json": "按官网峰谷时段复算六档已计量请求的美元报价",
     "paper/out/tables/formal_same_card_bounds.json": "叠加直接证据后，同件同图的配对范围和剩余可评图数",
@@ -426,6 +427,8 @@ python cardgen-proto/exp/studies/six_arms/protocol_mutations.py --check
 运行 `python cardgen-proto/exp/studies/six_arms/repair_content_yield.py <六档正式批保管目录> <保管库根目录>` 可从原始请求、参考卡和各策略的真实终件逐题核对内容，复算同时满足三项检查的数量和对应 token 用量。
 运行 `python cardgen-proto/exp/studies/six_arms/formal_arm_content_yield.py <六档正式批保管目录> <保管库根目录>` 可复算六档首件、共同修复终件和 L5 对 L4 的同题差值。
 运行 `python cardgen-proto/exp/studies/six_arms/fixed_geometry_content.py <六档正式批保管目录> <保管库根目录>` 可从同一批 L4 布局树重建程序几何产物，核对模型原件与程序首终件，复算参考内容、同题差值和原运行成本。异机复现须配置登记的常规与粗体字体，可用随包的 `reference_text_measure.py`。
+
+保管方可运行 `python -m six_arms.matched_geometry_repeats <六档正式批保管目录>`，重放同题同提示的既有几何回包，并复算原 L4 树的技术通过、原件一致性和阶段计时。该命令只读取封存回执。
 
 运行 `python cardgen-proto/exp/studies/six_arms/formal_p7_candidates.py <六档正式批保管目录> <保管库根目录>` 可核对实际交接的勾选项、动作参数和留存的首请求。正式业务制卷前，保管方可用同目录的 `p7_input_validation.py --help` 查看原票及仲裁的原文证据预检入口。
 

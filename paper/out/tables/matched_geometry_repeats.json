@@ -1,0 +1,144 @@
+{
+  "L4_anchors": {
+    "reproduced_physical_reply": 188,
+    "transport_missing": 2,
+    "upstream_stop": 29
+  },
+  "donors_given_missing_L4_reply": {
+    "L2": {
+      "different_prompt": 1,
+      "matching_reply": 1
+    },
+    "L3": {
+      "different_prompt": 2
+    }
+  },
+  "donors_given_physical_L4_reply": {
+    "L2": {
+      "not_paired": {
+        "different_prompt": 118,
+        "matched_prompt_without_reply": 1,
+        "upstream_stop": 2
+      },
+      "paired": {
+        "after_common_repair": {
+          "L4_and_donor_decisions": {
+            "fail/fail": 46,
+            "pass/pass": 21
+          },
+          "L4_fail_to_donor_pass": 0,
+          "L4_pass_to_donor_fail": 0,
+          "comparable_artifact_pairs": 67,
+          "fixed_program_geometry_outcomes": {
+            "fail": 8,
+            "pass": 59
+          },
+          "identical_artifact_pairs": 53
+        },
+        "families": 59,
+        "identical_geometry_response_bytes": 52,
+        "raw_first": {
+          "L4_and_donor_decisions": {
+            "fail/fail": 67
+          },
+          "L4_fail_to_donor_pass": 0,
+          "L4_pass_to_donor_fail": 0,
+          "comparable_artifact_pairs": 67,
+          "fixed_program_geometry_outcomes": {
+            "fail": 8,
+            "pass": 59
+          },
+          "identical_artifact_pairs": 53
+        },
+        "tasks": 67,
+        "timing_ms": {
+          "L4_geometry_http_median": 3032.406,
+          "L4_geometry_stage_wall_median": 3068.324,
+          "donor_geometry_http_median": 2956.435,
+          "donor_geometry_stage_wall_median": 2993.981,
+          "fixed_program_geometry_stage_wall_median": 1.064,
+          "paired_donor_minus_L4_http_median": 1.839
+        }
+      }
+    },
+    "L3": {
+      "not_paired": {
+        "different_prompt": 115,
+        "upstream_stop": 6
+      },
+      "paired": {
+        "after_common_repair": {
+          "L4_and_donor_decisions": {
+            "fail/fail": 47,
+            "pass/pass": 20
+          },
+          "L4_fail_to_donor_pass": 0,
+          "L4_pass_to_donor_fail": 0,
+          "comparable_artifact_pairs": 67,
+          "fixed_program_geometry_outcomes": {
+            "fail": 5,
+            "pass": 62
+          },
+          "identical_artifact_pairs": 51
+        },
+        "families": 60,
+        "identical_geometry_response_bytes": 51,
+        "raw_first": {
+          "L4_and_donor_decisions": {
+            "fail/fail": 67
+          },
+          "L4_fail_to_donor_pass": 0,
+          "L4_pass_to_donor_fail": 0,
+          "comparable_artifact_pairs": 67,
+          "fixed_program_geometry_outcomes": {
+            "fail": 5,
+            "pass": 62
+          },
+          "identical_artifact_pairs": 51
+        },
+        "tasks": 67,
+        "timing_ms": {
+          "L4_geometry_http_median": 3031.939,
+          "L4_geometry_stage_wall_median": 3067.565,
+          "donor_geometry_http_median": 2997.008,
+          "donor_geometry_stage_wall_median": 3029.334,
+          "fixed_program_geometry_stage_wall_median": 1.005,
+          "paired_donor_minus_L4_http_median": -18.426
+        }
+      }
+    }
+  },
+  "limits": "The donor panels overlap. The union counts distinct tasks and their registered families. Missing replies have no observed decision. The returned model alias is verified; the deployed service revision is unknown. No new visual or complete-delivery judgment.",
+  "new_device_runs": 0,
+  "new_model_calls": 0,
+  "registered_parameters": {
+    "concurrency": 1,
+    "initial_http_attempts_per_stage": 1,
+    "max_tokens_per_response": 8192,
+    "model": "deepseek-flash",
+    "temperature": 0,
+    "thinking": false
+  },
+  "scope": "Exploratory natural repeats of L4 geometry on the original assigned cohort. One sealed reply per independent provider request. Only exact within-task geometry message matches enter donor panels. Both model branches use L4's original content, tree, program theme, emitter and exit; the program comparison reproduces the previously archived same-tree substitution.",
+  "source_sha256": {
+    "fixed_tree_pairs": "8beb265f91a2e9ca98d18ce1ad50acb40ad1ccd10736b701b3c26c028ac3df1c",
+    "observations": "620c51e4c95436dfa15b0cf2bd429ece8cd873b88716d481a3f7f3afc047fad2",
+    "plan": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+    "roster": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2"
+  },
+  "timing_scope": "Historical geometry-stage wall clocks include generation and stage output validation, ending before theme, emit and common exit. HTTP durations measure the model request separately. Program stage clocks come from the sealed same-tree run. Neither clock measures end-to-end delivery.",
+  "unique_matched_tasks_by_observed_model_outcomes_and_program_outcome": {
+    "after_common_repair": {
+      "fail | fail": 11,
+      "fail | pass": 60,
+      "pass | pass": 24
+    },
+    "families": 85,
+    "raw_first": {
+      "fail | fail": 11,
+      "fail | pass": 84
+    },
+    "tasks": 95,
+    "with_both_donors": 39
+  }
+}
