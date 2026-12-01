@@ -93,6 +93,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_l1_repeat_stability.json": "L1 原生直写同题同提示的跨批原件和判定稳定性",
     "paper/out/tables/dev10_itinerary_capacity.json": "十二项行程的逐项文字测量与容量下界",
     "paper/out/tables/adjacent_continuous.json": "各相邻档的同题耗时、用量及文字越界比较",
+    "paper/out/tables/formal_adjacent_gains.json": "L4 到 L5 与其余相邻变化的同题增益差和同时区间",
     "paper/out/tables/formal_additional_entry_evidence.json": "核对原件全部入口后可追加确认的终点失败",
     "paper/out/tables/formal_action_receipt_reuse.json": "正式原件已点按按钮的证据覆盖和待判席位",
     "paper/out/tables/formal_delivery_evidence_union.json": "核对重复席位后合计首帧数值冲突与必要动作失败",

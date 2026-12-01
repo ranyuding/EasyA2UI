@@ -2,14 +2,24 @@
 
 import argparse
 import json
+import os
 import secrets
+import sys
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from PIL import Image
 
 from ..content_choice.transport import wire
-from ..t06_preflight import ID, object_fields, separate, sha256, verified_json
+from ..t06_preflight import (
+    ID,
+    inventory,
+    object_fields,
+    separate,
+    sha256,
+    verified_json,
+)
 from . import formal_endpoint
 
 PACKET_SCHEMA = "six-arm-visual-packet-v1"
@@ -177,24 +187,67 @@ def build_packet(
     )
 
 
-def _proof(folder, evidence_root, name, value, kind):
-    path = folder / name
+def _proof(files, folder, name, value, kind):
+    if name in files:
+        raise ValueError("Duplicate filename in visual evidence")
+    files[name] = wire(value)
     return {
-        "ref": path.relative_to(evidence_root).as_posix(),
-        "sha256": _write(path, wire(value)),
+        "ref": f"{folder.name}/{name}",
+        "sha256": sha256(files[name]),
         "kind": kind,
     }
 
 
-def _seal_originals(folder, sources):
+def _original_bytes(sources):
     originals = {}
     for name, source, digest in sources:
         raw = source.read_bytes()
         if sha256(raw) != digest:
             raise ValueError(f"Verified visual evidence changed before sealing {name}")
         originals[name] = raw
-    for name, raw in originals.items():
-        _write(folder / name, raw)
+    return originals
+
+
+def _rename_new_directory(source, destination):
+    """Even an existing empty custody directory must survive concurrent publication."""
+    if os.name == "nt":
+        source.rename(destination)
+        return
+    # POSIX rename can overwrite an empty directory. Use the no-replace variant.
+    import ctypes
+
+    libc = ctypes.CDLL(None, use_errno=True)
+    if sys.platform == "darwin":
+        result = libc.renamex_np(os.fsencode(source), os.fsencode(destination), 4)
+    else:
+        # Linux renameat2(AT_FDCWD, source, AT_FDCWD, destination, RENAME_NOREPLACE).
+        result = libc.renameat2(
+            -100, os.fsencode(source), -100, os.fsencode(destination), 1
+        )
+    if result != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), destination)
+
+
+def _publish_evidence(folder, files):
+    """Expose the complete bundle at once and verify any existing sealed copy."""
+    folder = _path(folder)
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    if not folder.exists():
+        with TemporaryDirectory(dir=folder.parent) as temp:
+            staged = Path(temp) / "bundle"
+            staged.mkdir()
+            for name, raw in files.items():
+                _write(staged / name, raw)
+            try:
+                _rename_new_directory(staged, folder)
+            except FileExistsError:
+                pass  # Compare the winner's full inventory and bytes below.
+    inventory(_path(folder), set(files))
+    for name, raw in files.items():
+        path = folder / name
+        if not path.is_file() or path.read_bytes() != raw:
+            raise ValueError(f"Sealed visual evidence differs: {name}")
 
 
 def import_votes(
@@ -250,6 +303,7 @@ def import_votes(
         ticket = vote["id"]
         if (
             not isinstance(ticket, str)
+            or not ID.fullmatch(ticket)
             or ticket not in items
             or ticket in declared
             or vote["status"] not in {"pass", "fail", "unknown"}
@@ -268,11 +322,10 @@ def import_votes(
         declared[ticket] = vote
 
     folder = evidence_root / ("visual-" + submission_sha256)
-    folder.mkdir(parents=True, exist_ok=False)
     confirmation = mapping["purpose"] == "confirmation"
+    files = {}
     if confirmation:
-        _seal_originals(
-            folder,
+        files = _original_bytes(
             (
                 (
                     "packet-manifest.json",
@@ -300,8 +353,8 @@ def import_votes(
             else {}
         )
         evidence = _proof(
+            files,
             folder,
-            evidence_root,
             ticket + ".json",
             {
                 "submission_sha256": submission_sha256,
@@ -318,8 +371,8 @@ def import_votes(
         scope = None
         if len(subject["targets"]) > 1:
             scope = _proof(
+                files,
                 folder,
-                evidence_root,
                 ticket + "-scope.json",
                 {
                     "schema": formal_endpoint.SCOPE_SCHEMA,
@@ -340,6 +393,7 @@ def import_votes(
                 "scope_evidence": scope,
             }
         )
+    _publish_evidence(folder, files)
     return {
         "schema": formal_endpoint.REVIEWS_SCHEMA,
         "plan_sha256": mapping["plan_sha256"],

@@ -124,6 +124,7 @@ def verify(with_fonts: bool) -> None:
     run("Bilateral values and native controls", "-m", "six_arms.formal_bilateral_value")
     run("Offline binding replay and native first-frame evidence", "-m", "six_arms.formal_binding_value_replay")
     run("Reusable native action receipts", "-m", "six_arms.formal_action_receipt_reuse")
+    run("Adjacent gains on both final endpoints", "-m", "six_arms.formal_adjacent_gains")
     run(
         "Paired outcome intervals",
         ARMS / "public_paired_uncertainty.py",

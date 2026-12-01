@@ -1,12 +1,14 @@
 """Verify blind handoff and scoped visual evidence without a device or real data."""
 
 import json
+import sys
 
 import pytest
 from PIL import Image, PngImagePlugin
 from six_arms.content_choice import transport
 from six_arms.fair_confirmation import (
     formal_capture,
+    formal_cli,
     formal_endpoint,
     formal_execute,
     formal_visual,
@@ -128,8 +130,8 @@ def test_public_packet_has_no_assignments_and_exact_reuse_is_case_scoped(
             assert image.info == {}
 
 
-def _submit(tmp_path, data, *, consent):
-    receipt, packet_root, mapping, public, _ = data
+def _submission(tmp_path, data, consent):
+    receipt, _, _, public, _ = data
     ticket = public["items"][0]["id"]
     submission = tmp_path / ("votes-" + str(consent) + ".json")
     submitted = {
@@ -143,16 +145,144 @@ def _submit(tmp_path, data, *, consent):
     }
     raw = transport.wire(submitted)
     submission.write_bytes(raw)
+    return submission, transport.sha(raw)
+
+
+def _submit(tmp_path, data, *, consent):
+    receipt, packet_root, mapping, _, _ = data
+    submission, submission_sha = _submission(tmp_path, data, consent)
     return formal_visual.import_votes(
         packet_root,
         mapping,
         submission,
         tmp_path / "evidence",
         binding_sha256=receipt["binding_sha256"],
-        submission_sha256=transport.sha(raw),
+        submission_sha256=submission_sha,
         reviewer_id="independent-1",
         requirements_sha256=None,
     )
+
+
+def test_evidence_package_is_complete_or_unpublished(tmp_path, fixture, monkeypatch):
+    fixture[2]["purpose"] = fixture[4]["purpose"] = "confirmation"
+    data = packet(tmp_path, fixture)
+    write = formal_visual._write
+
+    def interrupted(path, raw):
+        if path.name == "submission.json":
+            raise OSError("interrupted before sealing")
+        return write(path, raw)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(formal_visual, "_write", interrupted)
+        with pytest.raises(OSError, match="before sealing"):
+            _submit(tmp_path, data, consent=True)
+    assert not list((tmp_path / "evidence").iterdir())
+    ledger = _submit(tmp_path, data, consent=True)
+    assert ledger == _submit(tmp_path, data, consent=True)
+
+
+def test_racing_empty_directory_is_never_replaced(tmp_path, fixture, monkeypatch):
+    fixture[2]["purpose"] = fixture[4]["purpose"] = "confirmation"
+    data = packet(tmp_path, fixture)
+    rename = formal_visual._rename_new_directory
+
+    def publish_with_existing_folder(source, destination):
+        destination.mkdir()
+        return rename(source, destination)
+
+    monkeypatch.setattr(
+        formal_visual, "_rename_new_directory", publish_with_existing_folder
+    )
+    with pytest.raises(ValueError, match="missing entries"):
+        _submit(tmp_path, data, consent=True)
+    (folder,) = (tmp_path / "evidence").iterdir()
+    assert folder.is_dir() and not list(folder.iterdir())
+
+
+@pytest.mark.parametrize("damage", ["missing", "changed", "extra"])
+def test_reimport_rejects_damaged_evidence(tmp_path, fixture, damage):
+    fixture[2]["purpose"] = fixture[4]["purpose"] = "confirmation"
+    data = packet(tmp_path, fixture)
+    ledger = _submit(tmp_path, data, consent=True)
+    sealed = tmp_path / "evidence" / ledger["checks"][0]["evidence"]["ref"]
+    if damage == "missing":
+        sealed.unlink()
+    elif damage == "changed":
+        sealed.write_bytes(b"changed")
+    else:
+        (sealed.parent / "unexpected.json").write_bytes(b"extra")
+    before = {p.name: p.read_bytes() for p in sealed.parent.iterdir()}
+    with pytest.raises(ValueError, match="missing entries|evidence differs"):
+        _submit(tmp_path, data, consent=True)
+    assert before == {p.name: p.read_bytes() for p in sealed.parent.iterdir()}
+
+
+def test_cli_recovers_checks_and_keeps_the_original_ledger(
+    tmp_path, fixture, monkeypatch
+):
+    fixture[2]["purpose"] = fixture[4]["purpose"] = "confirmation"
+    data = packet(tmp_path, fixture)
+    receipt, book, binding, _, _ = data
+    votes, votes_sha = _submission(tmp_path, data, True)
+    root = tmp_path / "evidence"
+    root.mkdir()
+    destination = root / "initial.json"
+    args = [
+        "formal_cli",
+        "visual-votes",
+        "--packet",
+        str(book),
+        "--binding",
+        str(binding),
+        "--votes",
+        str(votes),
+        "--evidence-root",
+        str(root),
+        "--binding-sha",
+        receipt["binding_sha256"],
+        "--votes-sha",
+        votes_sha,
+        "--reviewer",
+        "independent-1",
+        "--checks-output",
+        str(destination),
+    ]
+    monkeypatch.setattr(sys, "argv", args)
+
+    def interrupted(source, target):
+        raise OSError("interrupted before ledger publication")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(formal_cli.os, "link", interrupted)
+        with pytest.raises(OSError, match="ledger publication"):
+            formal_cli.main()
+    assert not destination.exists() and (root / ("visual-" + votes_sha)).is_dir()
+    formal_cli.main()
+    initial = destination.read_bytes()
+    formal_cli.main()
+    assert destination.read_bytes() == initial
+
+    inside_proof = root / ("VISUAL-" + votes_sha.upper()) / "extra.json"
+    monkeypatch.setattr(sys, "argv", [*args[:-1], str(inside_proof)])
+    with pytest.raises(ValueError, match="outside sealed visual submissions"):
+        formal_cli.main()
+    assert not inside_proof.exists()
+
+    required = runner.digest("signed requirements")
+    monkeypatch.setattr(sys, "argv", [*args, "--requirements-sha", required])
+    with pytest.raises(ValueError, match="ledger differs"):
+        formal_cli.main()
+    assert destination.read_bytes() == initial
+    pinned = root / "pinned.json"
+    monkeypatch.setattr(
+        sys, "argv", [*args[:-1], str(pinned), "--requirements-sha", required]
+    )
+    formal_cli.main()
+    assert json.loads(pinned.read_bytes()) == {
+        **json.loads(initial),
+        "requirements_sha256": required,
+    }
 
 
 def test_only_independent_explicit_votes_become_scoped_evidence(tmp_path, fixture):

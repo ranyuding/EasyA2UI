@@ -2,7 +2,9 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def _manifest(args, name):
@@ -11,6 +13,22 @@ def _manifest(args, name):
     if (path is None) != (sha256 is None):
         raise ValueError(f"Supply both the {name} manifest and its independent digest")
     return (path, sha256) if path is not None else None
+
+
+def _publish_checks(destination, raw):
+    """Publish a closed file without replacing a previous independent ledger."""
+    with TemporaryDirectory(dir=destination.parent) as temp:
+        staged = Path(temp) / "checks"
+        staged.write_bytes(raw)
+        try:
+            os.link(staged, destination)
+        except FileExistsError:
+            if (
+                destination.resolve() != destination
+                or not destination.is_file()
+                or destination.read_bytes() != raw
+            ):
+                raise ValueError("Existing independent checks ledger differs") from None
 
 
 def main():
@@ -139,11 +157,16 @@ def main():
         root = args.evidence_root.resolve(strict=True)
         destination = args.checks_output.absolute()
         if (
-            not destination.is_relative_to(root)
+            destination == root
+            or not destination.is_relative_to(root)
             or destination != destination.resolve()
-            or destination.exists()
         ):
-            raise ValueError("Use a new file under the independent evidence directory")
+            raise ValueError(
+                "Keep the checks ledger under the independent evidence directory"
+            )
+        first = destination.relative_to(root).parts[0].lower()
+        if first.startswith("visual-") and SHA.fullmatch(first[7:]):
+            raise ValueError("Keep the checks ledger outside sealed visual submissions")
         if args.requirements_sha is not None and not SHA.fullmatch(
             args.requirements_sha
         ):
@@ -176,8 +199,7 @@ def main():
                 ),
             }
         raw = wire(ledger)
-        with destination.open("xb") as stream:
-            stream.write(raw)
+        _publish_checks(destination, raw)
         receipt = {"checks": len(ledger["checks"]), "ledger_sha256": sha256(raw)}
         if args.command == "visual-votes":
             submitted = len(verified_json(args.votes, args.votes_sha)["votes"])

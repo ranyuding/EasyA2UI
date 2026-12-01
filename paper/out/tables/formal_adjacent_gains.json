@@ -1,0 +1,506 @@
+{
+  "assigned_tasks": 219,
+  "families": 200,
+  "inference": "Eight Bonferroni-adjusted percentile intervals based on paired task-family resampling. Sums in a draw use its own task count. Missing status is uncredited for observed rates only. The separate finite bounds let each unresolved arm outcome vary once, including arms shared by two changes.",
+  "metrics": {
+    "joint": {
+      "adjacent_net_obtained_passes": {
+        "L1_L2": -25,
+        "L2_L3": 0,
+        "L3_L4": -3,
+        "L4_L5": 52,
+        "L5_L6": -6
+      },
+      "geometry_gain_minus_other_gain": {
+        "L1_L2": {
+          "bonferroni_percentile_interval_pp": [
+            21.9508,
+            49.2891
+          ],
+          "family_histogram": [
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              0,
+              142
+            ],
+            [
+              1,
+              1,
+              26
+            ],
+            [
+              1,
+              2,
+              22
+            ],
+            [
+              2,
+              0,
+              3
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              10,
+              -1,
+              1
+            ]
+          ],
+          "finite_net_bounds_allowing_missing": [
+            71,
+            88
+          ],
+          "net_obtained_passes": 77,
+          "obtained_rate_gap_pp": 35.1598
+        },
+        "L2_L3": {
+          "bonferroni_percentile_interval_pp": [
+            16.0377,
+            32.42
+          ],
+          "family_histogram": [
+            [
+              1,
+              0,
+              146
+            ],
+            [
+              1,
+              1,
+              45
+            ],
+            [
+              2,
+              0,
+              3
+            ],
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              10,
+              1,
+              1
+            ]
+          ],
+          "finite_net_bounds_allowing_missing": [
+            44,
+            59
+          ],
+          "net_obtained_passes": 52,
+          "obtained_rate_gap_pp": 23.7443
+        },
+        "L3_L4": {
+          "bonferroni_percentile_interval_pp": [
+            15.1445,
+            35.6646
+          ],
+          "family_histogram": [
+            [
+              1,
+              -1,
+              1
+            ],
+            [
+              1,
+              0,
+              144
+            ],
+            [
+              1,
+              1,
+              41
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              2,
+              0,
+              3
+            ],
+            [
+              2,
+              2,
+              3
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              10,
+              -1,
+              1
+            ]
+          ],
+          "finite_net_bounds_allowing_missing": [
+            49,
+            64
+          ],
+          "net_obtained_passes": 55,
+          "obtained_rate_gap_pp": 25.1142
+        },
+        "L5_L6": {
+          "bonferroni_percentile_interval_pp": [
+            15.634,
+            38.5682
+          ],
+          "family_histogram": [
+            [
+              1,
+              -1,
+              4
+            ],
+            [
+              1,
+              0,
+              141
+            ],
+            [
+              1,
+              1,
+              37
+            ],
+            [
+              1,
+              2,
+              9
+            ],
+            [
+              2,
+              0,
+              3
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              10,
+              0,
+              1
+            ]
+          ],
+          "finite_net_bounds_allowing_missing": [
+            52,
+            66
+          ],
+          "net_obtained_passes": 58,
+          "obtained_rate_gap_pp": 26.484
+        }
+      }
+    },
+    "technical": {
+      "adjacent_net_obtained_passes": {
+        "L1_L2": -61,
+        "L2_L3": -1,
+        "L3_L4": -1,
+        "L4_L5": 122,
+        "L5_L6": -35
+      },
+      "geometry_gain_minus_other_gain": {
+        "L1_L2": {
+          "bonferroni_percentile_interval_pp": [
+            64.0755,
+            102.3366
+          ],
+          "family_histogram": [
+            [
+              1,
+              -1,
+              3
+            ],
+            [
+              1,
+              0,
+              68
+            ],
+            [
+              1,
+              1,
+              71
+            ],
+            [
+              1,
+              2,
+              49
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              6,
+              1
+            ],
+            [
+              10,
+              -1,
+              1
+            ]
+          ],
+          "finite_net_bounds_allowing_missing": [
+            177,
+            190
+          ],
+          "net_obtained_passes": 183,
+          "obtained_rate_gap_pp": 83.5616
+        },
+        "L2_L3": {
+          "bonferroni_percentile_interval_pp": [
+            45.4927,
+            66.9856
+          ],
+          "family_histogram": [
+            [
+              1,
+              0,
+              80
+            ],
+            [
+              1,
+              1,
+              111
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              4
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              10,
+              1,
+              1
+            ]
+          ],
+          "finite_net_bounds_allowing_missing": [
+            115,
+            127
+          ],
+          "net_obtained_passes": 123,
+          "obtained_rate_gap_pp": 56.1644
+        },
+        "L3_L4": {
+          "bonferroni_percentile_interval_pp": [
+            42.6853,
+            68.8995
+          ],
+          "family_histogram": [
+            [
+              1,
+              -1,
+              3
+            ],
+            [
+              1,
+              0,
+              77
+            ],
+            [
+              1,
+              1,
+              106
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              4
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              3,
+              1
+            ],
+            [
+              10,
+              -1,
+              1
+            ]
+          ],
+          "finite_net_bounds_allowing_missing": [
+            117,
+            129
+          ],
+          "net_obtained_passes": 123,
+          "obtained_rate_gap_pp": 56.1644
+        },
+        "L5_L6": {
+          "bonferroni_percentile_interval_pp": [
+            54.4143,
+            88.809
+          ],
+          "family_histogram": [
+            [
+              1,
+              -1,
+              5
+            ],
+            [
+              1,
+              0,
+              75
+            ],
+            [
+              1,
+              1,
+              76
+            ],
+            [
+              1,
+              2,
+              35
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              5,
+              1
+            ],
+            [
+              10,
+              0,
+              1
+            ]
+          ],
+          "finite_net_bounds_allowing_missing": [
+            154,
+            159
+          ],
+          "net_obtained_passes": 157,
+          "obtained_rate_gap_pp": 71.6895
+        }
+      }
+    }
+  },
+  "resamples": 20000,
+  "schema": "formal-adjacent-gains-v1",
+  "scope": "Exploratory final obtained-pass comparison of the previously registered L4/L5 change versus each other adjacent change. Joint pass requires technical acceptance, 80% reference-value coverage, and nonempty fully sourced numeric text. L1/L2 also changes the stage interface. End-to-end comparisons do not isolate stages or score complete delivery.",
+  "seed": 20261201,
+  "source_sha256": "a17c377d8dceff1b588a8a0e493138ddd02bce15b229d05b5298f0a08d4d4beb"
+}
