@@ -3,6 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 from six_arms import t08_formal_runner as study
+from six_arms import t08_remaining_pairs as remaining
 from six_arms.content_choice import transport
 from six_arms.harness_v2 import model_stages as model
 
@@ -119,3 +120,41 @@ def test_transport_stop_preserves_prefix_and_never_issues_again(tmp_path, queue,
     assert report["intents_with_unknown_attempt_count"] == int(stop == "pending")
     assert study.run(*queue, tmp_path, issue, "synthetic") == report
     assert len(called) == 1
+
+
+def test_window_reconnect_never_replays_the_interrupted_pair(
+    tmp_path, queue, monkeypatch
+):
+    prep, manifest, tasks, binding = queue
+    manifest["cases"] = {
+        task: {"source_canonical_sha256": study.digest(study.canonical(source))}
+        for task, (source, _, _) in tasks.items()
+    }
+    monkeypatch.setattr(remaining, "WINDOW", 1)
+    monkeypatch.setattr(remaining.outcomes, "LIVE", "synthetic")
+    calls = []
+
+    def issue(stage, messages):
+        task, arm = messages[1]["content"], messages[0]["content"]
+        calls.append((task, arm))
+        if task == "a":
+            raise transport.TransportUncertain(
+                "fixture connect", {"error_class": "ConnectError"}
+            )
+        return {
+            "raw": model._example_native(),
+            "receipt": {
+                "stage": stage,
+                "http_status": 200,
+                "physical_attempts": 1,
+                "http_ms": 0,
+                "returned_model": study.pilot.PROFILE["model"],
+                "request_id": str(len(calls)),
+            },
+        }
+
+    args = (prep, manifest, tasks, binding, tmp_path, manifest["pairs"])
+    first = remaining.windows(*args, issue)
+    assert len(first[0]) == 3 and len(first[1]) == 2
+    assert remaining.windows(*args, issue) == remaining.windows(*args, None) == first
+    assert calls == [("a", "direct"), ("b", "direct"), ("b", "controlled_text")]

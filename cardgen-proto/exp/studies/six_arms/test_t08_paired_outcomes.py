@@ -1,5 +1,6 @@
 import pytest
 from six_arms import t08_paired_outcomes as study
+from six_arms import t08_remaining_pairs as remaining
 from six_arms import t08_transport_continuation as continuation
 
 
@@ -162,6 +163,8 @@ def test_continuation_keeps_only_new_full_pairs_and_rejects_service_refusal(star
     )
     terminal = {"status": "stopped_provider_receipt"}
     assert continuation.untouched_pairs(pairs, original, terminal) == pairs[1:]
+    assert remaining.ordered_remainder(pairs, original, terminal) == (1, True)
     original[-1]["ledger"]["receipt"]["http_status"] = 402
     with pytest.raises(ValueError, match="only a sealed connection error"):
         continuation.untouched_pairs(pairs, original, terminal)
+    assert remaining.ordered_remainder(pairs, original, terminal) == (len(pairs), True)
