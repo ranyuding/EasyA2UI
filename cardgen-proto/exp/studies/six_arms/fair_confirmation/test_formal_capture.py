@@ -18,6 +18,7 @@ HOST = {
     "versions": [["versionName", "synthetic"]],
     "window_name": "FakeRunner",
 }
+HOST_WITH_BUILD = {**HOST, "installed_haps": {"entry.hap": "a" * 64}}
 FOCUS = {"windowId": "77", "window": "FakeRunner synthetic", "bundle_pid": "41"}
 
 
@@ -63,7 +64,7 @@ def picture(device, artifact, size, folder, record):
 
 
 @pytest.fixture
-def registered(bundle, tmp_path):
+def registered(bundle, tmp_path, request):
     engine = load_engine()
     run, evidence, captures = (
         tmp_path / name for name in ("run", "evidence", "captures")
@@ -78,10 +79,11 @@ def registered(bundle, tmp_path):
         "plan_sha256": runner.digest(plan),
         "run_sha256": run_sha,
     }
+    host = HOST_WITH_BUILD if getattr(request, "param", False) else HOST
     prepared = formal_capture.prepare_capture(
-        engine, run, captures, host=HOST, **inputs
+        engine, run, captures, host=host, **inputs
     )
-    device = SimpleNamespace(info=lambda: dict(HOST), focused=lambda: dict(FOCUS))
+    device = SimpleNamespace(info=lambda **_: dict(host), focused=lambda: dict(FOCUS))
 
     def execute(callback=picture, **overrides):
         return formal_capture.capture_registered(
@@ -144,6 +146,44 @@ def test_wrong_readback_is_preserved_as_a_failed_slot(registered):
     assert summary["verified"] == 23
     assert result["rows"][0]["status"] == "capture_failed"
     assert "screenshot_ref" not in result["rows"][0]
+
+
+@pytest.mark.parametrize("registered", [True], indirect=True)
+def test_host_binary_change_during_capture_fails_only_the_attempted_slot(registered):
+    root, execute, _ = registered
+    same_metadata = {**HOST_WITH_BUILD, "installed_haps": {"entry.hap": "b" * 64}}
+    observations = iter((HOST_WITH_BUILD, HOST_WITH_BUILD, same_metadata))
+
+    def info(*, installed_haps):
+        assert installed_haps
+        return next(observations)
+
+    device = SimpleNamespace(info=info, focused=lambda: dict(FOCUS))
+    with pytest.raises(RuntimeError, match="unstarted checkpoints remain pending"):
+        execute(device=device)
+    assert not (root / "frames" / "000002").exists()
+
+    summary = execute()
+    rows = formal_capture.read_captures(
+        root, manifest_sha256=summary["manifest_sha256"]
+    )["rows"]
+    assert summary["assigned"] == 24 and summary["verified"] == 23
+    assert rows[0]["status"] == "capture_failed"
+    probe = root / rows[1]["receipt_ref"]
+    proof = json.loads(probe.read_bytes())
+    assert proof["host"] == proof["host_after"] == HOST_WITH_BUILD
+    proof["host_after"] = same_metadata
+    probe.write_text(json.dumps(proof), encoding="utf-8")
+    with pytest.raises(ValueError, match="Capture host"):
+        formal_capture.read_captures(root, manifest_sha256=summary["manifest_sha256"])
+
+
+def test_confirmation_requires_host_build_digest():
+    pins = {"plan_sha256": "plan", "run_sha256": "run"}
+    with pytest.raises(ValueError, match="SHA-256"):
+        formal_capture._assignment("confirmation", [], pins, HOST)
+    assignment = formal_capture._assignment("confirmation", [], pins, HOST_WITH_BUILD)
+    assert assignment["schema"] == formal_capture.VERIFIED_HOST_SCHEMA
 
 
 def test_uncertain_attempt_stays_failed_on_resumption(registered):

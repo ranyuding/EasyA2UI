@@ -13,10 +13,9 @@ import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
-from PIL import Image
-
 import evidence as e
 from evidence import sha
+from PIL import Image
 from run import single_writer
 
 
@@ -70,7 +69,28 @@ class Device:
                 }
         raise ValueError("焦点不属于指定的宿主窗口或进程")
 
-    def info(self):
+    def _installed_haps(self, dump):
+        encoded = re.findall(r'"hapPath"\s*:\s*("(?:[^"\\]|\\.)*")', dump)
+        paths = sorted({path for value in encoded if (path := json.loads(value))})
+        package_root = "/data/app/el1/bundle/public/" + self.bundle + "/"
+        expected_path = re.escape(package_root) + r"[A-Za-z0-9._-]+\.hap"
+        e.require(
+            len(encoded) == len(re.findall(r'"hapPath"\s*:', dump))
+            and paths
+            and all(re.fullmatch(expected_path, path) for path in paths),
+            "无法确认已安装宿主的完整 HAP 清单",
+        )
+        digests = {}
+        for path in paths:
+            output = self.command("shell", "sha256sum", path).strip()
+            verified = re.fullmatch(
+                r"([a-fA-F0-9]{64})[ \t]+\*?" + re.escape(path), output
+            )
+            e.require(verified, "已安装 HAP 的摘要或返回路径不可核实")
+            digests[path.removeprefix(package_root)] = verified[1].lower()
+        return digests
+
+    def info(self, *, installed_haps=False):
         rom = self.command(
             "shell", "param", "get", "const.product.software.version"
         ).strip()
@@ -84,13 +104,16 @@ class Device:
             }
         )
         e.require(rom and self.bundle in dump and versions, "无法核实 ROM 或宿主版本")
-        return {
+        observed = {
             "serial": self.serial,
             "bundle": self.bundle,
             "rom": rom,
             "versions": [list(v) for v in versions],
             "window_name": self.window_name,
         }
+        if installed_haps:
+            observed["installed_haps"] = self._installed_haps(dump)
+        return observed
 
 
 def capture(host, source, size, dest, record):

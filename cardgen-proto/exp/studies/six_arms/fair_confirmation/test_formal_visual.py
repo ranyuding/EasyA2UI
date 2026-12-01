@@ -180,6 +180,23 @@ def test_review_image_change_cannot_create_evidence(tmp_path, fixture):
         _submit(tmp_path, data, consent=True)
 
 
+def test_formal_export_keeps_capture_and_subject_private(tmp_path, fixture):
+    _, _, plan, _, captures = fixture
+    plan["purpose"] = captures["purpose"] = "confirmation"
+    captures["plan_sha256"] = runner.digest(plan)
+    packet_data = packet(tmp_path, fixture)
+    ledger = _submit(tmp_path, packet_data, consent=True)
+    row = ledger["checks"][0]
+    public, private = packet_data[3:5]
+    recorded = json.loads((tmp_path / "evidence" / row["evidence"]["ref"]).read_bytes())
+    assert recorded["capture_manifest_sha256"] == private["capture_manifest_sha256"]
+    assert recorded["capture_subject"] == {
+        key: row[key] for key in formal_endpoint.SUBJECT_FIELDS
+    }
+    assert private["capture_manifest_sha256"] not in json.dumps(public)
+    assert "capture_subject" not in json.dumps(public)
+
+
 @pytest.mark.parametrize("wrong", ["source_sha256", "artifact_sha256", "missing"])
 def test_capture_manifest_must_match_every_assigned_slot(tmp_path, fixture, wrong):
     records = fixture[4]["rows"]

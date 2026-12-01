@@ -344,7 +344,88 @@ def adjudicate(
     return report
 
 
-def _check_proof_files(root, requirements, reviews):
+def _verified_capture_rows(manifest, plan, plan_sha256, run_sha256, artifacts):
+    if (manifest["plan_sha256"], manifest["run_sha256"], manifest["purpose"]) != (
+        plan_sha256,
+        run_sha256,
+        plan["purpose"],
+    ):
+        raise ValueError("Capture manifest belongs to a different sealed run")
+    rows = {}
+    for row in manifest["rows"]:
+        case = row["case_id"]
+        key = case, row["arm"], row["checkpoint"]
+        if (
+            key in rows
+            or key not in artifacts
+            or row["artifact_sha256"] != artifacts[key]
+            or row["source_sha256"] != plan["roster"][case]["source_sha256"]
+            or (row["status"] == "verified_capture" and artifacts[key] is None)
+        ):
+            raise ValueError("Capture checkpoint differs from the execution archive")
+        rows[key] = row
+    if rows.keys() != artifacts.keys():
+        raise ValueError("Capture manifest omitted an assigned checkpoint")
+    return rows
+
+
+def _check_capture_proof(record, raw, capture_root, manifest_sha, rows, evidence_root):
+    visual = record["dimension"] == "visual"
+    artifact = record["artifact_sha256"]
+    if visual:
+        proof = json.loads(raw, object_pairs_hook=unique_object)
+        subject = {key: record[key] for key in SUBJECT_FIELDS}
+        if (
+            not isinstance(proof, dict)
+            or proof.get("capture_manifest_sha256") != manifest_sha
+            or proof.get("capture_subject") != subject
+            or not isinstance(proof.get("vote"), dict)
+            or proof["vote"].get("status") != record["status"]
+            or (
+                len(record["targets"]) > 1
+                and proof["vote"].get("allow_exact_reuse") is not True
+            )
+        ):
+            raise ValueError(
+                "Visual vote does not match its capture manifest or subject"
+            )
+    for target in record["targets"]:
+        key = record["case_id"], target["arm"], target["checkpoint"]
+        row = rows.get(key)
+        if (
+            not row
+            or row["status"] != "verified_capture"
+            or row["artifact_sha256"] != artifact
+        ):
+            raise ValueError(
+                "Review requires a verified capture of its exact checkpoint"
+            )
+        if visual:
+            if (
+                proof.get("capture_image_sha256") != row["screenshot_sha256"]
+                or proof.get("capture_tree_sha256") != row["tree_sha256"]
+            ):
+                raise ValueError(
+                    "Visual vote does not match the verified screenshot and tree"
+                )
+        else:
+            receipt = capture_root / row["receipt_ref"]
+            expected_status = {
+                "all_control_text_matches": "pass",
+                "difference_observed": "fail",
+            }.get(row["native_text_state"], "unknown")
+            if (
+                record["evidence"]["ref"]
+                != receipt.relative_to(evidence_root).as_posix()
+                or record["evidence"]["sha256"] != row["receipt_sha256"]
+                or record["status"] != expected_status
+            ):
+                raise ValueError(
+                    "Native frame verdict differs from the verified capture receipt"
+                )
+
+
+def _check_proof_files(root, requirements, reviews, *, captures=None):
     def load(proof):
         path = root.joinpath(*PurePosixPath(proof["ref"]).parts)
         if path.resolve(strict=True) != path or not path.is_relative_to(root):
@@ -362,7 +443,9 @@ def _check_proof_files(root, requirements, reviews):
     if reviews is None:
         return
     for record in reviews["checks"]:
-        load(record["evidence"])
+        raw = load(record["evidence"])
+        if captures is not None and record["dimension"] in {"native_frame", "visual"}:
+            _check_capture_proof(record, raw, *captures, root)
         if record["scope_evidence"] is not None:
             expected = {
                 "schema": SCOPE_SCHEMA,
@@ -388,11 +471,14 @@ def load_registered_adjudication(
     evidence_root,
     requirements=None,
     reviews=None,
+    captures: tuple[Path, str] | None = None,
     estimate_interval=True,
 ):
     """Check exact-byte pins on private evidence manifests after generation.
 
     A supplied manifest is a (path, SHA-256) pair.
+    For formal native or visual judgments, supply the capture root and its
+    separately pinned captures.json digest.
     """
     from .formal_execute import read_completed
     from .formal_prepare import evaluation_signature
@@ -435,7 +521,38 @@ def load_registered_adjudication(
     report, graded = _adjudicate(
         plan, outcomes, run_sha256, req_ledger, review_ledger, estimate_interval
     )
-    _check_proof_files(root, req_ledger, review_ledger)
+    capture_context = None
+    if captures is not None:
+        from .formal_capture import read_captures
+
+        capture_path, capture_sha = captures
+        capture_root = Path(capture_path).absolute()
+        if capture_root.resolve(
+            strict=True
+        ) != capture_root or not capture_root.is_relative_to(root):
+            raise ValueError(
+                "Capture directory is outside the independent evidence root"
+            )
+        observed_captures = read_captures(capture_root, manifest_sha256=capture_sha)
+        artifacts = {
+            (case, row["arm"], point): row.get(point + "_native_sha256")
+            for case, row in graded
+            for point in CHECKPOINTS
+        }
+        capture_rows = _verified_capture_rows(
+            observed_captures, plan, plan_sha256, run_sha256, artifacts
+        )
+        if plan["purpose"] == "confirmation":
+            capture_context = (capture_root, capture_sha, capture_rows)
+        report["capture_manifest_sha256"] = capture_sha
+    elif plan["purpose"] == "confirmation" and any(
+        record["dimension"] in {"native_frame", "visual"}
+        for record in (review_ledger or {}).get("checks", ())
+    ):
+        raise ValueError(
+            "An independently pinned capture manifest is required for this review"
+        )
+    _check_proof_files(root, req_ledger, review_ledger, captures=capture_context)
     report.update(
         execution_verified=True,
         evidence_verified=req_ledger is not None or review_ledger is not None,

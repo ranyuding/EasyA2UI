@@ -149,28 +149,10 @@ def build_packet(
     execution, rows = read_completed(run_root, plan_sha256, run_sha256=run_sha256)
     captures = read_captures(capture_root, manifest_sha256=capture_manifest_sha256)
     plan = execution["plan"]
-    if (captures["plan_sha256"], captures["run_sha256"], captures["purpose"]) != (
-        plan_sha256,
-        run_sha256,
-        plan["purpose"],
-    ):
-        raise ValueError("Capture manifest belongs to a different sealed run")
     _, _, artifacts = formal_endpoint._assignments(plan, rows)
-    seen = set()
-    for row in captures["rows"]:
-        case = row["case_id"]
-        key = case, row["arm"], row["checkpoint"]
-        if (
-            key in seen
-            or key not in artifacts
-            or row["artifact_sha256"] != artifacts[key]
-            or row["source_sha256"] != plan["roster"][case]["source_sha256"]
-            or (row["status"] == "verified_capture" and artifacts[key] is None)
-        ):
-            raise ValueError("Capture checkpoint differs from the execution archive")
-        seen.add(key)
-    if seen != artifacts.keys():
-        raise ValueError("Capture manifest omitted an assigned checkpoint")
+    formal_endpoint._verified_capture_rows(
+        captures, plan, plan_sha256, run_sha256, artifacts
+    )
     return _publish(
         captures, capture_root, packet_root, binding_path, capture_manifest_sha256
     )
@@ -266,6 +248,14 @@ def import_votes(
     for ticket, vote in sorted(declared.items()):
         private = mapping["bindings"][ticket]
         subject = {key: private[key] for key in formal_endpoint.SUBJECT_FIELDS}
+        captured_subject = (
+            {
+                "capture_manifest_sha256": mapping["capture_manifest_sha256"],
+                "capture_subject": subject,
+            }
+            if mapping["purpose"] == "confirmation"
+            else {}
+        )
         evidence = _proof(
             folder,
             evidence_root,
@@ -277,6 +267,7 @@ def import_votes(
                 "blind_image_sha256": items[ticket]["image_sha256"],
                 "capture_image_sha256": private["screenshot_sha256"],
                 "capture_tree_sha256": private["tree_sha256"],
+                **captured_subject,
                 "vote": vote,
             },
             "independent_review",

@@ -27,6 +27,13 @@ def main():
     execute.add_argument("--answers-root", type=Path, required=True)
     execute.add_argument("--dispatch", action="store_true", required=True)
 
+    host = commands.add_parser(
+        "host-fingerprint", help="Read the selected device's installed host build"
+    )
+    for name in ("serial", "bundle", "window-name"):
+        host.add_argument("--" + name, required=True)
+    host.add_argument("--hdc", default="hdc")
+
     for command in ("capture-plan", "capture-execute"):
         camera = commands.add_parser(
             command, help="Register or execute sealed native capture"
@@ -71,6 +78,8 @@ def main():
     score.add_argument("--requirements-sha")
     score.add_argument("--reviews", type=Path)
     score.add_argument("--reviews-sha")
+    score.add_argument("--captures", type=Path)
+    score.add_argument("--captures-sha")
     args = cli.parse_args()
     if args.command == "execute":
         from ..portable_layout_engine import load_engine
@@ -87,6 +96,10 @@ def main():
             answers_root=args.answers_root,
             dispatch=args.dispatch,
         )
+    elif args.command == "host-fingerprint":
+        from .formal_capture import fingerprint_host
+
+        receipt = fingerprint_host(args.serial, args.hdc, args.bundle, args.window_name)
     elif args.command in {"capture-plan", "capture-execute"}:
         from ..portable_layout_engine import load_engine
         from ..t06_preflight import verified_json
@@ -177,6 +190,7 @@ def main():
             evidence_root=args.evidence_root,
             requirements=_manifest(args, "requirements"),
             reviews=_manifest(args, "reviews"),
+            captures=_manifest(args, "captures"),
         )
     print(json.dumps(receipt, sort_keys=True, allow_nan=False))
 

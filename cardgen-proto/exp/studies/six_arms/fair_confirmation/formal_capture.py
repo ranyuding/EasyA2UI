@@ -19,15 +19,17 @@ from . import formal_endpoint, formal_prepare, runner
 from .formal_execute import _canonical, _dir, _read, _write, read_completed
 
 ASSIGNMENT_SCHEMA = "six-arm-confirmation-capture-assignment-v1"
+VERIFIED_HOST_SCHEMA = "six-arm-confirmation-capture-assignment-v2"
 MANIFEST_SCHEMA = "six-arm-confirmation-captures-v1"
 HOST_FIELDS = {"serial", "bundle", "rom", "versions", "window_name"}
+BUILD_FIELD = "installed_haps"
 LEGACY_CAPTURE = Path(__file__).resolve().parents[2] / "fixed_layout" / "capture.py"
 
 
-def _host_info(host):
+def _host_info(host, *, required_build=False):
     if (
         not isinstance(host, dict)
-        or host.keys() != HOST_FIELDS
+        or host.keys() not in (HOST_FIELDS, HOST_FIELDS | {BUILD_FIELD})
         or not all(
             isinstance(host[key], str) and host[key]
             for key in HOST_FIELDS - {"versions"}
@@ -36,6 +38,20 @@ def _host_info(host):
         or not host["versions"]
     ):
         raise ValueError("The same device and host version must be registered")
+    if required_build or BUILD_FIELD in host:
+        digests = host.get(BUILD_FIELD)
+        if (
+            not isinstance(digests, dict)
+            or not digests
+            or not all(
+                isinstance(name, str)
+                and re.fullmatch(r"[A-Za-z0-9._-]+\.hap", name)
+                and isinstance(digest, str)
+                and re.fullmatch(r"[a-f0-9]{64}", digest)
+                for name, digest in digests.items()
+            )
+        ):
+            raise ValueError("Register the SHA-256 of every installed host HAP")
     return host
 
 
@@ -97,13 +113,14 @@ def _registered(engine, run_root, inputs):
 
 
 def _assignment(purpose, slots, inputs, host):
+    host = _host_info(host, required_build=purpose == "confirmation")
     return {
-        "schema": ASSIGNMENT_SCHEMA,
+        "schema": VERIFIED_HOST_SCHEMA if BUILD_FIELD in host else ASSIGNMENT_SCHEMA,
         "purpose": purpose,
         "plan_sha256": inputs["plan_sha256"],
         "run_sha256": inputs["run_sha256"],
         "capture_helper_sha256": sha256(LEGACY_CAPTURE.read_bytes()),
-        "host": _host_info(host),
+        "host": host,
         "slots": slots,
     }
 
@@ -126,13 +143,14 @@ def prepare_capture(engine, run_root, output, *, host, **inputs):
     }
 
 
-def _device(assignment, serial, hdc):
+def _open_device(serial, hdc, bundle, window_name):
     if (
-        not serial
-        or serial != assignment["host"]["serial"]
+        not isinstance(serial, str)
         or not re.fullmatch(r"[A-Za-z0-9:._-]+", serial)
+        or not isinstance(bundle, str)
+        or not re.fullmatch(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+", bundle)
     ):
-        raise ValueError("Official capture requires the explicitly registered serial")
+        raise ValueError("A valid explicitly selected serial and bundle are required")
     # Historical capture.py uses sibling bare imports when run as a script.
     sys.path.insert(0, str(LEGACY_CAPTURE.parent))
     try:
@@ -141,8 +159,22 @@ def _device(assignment, serial, hdc):
         sys.path.pop(0)
     if Path(helper.__file__).resolve() != LEGACY_CAPTURE.resolve():
         raise ValueError("Unexpected native capture helper")
-    args = SimpleNamespace(hdc=hdc, **assignment["host"])
-    device = helper.Device(args)
+    args = SimpleNamespace(
+        hdc=hdc, serial=serial, bundle=bundle, window_name=window_name
+    )
+    return helper.Device(args), helper
+
+
+def fingerprint_host(serial, hdc, bundle, window_name):
+    device, _ = _open_device(serial, hdc, bundle, window_name)
+    return _host_info(device.info(installed_haps=True), required_build=True)
+
+
+def _device(assignment, serial, hdc):
+    host = assignment["host"]
+    if serial != host["serial"]:
+        raise ValueError("Official capture requires the explicitly registered serial")
+    device, helper = _open_device(serial, hdc, host["bundle"], host["window_name"])
     if (
         device.genui_src is None
         or not (device.genui_src / "genui_device" / "native_audit.py").is_file()
@@ -158,12 +190,19 @@ def _device(assignment, serial, hdc):
     return device, helper.capture, helper.single_writer(lock)
 
 
+def _observe_host(device, registered):
+    return (
+        device.info(installed_haps=True) if BUILD_FIELD in registered else device.info()
+    )
+
+
 def _photos(folder, slot, proof, host):
     if any(proof.get(key) != value for key, value in slot.items()):
         raise ValueError("Capture receipt does not match its assigned checkpoint")
     terminal, focus = proof["terminal"], proof["foreground"]
     if (
         proof.get("host") != host
+        or (BUILD_FIELD in host and proof.get("host_after") != host)
         or proof.get("status") != "captured"
         or proof["input_return_sha256"] != slot["artifact_sha256"]
         or terminal["runId"] != proof["run_id"]
@@ -272,13 +311,23 @@ def _capture_frame(engine, device, capture, output, slot, source, host):
         return
     if any(folder.iterdir()):
         raise ValueError("Unregistered capture evidence")
-    if device.info() != host:
+    observed = _observe_host(device, host)
+    if observed != host:
         raise ValueError("Registered capture host changed")
     _write(attempt, slot)
     artifact = _canonical(output / "inputs" / (ident + ".jsonl"))
-    proof = {**slot, "host": host}
+    proof = {**slot, "host": observed}
     try:
         capture(device, artifact, slot["size"], folder, proof)
+        if BUILD_FIELD in host:
+            try:
+                proof["host_after"] = _observe_host(device, host)
+            except (ValueError, OSError) as exc:
+                raise RuntimeError(
+                    "Host build cannot be verified after capture"
+                ) from exc
+            if proof["host_after"] != host:
+                raise RuntimeError("Registered host build changed during capture")
         if device.focused() != proof["foreground"]:
             raise ValueError("Device focus changed before receipt")
         proof["tree_sha256"] = sha256(
@@ -349,7 +398,7 @@ def capture_registered(
         raise ValueError("Official capture requires explicit device dispatch")
     _canonical(output / ".seat.lock")
     with device_lock, transport.seat_lock(output):
-        if device.info() != assignment["host"]:
+        if _observe_host(device, assignment["host"]) != assignment["host"]:
             raise ValueError("Registered capture host differs")
         _dir(output / "frames")
         for slot in slots:
@@ -378,7 +427,12 @@ def read_captures(capture_root, *, manifest_sha256):
     published = verified_json(_canonical(output / "captures.json"), manifest_sha256)
     assignment_sha = published["assignment_sha256"]
     assignment = verified_json(_canonical(output / "assignment.json"), assignment_sha)
-    if assignment.get("schema") != ASSIGNMENT_SCHEMA:
+    host = _host_info(
+        assignment.get("host"),
+        required_build=assignment.get("purpose") == "confirmation",
+    )
+    schema = VERIFIED_HOST_SCHEMA if BUILD_FIELD in host else ASSIGNMENT_SCHEMA
+    if assignment.get("schema") != schema:
         raise ValueError("Invalid native capture assignment schema")
     if published != _manifest(output, assignment, assignment_sha):
         raise ValueError("Native capture manifest differs from its sealed evidence")

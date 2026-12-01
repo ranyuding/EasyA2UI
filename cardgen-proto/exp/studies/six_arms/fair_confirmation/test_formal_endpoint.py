@@ -6,13 +6,14 @@ from copy import deepcopy
 from types import SimpleNamespace
 
 import pytest
-from six_arms.fair_confirmation import formal_endpoint as endpoint
 from six_arms.fair_confirmation import (
+    formal_capture,
     formal_execute,
     formal_prepare,
     runner,
     test_formal_prepare,
 )
+from six_arms.fair_confirmation import formal_endpoint as endpoint
 from six_arms.fair_confirmation.runner import ARMS, digest
 from six_arms.fair_confirmation.test_formal_prepare import prepare, release
 from six_arms.portable_layout_engine import LayoutEngine
@@ -376,6 +377,201 @@ def test_registered_loader_requires_the_frozen_evaluation(
             run_sha256=RUN,
             evidence_root=evidence,
         )
+
+
+@pytest.fixture
+def pinned_capture(tmp_path, monkeypatch, plan):
+    plan["purpose"] = "confirmation"
+    plan["evaluation_sha256"] = formal_prepare.evaluation_signature()
+    plan_pin, capture_pin = digest(plan), "3" * 64
+    run, evidence = tmp_path / "run", tmp_path / "evidence"
+    capture_root = evidence / "captures"
+    run.mkdir()
+    capture_root.mkdir(parents=True)
+    rows = [(case, result(arm)) for case, arm in plan["queue"]]
+    capture_rows = [
+        {
+            "case_id": case,
+            "arm": arm,
+            "checkpoint": point,
+            "source_sha256": SOURCE,
+            "artifact_sha256": ARTIFACT,
+            "status": "capture_failed",
+        }
+        for case, arm in plan["queue"]
+        for point in endpoint.CHECKPOINTS
+    ]
+    observed = next(
+        row
+        for row in capture_rows
+        if (row["case_id"], row["arm"], row["checkpoint"]) == (CASE, "L4", "final")
+    )
+    receipt = b"independently sealed native capture receipt"
+    (capture_root / "receipt.json").write_bytes(receipt)
+    observed.update(
+        status="verified_capture",
+        receipt_ref="receipt.json",
+        receipt_sha256=sha256(receipt),
+        native_text_state="all_control_text_matches",
+        screenshot_sha256="4" * 64,
+        tree_sha256="5" * 64,
+    )
+    manifest = {
+        "plan_sha256": plan_pin,
+        "run_sha256": RUN,
+        "purpose": "confirmation",
+        "rows": capture_rows,
+    }
+    monkeypatch.setattr(
+        formal_execute,
+        "read_completed",
+        lambda *args, **kwargs: (
+            {"plan": plan, "transport_origin": "official_http"},
+            rows,
+        ),
+    )
+
+    def read_captures(path, *, manifest_sha256):
+        assert (path, manifest_sha256) == (capture_root, capture_pin)
+        return manifest
+
+    monkeypatch.setattr(formal_capture, "read_captures", read_captures)
+    native = review("native_frame")
+    native["evidence"].update(
+        ref="captures/receipt.json", sha256=observed["receipt_sha256"]
+    )
+    visual = review("visual")
+    vote = {
+        "capture_manifest_sha256": capture_pin,
+        "capture_subject": {key: visual[key] for key in endpoint.SUBJECT_FIELDS},
+        "capture_image_sha256": observed["screenshot_sha256"],
+        "capture_tree_sha256": observed["tree_sha256"],
+        "vote": {"status": "pass"},
+    }
+
+    def adjudicate_captures(*, use_pin=True):
+        vote_bytes = json.dumps(vote).encode()
+        (evidence / visual["evidence"]["ref"]).write_bytes(vote_bytes)
+        visual["evidence"]["sha256"] = sha256(vote_bytes)
+        review_bytes = json.dumps(ledger(plan, None, [native, visual])).encode()
+        review_path = evidence / "reviews.json"
+        review_path.write_bytes(review_bytes)
+        return endpoint.load_registered_adjudication(
+            run,
+            plan_sha256=plan_pin,
+            run_sha256=RUN,
+            evidence_root=evidence,
+            reviews=(review_path, sha256(review_bytes)),
+            captures=(capture_root, capture_pin) if use_pin else None,
+            estimate_interval=False,
+        )
+
+    return SimpleNamespace(
+        run=adjudicate_captures,
+        row=observed,
+        native=native,
+        vote=vote,
+        manifest=manifest,
+        pin=capture_pin,
+        capture_root=capture_root,
+    )
+
+
+def test_formal_native_and_visual_require_pinned_captures_and_keep_failed_slots(
+    pinned_capture,
+):
+    with pytest.raises(ValueError, match="independently pinned capture manifest"):
+        pinned_capture.run(use_pin=False)
+    report = pinned_capture.run()
+    assert report["capture_manifest_sha256"] == pinned_capture.pin
+    assert report["dimensions"]["L4"]["first"]["native_frame"] == {"unknown": 2}
+    assert report["dimensions"]["L4"]["final"]["native_frame"] == {
+        "pass": 1,
+        "unknown": 1,
+    }
+    assert report["dimensions"]["L4"]["final"]["visual"] == {"pass": 1, "unknown": 1}
+    assert report["delivery_count_bounds"]["L4"]["final"] == [0, 2]
+
+
+def test_formal_native_cannot_override_failed_or_changed_capture(pinned_capture):
+    pinned_capture.row["native_text_state"] = "difference_observed"
+    with pytest.raises(ValueError, match="Native frame verdict differs"):
+        pinned_capture.run()
+    pinned_capture.row["status"] = "capture_failed"
+    with pytest.raises(ValueError, match="verified capture of its exact checkpoint"):
+        pinned_capture.run()
+
+
+def test_formal_native_requires_the_original_receipt_even_if_an_alias_has_equal_bytes(
+    pinned_capture,
+):
+    directory = pinned_capture.capture_root
+    alternative = directory / "different-receipt.json"
+    alternative.write_bytes((directory / "receipt.json").read_bytes())
+    pinned_capture.native["evidence"]["ref"] = "captures/" + alternative.name
+    with pytest.raises(ValueError, match="Native frame verdict differs"):
+        pinned_capture.run()
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "capture_manifest_sha256",
+        "capture_subject",
+        "capture_image_sha256",
+        "capture_tree_sha256",
+    ],
+)
+def test_visual_proof_rejects_other_capture_or_image_even_when_rehashed(
+    pinned_capture, field
+):
+    pinned_capture.vote[field] = "6" * 64
+    with pytest.raises(ValueError, match="Visual vote"):
+        pinned_capture.run()
+
+
+def test_formal_capture_requires_the_entire_exact_run(pinned_capture):
+    pinned_capture.manifest["rows"].pop()
+    with pytest.raises(ValueError, match="omitted an assigned checkpoint"):
+        pinned_capture.run()
+    pinned_capture.manifest["purpose"] = "rehearsal"
+    with pytest.raises(ValueError, match="different sealed run"):
+        pinned_capture.run()
+
+
+def test_formal_visual_reuse_requires_consent_and_identical_capture_at_each_target(
+    tmp_path,
+):
+    original = review("visual")
+    original["targets"].append({"arm": "L5", "checkpoint": "final"})
+    pin, shot, tree = "3" * 64, "4" * 64, "5" * 64
+    vote = {
+        "capture_manifest_sha256": pin,
+        "capture_subject": {key: original[key] for key in endpoint.SUBJECT_FIELDS},
+        "capture_image_sha256": shot,
+        "capture_tree_sha256": tree,
+        "vote": {"status": "pass", "allow_exact_reuse": False},
+    }
+    row = {
+        "status": "verified_capture",
+        "artifact_sha256": ARTIFACT,
+        "screenshot_sha256": shot,
+        "tree_sha256": tree,
+    }
+    rows = {(CASE, "L4", "final"): row, (CASE, "L5", "final"): dict(row)}
+
+    def check():
+        endpoint._check_capture_proof(
+            original, json.dumps(vote).encode(), tmp_path, pin, rows, tmp_path
+        )
+
+    with pytest.raises(ValueError, match="Visual vote"):
+        check()
+    vote["vote"]["allow_exact_reuse"] = True
+    check()
+    rows[CASE, "L5", "final"]["tree_sha256"] = "6" * 64
+    with pytest.raises(ValueError, match="verified screenshot and tree"):
+        check()
 
 
 def test_sealed_executor_result_flows_into_registered_adjudication(
