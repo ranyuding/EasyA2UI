@@ -1,0 +1,56 @@
+{
+  "scope": "Historical real development requests with an archived model geometry response. Both fresh branches share the same original content, component tree and archived model typography. No new formal requests.",
+  "sources": {
+    "seed": "9b21881b606e28534bd12aa7f44cbcefac6a5e9fbb6d8bbb793f497bccfb2fad",
+    "manifest": "f70150867b326d02b43e9f7082dffb4f8daf555e391e4e50a896661cb7a5b799",
+    "browser_terminal": "386cf07d7b7b26f34434811a5117a2c8e41d16339359efa6523491073063bcf4",
+    "browser_index": "b21b7ded0b6446e9179a08ca7a1a4e6f63b37a762c4cad56ed9aeae31eb3bc3a",
+    "browser_artifacts": "c160b3214c5ffc0f74fa761451e974b31691fa025a7555796fcc36651005be90",
+    "typography_alignment": "bed61381d9589143c2da9e00f5bcba772f7d2651240dd76d66105d74cf080a53"
+  },
+  "assigned": 7,
+  "excluded_upstream": 1,
+  "verified_typography_controls_by_leaf_type": {"Text": 45, "Button": 5},
+  "arms": {
+    "model": {
+      "technical_terminal": {
+        "geometry_unresolved": 7
+      },
+      "browser_terminal": {
+        "confirmed_clip": 7
+      },
+      "layout_wall_ms_median": 3707.5078
+    },
+    "program": {
+      "technical_terminal": {
+        "accepted": 1,
+        "reference_capacity": 6
+      },
+      "browser_terminal": {
+        "clean": 1,
+        "no_artifact": 6
+      },
+      "layout_wall_ms_median": 4.8083
+    }
+  },
+  "paired_browser": {
+    "confirmed_clip/clean": 1,
+    "confirmed_clip/no_artifact": 6
+  },
+  "model_terminal_geometry_issue_cases": {
+    "container_height": 4,
+    "container_width": 1,
+    "exceeds_parent_height": 4,
+    "exceeds_parent_width": 1,
+    "lines": 6,
+    "text_height": 7
+  },
+  "model_provider_usage": {
+    "physical_calls": 7,
+    "http_ms_median": 3672.462,
+    "prompt_tokens": 16085,
+    "completion_tokens": 2977,
+    "total_tokens": 19062
+  },
+  "program_model_calls": 0
+}
