@@ -1,0 +1,348 @@
+{
+  "scope": "Frozen L5c left and original L6 right, common technical passes only; full offline Blink first frame including card colors and button captions",
+  "registered_tasks": 92,
+  "unique_artifacts_rendered": 69,
+  "browser_runtime": "Edg/157.0.4341.42",
+  "renderer_sha256": "820db2c95f988e02e12ef7ebb24bd0d9b0d65ecad4bfd6a947d192ff3142c956",
+  "same_artifact_repeat_pixels_equal": true,
+  "capture_origin_css_px": [
+    20,
+    20
+  ],
+  "historical_native": {
+    "matched_pairs": 3,
+    "unmatched_pairs": 42,
+    "independent_distinct_artifact_pairs": 2,
+    "independent_rgb_identical": 2,
+    "independent_rgb_different": 0,
+    "same_artifact_shared_capture": 1,
+    "unique_captures": 5,
+    "terminal_states": {
+      "READY": 2,
+      "READY_WITH_WARNINGS": 3
+    },
+    "device": {
+      "rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+      "bundle": "com.example.myapplication",
+      "window": "myapplication0"
+    },
+    "capture_helper_sha256": "0c8fce8ca7760115a8986540d7616a23ef3da7f1febbca625243f9bdf52bee5b",
+    "receipt_sha256": [
+      "1e290975f2606ea54b818eead943ae84177cdc3641aa65ef134f7c04331d5123",
+      "1fc0703d358052cc8969a04d4770b9b0cd60434aa91f9eaaa6aad1aeec0e0a69",
+      "a01e74d4d2b1a2cbe4305992cc039d5fd502f3cb737c2fa0f1adf384013f7e48",
+      "ac7aff95a1e2b25c5066e7564bbee2b165a213325cd369195606af522aa50e05",
+      "ad0bde36dd4304b652b190f323a45e902742e24bf7143ef89bad2874a15aac1d"
+    ],
+    "scope": "Matched archived first-frame RGB crops, decoded at their native size; one shared capture does not constitute two device observations."
+  },
+  "table": {
+    "all": {
+      "paired": 45,
+      "identical_native_bytes": 19,
+      "identical_full_rgb": 40,
+      "different_native_bytes_identical_full_rgb": 21,
+      "different_full_rgb": 5,
+      "rgb_difference_fraction_bands": {
+        "at_least_10_percent": 4,
+        "equal": 40,
+        "1_to_under_10_percent": 1
+      }
+    },
+    "2x2": {
+      "paired": 37,
+      "identical_native_bytes": 13,
+      "identical_full_rgb": 34,
+      "different_native_bytes_identical_full_rgb": 21,
+      "different_full_rgb": 3,
+      "rgb_difference_fraction_bands": {
+        "at_least_10_percent": 2,
+        "equal": 34,
+        "1_to_under_10_percent": 1
+      }
+    },
+    "2x4": {
+      "paired": 8,
+      "identical_native_bytes": 6,
+      "identical_full_rgb": 6,
+      "different_native_bytes_identical_full_rgb": 0,
+      "different_full_rgb": 2,
+      "rgb_difference_fraction_bands": {
+        "at_least_10_percent": 2,
+        "equal": 6
+      }
+    }
+  },
+  "geometry": {
+    "assigned_pairs": 45,
+    "metrics": {
+      "text_leaves": {
+        "paired": 45,
+        "paired_left_positive": 45,
+        "paired_right_positive": 45,
+        "paired_left_median": 3,
+        "paired_right_median": 3,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 0,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 0,
+        "equal": 45,
+        "right_higher": 0,
+        "lower_is_favorable": null
+      },
+      "button_leaves": {
+        "paired": 45,
+        "paired_left_positive": 9,
+        "paired_right_positive": 9,
+        "paired_left_median": 0,
+        "paired_right_median": 0,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 0,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 0,
+        "equal": 45,
+        "right_higher": 0,
+        "lower_is_favorable": null
+      },
+      "leaves_outside_canvas": {
+        "paired": 45,
+        "paired_left_positive": 0,
+        "paired_right_positive": 0,
+        "paired_left_median": 0,
+        "paired_right_median": 0,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 0,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 0,
+        "equal": 45,
+        "right_higher": 0,
+        "lower_is_favorable": true
+      },
+      "zero_area_leaves": {
+        "paired": 45,
+        "paired_left_positive": 0,
+        "paired_right_positive": 0,
+        "paired_left_median": 0,
+        "paired_right_median": 0,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 0,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 0,
+        "equal": 45,
+        "right_higher": 0,
+        "lower_is_favorable": true
+      },
+      "clipped_text_leaves": {
+        "paired": 45,
+        "paired_left_positive": 0,
+        "paired_right_positive": 0,
+        "paired_left_median": 0,
+        "paired_right_median": 0,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 0,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 0,
+        "equal": 45,
+        "right_higher": 0,
+        "lower_is_favorable": true
+      },
+      "extra_text_lines": {
+        "paired": 45,
+        "paired_left_positive": 22,
+        "paired_right_positive": 23,
+        "paired_left_median": 0,
+        "paired_right_median": 1,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 0,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 3,
+        "equal": 40,
+        "right_higher": 2,
+        "lower_is_favorable": null
+      },
+      "overlapping_button_pairs": {
+        "paired": 45,
+        "paired_left_positive": 0,
+        "paired_right_positive": 0,
+        "paired_left_median": 0,
+        "paired_right_median": 0,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 0,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 0,
+        "equal": 45,
+        "right_higher": 0,
+        "lower_is_favorable": true
+      },
+      "buttons_below_declared_size": {
+        "paired": 0,
+        "paired_left_positive": 0,
+        "paired_right_positive": 0,
+        "paired_left_median": null,
+        "paired_right_median": null,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 45,
+        "paired_median_right_minus_left": null,
+        "right_lower": 0,
+        "equal": 0,
+        "right_higher": 0,
+        "lower_is_favorable": true
+      },
+      "minimum_button_width": {
+        "paired": 9,
+        "paired_left_positive": 9,
+        "paired_right_positive": 9,
+        "paired_left_median": 130,
+        "paired_right_median": 130,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 36,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 0,
+        "equal": 8,
+        "right_higher": 1,
+        "lower_is_favorable": null
+      },
+      "minimum_button_height": {
+        "paired": 9,
+        "paired_left_positive": 9,
+        "paired_right_positive": 9,
+        "paired_left_median": 30,
+        "paired_right_median": 30,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 36,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 0,
+        "equal": 9,
+        "right_higher": 0,
+        "lower_is_favorable": null
+      },
+      "occupied_height_fraction": {
+        "paired": 45,
+        "paired_left_positive": 45,
+        "paired_right_positive": 45,
+        "paired_left_median": 0.6666666666666666,
+        "paired_right_median": 0.6666666666666666,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 0,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 3,
+        "equal": 40,
+        "right_higher": 2,
+        "lower_is_favorable": null
+      },
+      "largest_internal_empty_band": {
+        "paired": 45,
+        "paired_left_positive": 45,
+        "paired_right_positive": 45,
+        "paired_left_median": 4,
+        "paired_right_median": 4,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 0,
+        "paired_median_right_minus_left": 0,
+        "right_lower": 0,
+        "equal": 45,
+        "right_higher": 0,
+        "lower_is_favorable": null
+      },
+      "reading_order_inversions": {
+        "paired": 0,
+        "paired_left_positive": 0,
+        "paired_right_positive": 0,
+        "paired_left_median": null,
+        "paired_right_median": null,
+        "left_only_measured": 0,
+        "right_only_measured": 0,
+        "both_unmeasured": 45,
+        "paired_median_right_minus_left": null,
+        "right_lower": 0,
+        "equal": 0,
+        "right_higher": 0,
+        "lower_is_favorable": true
+      }
+    }
+  },
+  "source_sha256": {
+    "selector_completion": "4f8d7ef4f3a9796e729142c6a31ae0a36d911a777304612dee5de6b71ed24b59",
+    "selector_registration": "e8d9caec5047f13faee59c4786cfa19e04d07a3299ed1652ad7c4225e8d19de9",
+    "independent_l6_replay": "56972f01bc78850516cf028965b19dccc181c2753e599b50b99339f429baa381",
+    "browser_ink_summary": "d8ac03c8167e46b4e4450d83bc8a3fc2deeecd4f1b8a41583f87decb161f6531",
+    "pairs": "f2f7fa5cf159645fb82fd92c22f98983f0573cb4cf2f2a4d107a3af29d0d286e",
+    "frames": "b8e7f889dc606f4f0860a0614785941076387a3b9554a3c3e2012a389a607446"
+  },
+  "native_followup": {
+    "scope": "Post-hoc audit of five first-frame pairs that differ in the offline browser; archived exact native inputs, no interaction performed",
+    "paired_cases": 5,
+    "first_frames": 10,
+    "repeated_control_frames": 1,
+    "distinct_rgb_pairs": 5,
+    "identical_rgb_pairs": 0,
+    "same_artifact_control_difference_pixels": 0,
+    "terminal_states_including_control": {
+      "READY_WITH_WARNINGS": 11
+    },
+    "same_capture_window_for_each_pair": true,
+    "model_calls": 0,
+    "action_clicks": 0,
+    "all_visible_boxes_inside_no_overlap_by_arm": {
+      "L5c": 5,
+      "L6": 5
+    },
+    "device": {
+      "rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+      "bundle": "com.example.myapplication",
+      "window_name": "myapplication0"
+    },
+    "browser_pair_index_sha256": "f2f7fa5cf159645fb82fd92c22f98983f0573cb4cf2f2a4d107a3af29d0d286e",
+    "native_registration_sha256": "776ab7bac7ef4e9c1235c74cb03a51d4b931c5d1ab6dac5943b4fe9f3051c505",
+    "receipt_sha256": [
+      "f8f6671dfdc4b7b93ae5eae212f685bc872e384ff5dd243dc4176f53f7d69f2f",
+      "9cdf246891f126b9447d2a10a44d0c6e05a69d90f1bb3ca9e3d3023df30f632e",
+      "21900a412712ca032226eab6f0f0d47ce89c57becb491da6b77f7db350cbda23",
+      "369a4d85ef40ba98f62b0d45148c2417ab06a8af19095855b0ded73ef60eb048",
+      "87712d1eb7c8a30a1b224af4d4277d2f169af837c64fe11ced71c4857901fb21",
+      "344b674d87dda8a4768dfbb579a43fbfd985afd00325f83f35592ae8a61e844d",
+      "b78b9b4ce32795d13af997e001f4a9a779407d96e3c59dab1c6cbd82f6225283",
+      "c9afe6ba3f5d051f607dee3bf211e64ba04df517a2ade46a7d366c98f84a976f",
+      "38a5080031fa40da437e44ff4bfb9bfe2e674aa83163ff611f7795c014f0ec77",
+      "4c77aa5f9f6ab0654e31d5a59f259332bf300d6d47e1683b85166ae2cf67d126",
+      "b6efbc59f63a4c4cb04c6121f8a4abd622e0b8b7e9767da0c82b9411bd7cd97d"
+    ],
+    "native_tree_checks": {
+      "readable_warning_prefixes_by_frame_including_control": {
+        "align_items_start_reset": 9,
+        "invalid_expression_reference": 2
+      },
+      "warning_scope": "The short host warning text can truncate additional details",
+      "native_tree_text_states_by_arm": {
+        "L5c": {
+          "match": 24
+        },
+        "L6": {
+          "match": 24
+        }
+      }
+    },
+    "five_cases_selection": "Browser-different pairs only, with same-content frozen inputs and independent device captures",
+    "blind_review_packets": {
+      "panels_prepared": 2,
+      "pairs_each": 5,
+      "received_scores": 0
+    },
+    "source_sha256": {
+      "summary.public.json": "e81337d2996cb6f8d85af75f40326b284ba26e0e1570895e2f7a405d459e0022",
+      "tree_summary.public.json": "f067931c2a8b721b0c38961a9fa71f4be27938b12fe3a0da1585b58bbb7b828b"
+    }
+  }
+}
