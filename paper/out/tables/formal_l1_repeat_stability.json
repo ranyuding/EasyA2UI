@@ -1,0 +1,220 @@
+{
+  "scope": "Two official draws of L1 on the earlier formal report topics with the same checked model messages, logged provider configuration and common evaluator. The later draw is the T08 direct arm. Same provider alias does not establish the same deployed version. This is observed cross-batch stability, not a new independent topic set or an equal-time model comparison.",
+  "equality_scope": "Raw and emitted-artifact equality compare exact bytes. Contract equality compares the canonical validated payload. All equality rates condition on both sides having the corresponding evidence; all assigned pairs remain in the technical table.",
+  "uncertainty_scope": "Deterministic bounds allow unresolved technical results to vary. Differences may reflect stochastic generation or provider and time-window differences. Visual preference and complete delivery are outside this check.",
+  "historical_prompts_transport_byte_identical": 219,
+  "qualified_same_messages": 219,
+  "new_model_requests": 0,
+  "new_device_runs": 0,
+  "source_sha256": {
+    "archive_plan": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+    "archive_observations": "620c51e4c95436dfa15b0cf2bd429ece8cd873b88716d481a3f7f3afc047fad2",
+    "t08_schedule": "da38ae2c250cef17a1be624df222e124dd86fa2142d7493c23ee2ae1533949da",
+    "t08_series": "f630bd9993914b2106de2c2dd3cdb979c39c5822054501883dfc081ad6d43eb8",
+    "t08_terminal": "531898b74179a37c5e35fa496b57b5957eb7c0dd0a93da37f50980348e212981"
+  },
+  "cohorts": {
+    "all_assigned": {
+      "assigned_pairs": 219,
+      "raw": {
+        "historical_present": 215,
+        "repeat_present": 217,
+        "both_present": 213,
+        "same_among_both": 52
+      },
+      "contract": {
+        "historical_present": 214,
+        "repeat_present": 217,
+        "both_present": 212,
+        "same_among_both": 52
+      },
+      "first_artifact": {
+        "historical_present": 214,
+        "repeat_present": 217,
+        "both_present": 212,
+        "same_among_both": 52
+      },
+      "final_artifact": {
+        "historical_present": 214,
+        "repeat_present": 217,
+        "both_present": 212,
+        "same_among_both": 57
+      },
+      "readable_wire": {
+        "historical": 214,
+        "repeat": 217,
+        "both": 212
+      },
+      "initial_technical": {
+        "state_counts_historical_then_repeat": {
+          "fail/fail": 208,
+          "fail/missing": 5,
+          "missing/fail": 4,
+          "missing/missing": 2
+        },
+        "historical_confirmed_pass": 0,
+        "repeat_confirmed_pass": 0,
+        "pairs_both_known": 208,
+        "known_pass_fail_flips": 0,
+        "repeat_minus_historical_missingness_bounds_tasks": [
+          -6,
+          7
+        ]
+      },
+      "final_technical": {
+        "state_counts_historical_then_repeat": {
+          "fail/fail": 107,
+          "fail/missing": 3,
+          "fail/pass": 12,
+          "missing/fail": 3,
+          "missing/missing": 2,
+          "missing/pass": 1,
+          "pass/fail": 8,
+          "pass/missing": 2,
+          "pass/pass": 81
+        },
+        "historical_confirmed_pass": 91,
+        "repeat_confirmed_pass": 94,
+        "pairs_both_known": 208,
+        "known_pass_fail_flips": 20,
+        "repeat_minus_historical_missingness_bounds_tasks": [
+          -3,
+          10
+        ]
+      }
+    },
+    "2x2": {
+      "assigned_pairs": 169,
+      "raw": {
+        "historical_present": 167,
+        "repeat_present": 167,
+        "both_present": 165,
+        "same_among_both": 48
+      },
+      "contract": {
+        "historical_present": 166,
+        "repeat_present": 167,
+        "both_present": 164,
+        "same_among_both": 48
+      },
+      "first_artifact": {
+        "historical_present": 166,
+        "repeat_present": 167,
+        "both_present": 164,
+        "same_among_both": 48
+      },
+      "final_artifact": {
+        "historical_present": 166,
+        "repeat_present": 167,
+        "both_present": 164,
+        "same_among_both": 53
+      },
+      "readable_wire": {
+        "historical": 166,
+        "repeat": 167,
+        "both": 164
+      },
+      "initial_technical": {
+        "state_counts_historical_then_repeat": {
+          "fail/fail": 163,
+          "fail/missing": 4,
+          "missing/fail": 2
+        },
+        "historical_confirmed_pass": 0,
+        "repeat_confirmed_pass": 0,
+        "pairs_both_known": 163,
+        "known_pass_fail_flips": 0,
+        "repeat_minus_historical_missingness_bounds_tasks": [
+          -2,
+          4
+        ]
+      },
+      "final_technical": {
+        "state_counts_historical_then_repeat": {
+          "fail/fail": 65,
+          "fail/missing": 2,
+          "fail/pass": 10,
+          "missing/fail": 2,
+          "pass/fail": 8,
+          "pass/missing": 2,
+          "pass/pass": 80
+        },
+        "historical_confirmed_pass": 90,
+        "repeat_confirmed_pass": 90,
+        "pairs_both_known": 163,
+        "known_pass_fail_flips": 18,
+        "repeat_minus_historical_missingness_bounds_tasks": [
+          -2,
+          4
+        ]
+      }
+    },
+    "2x4": {
+      "assigned_pairs": 50,
+      "raw": {
+        "historical_present": 48,
+        "repeat_present": 50,
+        "both_present": 48,
+        "same_among_both": 4
+      },
+      "contract": {
+        "historical_present": 48,
+        "repeat_present": 50,
+        "both_present": 48,
+        "same_among_both": 4
+      },
+      "first_artifact": {
+        "historical_present": 48,
+        "repeat_present": 50,
+        "both_present": 48,
+        "same_among_both": 4
+      },
+      "final_artifact": {
+        "historical_present": 48,
+        "repeat_present": 50,
+        "both_present": 48,
+        "same_among_both": 4
+      },
+      "readable_wire": {
+        "historical": 48,
+        "repeat": 50,
+        "both": 48
+      },
+      "initial_technical": {
+        "state_counts_historical_then_repeat": {
+          "fail/fail": 45,
+          "fail/missing": 1,
+          "missing/fail": 2,
+          "missing/missing": 2
+        },
+        "historical_confirmed_pass": 0,
+        "repeat_confirmed_pass": 0,
+        "pairs_both_known": 45,
+        "known_pass_fail_flips": 0,
+        "repeat_minus_historical_missingness_bounds_tasks": [
+          -4,
+          3
+        ]
+      },
+      "final_technical": {
+        "state_counts_historical_then_repeat": {
+          "fail/fail": 42,
+          "fail/missing": 1,
+          "fail/pass": 2,
+          "missing/fail": 1,
+          "missing/missing": 2,
+          "missing/pass": 1,
+          "pass/pass": 1
+        },
+        "historical_confirmed_pass": 1,
+        "repeat_confirmed_pass": 4,
+        "pairs_both_known": 45,
+        "known_pass_fail_flips": 2,
+        "repeat_minus_historical_missingness_bounds_tasks": [
+          -1,
+          6
+        ]
+      }
+    }
+  }
+}
