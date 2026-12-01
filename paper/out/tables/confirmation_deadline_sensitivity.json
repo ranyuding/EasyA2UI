@@ -1,0 +1,1633 @@
+{
+  "cohorts": {
+    "217": {
+      "assigned_cases": 217,
+      "bounds": "Sharp binary completion ranges on the assigned cases. Missing delivery or time remains unknown unless the other evidence already excludes success. These are not sampling intervals or a focus decision.",
+      "curve": [
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 180,
+              "fail": 208,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 5,
+              "pending_without_continuous_clock": 4,
+              "unknown": 9
+            },
+            "L2": {
+              "additional_late_excluded": 130,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 134,
+              "fail": 212,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 157,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L5": {
+              "additional_late_excluded": 119,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 1,
+              "unknown": 1
+            },
+            "L6": {
+              "additional_late_excluded": 19,
+              "fail": 148,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 69,
+              "pending_without_continuous_clock": 0,
+              "unknown": 69
+            }
+          },
+          "cutoff_ms": 3000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -9,
+              3
+            ],
+            "L3-L1": [
+              -9,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -9,
+              3
+            ],
+            "L4-L2": [
+              -3,
+              3
+            ],
+            "L4-L3": [
+              -5,
+              3
+            ],
+            "L5-L1": [
+              -9,
+              1
+            ],
+            "L5-L2": [
+              -3,
+              1
+            ],
+            "L5-L3": [
+              -5,
+              1
+            ],
+            "L5-L4": [
+              -3,
+              1
+            ],
+            "L6-L1": [
+              -9,
+              69
+            ],
+            "L6-L2": [
+              -3,
+              69
+            ],
+            "L6-L3": [
+              -5,
+              69
+            ],
+            "L6-L4": [
+              -3,
+              69
+            ],
+            "L6-L5": [
+              -1,
+              69
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 113,
+              "fail": 141,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 72,
+              "pending_without_continuous_clock": 4,
+              "unknown": 76
+            },
+            "L2": {
+              "additional_late_excluded": 130,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 134,
+              "fail": 212,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 157,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L5": {
+              "additional_late_excluded": 119,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 1,
+              "unknown": 1
+            },
+            "L6": {
+              "additional_late_excluded": 3,
+              "fail": 132,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 85,
+              "pending_without_continuous_clock": 0,
+              "unknown": 85
+            }
+          },
+          "cutoff_ms": 4000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -76,
+              3
+            ],
+            "L3-L1": [
+              -76,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -76,
+              3
+            ],
+            "L4-L2": [
+              -3,
+              3
+            ],
+            "L4-L3": [
+              -5,
+              3
+            ],
+            "L5-L1": [
+              -76,
+              1
+            ],
+            "L5-L2": [
+              -3,
+              1
+            ],
+            "L5-L3": [
+              -5,
+              1
+            ],
+            "L5-L4": [
+              -3,
+              1
+            ],
+            "L6-L1": [
+              -76,
+              85
+            ],
+            "L6-L2": [
+              -3,
+              85
+            ],
+            "L6-L3": [
+              -5,
+              85
+            ],
+            "L6-L4": [
+              -3,
+              85
+            ],
+            "L6-L5": [
+              -1,
+              85
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 42,
+              "fail": 70,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 143,
+              "pending_without_continuous_clock": 4,
+              "unknown": 147
+            },
+            "L2": {
+              "additional_late_excluded": 130,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 134,
+              "fail": 212,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 157,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L5": {
+              "additional_late_excluded": 82,
+              "fail": 179,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 37,
+              "pending_without_continuous_clock": 1,
+              "unknown": 38
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 88,
+              "pending_without_continuous_clock": 0,
+              "unknown": 88
+            }
+          },
+          "cutoff_ms": 5000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -147,
+              3
+            ],
+            "L3-L1": [
+              -147,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -147,
+              3
+            ],
+            "L4-L2": [
+              -3,
+              3
+            ],
+            "L4-L3": [
+              -5,
+              3
+            ],
+            "L5-L1": [
+              -147,
+              38
+            ],
+            "L5-L2": [
+              -3,
+              38
+            ],
+            "L5-L3": [
+              -5,
+              38
+            ],
+            "L5-L4": [
+              -3,
+              38
+            ],
+            "L6-L1": [
+              -147,
+              88
+            ],
+            "L6-L2": [
+              -3,
+              88
+            ],
+            "L6-L3": [
+              -5,
+              88
+            ],
+            "L6-L4": [
+              -3,
+              88
+            ],
+            "L6-L5": [
+              -38,
+              88
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 14,
+              "fail": 42,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 171,
+              "pending_without_continuous_clock": 4,
+              "unknown": 175
+            },
+            "L2": {
+              "additional_late_excluded": 130,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 134,
+              "fail": 212,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 157,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L5": {
+              "additional_late_excluded": 17,
+              "fail": 114,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 102,
+              "pending_without_continuous_clock": 1,
+              "unknown": 103
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 88,
+              "pending_without_continuous_clock": 0,
+              "unknown": 88
+            }
+          },
+          "cutoff_ms": 6000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -175,
+              3
+            ],
+            "L3-L1": [
+              -175,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -175,
+              3
+            ],
+            "L4-L2": [
+              -3,
+              3
+            ],
+            "L4-L3": [
+              -5,
+              3
+            ],
+            "L5-L1": [
+              -175,
+              103
+            ],
+            "L5-L2": [
+              -3,
+              103
+            ],
+            "L5-L3": [
+              -5,
+              103
+            ],
+            "L5-L4": [
+              -3,
+              103
+            ],
+            "L6-L1": [
+              -175,
+              88
+            ],
+            "L6-L2": [
+              -3,
+              88
+            ],
+            "L6-L3": [
+              -5,
+              88
+            ],
+            "L6-L4": [
+              -3,
+              88
+            ],
+            "L6-L5": [
+              -103,
+              88
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 5,
+              "fail": 33,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 180,
+              "pending_without_continuous_clock": 4,
+              "unknown": 184
+            },
+            "L2": {
+              "additional_late_excluded": 130,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 134,
+              "fail": 212,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 154,
+              "fail": 211,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 3,
+              "pending_without_continuous_clock": 3,
+              "unknown": 6
+            },
+            "L5": {
+              "additional_late_excluded": 3,
+              "fail": 100,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 116,
+              "pending_without_continuous_clock": 1,
+              "unknown": 117
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 88,
+              "pending_without_continuous_clock": 0,
+              "unknown": 88
+            }
+          },
+          "cutoff_ms": 7000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -184,
+              3
+            ],
+            "L3-L1": [
+              -184,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -184,
+              6
+            ],
+            "L4-L2": [
+              -3,
+              6
+            ],
+            "L4-L3": [
+              -5,
+              6
+            ],
+            "L5-L1": [
+              -184,
+              117
+            ],
+            "L5-L2": [
+              -3,
+              117
+            ],
+            "L5-L3": [
+              -5,
+              117
+            ],
+            "L5-L4": [
+              -6,
+              117
+            ],
+            "L6-L1": [
+              -184,
+              88
+            ],
+            "L6-L2": [
+              -3,
+              88
+            ],
+            "L6-L3": [
+              -5,
+              88
+            ],
+            "L6-L4": [
+              -6,
+              88
+            ],
+            "L6-L5": [
+              -117,
+              88
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 4,
+              "fail": 32,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 181,
+              "pending_without_continuous_clock": 4,
+              "unknown": 185
+            },
+            "L2": {
+              "additional_late_excluded": 130,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 134,
+              "fail": 212,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 114,
+              "fail": 171,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 43,
+              "pending_without_continuous_clock": 3,
+              "unknown": 46
+            },
+            "L5": {
+              "additional_late_excluded": 0,
+              "fail": 97,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 119,
+              "pending_without_continuous_clock": 1,
+              "unknown": 120
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 88,
+              "pending_without_continuous_clock": 0,
+              "unknown": 88
+            }
+          },
+          "cutoff_ms": 8000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -185,
+              3
+            ],
+            "L3-L1": [
+              -185,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -185,
+              46
+            ],
+            "L4-L2": [
+              -3,
+              46
+            ],
+            "L4-L3": [
+              -5,
+              46
+            ],
+            "L5-L1": [
+              -185,
+              120
+            ],
+            "L5-L2": [
+              -3,
+              120
+            ],
+            "L5-L3": [
+              -5,
+              120
+            ],
+            "L5-L4": [
+              -46,
+              120
+            ],
+            "L6-L1": [
+              -185,
+              88
+            ],
+            "L6-L2": [
+              -3,
+              88
+            ],
+            "L6-L3": [
+              -5,
+              88
+            ],
+            "L6-L4": [
+              -46,
+              88
+            ],
+            "L6-L5": [
+              -120,
+              88
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 1,
+              "fail": 29,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 184,
+              "pending_without_continuous_clock": 4,
+              "unknown": 188
+            },
+            "L2": {
+              "additional_late_excluded": 130,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 125,
+              "fail": 203,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 9,
+              "pending_without_continuous_clock": 5,
+              "unknown": 14
+            },
+            "L4": {
+              "additional_late_excluded": 22,
+              "fail": 79,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 135,
+              "pending_without_continuous_clock": 3,
+              "unknown": 138
+            },
+            "L5": {
+              "additional_late_excluded": 0,
+              "fail": 97,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 119,
+              "pending_without_continuous_clock": 1,
+              "unknown": 120
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 88,
+              "pending_without_continuous_clock": 0,
+              "unknown": 88
+            }
+          },
+          "cutoff_ms": 10000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -188,
+              3
+            ],
+            "L3-L1": [
+              -188,
+              14
+            ],
+            "L3-L2": [
+              -3,
+              14
+            ],
+            "L4-L1": [
+              -188,
+              138
+            ],
+            "L4-L2": [
+              -3,
+              138
+            ],
+            "L4-L3": [
+              -14,
+              138
+            ],
+            "L5-L1": [
+              -188,
+              120
+            ],
+            "L5-L2": [
+              -3,
+              120
+            ],
+            "L5-L3": [
+              -14,
+              120
+            ],
+            "L5-L4": [
+              -138,
+              120
+            ],
+            "L6-L1": [
+              -188,
+              88
+            ],
+            "L6-L2": [
+              -3,
+              88
+            ],
+            "L6-L3": [
+              -14,
+              88
+            ],
+            "L6-L4": [
+              -138,
+              88
+            ],
+            "L6-L5": [
+              -120,
+              88
+            ]
+          }
+        }
+      ],
+      "schema": "six-arm-assigned-deadline-sensitivity-v1",
+      "scope": "Time ends when the executor completes, including any executed common repair. Delivery quality is independently assessed afterward. No assumed cancellation, device time, or replacement of the uncapped primary endpoint."
+    },
+    "219": {
+      "assigned_cases": 219,
+      "bounds": "Sharp binary completion ranges on the assigned cases. Missing delivery or time remains unknown unless the other evidence already excludes success. These are not sampling intervals or a focus decision.",
+      "curve": [
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 182,
+              "fail": 210,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 5,
+              "pending_without_continuous_clock": 4,
+              "unknown": 9
+            },
+            "L2": {
+              "additional_late_excluded": 131,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 136,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 159,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L5": {
+              "additional_late_excluded": 121,
+              "fail": 218,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 1,
+              "unknown": 1
+            },
+            "L6": {
+              "additional_late_excluded": 20,
+              "fail": 149,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 70,
+              "pending_without_continuous_clock": 0,
+              "unknown": 70
+            }
+          },
+          "cutoff_ms": 3000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -9,
+              3
+            ],
+            "L3-L1": [
+              -9,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -9,
+              3
+            ],
+            "L4-L2": [
+              -3,
+              3
+            ],
+            "L4-L3": [
+              -5,
+              3
+            ],
+            "L5-L1": [
+              -9,
+              1
+            ],
+            "L5-L2": [
+              -3,
+              1
+            ],
+            "L5-L3": [
+              -5,
+              1
+            ],
+            "L5-L4": [
+              -3,
+              1
+            ],
+            "L6-L1": [
+              -9,
+              70
+            ],
+            "L6-L2": [
+              -3,
+              70
+            ],
+            "L6-L3": [
+              -5,
+              70
+            ],
+            "L6-L4": [
+              -3,
+              70
+            ],
+            "L6-L5": [
+              -1,
+              70
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 115,
+              "fail": 143,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 72,
+              "pending_without_continuous_clock": 4,
+              "unknown": 76
+            },
+            "L2": {
+              "additional_late_excluded": 131,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 136,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 159,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L5": {
+              "additional_late_excluded": 121,
+              "fail": 218,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 1,
+              "unknown": 1
+            },
+            "L6": {
+              "additional_late_excluded": 3,
+              "fail": 132,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 87,
+              "pending_without_continuous_clock": 0,
+              "unknown": 87
+            }
+          },
+          "cutoff_ms": 4000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -76,
+              3
+            ],
+            "L3-L1": [
+              -76,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -76,
+              3
+            ],
+            "L4-L2": [
+              -3,
+              3
+            ],
+            "L4-L3": [
+              -5,
+              3
+            ],
+            "L5-L1": [
+              -76,
+              1
+            ],
+            "L5-L2": [
+              -3,
+              1
+            ],
+            "L5-L3": [
+              -5,
+              1
+            ],
+            "L5-L4": [
+              -3,
+              1
+            ],
+            "L6-L1": [
+              -76,
+              87
+            ],
+            "L6-L2": [
+              -3,
+              87
+            ],
+            "L6-L3": [
+              -5,
+              87
+            ],
+            "L6-L4": [
+              -3,
+              87
+            ],
+            "L6-L5": [
+              -1,
+              87
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 44,
+              "fail": 72,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 143,
+              "pending_without_continuous_clock": 4,
+              "unknown": 147
+            },
+            "L2": {
+              "additional_late_excluded": 131,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 136,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 159,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L5": {
+              "additional_late_excluded": 84,
+              "fail": 181,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 37,
+              "pending_without_continuous_clock": 1,
+              "unknown": 38
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 90,
+              "pending_without_continuous_clock": 0,
+              "unknown": 90
+            }
+          },
+          "cutoff_ms": 5000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -147,
+              3
+            ],
+            "L3-L1": [
+              -147,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -147,
+              3
+            ],
+            "L4-L2": [
+              -3,
+              3
+            ],
+            "L4-L3": [
+              -5,
+              3
+            ],
+            "L5-L1": [
+              -147,
+              38
+            ],
+            "L5-L2": [
+              -3,
+              38
+            ],
+            "L5-L3": [
+              -5,
+              38
+            ],
+            "L5-L4": [
+              -3,
+              38
+            ],
+            "L6-L1": [
+              -147,
+              90
+            ],
+            "L6-L2": [
+              -3,
+              90
+            ],
+            "L6-L3": [
+              -5,
+              90
+            ],
+            "L6-L4": [
+              -3,
+              90
+            ],
+            "L6-L5": [
+              -38,
+              90
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 15,
+              "fail": 43,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 172,
+              "pending_without_continuous_clock": 4,
+              "unknown": 176
+            },
+            "L2": {
+              "additional_late_excluded": 131,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 136,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 159,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L5": {
+              "additional_late_excluded": 17,
+              "fail": 114,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 104,
+              "pending_without_continuous_clock": 1,
+              "unknown": 105
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 90,
+              "pending_without_continuous_clock": 0,
+              "unknown": 90
+            }
+          },
+          "cutoff_ms": 6000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -176,
+              3
+            ],
+            "L3-L1": [
+              -176,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -176,
+              3
+            ],
+            "L4-L2": [
+              -3,
+              3
+            ],
+            "L4-L3": [
+              -5,
+              3
+            ],
+            "L5-L1": [
+              -176,
+              105
+            ],
+            "L5-L2": [
+              -3,
+              105
+            ],
+            "L5-L3": [
+              -5,
+              105
+            ],
+            "L5-L4": [
+              -3,
+              105
+            ],
+            "L6-L1": [
+              -176,
+              90
+            ],
+            "L6-L2": [
+              -3,
+              90
+            ],
+            "L6-L3": [
+              -5,
+              90
+            ],
+            "L6-L4": [
+              -3,
+              90
+            ],
+            "L6-L5": [
+              -105,
+              90
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 5,
+              "fail": 33,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 182,
+              "pending_without_continuous_clock": 4,
+              "unknown": 186
+            },
+            "L2": {
+              "additional_late_excluded": 131,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 136,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 156,
+              "fail": 213,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 3,
+              "pending_without_continuous_clock": 3,
+              "unknown": 6
+            },
+            "L5": {
+              "additional_late_excluded": 3,
+              "fail": 100,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 118,
+              "pending_without_continuous_clock": 1,
+              "unknown": 119
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 90,
+              "pending_without_continuous_clock": 0,
+              "unknown": 90
+            }
+          },
+          "cutoff_ms": 7000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -186,
+              3
+            ],
+            "L3-L1": [
+              -186,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -186,
+              6
+            ],
+            "L4-L2": [
+              -3,
+              6
+            ],
+            "L4-L3": [
+              -5,
+              6
+            ],
+            "L5-L1": [
+              -186,
+              119
+            ],
+            "L5-L2": [
+              -3,
+              119
+            ],
+            "L5-L3": [
+              -5,
+              119
+            ],
+            "L5-L4": [
+              -6,
+              119
+            ],
+            "L6-L1": [
+              -186,
+              90
+            ],
+            "L6-L2": [
+              -3,
+              90
+            ],
+            "L6-L3": [
+              -5,
+              90
+            ],
+            "L6-L4": [
+              -6,
+              90
+            ],
+            "L6-L5": [
+              -119,
+              90
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 4,
+              "fail": 32,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 183,
+              "pending_without_continuous_clock": 4,
+              "unknown": 187
+            },
+            "L2": {
+              "additional_late_excluded": 131,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 136,
+              "fail": 214,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 5,
+              "unknown": 5
+            },
+            "L4": {
+              "additional_late_excluded": 116,
+              "fail": 173,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 43,
+              "pending_without_continuous_clock": 3,
+              "unknown": 46
+            },
+            "L5": {
+              "additional_late_excluded": 0,
+              "fail": 97,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 121,
+              "pending_without_continuous_clock": 1,
+              "unknown": 122
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 90,
+              "pending_without_continuous_clock": 0,
+              "unknown": 90
+            }
+          },
+          "cutoff_ms": 8000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -187,
+              3
+            ],
+            "L3-L1": [
+              -187,
+              5
+            ],
+            "L3-L2": [
+              -3,
+              5
+            ],
+            "L4-L1": [
+              -187,
+              46
+            ],
+            "L4-L2": [
+              -3,
+              46
+            ],
+            "L4-L3": [
+              -5,
+              46
+            ],
+            "L5-L1": [
+              -187,
+              122
+            ],
+            "L5-L2": [
+              -3,
+              122
+            ],
+            "L5-L3": [
+              -5,
+              122
+            ],
+            "L5-L4": [
+              -46,
+              122
+            ],
+            "L6-L1": [
+              -187,
+              90
+            ],
+            "L6-L2": [
+              -3,
+              90
+            ],
+            "L6-L3": [
+              -5,
+              90
+            ],
+            "L6-L4": [
+              -46,
+              90
+            ],
+            "L6-L5": [
+              -122,
+              90
+            ]
+          }
+        },
+        {
+          "arms": {
+            "L1": {
+              "additional_late_excluded": 1,
+              "fail": 29,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 186,
+              "pending_without_continuous_clock": 4,
+              "unknown": 190
+            },
+            "L2": {
+              "additional_late_excluded": 131,
+              "fail": 216,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 0,
+              "pending_without_continuous_clock": 3,
+              "unknown": 3
+            },
+            "L3": {
+              "additional_late_excluded": 127,
+              "fail": 205,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 9,
+              "pending_without_continuous_clock": 5,
+              "unknown": 14
+            },
+            "L4": {
+              "additional_late_excluded": 22,
+              "fail": 79,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 137,
+              "pending_without_continuous_clock": 3,
+              "unknown": 140
+            },
+            "L5": {
+              "additional_late_excluded": 0,
+              "fail": 97,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 121,
+              "pending_without_continuous_clock": 1,
+              "unknown": 122
+            },
+            "L6": {
+              "additional_late_excluded": 0,
+              "fail": 129,
+              "pass": 0,
+              "pending_with_continuous_on_time_clock": 90,
+              "pending_without_continuous_clock": 0,
+              "unknown": 90
+            }
+          },
+          "cutoff_ms": 10000,
+          "right_minus_left_counts": {
+            "L2-L1": [
+              -190,
+              3
+            ],
+            "L3-L1": [
+              -190,
+              14
+            ],
+            "L3-L2": [
+              -3,
+              14
+            ],
+            "L4-L1": [
+              -190,
+              140
+            ],
+            "L4-L2": [
+              -3,
+              140
+            ],
+            "L4-L3": [
+              -14,
+              140
+            ],
+            "L5-L1": [
+              -190,
+              122
+            ],
+            "L5-L2": [
+              -3,
+              122
+            ],
+            "L5-L3": [
+              -14,
+              122
+            ],
+            "L5-L4": [
+              -140,
+              122
+            ],
+            "L6-L1": [
+              -190,
+              90
+            ],
+            "L6-L2": [
+              -3,
+              90
+            ],
+            "L6-L3": [
+              -14,
+              90
+            ],
+            "L6-L4": [
+              -140,
+              90
+            ],
+            "L6-L5": [
+              -122,
+              90
+            ]
+          }
+        }
+      ],
+      "schema": "six-arm-assigned-deadline-sensitivity-v1",
+      "scope": "Time ends when the executor completes, including any executed common repair. Delivery quality is independently assessed afterward. No assumed cancellation, device time, or replacement of the uncapped primary endpoint."
+    }
+  },
+  "original_date_and_prior_direct_evidence_sha256": "19eeafecb016e5e696d2df293fe05b0ed2ddd14f446b59c7f4aeb3bff6fe5add",
+  "scope": "Retrospective timing sensitivity on the original directly supported delivery evidence. Used to validate the computation, with no held-out confirmation and no new generation, device render or grading.",
+  "timing_seats_sha256": "8a14e60a953e8b7e445df7985c7512ceefff94f0fcc404cc62bf6a6c51f83e72"
+}

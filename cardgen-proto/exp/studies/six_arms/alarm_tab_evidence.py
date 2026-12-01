@@ -9,8 +9,6 @@ from io import BytesIO
 from itertools import pairwise
 from pathlib import Path
 
-from PIL import Image
-
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -215,6 +213,8 @@ def archived(root, first, final):
 
 
 def verify_tap(folder, case, archive, original):
+    from PIL import Image
+
     target, reference, png, source_folder = original
     obs = json.loads((folder / "action_probe.json").read_bytes())
     trace = json.loads((folder / "trace.private.json").read_bytes())

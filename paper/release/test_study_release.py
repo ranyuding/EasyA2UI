@@ -1,3 +1,4 @@
+import os
 import re
 import subprocess
 import zipfile
@@ -58,3 +59,8 @@ def test_check_and_build_require_registered_report_links(tmp_path, monkeypatch):
         readme = packed.read("README.md").decode("utf-8")
         assert readme.startswith("# 卡片生成六档实验\n")
         assert set(re.findall(r"\]\(([^)]+)\)", readme)) == {*build.TABLES, *build.REPORTS, *build.FIGURES}
+    first_build = archive.read_bytes()
+    method.write_bytes(b"pass\r\n")
+    (tmp_path / build.REPORTS[1]).write_text("[本地改稿](outside.md)", encoding="utf-8")
+    os.utime(method, (1700000000, 1700000000))
+    assert build.build(anonymous=True).read_bytes() == first_build

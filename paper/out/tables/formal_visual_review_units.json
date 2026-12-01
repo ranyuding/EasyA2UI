@@ -1,0 +1,313 @@
+{
+  "scope": "Potential per-reviewer deduplication of absolute visual judgments across original captured seats. Reuse requires identical assigned request and input, registry, A2UI bytes and PNG bytes, each linked to its original native receipt. Paired preference judgments and comparisons in different page contexts are outside the scope.",
+  "interpretation": "Unknown-only work uses 385 known failures per checkpoint, including the verified step omissions. This inventory does not apply earlier reviews, transfer action or business verdicts, or authorize score reuse. An unsigned reuse policy has no effect on recorded scores.",
+  "source_sha256": {
+    "roster": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2",
+    "observations": "28e95fa792d7b1f4612b2f69930adce719449ea306d7f690d552b5b0fd535600",
+    "countdown_direct_evidence": "573428facb4a4f57d4ac468a4119cb60a1b75a71d0d1fa9da92c48b4dccf021f",
+    "step_readability_direct_evidence": "0acec3876c67945aadadcf0635a12ef1f35ee323a385e29c9c25d3ac84c47e85"
+  },
+  "assigned_tasks": 219,
+  "scopes": {
+    "all_six": {
+      "raw_first": {
+        "all_visual_quality": {
+          "positions": 1314,
+          "captured_positions": 981,
+          "positions_without_capture": 333,
+          "unique_case_arm_artifact_and_image": 981,
+          "unique_case_artifact_and_image": 951,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 30
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 929,
+          "captured_positions": 913,
+          "positions_without_capture": 16,
+          "unique_case_arm_artifact_and_image": 913,
+          "unique_case_artifact_and_image": 887,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 26
+        },
+        "delivery_states": {
+          "fail": 385,
+          "unknown": 929
+        }
+      },
+      "after_common_repair": {
+        "all_visual_quality": {
+          "positions": 1314,
+          "captured_positions": 981,
+          "positions_without_capture": 333,
+          "unique_case_arm_artifact_and_image": 981,
+          "unique_case_artifact_and_image": 951,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 30
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 929,
+          "captured_positions": 913,
+          "positions_without_capture": 16,
+          "unique_case_arm_artifact_and_image": 913,
+          "unique_case_artifact_and_image": 887,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 26
+        },
+        "delivery_states": {
+          "fail": 385,
+          "unknown": 929
+        }
+      },
+      "both_checkpoints": {
+        "all_visual_quality": {
+          "positions": 2628,
+          "captured_positions": 1962,
+          "positions_without_capture": 666,
+          "unique_case_arm_artifact_and_image": 1159,
+          "unique_case_artifact_and_image": 1129,
+          "cross_checkpoint_reuse_positions": 803,
+          "additional_cross_arm_reuse_positions": 30
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 1858,
+          "captured_positions": 1826,
+          "positions_without_capture": 32,
+          "unique_case_arm_artifact_and_image": 1071,
+          "unique_case_artifact_and_image": 1045,
+          "cross_checkpoint_reuse_positions": 755,
+          "additional_cross_arm_reuse_positions": 26
+        },
+        "delivery_states": {
+          "fail": 770,
+          "unknown": 1858
+        }
+      }
+    },
+    "planned_l5_l4": {
+      "raw_first": {
+        "all_visual_quality": {
+          "positions": 438,
+          "captured_positions": 337,
+          "positions_without_capture": 101,
+          "unique_case_arm_artifact_and_image": 337,
+          "unique_case_artifact_and_image": 337,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 0
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 315,
+          "captured_positions": 311,
+          "positions_without_capture": 4,
+          "unique_case_arm_artifact_and_image": 311,
+          "unique_case_artifact_and_image": 311,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 0
+        },
+        "delivery_states": {
+          "fail": 123,
+          "unknown": 315
+        }
+      },
+      "after_common_repair": {
+        "all_visual_quality": {
+          "positions": 438,
+          "captured_positions": 337,
+          "positions_without_capture": 101,
+          "unique_case_arm_artifact_and_image": 337,
+          "unique_case_artifact_and_image": 337,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 0
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 315,
+          "captured_positions": 311,
+          "positions_without_capture": 4,
+          "unique_case_arm_artifact_and_image": 311,
+          "unique_case_artifact_and_image": 311,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 0
+        },
+        "delivery_states": {
+          "fail": 123,
+          "unknown": 315
+        }
+      },
+      "both_checkpoints": {
+        "all_visual_quality": {
+          "positions": 876,
+          "captured_positions": 674,
+          "positions_without_capture": 202,
+          "unique_case_arm_artifact_and_image": 365,
+          "unique_case_artifact_and_image": 365,
+          "cross_checkpoint_reuse_positions": 309,
+          "additional_cross_arm_reuse_positions": 0
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 630,
+          "captured_positions": 622,
+          "positions_without_capture": 8,
+          "unique_case_arm_artifact_and_image": 333,
+          "unique_case_artifact_and_image": 333,
+          "cross_checkpoint_reuse_positions": 289,
+          "additional_cross_arm_reuse_positions": 0
+        },
+        "delivery_states": {
+          "fail": 246,
+          "unknown": 630
+        }
+      }
+    },
+    "secondary_l5_l6": {
+      "raw_first": {
+        "all_visual_quality": {
+          "positions": 438,
+          "captured_positions": 265,
+          "positions_without_capture": 173,
+          "unique_case_arm_artifact_and_image": 265,
+          "unique_case_artifact_and_image": 237,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 28
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 241,
+          "captured_positions": 240,
+          "positions_without_capture": 1,
+          "unique_case_arm_artifact_and_image": 240,
+          "unique_case_artifact_and_image": 216,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 24
+        },
+        "delivery_states": {
+          "fail": 197,
+          "unknown": 241
+        }
+      },
+      "after_common_repair": {
+        "all_visual_quality": {
+          "positions": 438,
+          "captured_positions": 265,
+          "positions_without_capture": 173,
+          "unique_case_arm_artifact_and_image": 265,
+          "unique_case_artifact_and_image": 237,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 28
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 241,
+          "captured_positions": 240,
+          "positions_without_capture": 1,
+          "unique_case_arm_artifact_and_image": 240,
+          "unique_case_artifact_and_image": 216,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 24
+        },
+        "delivery_states": {
+          "fail": 197,
+          "unknown": 241
+        }
+      },
+      "both_checkpoints": {
+        "all_visual_quality": {
+          "positions": 876,
+          "captured_positions": 530,
+          "positions_without_capture": 346,
+          "unique_case_arm_artifact_and_image": 265,
+          "unique_case_artifact_and_image": 237,
+          "cross_checkpoint_reuse_positions": 265,
+          "additional_cross_arm_reuse_positions": 28
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 482,
+          "captured_positions": 480,
+          "positions_without_capture": 2,
+          "unique_case_arm_artifact_and_image": 240,
+          "unique_case_artifact_and_image": 216,
+          "cross_checkpoint_reuse_positions": 240,
+          "additional_cross_arm_reuse_positions": 24
+        },
+        "delivery_states": {
+          "fail": 394,
+          "unknown": 482
+        }
+      }
+    },
+    "both_pairs": {
+      "raw_first": {
+        "all_visual_quality": {
+          "positions": 657,
+          "captured_positions": 452,
+          "positions_without_capture": 205,
+          "unique_case_arm_artifact_and_image": 452,
+          "unique_case_artifact_and_image": 424,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 28
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 419,
+          "captured_positions": 415,
+          "positions_without_capture": 4,
+          "unique_case_arm_artifact_and_image": 415,
+          "unique_case_artifact_and_image": 391,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 24
+        },
+        "delivery_states": {
+          "fail": 238,
+          "unknown": 419
+        }
+      },
+      "after_common_repair": {
+        "all_visual_quality": {
+          "positions": 657,
+          "captured_positions": 452,
+          "positions_without_capture": 205,
+          "unique_case_arm_artifact_and_image": 452,
+          "unique_case_artifact_and_image": 424,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 28
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 419,
+          "captured_positions": 415,
+          "positions_without_capture": 4,
+          "unique_case_arm_artifact_and_image": 415,
+          "unique_case_artifact_and_image": 391,
+          "cross_checkpoint_reuse_positions": 0,
+          "additional_cross_arm_reuse_positions": 24
+        },
+        "delivery_states": {
+          "fail": 238,
+          "unknown": 419
+        }
+      },
+      "both_checkpoints": {
+        "all_visual_quality": {
+          "positions": 1314,
+          "captured_positions": 904,
+          "positions_without_capture": 410,
+          "unique_case_arm_artifact_and_image": 480,
+          "unique_case_artifact_and_image": 452,
+          "cross_checkpoint_reuse_positions": 424,
+          "additional_cross_arm_reuse_positions": 28
+        },
+        "only_unresolved_complete_delivery": {
+          "positions": 838,
+          "captured_positions": 830,
+          "positions_without_capture": 8,
+          "unique_case_arm_artifact_and_image": 437,
+          "unique_case_artifact_and_image": 413,
+          "cross_checkpoint_reuse_positions": 393,
+          "additional_cross_arm_reuse_positions": 24
+        },
+        "delivery_states": {
+          "fail": 476,
+          "unknown": 838
+        }
+      }
+    }
+  },
+  "private_review_map_sha256": "10df71efdf1d217021922a8e8565bcf0d37800018e59a0db48d0da50c7d6644a",
+  "new_human_reviews": 0,
+  "new_model_calls": 0,
+  "new_device_runs": 0
+}

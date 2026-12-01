@@ -1,0 +1,327 @@
+{
+  "scope": "Retrospective first-frame-clock sensitivity. An affirmative original request for current clock time and a closed frozen source and matching original native control inventory without a clock readout are required. A label, date, weekday or example value is not clock time.",
+  "limits": "These are omissions on the frozen input and renderer. A registry with no clock value is an upstream limitation shared by the arms. Unconfirmed alternatives and uncaptured seats carry no new negative evidence. No independent mandatory-content review, runtime refresh check or replacement of the preregistered endpoint is implied.",
+  "request_screen": {
+    "outside": 192,
+    "explicit": 21,
+    "screened_only": 6
+  },
+  "candidate_registries": {
+    "no_clock_value": 21
+  },
+  "distinct_confirmed_artifact_image_pairs": 59,
+  "cohorts": {
+    "219/raw_first": {
+      "clock_requests": 21,
+      "evaluated_seats": {
+        "confirmed_clock_absent": 65,
+        "no_capture": 9,
+        "unconfirmed_alternative_or_inventory": 52
+      },
+      "additional_failures_by_arm": {
+        "L1": 9,
+        "L2": 11,
+        "L3": 12,
+        "L4": 12,
+        "L5": 11,
+        "L6": 10
+      },
+      "previous_failures_confirmed_by_arm": {},
+      "delivery": {
+        "arms": {
+          "L1": {
+            "pass": 0,
+            "fail": 23,
+            "unknown": 196
+          },
+          "L2": {
+            "pass": 0,
+            "fail": 80,
+            "unknown": 139
+          },
+          "L3": {
+            "pass": 0,
+            "fail": 76,
+            "unknown": 143
+          },
+          "L4": {
+            "pass": 0,
+            "fail": 53,
+            "unknown": 166
+          },
+          "L5": {
+            "pass": 0,
+            "fail": 93,
+            "unknown": 126
+          },
+          "L6": {
+            "pass": 0,
+            "fail": 125,
+            "unknown": 94
+          }
+        },
+        "total": {
+          "pass": 0,
+          "fail": 450,
+          "unknown": 864
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -166,
+            126
+          ],
+          "L5-L6": [
+            -94,
+            126
+          ]
+        }
+      },
+      "equal_outcome_for_matching_cards_bounds": {
+        "L5-L4": [
+          -166,
+          126
+        ],
+        "L5-L6": [
+          -70,
+          102
+        ]
+      }
+    },
+    "219/after_common_repair": {
+      "clock_requests": 21,
+      "evaluated_seats": {
+        "confirmed_clock_absent": 65,
+        "no_capture": 9,
+        "unconfirmed_alternative_or_inventory": 52
+      },
+      "additional_failures_by_arm": {
+        "L1": 9,
+        "L2": 11,
+        "L3": 12,
+        "L4": 12,
+        "L5": 11,
+        "L6": 10
+      },
+      "previous_failures_confirmed_by_arm": {},
+      "delivery": {
+        "arms": {
+          "L1": {
+            "pass": 0,
+            "fail": 23,
+            "unknown": 196
+          },
+          "L2": {
+            "pass": 0,
+            "fail": 80,
+            "unknown": 139
+          },
+          "L3": {
+            "pass": 0,
+            "fail": 76,
+            "unknown": 143
+          },
+          "L4": {
+            "pass": 0,
+            "fail": 53,
+            "unknown": 166
+          },
+          "L5": {
+            "pass": 0,
+            "fail": 93,
+            "unknown": 126
+          },
+          "L6": {
+            "pass": 0,
+            "fail": 125,
+            "unknown": 94
+          }
+        },
+        "total": {
+          "pass": 0,
+          "fail": 450,
+          "unknown": 864
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -166,
+            126
+          ],
+          "L5-L6": [
+            -94,
+            126
+          ]
+        }
+      },
+      "equal_outcome_for_matching_cards_bounds": {
+        "L5-L4": [
+          -166,
+          126
+        ],
+        "L5-L6": [
+          -70,
+          102
+        ]
+      }
+    },
+    "217/raw_first": {
+      "clock_requests": 21,
+      "evaluated_seats": {
+        "confirmed_clock_absent": 65,
+        "no_capture": 9,
+        "unconfirmed_alternative_or_inventory": 52
+      },
+      "additional_failures_by_arm": {
+        "L1": 9,
+        "L2": 11,
+        "L3": 12,
+        "L4": 12,
+        "L5": 11,
+        "L6": 10
+      },
+      "previous_failures_confirmed_by_arm": {},
+      "delivery": {
+        "arms": {
+          "L1": {
+            "pass": 0,
+            "fail": 23,
+            "unknown": 194
+          },
+          "L2": {
+            "pass": 0,
+            "fail": 79,
+            "unknown": 138
+          },
+          "L3": {
+            "pass": 0,
+            "fail": 76,
+            "unknown": 141
+          },
+          "L4": {
+            "pass": 0,
+            "fail": 53,
+            "unknown": 164
+          },
+          "L5": {
+            "pass": 0,
+            "fail": 93,
+            "unknown": 124
+          },
+          "L6": {
+            "pass": 0,
+            "fail": 125,
+            "unknown": 92
+          }
+        },
+        "total": {
+          "pass": 0,
+          "fail": 449,
+          "unknown": 853
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -164,
+            124
+          ],
+          "L5-L6": [
+            -92,
+            124
+          ]
+        }
+      },
+      "equal_outcome_for_matching_cards_bounds": {
+        "L5-L4": [
+          -164,
+          124
+        ],
+        "L5-L6": [
+          -68,
+          100
+        ]
+      }
+    },
+    "217/after_common_repair": {
+      "clock_requests": 21,
+      "evaluated_seats": {
+        "confirmed_clock_absent": 65,
+        "no_capture": 9,
+        "unconfirmed_alternative_or_inventory": 52
+      },
+      "additional_failures_by_arm": {
+        "L1": 9,
+        "L2": 11,
+        "L3": 12,
+        "L4": 12,
+        "L5": 11,
+        "L6": 10
+      },
+      "previous_failures_confirmed_by_arm": {},
+      "delivery": {
+        "arms": {
+          "L1": {
+            "pass": 0,
+            "fail": 23,
+            "unknown": 194
+          },
+          "L2": {
+            "pass": 0,
+            "fail": 79,
+            "unknown": 138
+          },
+          "L3": {
+            "pass": 0,
+            "fail": 76,
+            "unknown": 141
+          },
+          "L4": {
+            "pass": 0,
+            "fail": 53,
+            "unknown": 164
+          },
+          "L5": {
+            "pass": 0,
+            "fail": 93,
+            "unknown": 124
+          },
+          "L6": {
+            "pass": 0,
+            "fail": 125,
+            "unknown": 92
+          }
+        },
+        "total": {
+          "pass": 0,
+          "fail": 449,
+          "unknown": 853
+        },
+        "paired_bounds": {
+          "L5-L4": [
+            -164,
+            124
+          ],
+          "L5-L6": [
+            -92,
+            124
+          ]
+        }
+      },
+      "equal_outcome_for_matching_cards_bounds": {
+        "L5-L4": [
+          -164,
+          124
+        ],
+        "L5-L6": [
+          -68,
+          100
+        ]
+      }
+    }
+  },
+  "source_sha256": {
+    "prior_direct_delivery": "0acec3876c67945aadadcf0635a12ef1f35ee323a385e29c9c25d3ac84c47e85",
+    "frozen_inputs": "7c83b20e01f4eb1c0cb5bcc8d06916e862b1585ab6c8594f026f12e77a8a43bb",
+    "original_request_index": "4c40977e54fff56bdea35b0179cc4adc2da5915bcb5950516f0610fb6686bf44",
+    "native_control_text": "06161a0ac6b0571d55ca1fd47b6f31202d30af30122c0e5c031fe4fb1902280d"
+  },
+  "new_model_requests": 0,
+  "new_device_runs": 0
+}

@@ -1,0 +1,783 @@
+{
+  "scope": "Retrospective original L5/L6 paired execution. Compare canonical accepted content products without reordering arrays or dropping fields. Eligibility never uses terminal success. No content or structure is regenerated.",
+  "limits": "An exact content pair is a selected subgroup, not a randomized or forced-content arm. L5 can still read the full original source and candidate context and chooses its own tree. The program L6 router sees accepted content. Stage wall includes callback overhead. The three- and four-item proxies are separate from the complete-delivery endpoint.",
+  "assigned_tasks": 219,
+  "identical_original_content_prompts": 219,
+  "distinct_received_content_requests": 437,
+  "byte_identical_nonempty_content_replies": 105,
+  "content_stage_pair_states_L5_then_L6": {
+    "callback_failed/completed": 1,
+    "completed/completed": 182,
+    "completed/stage_rejected": 5,
+    "stage_rejected/completed": 4,
+    "stage_rejected/stage_rejected": 27
+  },
+  "content_identity": {
+    "different": {
+      "tasks": 79,
+      "families": 77,
+      "technical": {
+        "confirmed_pass": {
+          "L5": 58,
+          "L6": 44
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 19,
+          "fail/pass": 2,
+          "pass/fail": 16,
+          "pass/pass": 42
+        },
+        "L5_minus_L6_tasks": 14,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          14,
+          14
+        ]
+      },
+      "three_item": {
+        "confirmed_pass": {
+          "L5": 27,
+          "L6": 23
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 47,
+          "fail/pass": 2,
+          "missing/missing": 3,
+          "pass/fail": 6,
+          "pass/pass": 21
+        },
+        "L5_minus_L6_tasks": 4,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          1,
+          7
+        ]
+      },
+      "four_item": {
+        "confirmed_pass": {
+          "L5": 24,
+          "L6": 23
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 50,
+          "fail/pass": 2,
+          "missing/missing": 3,
+          "pass/fail": 3,
+          "pass/pass": 21
+        },
+        "L5_minus_L6_tasks": 1,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          -2,
+          4
+        ]
+      },
+      "structure_wall_ms_L6_minus_L5_when_both_reached": {
+        "eligible": 79,
+        "observed": 79,
+        "unknown": 0,
+        "p50_ms": -2429.839,
+        "p95_ms": -2041.492,
+        "max_ms": -1939.154,
+        "sum_ms": -196536.611
+      },
+      "geometry_wall_ms_L6_minus_L5_when_both_completed": {
+        "eligible": 42,
+        "observed": 42,
+        "unknown": 0,
+        "p50_ms": -0.021,
+        "p95_ms": 1.229,
+        "max_ms": 34.359,
+        "sum_ms": 34.39
+      },
+      "elapsed_and_metered_savings_L6": {
+        "executor_time_pairs": 79,
+        "executor_median_ms_saved": 2511.998,
+        "token_pairs_with_all_requests_metered": 79,
+        "total_tokens_median_saved": 2323
+      },
+      "reasons_when_only_one_technology_pass_confirmed": {
+        "L5_pass_L6_not_pass": {
+          "geometry/card_height": 16
+        },
+        "L6_pass_L5_not_pass": {
+          "geometry/card_height": 2
+        }
+      },
+      "tree_contains_row_on_technical_disagreement_L5_then_L6": {
+        "L5_pass_L6_fail": {
+          "True/False": 12,
+          "True/True": 4
+        },
+        "L6_pass_L5_fail": {
+          "True/False": 2
+        }
+      }
+    },
+    "equal": {
+      "tasks": 103,
+      "families": 92,
+      "technical": {
+        "confirmed_pass": {
+          "L5": 88,
+          "L6": 69
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 14,
+          "fail/pass": 1,
+          "pass/fail": 20,
+          "pass/pass": 68
+        },
+        "L5_minus_L6_tasks": 19,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          19,
+          19
+        ]
+      },
+      "three_item": {
+        "confirmed_pass": {
+          "L5": 43,
+          "L6": 41
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 59,
+          "fail/pass": 1,
+          "pass/fail": 3,
+          "pass/pass": 40
+        },
+        "L5_minus_L6_tasks": 2,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          2,
+          2
+        ]
+      },
+      "four_item": {
+        "confirmed_pass": {
+          "L5": 42,
+          "L6": 41
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 59,
+          "fail/pass": 2,
+          "pass/fail": 3,
+          "pass/pass": 39
+        },
+        "L5_minus_L6_tasks": 1,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          1,
+          1
+        ]
+      },
+      "structure_wall_ms_L6_minus_L5_when_both_reached": {
+        "eligible": 103,
+        "observed": 103,
+        "unknown": 0,
+        "p50_ms": -2384.779,
+        "p95_ms": -2047.226,
+        "max_ms": -1960.59,
+        "sum_ms": -257499.65
+      },
+      "geometry_wall_ms_L6_minus_L5_when_both_completed": {
+        "eligible": 68,
+        "observed": 68,
+        "unknown": 0,
+        "p50_ms": -0.003,
+        "p95_ms": 1.046,
+        "max_ms": 1.954,
+        "sum_ms": 6.964
+      },
+      "elapsed_and_metered_savings_L6": {
+        "executor_time_pairs": 103,
+        "executor_median_ms_saved": 2503.01,
+        "token_pairs_with_all_requests_metered": 103,
+        "total_tokens_median_saved": 2277
+      },
+      "reasons_when_only_one_technology_pass_confirmed": {
+        "L5_pass_L6_not_pass": {
+          "geometry/card_height": 20
+        },
+        "L6_pass_L5_not_pass": {
+          "geometry/card_height": 1
+        }
+      },
+      "tree_contains_row_on_technical_disagreement_L5_then_L6": {
+        "L5_pass_L6_fail": {
+          "True/False": 18,
+          "True/True": 2
+        },
+        "L6_pass_L5_fail": {
+          "True/True": 1
+        }
+      }
+    },
+    "unavailable": {
+      "tasks": 37,
+      "families": 35,
+      "technical": {
+        "confirmed_pass": {
+          "L5": 4,
+          "L6": 2
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 31,
+          "fail/pass": 1,
+          "missing/pass": 1,
+          "pass/fail": 4
+        },
+        "L5_minus_L6_tasks": 2,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          2,
+          3
+        ]
+      },
+      "three_item": {
+        "confirmed_pass": {
+          "L5": 1,
+          "L6": 1
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 34,
+          "fail/pass": 1,
+          "missing/fail": 1,
+          "pass/fail": 1
+        },
+        "L5_minus_L6_tasks": 0,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          0,
+          1
+        ]
+      },
+      "four_item": {
+        "confirmed_pass": {
+          "L5": 1,
+          "L6": 1
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 34,
+          "fail/pass": 1,
+          "missing/fail": 1,
+          "pass/fail": 1
+        },
+        "L5_minus_L6_tasks": 0,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          0,
+          1
+        ]
+      },
+      "structure_wall_ms_L6_minus_L5_when_both_reached": {
+        "eligible": 0,
+        "observed": 0,
+        "unknown": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "sum_ms": null
+      },
+      "geometry_wall_ms_L6_minus_L5_when_both_completed": {
+        "eligible": 0,
+        "observed": 0,
+        "unknown": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "sum_ms": null
+      },
+      "elapsed_and_metered_savings_L6": {
+        "executor_time_pairs": 37,
+        "executor_median_ms_saved": 238.52,
+        "token_pairs_with_all_requests_metered": 36,
+        "total_tokens_median_saved": 1.0
+      },
+      "reasons_when_only_one_technology_pass_confirmed": {
+        "L5_pass_L6_not_pass": {
+          "content/empty_unit": 1,
+          "content/entity_numeral": 1,
+          "content/first_frame_value": 2
+        },
+        "L6_pass_L5_not_pass": {
+          "content/first_frame_value": 1,
+          "unknown/callback_content": 1
+        }
+      },
+      "tree_contains_row_on_technical_disagreement_L5_then_L6": {
+        "L5_pass_L6_fail": {
+          "True/None": 4
+        },
+        "L6_pass_L5_fail": {
+          "None/False": 1
+        }
+      }
+    }
+  },
+  "structure_identity_within_equal_content": {
+    "different": {
+      "tasks": 78,
+      "families": 76,
+      "technical": {
+        "confirmed_pass": {
+          "L5": 63,
+          "L6": 44
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 14,
+          "fail/pass": 1,
+          "pass/fail": 20,
+          "pass/pass": 43
+        },
+        "L5_minus_L6_tasks": 19,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          19,
+          19
+        ]
+      },
+      "three_item": {
+        "confirmed_pass": {
+          "L5": 23,
+          "L6": 21
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 54,
+          "fail/pass": 1,
+          "pass/fail": 3,
+          "pass/pass": 20
+        },
+        "L5_minus_L6_tasks": 2,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          2,
+          2
+        ]
+      },
+      "four_item": {
+        "confirmed_pass": {
+          "L5": 22,
+          "L6": 21
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 54,
+          "fail/pass": 2,
+          "pass/fail": 3,
+          "pass/pass": 19
+        },
+        "L5_minus_L6_tasks": 1,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          1,
+          1
+        ]
+      },
+      "structure_wall_ms_L6_minus_L5_when_both_reached": {
+        "eligible": 78,
+        "observed": 78,
+        "unknown": 0,
+        "p50_ms": -2408.733,
+        "p95_ms": -2044.836,
+        "max_ms": -1960.59,
+        "sum_ms": -194429.347
+      },
+      "geometry_wall_ms_L6_minus_L5_when_both_completed": {
+        "eligible": 43,
+        "observed": 43,
+        "unknown": 0,
+        "p50_ms": 0.027,
+        "p95_ms": 1.208,
+        "max_ms": 1.954,
+        "sum_ms": 8.953
+      },
+      "elapsed_and_metered_savings_L6": {
+        "executor_time_pairs": 78,
+        "executor_median_ms_saved": 2559.4805,
+        "token_pairs_with_all_requests_metered": 78,
+        "total_tokens_median_saved": 2371.0
+      },
+      "reasons_when_only_one_technology_pass_confirmed": {
+        "L5_pass_L6_not_pass": {
+          "geometry/card_height": 20
+        },
+        "L6_pass_L5_not_pass": {
+          "geometry/card_height": 1
+        }
+      },
+      "tree_contains_row_on_technical_disagreement_L5_then_L6": {
+        "L5_pass_L6_fail": {
+          "True/False": 18,
+          "True/True": 2
+        },
+        "L6_pass_L5_fail": {
+          "True/True": 1
+        }
+      }
+    },
+    "equal": {
+      "tasks": 25,
+      "families": 16,
+      "technical": {
+        "confirmed_pass": {
+          "L5": 25,
+          "L6": 25
+        },
+        "pair_states_L5_then_L6": {
+          "pass/pass": 25
+        },
+        "L5_minus_L6_tasks": 0,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          0,
+          0
+        ]
+      },
+      "three_item": {
+        "confirmed_pass": {
+          "L5": 20,
+          "L6": 20
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 5,
+          "pass/pass": 20
+        },
+        "L5_minus_L6_tasks": 0,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          0,
+          0
+        ]
+      },
+      "four_item": {
+        "confirmed_pass": {
+          "L5": 20,
+          "L6": 20
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 5,
+          "pass/pass": 20
+        },
+        "L5_minus_L6_tasks": 0,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          0,
+          0
+        ]
+      },
+      "structure_wall_ms_L6_minus_L5_when_both_reached": {
+        "eligible": 25,
+        "observed": 25,
+        "unknown": 0,
+        "p50_ms": -2304.101,
+        "p95_ms": -2054.077,
+        "max_ms": -2038.675,
+        "sum_ms": -63070.303
+      },
+      "geometry_wall_ms_L6_minus_L5_when_both_completed": {
+        "eligible": 25,
+        "observed": 25,
+        "unknown": 0,
+        "p50_ms": -0.006,
+        "p95_ms": 0.051,
+        "max_ms": 0.448,
+        "sum_ms": -1.989
+      },
+      "elapsed_and_metered_savings_L6": {
+        "executor_time_pairs": 25,
+        "executor_median_ms_saved": 2316.095,
+        "token_pairs_with_all_requests_metered": 25,
+        "total_tokens_median_saved": 1899
+      },
+      "reasons_when_only_one_technology_pass_confirmed": {
+        "L5_pass_L6_not_pass": {},
+        "L6_pass_L5_not_pass": {}
+      },
+      "tree_contains_row_on_technical_disagreement_L5_then_L6": {
+        "L5_pass_L6_fail": {},
+        "L6_pass_L5_fail": {}
+      }
+    }
+  },
+  "equal_content_by_requested_size": {
+    "2x2": {
+      "tasks": 85,
+      "families": 74,
+      "technical": {
+        "confirmed_pass": {
+          "L5": 74,
+          "L6": 60
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 11,
+          "pass/fail": 14,
+          "pass/pass": 60
+        },
+        "L5_minus_L6_tasks": 14,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          14,
+          14
+        ]
+      },
+      "three_item": {
+        "confirmed_pass": {
+          "L5": 38,
+          "L6": 35
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 47,
+          "pass/fail": 3,
+          "pass/pass": 35
+        },
+        "L5_minus_L6_tasks": 3,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          3,
+          3
+        ]
+      },
+      "four_item": {
+        "confirmed_pass": {
+          "L5": 38,
+          "L6": 35
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 47,
+          "pass/fail": 3,
+          "pass/pass": 35
+        },
+        "L5_minus_L6_tasks": 3,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          3,
+          3
+        ]
+      },
+      "structure_wall_ms_L6_minus_L5_when_both_reached": {
+        "eligible": 85,
+        "observed": 85,
+        "unknown": 0,
+        "p50_ms": -2355.376,
+        "p95_ms": -2057.598,
+        "max_ms": -1974.804,
+        "sum_ms": -212295.434
+      },
+      "geometry_wall_ms_L6_minus_L5_when_both_completed": {
+        "eligible": 60,
+        "observed": 60,
+        "unknown": 0,
+        "p50_ms": -0.007,
+        "p95_ms": 0.593,
+        "max_ms": 1.217,
+        "sum_ms": 3.074
+      },
+      "elapsed_and_metered_savings_L6": {
+        "executor_time_pairs": 85,
+        "executor_median_ms_saved": 2489.934,
+        "token_pairs_with_all_requests_metered": 85,
+        "total_tokens_median_saved": 2213
+      },
+      "reasons_when_only_one_technology_pass_confirmed": {
+        "L5_pass_L6_not_pass": {
+          "geometry/card_height": 14
+        },
+        "L6_pass_L5_not_pass": {}
+      },
+      "tree_contains_row_on_technical_disagreement_L5_then_L6": {
+        "L5_pass_L6_fail": {
+          "True/False": 14
+        },
+        "L6_pass_L5_fail": {}
+      }
+    },
+    "2x4": {
+      "tasks": 18,
+      "families": 18,
+      "technical": {
+        "confirmed_pass": {
+          "L5": 14,
+          "L6": 9
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 3,
+          "fail/pass": 1,
+          "pass/fail": 6,
+          "pass/pass": 8
+        },
+        "L5_minus_L6_tasks": 5,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          5,
+          5
+        ]
+      },
+      "three_item": {
+        "confirmed_pass": {
+          "L5": 5,
+          "L6": 6
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 12,
+          "fail/pass": 1,
+          "pass/pass": 5
+        },
+        "L5_minus_L6_tasks": -1,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          -1,
+          -1
+        ]
+      },
+      "four_item": {
+        "confirmed_pass": {
+          "L5": 4,
+          "L6": 6
+        },
+        "pair_states_L5_then_L6": {
+          "fail/fail": 12,
+          "fail/pass": 2,
+          "pass/pass": 4
+        },
+        "L5_minus_L6_tasks": -2,
+        "L5_minus_L6_missingness_bounds_tasks": [
+          -2,
+          -2
+        ]
+      },
+      "structure_wall_ms_L6_minus_L5_when_both_reached": {
+        "eligible": 18,
+        "observed": 18,
+        "unknown": 0,
+        "p50_ms": -2448.762,
+        "p95_ms": -1981.954,
+        "max_ms": -1960.59,
+        "sum_ms": -45204.216
+      },
+      "geometry_wall_ms_L6_minus_L5_when_both_completed": {
+        "eligible": 8,
+        "observed": 8,
+        "unknown": 0,
+        "p50_ms": 0.739,
+        "p95_ms": 1.818,
+        "max_ms": 1.954,
+        "sum_ms": 3.89
+      },
+      "elapsed_and_metered_savings_L6": {
+        "executor_time_pairs": 18,
+        "executor_median_ms_saved": 2545.67,
+        "token_pairs_with_all_requests_metered": 18,
+        "total_tokens_median_saved": 2572.5
+      },
+      "reasons_when_only_one_technology_pass_confirmed": {
+        "L5_pass_L6_not_pass": {
+          "geometry/card_height": 6
+        },
+        "L6_pass_L5_not_pass": {
+          "geometry/card_height": 1
+        }
+      },
+      "tree_contains_row_on_technical_disagreement_L5_then_L6": {
+        "L5_pass_L6_fail": {
+          "True/False": 4,
+          "True/True": 2
+        },
+        "L6_pass_L5_fail": {
+          "True/True": 1
+        }
+      }
+    }
+  },
+  "equal_content_original_sources": {
+    "tasks": 102,
+    "families": 91,
+    "technical": {
+      "confirmed_pass": {
+        "L5": 87,
+        "L6": 68
+      },
+      "pair_states_L5_then_L6": {
+        "fail/fail": 14,
+        "fail/pass": 1,
+        "pass/fail": 20,
+        "pass/pass": 67
+      },
+      "L5_minus_L6_tasks": 19,
+      "L5_minus_L6_missingness_bounds_tasks": [
+        19,
+        19
+      ]
+    },
+    "three_item": {
+      "confirmed_pass": {
+        "L5": 42,
+        "L6": 40
+      },
+      "pair_states_L5_then_L6": {
+        "fail/fail": 59,
+        "fail/pass": 1,
+        "pass/fail": 3,
+        "pass/pass": 39
+      },
+      "L5_minus_L6_tasks": 2,
+      "L5_minus_L6_missingness_bounds_tasks": [
+        2,
+        2
+      ]
+    },
+    "four_item": {
+      "confirmed_pass": {
+        "L5": 42,
+        "L6": 40
+      },
+      "pair_states_L5_then_L6": {
+        "fail/fail": 59,
+        "fail/pass": 1,
+        "pass/fail": 3,
+        "pass/pass": 39
+      },
+      "L5_minus_L6_tasks": 2,
+      "L5_minus_L6_missingness_bounds_tasks": [
+        2,
+        2
+      ]
+    },
+    "structure_wall_ms_L6_minus_L5_when_both_reached": {
+      "eligible": 102,
+      "observed": 102,
+      "unknown": 0,
+      "p50_ms": -2378.359,
+      "p95_ms": -2046.969,
+      "max_ms": -1960.59,
+      "sum_ms": -255038.204
+    },
+    "geometry_wall_ms_L6_minus_L5_when_both_completed": {
+      "eligible": 67,
+      "observed": 67,
+      "unknown": 0,
+      "p50_ms": -0.003,
+      "p95_ms": 1.058,
+      "max_ms": 1.954,
+      "sum_ms": 6.547
+    },
+    "elapsed_and_metered_savings_L6": {
+      "executor_time_pairs": 102,
+      "executor_median_ms_saved": 2496.472,
+      "token_pairs_with_all_requests_metered": 102,
+      "total_tokens_median_saved": 2274.0
+    },
+    "reasons_when_only_one_technology_pass_confirmed": {
+      "L5_pass_L6_not_pass": {
+        "geometry/card_height": 20
+      },
+      "L6_pass_L5_not_pass": {
+        "geometry/card_height": 1
+      }
+    },
+    "tree_contains_row_on_technical_disagreement_L5_then_L6": {
+      "L5_pass_L6_fail": {
+        "True/False": 18,
+        "True/True": 2
+      },
+      "L6_pass_L5_fail": {
+        "True/True": 1
+      }
+    }
+  },
+  "exact_content_and_structure": {
+    "equal_geometry_products": 25,
+    "equal_nonempty_final_artifacts": 25
+  },
+  "source_sha256": {
+    "formal_plan": "66a65da3c893fb2c0bd6ecd9feb8a09d669e95996e6692fffc635bdbe7c17d18",
+    "outcome_index": "620c51e4c95436dfa15b0cf2bd429ece8cd873b88716d481a3f7f3afc047fad2",
+    "joint_scores": "dd9d5ceb487a81cd779ccf2e03e28476b209a3af88383872b943ff2912c51cf3",
+    "resource_table": "b4cfbca1d68a6b1a35d4612a5944527bc923c808de3f23c5fedddc6b6e8de902",
+    "analysis/roster.jsonl": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2",
+    "tech_metrics/continuation_final/seats.private.jsonl": "8a14e60a953e8b7e445df7985c7512ceefff94f0fcc404cc62bf6a6c51f83e72",
+    "objective_quality_20261128/joined_checkpoints.private.json": "a4ceaee6a1b502865a9628362ed19c5f9c52f443470d63316ed5d5ffc18b5432",
+    "pre_score_evidence/endpoint/observations.private.jsonl": "620c51e4c95436dfa15b0cf2bd429ece8cd873b88716d481a3f7f3afc047fad2"
+  },
+  "new_model_requests": 0,
+  "new_device_runs": 0
+}

@@ -49,7 +49,7 @@ def request_status(query):
     return "screened_only"
 
 
-def screen(batch):
+def verified_requests(batch):
     manifest = json.loads(
         entries.verified(
             batch / "queue/package/manifest.private.json", entries.MANIFEST
@@ -69,7 +69,6 @@ def screen(batch):
         and {c["id"] for c in cases} == set(originals),
         "Incomplete request roster",
     )
-    matched, counts = {}, Counter()
     for c in cases:
         indexed = originals[c["id"]]
         original = json.loads(
@@ -93,6 +92,12 @@ def screen(batch):
             ),
             "Original and packaged request disagree",
         )
+        yield c, original, packaged
+
+
+def screen(batch):
+    matched, counts = {}, Counter()
+    for c, original, packaged in verified_requests(batch):
         state = request_status(packaged["originalQuery"] or packaged["userQuery"])
         counts[state] += 1
         if state == "explicit":

@@ -1,0 +1,493 @@
+{
+  "assumptions": {
+    "discordance_given_adjudicated_pair": 0.35,
+    "gate_probability": "For a single comparison, every group must supply both outcomes and continuous clocks. The table powers a hypothetical common probability to the number of independent groups. This is eligibility before any quality or timing interval, not the chance of final dominance.",
+    "limits": "Independent groups and fixed probabilities are scenario assumptions. The simultaneous-width calculation is a quality-only exact-binomial reference, not the power of the implemented percentile group bootstrap or of the multi-arm decision. No assumption about the dependence between arm comparisons.",
+    "primary_reference_two_sided_alpha": 0.05,
+    "reference_detection": "Exact conditional-binomial critical values, averaged over discordance. Detection is rejection in the hypothesized direction. Missing pairs are pessimistically completed as adverse outcomes.",
+    "simultaneous_interval_count": 30
+  },
+  "ideal_percentile_quality_null_calibration": {
+    "by_groups": {
+      "20": {
+        "primary": 0.045658,
+        "simultaneous_quality": 0.010218
+      },
+      "219": {
+        "primary": 0.044947,
+        "simultaneous_quality": 0.001624
+      }
+    },
+    "scope": "Complete symmetric null, one task per group. Probability the ideal resampling percentile interval strictly excludes zero in either direction. Individual quality interval only. The registered scorer uses finite seeded resampling with elapsed time separately, so these are not its empirical error rates.",
+    "tail_probability_term_cutoffs": {
+      "outcome": 1e-12,
+      "resample": 1e-13
+    }
+  },
+  "rows": [
+    {
+      "all_pairs_evidenced_probability_for_one_comparison": [
+        {
+          "all_groups_complete": 0.817907,
+          "per_group_pair_completeness": 0.99
+        },
+        {
+          "all_groups_complete": 0.90461,
+          "per_group_pair_completeness": 0.995
+        },
+        {
+          "all_groups_complete": 0.980189,
+          "per_group_pair_completeness": 0.999
+        }
+      ],
+      "generation_seats": 120,
+      "independent_groups": 20,
+      "per_group_pair_completeness_for_80_percent_gate_eligibility": 0.988905,
+      "quality_reference": [
+        {
+          "expected_lower_difference_pp": 7.0,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.00016,
+          "primary_reference_directional_detection_probability": 0.029697
+        },
+        {
+          "expected_lower_difference_pp": 5.93,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.000131,
+          "primary_reference_directional_detection_probability": 0.025076
+        },
+        {
+          "expected_lower_difference_pp": 3.79,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 8.7e-05,
+          "primary_reference_directional_detection_probability": 0.017772
+        },
+        {
+          "expected_lower_difference_pp": 1.65,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 5.7e-05,
+          "primary_reference_directional_detection_probability": 0.012491
+        },
+        {
+          "expected_lower_difference_pp": 11.2,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.000469,
+          "primary_reference_directional_detection_probability": 0.057514
+        },
+        {
+          "expected_lower_difference_pp": 10.088,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.000384,
+          "primary_reference_directional_detection_probability": 0.048819
+        },
+        {
+          "expected_lower_difference_pp": 7.864,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.000256,
+          "primary_reference_directional_detection_probability": 0.034952
+        },
+        {
+          "expected_lower_difference_pp": 5.64,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.000169,
+          "primary_reference_directional_detection_probability": 0.024808
+        }
+      ]
+    },
+    {
+      "all_pairs_evidenced_probability_for_one_comparison": [
+        {
+          "all_groups_complete": 0.547157,
+          "per_group_pair_completeness": 0.99
+        },
+        {
+          "all_groups_complete": 0.740261,
+          "per_group_pair_completeness": 0.995
+        },
+        {
+          "all_groups_complete": 0.941736,
+          "per_group_pair_completeness": 0.999
+        }
+      ],
+      "generation_seats": 360,
+      "independent_groups": 60,
+      "per_group_pair_completeness_for_80_percent_gate_eligibility": 0.996288,
+      "quality_reference": [
+        {
+          "expected_lower_difference_pp": 7.0,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.007231,
+          "primary_reference_directional_detection_probability": 0.101613
+        },
+        {
+          "expected_lower_difference_pp": 5.93,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.004872,
+          "primary_reference_directional_detection_probability": 0.077923
+        },
+        {
+          "expected_lower_difference_pp": 3.79,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.002152,
+          "primary_reference_directional_detection_probability": 0.044329
+        },
+        {
+          "expected_lower_difference_pp": 1.65,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.000917,
+          "primary_reference_directional_detection_probability": 0.024179
+        },
+        {
+          "expected_lower_difference_pp": 11.2,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.02864,
+          "primary_reference_directional_detection_probability": 0.237644
+        },
+        {
+          "expected_lower_difference_pp": 10.088,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.019961,
+          "primary_reference_directional_detection_probability": 0.190491
+        },
+        {
+          "expected_lower_difference_pp": 7.864,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.00939,
+          "primary_reference_directional_detection_probability": 0.117744
+        },
+        {
+          "expected_lower_difference_pp": 5.64,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.004239,
+          "primary_reference_directional_detection_probability": 0.069324
+        }
+      ]
+    },
+    {
+      "all_pairs_evidenced_probability_for_one_comparison": [
+        {
+          "all_groups_complete": 0.221452,
+          "per_group_pair_completeness": 0.99
+        },
+        {
+          "all_groups_complete": 0.471479,
+          "per_group_pair_completeness": 0.995
+        },
+        {
+          "all_groups_complete": 0.860643,
+          "per_group_pair_completeness": 0.999
+        }
+      ],
+      "generation_seats": 900,
+      "independent_groups": 150,
+      "per_group_pair_completeness_for_80_percent_gate_eligibility": 0.998513,
+      "quality_reference": [
+        {
+          "expected_lower_difference_pp": 7.0,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.032739,
+          "primary_reference_directional_detection_probability": 0.261653
+        },
+        {
+          "expected_lower_difference_pp": 5.93,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.019067,
+          "primary_reference_directional_detection_probability": 0.191425
+        },
+        {
+          "expected_lower_difference_pp": 3.79,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.005868,
+          "primary_reference_directional_detection_probability": 0.092568
+        },
+        {
+          "expected_lower_difference_pp": 1.65,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.001598,
+          "primary_reference_directional_detection_probability": 0.039307
+        },
+        {
+          "expected_lower_difference_pp": 11.2,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.169229,
+          "primary_reference_directional_detection_probability": 0.601115
+        },
+        {
+          "expected_lower_difference_pp": 10.088,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.112573,
+          "primary_reference_directional_detection_probability": 0.498801
+        },
+        {
+          "expected_lower_difference_pp": 7.864,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.044382,
+          "primary_reference_directional_detection_probability": 0.308898
+        },
+        {
+          "expected_lower_difference_pp": 5.64,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.015143,
+          "primary_reference_directional_detection_probability": 0.166115
+        }
+      ]
+    },
+    {
+      "all_pairs_evidenced_probability_for_one_comparison": [
+        {
+          "all_groups_complete": 0.11069,
+          "per_group_pair_completeness": 0.99
+        },
+        {
+          "all_groups_complete": 0.333622,
+          "per_group_pair_completeness": 0.995
+        },
+        {
+          "all_groups_complete": 0.803234,
+          "per_group_pair_completeness": 0.999
+        }
+      ],
+      "generation_seats": 1314,
+      "independent_groups": 219,
+      "per_group_pair_completeness_for_80_percent_gate_eligibility": 0.998982,
+      "quality_reference": [
+        {
+          "expected_lower_difference_pp": 7.0,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.064603,
+          "primary_reference_directional_detection_probability": 0.373955
+        },
+        {
+          "expected_lower_difference_pp": 5.93,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.036007,
+          "primary_reference_directional_detection_probability": 0.272244
+        },
+        {
+          "expected_lower_difference_pp": 3.79,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.009578,
+          "primary_reference_directional_detection_probability": 0.124168
+        },
+        {
+          "expected_lower_difference_pp": 1.65,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.002096,
+          "primary_reference_directional_detection_probability": 0.046575
+        },
+        {
+          "expected_lower_difference_pp": 11.2,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.329368,
+          "primary_reference_directional_detection_probability": 0.777117
+        },
+        {
+          "expected_lower_difference_pp": 10.088,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.225631,
+          "primary_reference_directional_detection_probability": 0.672697
+        },
+        {
+          "expected_lower_difference_pp": 7.864,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.088697,
+          "primary_reference_directional_detection_probability": 0.43877
+        },
+        {
+          "expected_lower_difference_pp": 5.64,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.027819,
+          "primary_reference_directional_detection_probability": 0.234666
+        }
+      ]
+    },
+    {
+      "all_pairs_evidenced_probability_for_one_comparison": [
+        {
+          "all_groups_complete": 0.081059,
+          "per_group_pair_completeness": 0.99
+        },
+        {
+          "all_groups_complete": 0.285608,
+          "per_group_pair_completeness": 0.995
+        },
+        {
+          "all_groups_complete": 0.778703,
+          "per_group_pair_completeness": 0.999
+        }
+      ],
+      "generation_seats": 1500,
+      "independent_groups": 250,
+      "per_group_pair_completeness_for_80_percent_gate_eligibility": 0.999108,
+      "quality_reference": [
+        {
+          "expected_lower_difference_pp": 7.0,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.082916,
+          "primary_reference_directional_detection_probability": 0.423777
+        },
+        {
+          "expected_lower_difference_pp": 5.93,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.045854,
+          "primary_reference_directional_detection_probability": 0.310444
+        },
+        {
+          "expected_lower_difference_pp": 3.79,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.011692,
+          "primary_reference_directional_detection_probability": 0.140373
+        },
+        {
+          "expected_lower_difference_pp": 1.65,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.00237,
+          "primary_reference_directional_detection_probability": 0.050529
+        },
+        {
+          "expected_lower_difference_pp": 11.2,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.407061,
+          "primary_reference_directional_detection_probability": 0.832771
+        },
+        {
+          "expected_lower_difference_pp": 10.088,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.285147,
+          "primary_reference_directional_detection_probability": 0.7359
+        },
+        {
+          "expected_lower_difference_pp": 7.864,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.114323,
+          "primary_reference_directional_detection_probability": 0.496276
+        },
+        {
+          "expected_lower_difference_pp": 5.64,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.035286,
+          "primary_reference_directional_detection_probability": 0.268175
+        }
+      ]
+    },
+    {
+      "all_pairs_evidenced_probability_for_one_comparison": [
+        {
+          "all_groups_complete": 0.017951,
+          "per_group_pair_completeness": 0.99
+        },
+        {
+          "all_groups_complete": 0.134658,
+          "per_group_pair_completeness": 0.995
+        },
+        {
+          "all_groups_complete": 0.670186,
+          "per_group_pair_completeness": 0.999
+        }
+      ],
+      "generation_seats": 2400,
+      "independent_groups": 400,
+      "per_group_pair_completeness_for_80_percent_gate_eligibility": 0.999442,
+      "quality_reference": [
+        {
+          "expected_lower_difference_pp": 7.0,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.193966,
+          "primary_reference_directional_detection_probability": 0.631268
+        },
+        {
+          "expected_lower_difference_pp": 5.93,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.106424,
+          "primary_reference_directional_detection_probability": 0.480045
+        },
+        {
+          "expected_lower_difference_pp": 3.79,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.02363,
+          "primary_reference_directional_detection_probability": 0.213559
+        },
+        {
+          "expected_lower_difference_pp": 1.65,
+          "favorable_given_adjudicated_discordance": 0.6,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.003547,
+          "primary_reference_directional_detection_probability": 0.065847
+        },
+        {
+          "expected_lower_difference_pp": 11.2,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.0,
+          "multiplicity_width_reference_directional_detection_probability": 0.725102,
+          "primary_reference_directional_detection_probability": 0.964293
+        },
+        {
+          "expected_lower_difference_pp": 10.088,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.01,
+          "multiplicity_width_reference_directional_detection_probability": 0.569481,
+          "primary_reference_directional_detection_probability": 0.915717
+        },
+        {
+          "expected_lower_difference_pp": 7.864,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.03,
+          "multiplicity_width_reference_directional_detection_probability": 0.263013,
+          "primary_reference_directional_detection_probability": 0.71259
+        },
+        {
+          "expected_lower_difference_pp": 5.64,
+          "favorable_given_adjudicated_discordance": 0.66,
+          "missing_endpoint_pair_probability": 0.05,
+          "multiplicity_width_reference_directional_detection_probability": 0.08031,
+          "primary_reference_directional_detection_probability": 0.41543
+        }
+      ]
+    }
+  ],
+  "schema": "six-arm-independent-confirmation-design-sensitivity-v1",
+  "scope": "Prospective scenarios only. One paired task per independent family. No new observations or changes to the primary study estimator, registered cohort, or focus rule."
+}

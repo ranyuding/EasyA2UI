@@ -1,0 +1,489 @@
+{
+  "assigned_tasks": 219,
+  "by_arm": {
+    "L1": {
+      "technical_rescues": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 2,
+            "both_detected_failures": 4,
+            "both_pass": 11,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 1
+          },
+          "text_only": {
+            "below_coverage_only": 20,
+            "both_detected_failures": 10,
+            "both_pass": 36,
+            "unresolved_no_detected_failure": 1,
+            "unsourced_number_only": 6
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 22,
+          "both_detected_failures": 14,
+          "both_pass": 47,
+          "unresolved_no_detected_failure": 1,
+          "unsourced_number_only": 7
+        },
+        "seats": 91
+      },
+      "terminal_reference_geometry_failure": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 26,
+            "both_detected_failures": 11,
+            "both_pass": 36,
+            "unresolved_no_detected_failure": 1,
+            "unsourced_number_only": 26
+          },
+          "text_only": {
+            "below_coverage_only": 3,
+            "both_detected_failures": 6,
+            "both_pass": 7,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 2
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 29,
+          "both_detected_failures": 17,
+          "both_pass": 43,
+          "unresolved_no_detected_failure": 1,
+          "unsourced_number_only": 28
+        },
+        "seats": 118
+      }
+    },
+    "L2": {
+      "technical_rescues": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 2,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 6,
+            "both_pass": 20,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 2
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 0,
+          "both_detected_failures": 6,
+          "both_pass": 22,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 2
+        },
+        "seats": 30
+      },
+      "terminal_reference_geometry_failure": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 12,
+            "both_detected_failures": 8,
+            "both_pass": 26,
+            "unresolved_no_detected_failure": 1,
+            "unsourced_number_only": 20
+          },
+          "text_only": {
+            "below_coverage_only": 21,
+            "both_detected_failures": 2,
+            "both_pass": 29,
+            "unresolved_no_detected_failure": 1,
+            "unsourced_number_only": 8
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 33,
+          "both_detected_failures": 10,
+          "both_pass": 55,
+          "unresolved_no_detected_failure": 2,
+          "unsourced_number_only": 28
+        },
+        "seats": 128
+      }
+    },
+    "L3": {
+      "technical_rescues": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 3,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 5,
+            "both_pass": 19,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 2
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 0,
+          "both_detected_failures": 5,
+          "both_pass": 22,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 2
+        },
+        "seats": 29
+      },
+      "terminal_reference_geometry_failure": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 14,
+            "both_detected_failures": 7,
+            "both_pass": 33,
+            "unresolved_no_detected_failure": 2,
+            "unsourced_number_only": 19
+          },
+          "text_only": {
+            "below_coverage_only": 17,
+            "both_detected_failures": 4,
+            "both_pass": 27,
+            "unresolved_no_detected_failure": 1,
+            "unsourced_number_only": 7
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 31,
+          "both_detected_failures": 11,
+          "both_pass": 60,
+          "unresolved_no_detected_failure": 3,
+          "unsourced_number_only": 26
+        },
+        "seats": 131
+      }
+    },
+    "L4": {
+      "technical_rescues": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 6,
+            "both_pass": 19,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 3
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 0,
+          "both_detected_failures": 6,
+          "both_pass": 19,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 3
+        },
+        "seats": 28
+      },
+      "terminal_reference_geometry_failure": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 15,
+            "both_detected_failures": 8,
+            "both_pass": 30,
+            "unresolved_no_detected_failure": 2,
+            "unsourced_number_only": 30
+          },
+          "text_only": {
+            "below_coverage_only": 21,
+            "both_detected_failures": 5,
+            "both_pass": 37,
+            "unresolved_no_detected_failure": 1,
+            "unsourced_number_only": 10
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 36,
+          "both_detected_failures": 13,
+          "both_pass": 67,
+          "unresolved_no_detected_failure": 3,
+          "unsourced_number_only": 40
+        },
+        "seats": 159
+      }
+    },
+    "L5": {
+      "technical_rescues": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 0,
+          "both_detected_failures": 0,
+          "both_pass": 0,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 0
+        },
+        "seats": 0
+      },
+      "terminal_reference_geometry_failure": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 0,
+          "both_detected_failures": 0,
+          "both_pass": 0,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 0
+        },
+        "seats": 0
+      }
+    },
+    "L6": {
+      "technical_rescues": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 0,
+          "both_detected_failures": 0,
+          "both_pass": 0,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 0
+        },
+        "seats": 0
+      },
+      "terminal_reference_geometry_failure": {
+        "by_geometry_issue_class": {
+          "container_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_and_container": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          },
+          "text_only": {
+            "below_coverage_only": 0,
+            "both_detected_failures": 0,
+            "both_pass": 0,
+            "unresolved_no_detected_failure": 0,
+            "unsourced_number_only": 0
+          }
+        },
+        "post_repair_content_outcomes": {
+          "below_coverage_only": 0,
+          "both_detected_failures": 0,
+          "both_pass": 0,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 0
+        },
+        "seats": 0
+      }
+    }
+  },
+  "interpretation": "Content is A4a reference-value coverage of at least 80% and nonempty A5 with all numeric tokens sourced. For technical rescues only, both_pass counts a three-part pass. A single detected failure remains decisive when the other check is unresolved. No independent review, device evidence or complete-delivery verdict is inferred.",
+  "new_device_runs": 0,
+  "new_model_requests": 0,
+  "scope": "Post-hoc join on the same 219 tasks and all six arms, before and after the frozen common geometry repair. A technical rescue is a committed repair changing an initial technical failure into a terminal pass. A terminal reference geometry failure has an emitted card but ended as geometry_unresolved.",
+  "source_sha256": {
+    "repair_grid": "5a567ee2804cc97bb958d43a8db0d305870a0bb8b31ec21da1500a58ea330f07",
+    "score_grid": "297cea7e4c588eda7946eab97f08d386df8019531b70ca14df0c0588e09f0e38"
+  },
+  "total": {
+    "technical_rescues": {
+      "by_geometry_issue_class": {
+        "container_only": {
+          "below_coverage_only": 0,
+          "both_detected_failures": 0,
+          "both_pass": 0,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 0
+        },
+        "text_and_container": {
+          "below_coverage_only": 2,
+          "both_detected_failures": 4,
+          "both_pass": 16,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 1
+        },
+        "text_only": {
+          "below_coverage_only": 20,
+          "both_detected_failures": 27,
+          "both_pass": 94,
+          "unresolved_no_detected_failure": 1,
+          "unsourced_number_only": 13
+        }
+      },
+      "post_repair_content_outcomes": {
+        "below_coverage_only": 22,
+        "both_detected_failures": 31,
+        "both_pass": 110,
+        "unresolved_no_detected_failure": 1,
+        "unsourced_number_only": 14
+      },
+      "seats": 178
+    },
+    "terminal_reference_geometry_failure": {
+      "by_geometry_issue_class": {
+        "container_only": {
+          "below_coverage_only": 0,
+          "both_detected_failures": 0,
+          "both_pass": 0,
+          "unresolved_no_detected_failure": 0,
+          "unsourced_number_only": 0
+        },
+        "text_and_container": {
+          "below_coverage_only": 67,
+          "both_detected_failures": 34,
+          "both_pass": 125,
+          "unresolved_no_detected_failure": 6,
+          "unsourced_number_only": 95
+        },
+        "text_only": {
+          "below_coverage_only": 62,
+          "both_detected_failures": 17,
+          "both_pass": 100,
+          "unresolved_no_detected_failure": 3,
+          "unsourced_number_only": 27
+        }
+      },
+      "post_repair_content_outcomes": {
+        "below_coverage_only": 129,
+        "both_detected_failures": 51,
+        "both_pass": 225,
+        "unresolved_no_detected_failure": 9,
+        "unsourced_number_only": 122
+      },
+      "seats": 536
+    }
+  }
+}

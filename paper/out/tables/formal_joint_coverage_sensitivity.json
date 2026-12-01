@@ -1,0 +1,3880 @@
+{
+  "scope": "Retrospective sensitivity on the frozen six-arm report cohort. The joint proxy keeps technical, nonempty sourced numeric fidelity and native emitted-button checks fixed while varying measured reference-value coverage. This is not independent must-show or complete delivery.",
+  "cohort_definition": "Reference availability uses only the registered input and chosen original reference at identical paths. No arm output enters subgroup selection.",
+  "missingness": "A known technical, coverage, numeric-source or caption failure is decisive. Unmeasurable reference coverage, unresolved captions and empty numeric content remain unresolved unless another component fails. Net differences are finite-cohort bounds, not confidence intervals.",
+  "finite_final_caps": {
+    "seconds": 5,
+    "total_tokens": 4000
+  },
+  "coverage_threshold_percent": [
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "cohorts": {
+    "all_assigned": {
+      "tasks": 219,
+      "families": 200,
+      "thresholds": {
+        "60": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 213,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 72,
+                "fail": 143,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 67,
+                "fail": 149,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 142,
+                  "fail/missing": 4,
+                  "fail/pass": 70,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 72,
+                "missingness_bounds_tasks": [
+                  69,
+                  76
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 138,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 10,
+                  "pass/pass": 62
+                },
+                "confirmed_pass_difference": -5,
+                "missingness_bounds_tasks": [
+                  -9,
+                  -2
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 51,
+                "fail": 161,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 194,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 197,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 72,
+                "fail": 143,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 67,
+                "fail": 149,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 142,
+                  "fail/missing": 4,
+                  "fail/pass": 51,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 53,
+                "missingness_bounds_tasks": [
+                  50,
+                  57
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 138,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 10,
+                  "pass/pass": 62
+                },
+                "confirmed_pass_difference": -5,
+                "missingness_bounds_tasks": [
+                  -9,
+                  -2
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 48,
+                "fail": 167,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 219,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 218,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 203,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 67,
+                "fail": 149,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 202,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 149,
+                  "fail/missing": 2,
+                  "fail/pass": 52,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 52,
+                "missingness_bounds_tasks": [
+                  51,
+                  55
+                ]
+              }
+            }
+          }
+        },
+        "70": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 213,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 71,
+                "fail": 144,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 65,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 143,
+                  "fail/missing": 4,
+                  "fail/pass": 69,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 71,
+                "missingness_bounds_tasks": [
+                  68,
+                  75
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 139,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 11,
+                  "pass/pass": 60
+                },
+                "confirmed_pass_difference": -6,
+                "missingness_bounds_tasks": [
+                  -10,
+                  -3
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 48,
+                "fail": 164,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 194,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 197,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 71,
+                "fail": 144,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 65,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 143,
+                  "fail/missing": 4,
+                  "fail/pass": 50,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 52,
+                "missingness_bounds_tasks": [
+                  49,
+                  56
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 139,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 11,
+                  "pass/pass": 60
+                },
+                "confirmed_pass_difference": -6,
+                "missingness_bounds_tasks": [
+                  -10,
+                  -3
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 46,
+                "fail": 169,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 219,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 218,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 203,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 65,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 202,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 151,
+                  "fail/missing": 2,
+                  "fail/pass": 50,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 50,
+                "missingness_bounds_tasks": [
+                  49,
+                  53
+                ]
+              }
+            }
+          }
+        },
+        "80": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 213,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 67,
+                "fail": 148,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 65,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 147,
+                  "fail/missing": 4,
+                  "fail/pass": 65,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 67,
+                "missingness_bounds_tasks": [
+                  64,
+                  71
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 143,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 60
+                },
+                "confirmed_pass_difference": -2,
+                "missingness_bounds_tasks": [
+                  -6,
+                  1
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 47,
+                "fail": 165,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 194,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 197,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 67,
+                "fail": 148,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 65,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 147,
+                  "fail/missing": 4,
+                  "fail/pass": 46,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 48,
+                "missingness_bounds_tasks": [
+                  45,
+                  52
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 143,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 60
+                },
+                "confirmed_pass_difference": -2,
+                "missingness_bounds_tasks": [
+                  -6,
+                  1
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 45,
+                "fail": 170,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 219,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 218,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 203,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 65,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 202,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 151,
+                  "fail/missing": 2,
+                  "fail/pass": 50,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 50,
+                "missingness_bounds_tasks": [
+                  49,
+                  53
+                ]
+              }
+            }
+          }
+        },
+        "90": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 213,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 149,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 152,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 148,
+                  "fail/missing": 4,
+                  "fail/pass": 64,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 66,
+                "missingness_bounds_tasks": [
+                  63,
+                  70
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 144,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -2,
+                "missingness_bounds_tasks": [
+                  -6,
+                  1
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 46,
+                "fail": 166,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 194,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 197,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 149,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 152,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 148,
+                  "fail/missing": 4,
+                  "fail/pass": 45,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 47,
+                "missingness_bounds_tasks": [
+                  44,
+                  51
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 144,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -2,
+                "missingness_bounds_tasks": [
+                  -6,
+                  1
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 44,
+                "fail": 171,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 219,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 218,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 203,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 152,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 202,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 152,
+                  "fail/missing": 2,
+                  "fail/pass": 49,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 49,
+                "missingness_bounds_tasks": [
+                  48,
+                  52
+                ]
+              }
+            }
+          }
+        },
+        "100": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 213,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 149,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 152,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 148,
+                  "fail/missing": 4,
+                  "fail/pass": 64,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 66,
+                "missingness_bounds_tasks": [
+                  63,
+                  70
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 144,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -2,
+                "missingness_bounds_tasks": [
+                  -6,
+                  1
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 46,
+                "fail": 166,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 194,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 197,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 149,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 152,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 148,
+                  "fail/missing": 4,
+                  "fail/pass": 45,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 47,
+                "missingness_bounds_tasks": [
+                  44,
+                  51
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 144,
+                  "fail/pass": 5,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -2,
+                "missingness_bounds_tasks": [
+                  -6,
+                  1
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 44,
+                "fail": 171,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 219,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 218,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 203,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 152,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 202,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 152,
+                  "fail/missing": 2,
+                  "fail/pass": 49,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 49,
+                "missingness_bounds_tasks": [
+                  48,
+                  52
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "original_sources": {
+      "tasks": 217,
+      "families": 198,
+      "thresholds": {
+        "60": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 211,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 212,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 72,
+                "fail": 141,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 66,
+                "fail": 148,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 140,
+                  "fail/missing": 4,
+                  "fail/pass": 70,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 72,
+                "missingness_bounds_tasks": [
+                  69,
+                  76
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 137,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 10,
+                  "pass/pass": 62
+                },
+                "confirmed_pass_difference": -6,
+                "missingness_bounds_tasks": [
+                  -10,
+                  -3
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 51,
+                "fail": 159,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 190,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 195,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 72,
+                "fail": 141,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 66,
+                "fail": 148,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 140,
+                  "fail/missing": 4,
+                  "fail/pass": 51,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 53,
+                "missingness_bounds_tasks": [
+                  50,
+                  57
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 137,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 10,
+                  "pass/pass": 62
+                },
+                "confirmed_pass_difference": -6,
+                "missingness_bounds_tasks": [
+                  -10,
+                  -3
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 48,
+                "fail": 165,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 215,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 201,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 66,
+                "fail": 148,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 200,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 148,
+                  "fail/missing": 2,
+                  "fail/pass": 51,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 51,
+                "missingness_bounds_tasks": [
+                  50,
+                  54
+                ]
+              }
+            }
+          }
+        },
+        "70": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 211,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 212,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 71,
+                "fail": 142,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 150,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 141,
+                  "fail/missing": 4,
+                  "fail/pass": 69,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 71,
+                "missingness_bounds_tasks": [
+                  68,
+                  75
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 138,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 11,
+                  "pass/pass": 60
+                },
+                "confirmed_pass_difference": -7,
+                "missingness_bounds_tasks": [
+                  -11,
+                  -4
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 48,
+                "fail": 162,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 190,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 195,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 71,
+                "fail": 142,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 150,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 141,
+                  "fail/missing": 4,
+                  "fail/pass": 50,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 52,
+                "missingness_bounds_tasks": [
+                  49,
+                  56
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 138,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 11,
+                  "pass/pass": 60
+                },
+                "confirmed_pass_difference": -7,
+                "missingness_bounds_tasks": [
+                  -11,
+                  -4
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 46,
+                "fail": 167,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 215,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 201,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 150,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 200,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 150,
+                  "fail/missing": 2,
+                  "fail/pass": 49,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 49,
+                "missingness_bounds_tasks": [
+                  48,
+                  52
+                ]
+              }
+            }
+          }
+        },
+        "80": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 211,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 212,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 67,
+                "fail": 146,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 150,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 145,
+                  "fail/missing": 4,
+                  "fail/pass": 65,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 67,
+                "missingness_bounds_tasks": [
+                  64,
+                  71
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 142,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 60
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -7,
+                  0
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 47,
+                "fail": 163,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 190,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 195,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 67,
+                "fail": 146,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 150,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 145,
+                  "fail/missing": 4,
+                  "fail/pass": 46,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 48,
+                "missingness_bounds_tasks": [
+                  45,
+                  52
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 142,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 60
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -7,
+                  0
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 45,
+                "fail": 168,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 215,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 201,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 64,
+                "fail": 150,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 200,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 150,
+                  "fail/missing": 2,
+                  "fail/pass": 49,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 49,
+                "missingness_bounds_tasks": [
+                  48,
+                  52
+                ]
+              }
+            }
+          }
+        },
+        "90": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 211,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 212,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 147,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 146,
+                  "fail/missing": 4,
+                  "fail/pass": 64,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 66,
+                "missingness_bounds_tasks": [
+                  63,
+                  70
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 143,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -7,
+                  0
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 46,
+                "fail": 164,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 190,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 195,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 147,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 146,
+                  "fail/missing": 4,
+                  "fail/pass": 45,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 47,
+                "missingness_bounds_tasks": [
+                  44,
+                  51
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 143,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -7,
+                  0
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 44,
+                "fail": 169,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 215,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 201,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 200,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 151,
+                  "fail/missing": 2,
+                  "fail/pass": 48,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 48,
+                "missingness_bounds_tasks": [
+                  47,
+                  51
+                ]
+              }
+            }
+          }
+        },
+        "100": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 211,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 212,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 214,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 147,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 146,
+                  "fail/missing": 4,
+                  "fail/pass": 64,
+                  "missing/fail": 1,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 66,
+                "missingness_bounds_tasks": [
+                  63,
+                  70
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 143,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -7,
+                  0
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 46,
+                "fail": 164,
+                "missing": 7
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 192,
+                "missing": 3
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 190,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 195,
+                "missing": 3
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 147,
+                "missing": 4
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 146,
+                  "fail/missing": 4,
+                  "fail/pass": 45,
+                  "missing/fail": 1,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 47,
+                "missingness_bounds_tasks": [
+                  44,
+                  51
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 143,
+                  "fail/pass": 4,
+                  "missing/fail": 1,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -7,
+                  0
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 44,
+                "fail": 169,
+                "missing": 4
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 217,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 215,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 216,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 201,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 151,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 200,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 151,
+                  "fail/missing": 2,
+                  "fail/pass": 48,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 48,
+                "missingness_bounds_tasks": [
+                  47,
+                  51
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "all_reference_values_available_at_same_paths": {
+      "tasks": 156,
+      "families": 138,
+      "thresholds": {
+        "60": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 71,
+                "fail": 82,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 65,
+                "fail": 88,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 82,
+                  "fail/missing": 3,
+                  "fail/pass": 69,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 71,
+                "missingness_bounds_tasks": [
+                  69,
+                  74
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 78,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 10,
+                  "pass/pass": 61
+                },
+                "confirmed_pass_difference": -6,
+                "missingness_bounds_tasks": [
+                  -9,
+                  -3
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 50,
+                "fail": 100,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 133,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 129,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 135,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 71,
+                "fail": 82,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 65,
+                "fail": 88,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 82,
+                  "fail/missing": 3,
+                  "fail/pass": 50,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 52,
+                "missingness_bounds_tasks": [
+                  50,
+                  55
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 78,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 10,
+                  "pass/pass": 61
+                },
+                "confirmed_pass_difference": -6,
+                "missingness_bounds_tasks": [
+                  -9,
+                  -3
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 47,
+                "fail": 106,
+                "missing": 3
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 156,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 140,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 65,
+                "fail": 88,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 139,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 88,
+                  "fail/missing": 2,
+                  "fail/pass": 50,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 50,
+                "missingness_bounds_tasks": [
+                  49,
+                  53
+                ]
+              }
+            }
+          }
+        },
+        "70": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 70,
+                "fail": 83,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 83,
+                  "fail/missing": 3,
+                  "fail/pass": 68,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 70,
+                "missingness_bounds_tasks": [
+                  68,
+                  73
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 79,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 11,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -7,
+                "missingness_bounds_tasks": [
+                  -10,
+                  -4
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 47,
+                "fail": 103,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 133,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 129,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 135,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 70,
+                "fail": 83,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 83,
+                  "fail/missing": 3,
+                  "fail/pass": 49,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 51,
+                "missingness_bounds_tasks": [
+                  49,
+                  54
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 79,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 11,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -7,
+                "missingness_bounds_tasks": [
+                  -10,
+                  -4
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 45,
+                "fail": 108,
+                "missing": 3
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 156,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 140,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 139,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 90,
+                  "fail/missing": 2,
+                  "fail/pass": 48,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 48,
+                "missingness_bounds_tasks": [
+                  47,
+                  51
+                ]
+              }
+            }
+          }
+        },
+        "80": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 87,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 87,
+                  "fail/missing": 3,
+                  "fail/pass": 64,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 66,
+                "missingness_bounds_tasks": [
+                  64,
+                  69
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 83,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -6,
+                  0
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 46,
+                "fail": 104,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 133,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 129,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 135,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 87,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 87,
+                  "fail/missing": 3,
+                  "fail/pass": 45,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 47,
+                "missingness_bounds_tasks": [
+                  45,
+                  50
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 83,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -6,
+                  0
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 44,
+                "fail": 109,
+                "missing": 3
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 156,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 140,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 139,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 90,
+                  "fail/missing": 2,
+                  "fail/pass": 48,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 48,
+                "missingness_bounds_tasks": [
+                  47,
+                  51
+                ]
+              }
+            }
+          }
+        },
+        "90": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 87,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 87,
+                  "fail/missing": 3,
+                  "fail/pass": 64,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 66,
+                "missingness_bounds_tasks": [
+                  64,
+                  69
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 83,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -6,
+                  0
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 46,
+                "fail": 104,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 133,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 129,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 135,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 87,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 87,
+                  "fail/missing": 3,
+                  "fail/pass": 45,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 47,
+                "missingness_bounds_tasks": [
+                  45,
+                  50
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 83,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -6,
+                  0
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 44,
+                "fail": 109,
+                "missing": 3
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 156,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 140,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 139,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 90,
+                  "fail/missing": 2,
+                  "fail/pass": 48,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 48,
+                "missingness_bounds_tasks": [
+                  47,
+                  51
+                ]
+              }
+            }
+          }
+        },
+        "100": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 151,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 87,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 87,
+                  "fail/missing": 3,
+                  "fail/pass": 64,
+                  "missing/pass": 2
+                },
+                "confirmed_pass_difference": 66,
+                "missingness_bounds_tasks": [
+                  64,
+                  69
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 83,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -6,
+                  0
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 46,
+                "fail": 104,
+                "missing": 6
+              },
+              "L2": {
+                "pass": 22,
+                "fail": 133,
+                "missing": 1
+              },
+              "L3": {
+                "pass": 22,
+                "fail": 129,
+                "missing": 5
+              },
+              "L4": {
+                "pass": 19,
+                "fail": 135,
+                "missing": 2
+              },
+              "L5": {
+                "pass": 66,
+                "fail": 87,
+                "missing": 3
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 87,
+                  "fail/missing": 3,
+                  "fail/pass": 45,
+                  "missing/pass": 2,
+                  "pass/pass": 19
+                },
+                "confirmed_pass_difference": 47,
+                "missingness_bounds_tasks": [
+                  45,
+                  50
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 83,
+                  "fail/pass": 4,
+                  "missing/missing": 3,
+                  "pass/fail": 7,
+                  "pass/pass": 59
+                },
+                "confirmed_pass_difference": -3,
+                "missingness_bounds_tasks": [
+                  -6,
+                  0
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 44,
+                "fail": 109,
+                "missing": 3
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 156,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 154,
+                "missing": 2
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 155,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 15,
+                "fail": 140,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 63,
+                "fail": 90,
+                "missing": 3
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 139,
+                  "fail/missing": 1,
+                  "fail/pass": 15,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 15,
+                "missingness_bounds_tasks": [
+                  14,
+                  16
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 90,
+                  "fail/missing": 2,
+                  "fail/pass": 48,
+                  "missing/missing": 1,
+                  "pass/pass": 15
+                },
+                "confirmed_pass_difference": 48,
+                "missingness_bounds_tasks": [
+                  47,
+                  51
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "remaining_reference_cases": {
+      "tasks": 63,
+      "families": 62,
+      "thresholds": {
+        "60": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 2,
+                "fail": 61,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/missing": 1,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  2
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/pass": 1,
+                  "missing/fail": 1,
+                  "pass/pass": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 2,
+                "fail": 61,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/missing": 1,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  2
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/pass": 1,
+                  "missing/fail": 1,
+                  "pass/pass": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L5": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L6": {
+                "pass": 2,
+                "fail": 61,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 63
+                },
+                "confirmed_pass_difference": 0,
+                "missingness_bounds_tasks": [
+                  0,
+                  0
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/pass": 2
+                },
+                "confirmed_pass_difference": 2,
+                "missingness_bounds_tasks": [
+                  2,
+                  2
+                ]
+              }
+            }
+          }
+        },
+        "70": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 2,
+                "fail": 61,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/missing": 1,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  2
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/pass": 1,
+                  "missing/fail": 1,
+                  "pass/pass": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 2,
+                "fail": 61,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/missing": 1,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  2
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/pass": 1,
+                  "missing/fail": 1,
+                  "pass/pass": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L5": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L6": {
+                "pass": 2,
+                "fail": 61,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 63
+                },
+                "confirmed_pass_difference": 0,
+                "missingness_bounds_tasks": [
+                  0,
+                  0
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/pass": 2
+                },
+                "confirmed_pass_difference": 2,
+                "missingness_bounds_tasks": [
+                  2,
+                  2
+                ]
+              }
+            }
+          }
+        },
+        "80": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 2,
+                "fail": 61,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/missing": 1,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  2
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/pass": 1,
+                  "missing/fail": 1,
+                  "pass/pass": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 2,
+                "fail": 61,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/missing": 1,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  2
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 60,
+                  "fail/pass": 1,
+                  "missing/fail": 1,
+                  "pass/pass": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 1,
+                "fail": 61,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L5": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L6": {
+                "pass": 2,
+                "fail": 61,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 63
+                },
+                "confirmed_pass_difference": 0,
+                "missingness_bounds_tasks": [
+                  0,
+                  0
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/pass": 2
+                },
+                "confirmed_pass_difference": 2,
+                "missingness_bounds_tasks": [
+                  2,
+                  2
+                ]
+              }
+            }
+          }
+        },
+        "90": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 1,
+                "fail": 62,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/missing": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 0,
+                "missingness_bounds_tasks": [
+                  -1,
+                  1
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 1,
+                "fail": 62,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/missing": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 0,
+                "missingness_bounds_tasks": [
+                  -1,
+                  1
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L5": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L6": {
+                "pass": 1,
+                "fail": 62,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 63
+                },
+                "confirmed_pass_difference": 0,
+                "missingness_bounds_tasks": [
+                  0,
+                  0
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 62,
+                  "fail/pass": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  1,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "100": {
+          "raw_first": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 1,
+                "fail": 62,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/missing": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 0,
+                "missingness_bounds_tasks": [
+                  -1,
+                  1
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "after_common_repair": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 61,
+                "missing": 2
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L5": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L6": {
+                "pass": 1,
+                "fail": 62,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/missing": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 0,
+                "missingness_bounds_tasks": [
+                  -1,
+                  1
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 61,
+                  "fail/pass": 1,
+                  "missing/fail": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          "final_with_time_and_token_caps": {
+            "arms": {
+              "L1": {
+                "pass": 0,
+                "fail": 62,
+                "missing": 1
+              },
+              "L2": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L3": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L4": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L5": {
+                "pass": 0,
+                "fail": 63,
+                "missing": 0
+              },
+              "L6": {
+                "pass": 1,
+                "fail": 62,
+                "missing": 0
+              }
+            },
+            "paired": {
+              "L5_minus_L4": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 63
+                },
+                "confirmed_pass_difference": 0,
+                "missingness_bounds_tasks": [
+                  0,
+                  0
+                ]
+              },
+              "L6_minus_L5": {
+                "pair_states_in_first_second_order": {
+                  "fail/fail": 62,
+                  "fail/pass": 1
+                },
+                "confirmed_pass_difference": 1,
+                "missingness_bounds_tasks": [
+                  1,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "joint_quality": "dd9d5ceb487a81cd779ccf2e03e28476b209a3af88383872b943ff2912c51cf3",
+    "reference_cost": "8197976c250bf3121030ba48433c023e493b54f57705ad048ce5bc120b323e78",
+    "joint_resource_caps": "c2ba5169290778ff0f3867a7d8c4a5b6034ce72f8de884a1797d25c4f479563c",
+    "analysis/roster.jsonl": "ffcecb4ce1cf0f0fb0ea9e3a43140c1b119420f619d335ad621bd2063e9a39c2",
+    "tech_metrics/continuation_final/seats.private.jsonl": "8a14e60a953e8b7e445df7985c7512ceefff94f0fcc404cc62bf6a6c51f83e72",
+    "objective_quality_20261128/joined_checkpoints.private.json": "a4ceaee6a1b502865a9628362ed19c5f9c52f443470d63316ed5d5ffc18b5432",
+    "pre_score_evidence/endpoint/observations.private.jsonl": "620c51e4c95436dfa15b0cf2bd429ece8cd873b88716d481a3f7f3afc047fad2"
+  },
+  "new_model_requests": 0,
+  "new_device_runs": 0
+}
