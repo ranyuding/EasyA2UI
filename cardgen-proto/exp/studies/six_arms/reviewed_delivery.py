@@ -10,6 +10,7 @@ import json
 import re
 from collections import Counter, defaultdict
 
+from six_arms import reviewed_technical
 from six_arms.preregistered import replay
 
 SUBJECT = (
@@ -252,7 +253,14 @@ def original_pairs_by_unit(audit):
 
 
 def evaluate(
-    root, votes, *, reviewers, adjudications=(), applicability=(), on_decisions=None
+    root,
+    votes,
+    *,
+    reviewers,
+    adjudications=(),
+    applicability=(),
+    technical_ledger=None,
+    on_decisions=None,
 ):
     name, sha = replay.GRIDS["original"]
     rows = replay.load_rows(root / "followup_evidence_20261128" / name, sha)
@@ -261,6 +269,10 @@ def evaluate(
         grid, votes, reviewers, adjudications, applicability
     )
     original_units = original_pairs_by_unit(audit)
+    if technical_ledger is not None:
+        technical, added_counts = reviewed_technical.apply(
+            root, grid, *technical_ledger
+        )
     if on_decisions is None:
         output = replay.score_observations(root, rows)
     else:
@@ -269,4 +281,8 @@ def evaluate(
     output["resolution_counts"] = dict(Counter(r["resolution"] for r in audit))
     output["original_ballot_pairs_by_seat"] = cross_tabs
     output["original_ballot_pairs_by_unit"] = original_units
+    if technical_ledger is not None:
+        output["technical_ledger_sha256"] = technical_ledger[1]
+        output["technical_items_added"] = added_counts
+        audit.extend(technical)
     return output, audit
