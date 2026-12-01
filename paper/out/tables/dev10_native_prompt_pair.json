@@ -1,0 +1,1011 @@
+{
+  "L2_unreached_theme_stops": {
+    "historical": 2
+  },
+  "by_arm_and_variant": {
+    "L1/control": {
+      "assigned": 10,
+      "first_reference_pass": 0,
+      "http_ms_official_responses": {
+        "known": 9,
+        "median": 4521.36,
+        "sum": 43205.857
+      },
+      "http_ms_terminal_receipts": {
+        "known": 10,
+        "median": 4461.995,
+        "sum": 45246.976
+      },
+      "http_responses": 10,
+      "intent_records": 10,
+      "native_contract_pass": 9,
+      "official_responses": 9,
+      "parsed_responses": 9,
+      "physical_attempts": {
+        "known": 10,
+        "median": 1.0,
+        "sum": 10
+      },
+      "responses_with_row": 3,
+      "row_alignment": {
+        "center": 8
+      },
+      "row_invalid": 0,
+      "row_nodes": 8,
+      "runner_results": 10,
+      "status": {
+        "accepted": 1,
+        "geometry_unresolved": 8,
+        "transport_unconfirmed": 1
+      },
+      "terminal_receipts": 10,
+      "tokens": {
+        "completion_tokens": {
+          "known": 9,
+          "sum": 6593
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 9,
+          "sum": 19325
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 9,
+          "sum": 1652
+        },
+        "prompt_tokens": {
+          "known": 9,
+          "sum": 20977
+        },
+        "total_tokens": {
+          "known": 9,
+          "sum": 27570
+        }
+      }
+    },
+    "L1/native": {
+      "assigned": 10,
+      "first_reference_pass": 0,
+      "http_ms_official_responses": {
+        "known": 10,
+        "median": 4420.615,
+        "sum": 50627.014
+      },
+      "http_ms_terminal_receipts": {
+        "known": 10,
+        "median": 4420.615,
+        "sum": 50627.014
+      },
+      "http_responses": 10,
+      "intent_records": 10,
+      "native_contract_pass": 9,
+      "official_responses": 10,
+      "parsed_responses": 10,
+      "physical_attempts": {
+        "known": 10,
+        "median": 1.0,
+        "sum": 10
+      },
+      "responses_with_row": 3,
+      "row_alignment": {
+        "center": 7
+      },
+      "row_invalid": 0,
+      "row_nodes": 7,
+      "runner_results": 10,
+      "status": {
+        "accepted": 4,
+        "contract_unknown": 1,
+        "geometry_unresolved": 5
+      },
+      "terminal_receipts": 10,
+      "tokens": {
+        "completion_tokens": {
+          "known": 10,
+          "sum": 6908
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 10,
+          "sum": 15104
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 10,
+          "sum": 8170
+        },
+        "prompt_tokens": {
+          "known": 10,
+          "sum": 23274
+        },
+        "total_tokens": {
+          "known": 10,
+          "sum": 30182
+        }
+      }
+    },
+    "L2/control": {
+      "assigned": 8,
+      "first_reference_pass": 1,
+      "http_ms_official_responses": {
+        "known": 8,
+        "median": 4781.2865,
+        "sum": 39099.176
+      },
+      "http_ms_terminal_receipts": {
+        "known": 8,
+        "median": 4781.2865,
+        "sum": 39099.176
+      },
+      "http_responses": 8,
+      "intent_records": 8,
+      "native_contract_pass": 5,
+      "official_responses": 8,
+      "parsed_responses": 8,
+      "physical_attempts": {
+        "known": 8,
+        "median": 1.0,
+        "sum": 8
+      },
+      "responses_with_row": 5,
+      "row_alignment": {
+        "center": 7,
+        "invalid_enum": 4
+      },
+      "row_invalid": 4,
+      "row_nodes": 11,
+      "runner_results": 8,
+      "status": {
+        "accepted": 2,
+        "contract_fail": 3,
+        "geometry_unresolved": 3
+      },
+      "terminal_receipts": 8,
+      "tokens": {
+        "completion_tokens": {
+          "known": 8,
+          "sum": 6111
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 8,
+          "sum": 20092
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 8,
+          "sum": 1467
+        },
+        "prompt_tokens": {
+          "known": 8,
+          "sum": 21559
+        },
+        "total_tokens": {
+          "known": 8,
+          "sum": 27670
+        }
+      }
+    },
+    "L2/native": {
+      "assigned": 8,
+      "first_reference_pass": 2,
+      "http_ms_official_responses": {
+        "known": 8,
+        "median": 4437.0375,
+        "sum": 38518.043
+      },
+      "http_ms_terminal_receipts": {
+        "known": 8,
+        "median": 4437.0375,
+        "sum": 38518.043
+      },
+      "http_responses": 8,
+      "intent_records": 8,
+      "native_contract_pass": 7,
+      "official_responses": 8,
+      "parsed_responses": 8,
+      "physical_attempts": {
+        "known": 8,
+        "median": 1.0,
+        "sum": 8
+      },
+      "responses_with_row": 5,
+      "row_alignment": {
+        "center": 7,
+        "top": 4
+      },
+      "row_invalid": 0,
+      "row_nodes": 11,
+      "runner_results": 8,
+      "status": {
+        "accepted": 3,
+        "contract_fail": 1,
+        "geometry_unresolved": 4
+      },
+      "terminal_receipts": 8,
+      "tokens": {
+        "completion_tokens": {
+          "known": 8,
+          "sum": 6111
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 8,
+          "sum": 14208
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 8,
+          "sum": 7927
+        },
+        "prompt_tokens": {
+          "known": 8,
+          "sum": 22135
+        },
+        "total_tokens": {
+          "known": 8,
+          "sum": 28246
+        }
+      }
+    }
+  },
+  "by_provenance_arm_and_variant": {
+    "historical/L1/control": {
+      "assigned": 8,
+      "first_reference_pass": 0,
+      "http_ms_official_responses": {
+        "known": 8,
+        "median": 4597.4395,
+        "sum": 39878.526
+      },
+      "http_ms_terminal_receipts": {
+        "known": 8,
+        "median": 4597.4395,
+        "sum": 39878.526
+      },
+      "http_responses": 8,
+      "intent_records": 8,
+      "native_contract_pass": 8,
+      "official_responses": 8,
+      "parsed_responses": 8,
+      "physical_attempts": {
+        "known": 8,
+        "median": 1.0,
+        "sum": 8
+      },
+      "responses_with_row": 3,
+      "row_alignment": {
+        "center": 8
+      },
+      "row_invalid": 0,
+      "row_nodes": 8,
+      "runner_results": 8,
+      "status": {
+        "geometry_unresolved": 8
+      },
+      "terminal_receipts": 8,
+      "tokens": {
+        "completion_tokens": {
+          "known": 8,
+          "sum": 6137
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 8,
+          "sum": 17277
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 8,
+          "sum": 1496
+        },
+        "prompt_tokens": {
+          "known": 8,
+          "sum": 18773
+        },
+        "total_tokens": {
+          "known": 8,
+          "sum": 24910
+        }
+      }
+    },
+    "historical/L1/native": {
+      "assigned": 8,
+      "first_reference_pass": 0,
+      "http_ms_official_responses": {
+        "known": 8,
+        "median": 4316.488,
+        "sum": 39575.773
+      },
+      "http_ms_terminal_receipts": {
+        "known": 8,
+        "median": 4316.488,
+        "sum": 39575.773
+      },
+      "http_responses": 8,
+      "intent_records": 8,
+      "native_contract_pass": 7,
+      "official_responses": 8,
+      "parsed_responses": 8,
+      "physical_attempts": {
+        "known": 8,
+        "median": 1.0,
+        "sum": 8
+      },
+      "responses_with_row": 2,
+      "row_alignment": {
+        "center": 6
+      },
+      "row_invalid": 0,
+      "row_nodes": 6,
+      "runner_results": 8,
+      "status": {
+        "accepted": 2,
+        "contract_unknown": 1,
+        "geometry_unresolved": 5
+      },
+      "terminal_receipts": 8,
+      "tokens": {
+        "completion_tokens": {
+          "known": 8,
+          "sum": 5798
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 8,
+          "sum": 13312
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 8,
+          "sum": 5621
+        },
+        "prompt_tokens": {
+          "known": 8,
+          "sum": 18933
+        },
+        "total_tokens": {
+          "known": 8,
+          "sum": 24731
+        }
+      }
+    },
+    "historical/L2/control": {
+      "assigned": 6,
+      "first_reference_pass": 0,
+      "http_ms_official_responses": {
+        "known": 6,
+        "median": 5311.2865,
+        "sum": 31150.743
+      },
+      "http_ms_terminal_receipts": {
+        "known": 6,
+        "median": 5311.2865,
+        "sum": 31150.743
+      },
+      "http_responses": 6,
+      "intent_records": 6,
+      "native_contract_pass": 4,
+      "official_responses": 6,
+      "parsed_responses": 6,
+      "physical_attempts": {
+        "known": 6,
+        "median": 1.0,
+        "sum": 6
+      },
+      "responses_with_row": 4,
+      "row_alignment": {
+        "center": 7,
+        "invalid_enum": 3
+      },
+      "row_invalid": 3,
+      "row_nodes": 10,
+      "runner_results": 6,
+      "status": {
+        "accepted": 1,
+        "contract_fail": 2,
+        "geometry_unresolved": 3
+      },
+      "terminal_receipts": 6,
+      "tokens": {
+        "completion_tokens": {
+          "known": 6,
+          "sum": 5199
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 6,
+          "sum": 15740
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 6,
+          "sum": 1126
+        },
+        "prompt_tokens": {
+          "known": 6,
+          "sum": 16866
+        },
+        "total_tokens": {
+          "known": 6,
+          "sum": 22065
+        }
+      }
+    },
+    "historical/L2/native": {
+      "assigned": 6,
+      "first_reference_pass": 0,
+      "http_ms_official_responses": {
+        "known": 6,
+        "median": 5018.939,
+        "sum": 30619.872
+      },
+      "http_ms_terminal_receipts": {
+        "known": 6,
+        "median": 5018.939,
+        "sum": 30619.872
+      },
+      "http_responses": 6,
+      "intent_records": 6,
+      "native_contract_pass": 5,
+      "official_responses": 6,
+      "parsed_responses": 6,
+      "physical_attempts": {
+        "known": 6,
+        "median": 1.0,
+        "sum": 6
+      },
+      "responses_with_row": 4,
+      "row_alignment": {
+        "center": 7,
+        "top": 3
+      },
+      "row_invalid": 0,
+      "row_nodes": 10,
+      "runner_results": 6,
+      "status": {
+        "accepted": 1,
+        "contract_fail": 1,
+        "geometry_unresolved": 4
+      },
+      "terminal_receipts": 6,
+      "tokens": {
+        "completion_tokens": {
+          "known": 6,
+          "sum": 5199
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 6,
+          "sum": 10752
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 6,
+          "sum": 6546
+        },
+        "prompt_tokens": {
+          "known": 6,
+          "sum": 17298
+        },
+        "total_tokens": {
+          "known": 6,
+          "sum": 22497
+        }
+      }
+    },
+    "simulated/L1/control": {
+      "assigned": 2,
+      "first_reference_pass": 0,
+      "http_ms_official_responses": {
+        "known": 1,
+        "median": 3327.331,
+        "sum": 3327.331
+      },
+      "http_ms_terminal_receipts": {
+        "known": 2,
+        "median": 2684.225,
+        "sum": 5368.45
+      },
+      "http_responses": 2,
+      "intent_records": 2,
+      "native_contract_pass": 1,
+      "official_responses": 1,
+      "parsed_responses": 1,
+      "physical_attempts": {
+        "known": 2,
+        "median": 1.0,
+        "sum": 2
+      },
+      "responses_with_row": 0,
+      "row_alignment": {},
+      "row_invalid": 0,
+      "row_nodes": 0,
+      "runner_results": 2,
+      "status": {
+        "accepted": 1,
+        "transport_unconfirmed": 1
+      },
+      "terminal_receipts": 2,
+      "tokens": {
+        "completion_tokens": {
+          "known": 1,
+          "sum": 456
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 1,
+          "sum": 2048
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 1,
+          "sum": 156
+        },
+        "prompt_tokens": {
+          "known": 1,
+          "sum": 2204
+        },
+        "total_tokens": {
+          "known": 1,
+          "sum": 2660
+        }
+      }
+    },
+    "simulated/L1/native": {
+      "assigned": 2,
+      "first_reference_pass": 0,
+      "http_ms_official_responses": {
+        "known": 2,
+        "median": 5525.6205,
+        "sum": 11051.241
+      },
+      "http_ms_terminal_receipts": {
+        "known": 2,
+        "median": 5525.6205,
+        "sum": 11051.241
+      },
+      "http_responses": 2,
+      "intent_records": 2,
+      "native_contract_pass": 2,
+      "official_responses": 2,
+      "parsed_responses": 2,
+      "physical_attempts": {
+        "known": 2,
+        "median": 1.0,
+        "sum": 2
+      },
+      "responses_with_row": 1,
+      "row_alignment": {
+        "center": 1
+      },
+      "row_invalid": 0,
+      "row_nodes": 1,
+      "runner_results": 2,
+      "status": {
+        "accepted": 2
+      },
+      "terminal_receipts": 2,
+      "tokens": {
+        "completion_tokens": {
+          "known": 2,
+          "sum": 1110
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 2,
+          "sum": 1792
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 2,
+          "sum": 2549
+        },
+        "prompt_tokens": {
+          "known": 2,
+          "sum": 4341
+        },
+        "total_tokens": {
+          "known": 2,
+          "sum": 5451
+        }
+      }
+    },
+    "simulated/L2/control": {
+      "assigned": 2,
+      "first_reference_pass": 1,
+      "http_ms_official_responses": {
+        "known": 2,
+        "median": 3974.2165000000005,
+        "sum": 7948.433
+      },
+      "http_ms_terminal_receipts": {
+        "known": 2,
+        "median": 3974.2165000000005,
+        "sum": 7948.433
+      },
+      "http_responses": 2,
+      "intent_records": 2,
+      "native_contract_pass": 1,
+      "official_responses": 2,
+      "parsed_responses": 2,
+      "physical_attempts": {
+        "known": 2,
+        "median": 1.0,
+        "sum": 2
+      },
+      "responses_with_row": 1,
+      "row_alignment": {
+        "invalid_enum": 1
+      },
+      "row_invalid": 1,
+      "row_nodes": 1,
+      "runner_results": 2,
+      "status": {
+        "accepted": 1,
+        "contract_fail": 1
+      },
+      "terminal_receipts": 2,
+      "tokens": {
+        "completion_tokens": {
+          "known": 2,
+          "sum": 912
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 2,
+          "sum": 4352
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 2,
+          "sum": 341
+        },
+        "prompt_tokens": {
+          "known": 2,
+          "sum": 4693
+        },
+        "total_tokens": {
+          "known": 2,
+          "sum": 5605
+        }
+      }
+    },
+    "simulated/L2/native": {
+      "assigned": 2,
+      "first_reference_pass": 2,
+      "http_ms_official_responses": {
+        "known": 2,
+        "median": 3949.0855,
+        "sum": 7898.171
+      },
+      "http_ms_terminal_receipts": {
+        "known": 2,
+        "median": 3949.0855,
+        "sum": 7898.171
+      },
+      "http_responses": 2,
+      "intent_records": 2,
+      "native_contract_pass": 2,
+      "official_responses": 2,
+      "parsed_responses": 2,
+      "physical_attempts": {
+        "known": 2,
+        "median": 1.0,
+        "sum": 2
+      },
+      "responses_with_row": 1,
+      "row_alignment": {
+        "top": 1
+      },
+      "row_invalid": 0,
+      "row_nodes": 1,
+      "runner_results": 2,
+      "status": {
+        "accepted": 2
+      },
+      "terminal_receipts": 2,
+      "tokens": {
+        "completion_tokens": {
+          "known": 2,
+          "sum": 912
+        },
+        "prompt_cache_hit_tokens": {
+          "known": 2,
+          "sum": 3456
+        },
+        "prompt_cache_miss_tokens": {
+          "known": 2,
+          "sum": 1381
+        },
+        "prompt_tokens": {
+          "known": 2,
+          "sum": 4837
+        },
+        "total_tokens": {
+          "known": 2,
+          "sum": 5749
+        }
+      }
+    }
+  },
+  "limits": "Missing includes unconfirmed transport and evidence-limited assessment. An unsealed snapshot only describes the observed prefix. Native enum validity, common-exit acceptance, real-device appearance and paper endpoints are different measurements.",
+  "matched_targets": 18,
+  "pair_dispositions_control_then_native": {
+    "L1": {
+      "accepted/accepted": 1,
+      "missing/accepted": 1,
+      "not_accepted/accepted": 2,
+      "not_accepted/missing": 1,
+      "not_accepted/not_accepted": 5
+    },
+    "L2": {
+      "accepted/accepted": 2,
+      "not_accepted/accepted": 1,
+      "not_accepted/not_accepted": 5
+    },
+    "all": {
+      "accepted/accepted": 3,
+      "missing/accepted": 1,
+      "not_accepted/accepted": 3,
+      "not_accepted/missing": 1,
+      "not_accepted/not_accepted": 10
+    },
+    "historical": {
+      "accepted/accepted": 1,
+      "not_accepted/accepted": 2,
+      "not_accepted/missing": 1,
+      "not_accepted/not_accepted": 10
+    },
+    "historical/L1": {
+      "not_accepted/accepted": 2,
+      "not_accepted/missing": 1,
+      "not_accepted/not_accepted": 5
+    },
+    "historical/L2": {
+      "accepted/accepted": 1,
+      "not_accepted/not_accepted": 5
+    },
+    "simulated": {
+      "accepted/accepted": 2,
+      "missing/accepted": 1,
+      "not_accepted/accepted": 1
+    },
+    "simulated/L1": {
+      "accepted/accepted": 1,
+      "missing/accepted": 1
+    },
+    "simulated/L2": {
+      "accepted/accepted": 1,
+      "not_accepted/accepted": 1
+    }
+  },
+  "pair_statuses_control_then_native": {
+    "L1": {
+      "accepted/accepted": 1,
+      "geometry_unresolved/accepted": 2,
+      "geometry_unresolved/contract_unknown": 1,
+      "geometry_unresolved/geometry_unresolved": 5,
+      "transport_unconfirmed/accepted": 1
+    },
+    "L2": {
+      "accepted/accepted": 2,
+      "contract_fail/accepted": 1,
+      "contract_fail/contract_fail": 1,
+      "contract_fail/geometry_unresolved": 1,
+      "geometry_unresolved/geometry_unresolved": 3
+    },
+    "all": {
+      "accepted/accepted": 3,
+      "contract_fail/accepted": 1,
+      "contract_fail/contract_fail": 1,
+      "contract_fail/geometry_unresolved": 1,
+      "geometry_unresolved/accepted": 2,
+      "geometry_unresolved/contract_unknown": 1,
+      "geometry_unresolved/geometry_unresolved": 8,
+      "transport_unconfirmed/accepted": 1
+    },
+    "historical": {
+      "accepted/accepted": 1,
+      "contract_fail/contract_fail": 1,
+      "contract_fail/geometry_unresolved": 1,
+      "geometry_unresolved/accepted": 2,
+      "geometry_unresolved/contract_unknown": 1,
+      "geometry_unresolved/geometry_unresolved": 8
+    },
+    "historical/L1": {
+      "geometry_unresolved/accepted": 2,
+      "geometry_unresolved/contract_unknown": 1,
+      "geometry_unresolved/geometry_unresolved": 5
+    },
+    "historical/L2": {
+      "accepted/accepted": 1,
+      "contract_fail/contract_fail": 1,
+      "contract_fail/geometry_unresolved": 1,
+      "geometry_unresolved/geometry_unresolved": 3
+    },
+    "simulated": {
+      "accepted/accepted": 2,
+      "contract_fail/accepted": 1,
+      "transport_unconfirmed/accepted": 1
+    },
+    "simulated/L1": {
+      "accepted/accepted": 1,
+      "transport_unconfirmed/accepted": 1
+    },
+    "simulated/L2": {
+      "accepted/accepted": 1,
+      "contract_fail/accepted": 1
+    }
+  },
+  "paired_resources_native_minus_control": {
+    "L1": {
+      "http_ms": {
+        "known": 9,
+        "median": -325.77999999999975,
+        "sum": 841.14
+      },
+      "total_tokens": {
+        "known": 9,
+        "median": 15,
+        "sum": -164
+      }
+    },
+    "L2": {
+      "http_ms": {
+        "known": 8,
+        "median": -248.10249999999974,
+        "sum": -581.133
+      },
+      "total_tokens": {
+        "known": 8,
+        "median": 72.0,
+        "sum": 576
+      }
+    },
+    "all": {
+      "http_ms": {
+        "known": 17,
+        "median": -325.77999999999975,
+        "sum": 260.007
+      },
+      "total_tokens": {
+        "known": 17,
+        "median": 72,
+        "sum": 412
+      }
+    },
+    "historical": {
+      "http_ms": {
+        "known": 14,
+        "median": -368.16449999999986,
+        "sum": -833.624
+      },
+      "total_tokens": {
+        "known": 14,
+        "median": 72.0,
+        "sum": 253
+      }
+    },
+    "historical/L1": {
+      "http_ms": {
+        "known": 8,
+        "median": -368.16449999999986,
+        "sum": -302.753
+      },
+      "total_tokens": {
+        "known": 8,
+        "median": 7.5,
+        "sum": -179
+      }
+    },
+    "historical/L2": {
+      "http_ms": {
+        "known": 6,
+        "median": -248.10249999999974,
+        "sum": -530.871
+      },
+      "total_tokens": {
+        "known": 6,
+        "median": 72.0,
+        "sum": 432
+      }
+    },
+    "simulated": {
+      "http_ms": {
+        "known": 3,
+        "median": 473.3529999999996,
+        "sum": 1093.631
+      },
+      "total_tokens": {
+        "known": 3,
+        "median": 72,
+        "sum": 159
+      }
+    },
+    "simulated/L1": {
+      "http_ms": {
+        "known": 1,
+        "median": 1143.893,
+        "sum": 1143.893
+      },
+      "total_tokens": {
+        "known": 1,
+        "median": 15,
+        "sum": 15
+      }
+    },
+    "simulated/L2": {
+      "http_ms": {
+        "known": 2,
+        "median": -25.131000000000313,
+        "sum": -50.262
+      },
+      "total_tokens": {
+        "known": 2,
+        "median": 72.0,
+        "sum": 144
+      }
+    }
+  },
+  "registered_plan_sha256": "76182e18e829199456c19f65e613cb31ed231117edadf30ceca8d43984d645b8",
+  "replay_device_runs": 0,
+  "replay_model_requests": 0,
+  "scope": "Previously exposed DEV10 L1 one-shot and L2 emission only. L2 uses identical frozen upstream context. Both prompt variants use the same native assessment. The initial 401 remains in its assigned cell.",
+  "segments": {
+    "initial": {
+      "assigned": 36,
+      "state": "summary_verified",
+      "stop_http_status": 401,
+      "verified_terminal_receipts": 1
+    },
+    "unstarted_official": {
+      "assigned": 35,
+      "state": "summary_verified",
+      "stop_http_status": null,
+      "verified_terminal_receipts": 35
+    }
+  },
+  "totals": {
+    "assigned": 36,
+    "first_reference_pass": 3,
+    "http_ms_official_responses": {
+      "known": 35,
+      "median": 4471.224,
+      "sum": 171450.09
+    },
+    "http_ms_terminal_receipts": {
+      "known": 36,
+      "median": 4436.927,
+      "sum": 173491.209
+    },
+    "http_responses": 36,
+    "intent_records": 36,
+    "native_contract_pass": 30,
+    "official_responses": 35,
+    "parsed_responses": 35,
+    "physical_attempts": {
+      "known": 36,
+      "median": 1.0,
+      "sum": 36
+    },
+    "responses_with_row": 16,
+    "row_alignment": {
+      "center": 29,
+      "invalid_enum": 4,
+      "top": 4
+    },
+    "row_invalid": 4,
+    "row_nodes": 37,
+    "runner_results": 36,
+    "status": {
+      "accepted": 10,
+      "contract_fail": 4,
+      "contract_unknown": 1,
+      "geometry_unresolved": 20,
+      "transport_unconfirmed": 1
+    },
+    "terminal_receipts": 36,
+    "tokens": {
+      "completion_tokens": {
+        "known": 35,
+        "sum": 25723
+      },
+      "prompt_cache_hit_tokens": {
+        "known": 35,
+        "sum": 68729
+      },
+      "prompt_cache_miss_tokens": {
+        "known": 35,
+        "sum": 19216
+      },
+      "prompt_tokens": {
+        "known": 35,
+        "sum": 87945
+      },
+      "total_tokens": {
+        "known": 35,
+        "sum": 113668
+      }
+    }
+  }
+}
