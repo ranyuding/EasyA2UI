@@ -39,6 +39,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_content_button_bounds.json": "六档内容与真机按钮联合判据的可识别范围",
     "paper/out/tables/formal_content_button_exact.json": "六档同一产物的内容和真机按钮配对结果",
     "paper/out/tables/formal_caption_corroboration.json": "正式按钮文案的匿名再判、离线 OCR 与缺测敏感性",
+    "paper/out/tables/dev92_external_reference_overlap.json": "1201 开发参考与 DEV92 冻结样值的复核",
     "paper/out/tables/dev92_expanded_selector.json": "扩展选型目录的真实回执、同题技术结果与文本裁切复查",
     "paper/out/tables/dev92_selector_visual_pairs.json": "L5c 与 L6 的首次整卡像素、控件几何和同机对照",
     "paper/out/tables/dev92_native_compatibility.json": "共享发射协议的真机单因素和组合验证",

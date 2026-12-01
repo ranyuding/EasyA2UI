@@ -1,0 +1,232 @@
+{
+  "scope": "Two proposed external references for existing DEV92 tasks. The original request and the DEV92 shared projected snapshot are verified independently. Figures are supplied renders with no original device receipt, and the raw snapshots and request text remain isolated.",
+  "proposed_references": 2,
+  "direct_same_selected_sample_references": 1,
+  "new_independent_gold_cases": 0,
+  "new_model_calls": 0,
+  "new_device_runs": 0,
+  "browser_replay": {
+    "runtime": "Edg/157.0.4341.42",
+    "exact_research_artifacts": 5,
+    "supplied_references_replayed": 0
+  },
+  "anonymous_cases": [
+    {
+      "size": "2x4",
+      "expected_binding_count": 4,
+      "same_typed_sample_values": 4,
+      "same_request_and_fixed_layout_samples": true,
+      "frozen_snapshot_negative_numeric_count": 0,
+      "theme_request_present": true,
+      "reference_limitations_as_registered": "主题未呈现要求的融球效果",
+      "latest_archived_arms": {
+        "L5": {
+          "baseline_outcome": "pass",
+          "latest_outcome": "pass",
+          "layout_ms": 2264.474,
+          "layout_model_request_receipts": 1,
+          "equal_to_latest_l6_artifact": false
+        },
+        "L5b": {
+          "baseline_outcome": "pass",
+          "latest_outcome": "pass",
+          "layout_ms": 2744.971,
+          "layout_model_request_receipts": 1,
+          "equal_to_latest_l6_artifact": false
+        },
+        "L5c": {
+          "baseline_outcome": "pass",
+          "latest_outcome": "pass",
+          "layout_ms": 2106.049,
+          "layout_model_request_receipts": 1,
+          "equal_to_latest_l6_artifact": true
+        },
+        "L6": {
+          "baseline_outcome": "pass",
+          "latest_outcome": "pass",
+          "layout_ms": 3.077,
+          "layout_model_request_receipts": 0,
+          "equal_to_latest_l6_artifact": true
+        }
+      },
+      "replayed_browser_geometry": {
+        "L5": {
+          "text_leaves": 5,
+          "button_leaves": 0,
+          "leaves_outside_canvas": 0,
+          "zero_area_leaves": 0,
+          "clipped_text_leaves": 0,
+          "extra_text_lines": 1,
+          "overlapping_button_pairs": 0,
+          "buttons_below_declared_size": null,
+          "minimum_button_width": null,
+          "minimum_button_height": null,
+          "occupied_height_fraction": 0.6666666666666666,
+          "largest_internal_empty_band": 4,
+          "reading_order_inversions": null,
+          "sealed_prior_pixel_verdict": "clean"
+        },
+        "L5b": {
+          "text_leaves": 5,
+          "button_leaves": 0,
+          "leaves_outside_canvas": 0,
+          "zero_area_leaves": 0,
+          "clipped_text_leaves": 0,
+          "extra_text_lines": 0,
+          "overlapping_button_pairs": 0,
+          "buttons_below_declared_size": null,
+          "minimum_button_width": null,
+          "minimum_button_height": null,
+          "occupied_height_fraction": 0.7066666666666667,
+          "largest_internal_empty_band": 4,
+          "reading_order_inversions": null,
+          "sealed_prior_pixel_verdict": "clean"
+        },
+        "L5c": {
+          "text_leaves": 5,
+          "button_leaves": 0,
+          "leaves_outside_canvas": 0,
+          "zero_area_leaves": 0,
+          "clipped_text_leaves": 0,
+          "extra_text_lines": 0,
+          "overlapping_button_pairs": 0,
+          "buttons_below_declared_size": null,
+          "minimum_button_width": null,
+          "minimum_button_height": null,
+          "occupied_height_fraction": 0.68,
+          "largest_internal_empty_band": 4,
+          "reading_order_inversions": null,
+          "sealed_prior_pixel_verdict": "clean"
+        },
+        "L6": {
+          "text_leaves": 5,
+          "button_leaves": 0,
+          "leaves_outside_canvas": 0,
+          "zero_area_leaves": 0,
+          "clipped_text_leaves": 0,
+          "extra_text_lines": 0,
+          "overlapping_button_pairs": 0,
+          "buttons_below_declared_size": null,
+          "minimum_button_width": null,
+          "minimum_button_height": null,
+          "occupied_height_fraction": 0.68,
+          "largest_internal_empty_band": 4,
+          "reading_order_inversions": null,
+          "sealed_prior_pixel_verdict": "clean"
+        }
+      }
+    },
+    {
+      "size": "2x4",
+      "expected_binding_count": 1,
+      "same_typed_sample_values": 0,
+      "same_request_and_fixed_layout_samples": false,
+      "frozen_snapshot_negative_numeric_count": 1,
+      "theme_request_present": false,
+      "reference_limitations_as_registered": "两轮三种参考文件逐字节相同",
+      "latest_archived_arms": {
+        "L5": {
+          "baseline_outcome": "pass",
+          "latest_outcome": "pass",
+          "layout_ms": 2437.179,
+          "layout_model_request_receipts": 1,
+          "equal_to_latest_l6_artifact": false
+        },
+        "L5b": {
+          "baseline_outcome": "fail",
+          "latest_outcome": "pass",
+          "layout_ms": 2875.818,
+          "layout_model_request_receipts": 1,
+          "equal_to_latest_l6_artifact": true
+        },
+        "L5c": {
+          "baseline_outcome": "fail",
+          "latest_outcome": "pass",
+          "layout_ms": 2.036,
+          "layout_model_request_receipts": 0,
+          "equal_to_latest_l6_artifact": true
+        },
+        "L6": {
+          "baseline_outcome": "pass",
+          "latest_outcome": "pass",
+          "layout_ms": 1.838,
+          "layout_model_request_receipts": 0,
+          "equal_to_latest_l6_artifact": true
+        }
+      },
+      "replayed_browser_geometry": {
+        "L5": {
+          "text_leaves": 2,
+          "button_leaves": 0,
+          "leaves_outside_canvas": 0,
+          "zero_area_leaves": 0,
+          "clipped_text_leaves": 0,
+          "extra_text_lines": 0,
+          "overlapping_button_pairs": 0,
+          "buttons_below_declared_size": null,
+          "minimum_button_width": null,
+          "minimum_button_height": null,
+          "occupied_height_fraction": 0.30666666666666664,
+          "largest_internal_empty_band": 4,
+          "reading_order_inversions": null,
+          "sealed_prior_pixel_verdict": "clean"
+        },
+        "L5b": {
+          "text_leaves": 2,
+          "button_leaves": 0,
+          "leaves_outside_canvas": 0,
+          "zero_area_leaves": 0,
+          "clipped_text_leaves": 0,
+          "extra_text_lines": 0,
+          "overlapping_button_pairs": 0,
+          "buttons_below_declared_size": null,
+          "minimum_button_width": null,
+          "minimum_button_height": null,
+          "occupied_height_fraction": 0.30666666666666664,
+          "largest_internal_empty_band": 4,
+          "reading_order_inversions": null,
+          "sealed_prior_pixel_verdict": "clean"
+        },
+        "L5c": {
+          "text_leaves": 2,
+          "button_leaves": 0,
+          "leaves_outside_canvas": 0,
+          "zero_area_leaves": 0,
+          "clipped_text_leaves": 0,
+          "extra_text_lines": 0,
+          "overlapping_button_pairs": 0,
+          "buttons_below_declared_size": null,
+          "minimum_button_width": null,
+          "minimum_button_height": null,
+          "occupied_height_fraction": 0.30666666666666664,
+          "largest_internal_empty_band": 4,
+          "reading_order_inversions": null,
+          "sealed_prior_pixel_verdict": "clean"
+        },
+        "L6": {
+          "text_leaves": 2,
+          "button_leaves": 0,
+          "leaves_outside_canvas": 0,
+          "zero_area_leaves": 0,
+          "clipped_text_leaves": 0,
+          "extra_text_lines": 0,
+          "overlapping_button_pairs": 0,
+          "buttons_below_declared_size": null,
+          "minimum_button_width": null,
+          "minimum_button_height": null,
+          "occupied_height_fraction": 0.30666666666666664,
+          "largest_internal_empty_band": 4,
+          "reading_order_inversions": null,
+          "sealed_prior_pixel_verdict": "clean"
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "isolated_supplement_manifest": "1fe838ebb55842b3669b57f73b6294b593e1aaa6b2834c62b6c1374d2ecd2b61",
+    "proposed_inputs": "6ec5192876ebcb333db6d036e28b6a58c47abefac54eb59806fb18743e61bfe6",
+    "supplement_status_at_audit": "e1a5ea94309339a46427e98c15d03b5a93a784b3713d25ed3368a2261f126b5f",
+    "dev92_completion": "fca4df03be4b10b47cb8e619057f5825ca1001df8c92a5fffe16aaf24676104d",
+    "expanded_selector": "4f8d7ef4f3a9796e729142c6a31ae0a36d911a777304612dee5de6b71ed24b59"
+  }
+}
