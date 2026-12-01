@@ -72,6 +72,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/form_native_local_refresh_probe.json": "正式真机宿主内局部更新入口的合成探针",
     "paper/out/tables/extension20_deepseek_reference.json": "跨模型扩展集 20 题的 DeepSeek 同题基线",
     "paper/out/tables/t07_second_model_preflight.json": "第二模型 40 个配对席位的账本及合成回执预检",
+    "paper/out/tables/t06_plan_intake_control.json": "用 43 份开发输入验证共同 Plan 请求的归档字节",
     "paper/out/tables/matched_geometry_repeats.json": "同提示的真实几何回复及同树程序对照",
     "paper/out/tables/formal_subday_countdown.json": "原请求明确要求时分秒时的原件和真机首帧核查",
     "paper/out/tables/six_arm_tariff_estimate.json": "按官网峰谷时段复算六档已计量请求的美元报价",

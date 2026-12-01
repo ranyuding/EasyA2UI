@@ -1,0 +1,17 @@
+{
+  "schema": "t06-plan-input-development-control-v1",
+  "scope": "Already exposed DEV92 inputs with complete sample coverage and without historic request reuse. The T06 adapter rebuilt three private input files and verified their exact archived bytes and the canonical request body. No held-out subjects or model responses were used.",
+  "development_manifest_sha256": "141276011f096fbf7ce6cd5a220603fda2ddfb18dc5b9464eab89c93f1fd05df",
+  "frozen_adapter_sha256": "07e7d1abf2989d21a6a33b8cc2b3b93248d0c2dc78b1253f18ebfa2dcdefbc5b",
+  "considered_development_cases": 92,
+  "excluded": {
+    "historical_request_reuse": 16,
+    "incomplete_sample_values": 33
+  },
+  "byte_identical_cases": 43,
+  "byte_identical_by_size": {
+    "2x2": 39,
+    "2x4": 4
+  },
+  "new_provider_requests": 0
+}
