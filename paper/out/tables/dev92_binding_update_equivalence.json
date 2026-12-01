@@ -1,0 +1,63 @@
+{
+  "distinct_union": {
+    "cards": 97,
+    "cards_with_rewrite": 91,
+    "display_controls": 345,
+    "dynamic_controls": 218,
+    "first_frame_comparisons": 345,
+    "first_frame_value_mismatches": 0,
+    "post_update_comparisons": 917,
+    "post_update_value_mismatches": 0,
+    "reference_set_mismatches": 0,
+    "rewritten_control_targeted_updates": 173,
+    "rewritten_controls": 173,
+    "rewritten_paths": 173,
+    "source_paths": 218,
+    "unresolved_original_controls": 0,
+    "wrong_change_pattern": 0
+  },
+  "four_arm_seats": 368,
+  "four_arm_verdicts": {
+    "fail": 153,
+    "pass": 161,
+    "unknown": 54
+  },
+  "later_paired_artifacts": {
+    "cards": 69,
+    "cards_with_rewrite": 63,
+    "display_controls": 236,
+    "dynamic_controls": 145,
+    "first_frame_comparisons": 236,
+    "first_frame_value_mismatches": 0,
+    "post_update_comparisons": 598,
+    "post_update_value_mismatches": 0,
+    "reference_set_mismatches": 0,
+    "rewritten_control_targeted_updates": 112,
+    "rewritten_controls": 112,
+    "rewritten_paths": 112,
+    "source_paths": 145,
+    "unresolved_original_controls": 0,
+    "wrong_change_pattern": 0
+  },
+  "model_program_pairs": 45,
+  "original_four_arms": {
+    "cards": 94,
+    "cards_with_rewrite": 88,
+    "display_controls": 333,
+    "dynamic_controls": 209,
+    "first_frame_comparisons": 333,
+    "first_frame_value_mismatches": 0,
+    "post_update_comparisons": 879,
+    "post_update_value_mismatches": 0,
+    "reference_set_mismatches": 0,
+    "rewritten_control_targeted_updates": 165,
+    "rewritten_controls": 165,
+    "rewritten_paths": 165,
+    "source_paths": 209,
+    "unresolved_original_controls": 0,
+    "wrong_change_pattern": 0
+  },
+  "roster": 92,
+  "scope": "One same-type scalar change per referenced path with the component tree fixed. Offline expression projection only.",
+  "shared_distinct_artifacts": 66
+}

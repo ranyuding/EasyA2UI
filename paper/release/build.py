@@ -29,6 +29,8 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/dev92_expanded_selector.json": "扩展选型目录的真实回执、同题技术结果与文本裁切复查",
     "paper/out/tables/dev92_selector_visual_pairs.json": "L5c 与 L6 的首次整卡像素、控件几何和同机对照",
     "paper/out/tables/dev92_native_compatibility.json": "共享发射协议的真机单因素和组合验证",
+    "paper/out/tables/dev92_binding_update_equivalence.json": "开发集新旧绑定表达式的离线逐路径等价核验",
+    "paper/out/tables/form_native_local_refresh_probe.json": "正式真机宿主内局部更新入口的合成探针",
     "paper/out/tables/extension20_deepseek_reference.json": "跨模型扩展集 20 题的 DeepSeek 同题基线",
     "paper/out/tables/formal_subday_countdown.json": "原请求明确要求时分秒时的原件和真机首帧核查",
     "paper/out/tables/six_arm_tariff_estimate.json": "按官网峰谷时段复算六档已计量请求的美元报价",

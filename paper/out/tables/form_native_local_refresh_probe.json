@@ -1,0 +1,29 @@
+{
+  "scope": "Synthetic local action in the existing A2UIRunner, separate from external updateDataModel delivery",
+  "host": {
+    "bundle": "com.example.myapplication",
+    "rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+    "window_name": "myapplication0"
+  },
+  "fixtures_executed": 1,
+  "formal_refresh_observations_added": 0,
+  "model_calls": 0,
+  "observations": [
+    {
+      "condition": "object_member",
+      "verdict": "local_setter_not_registered",
+      "taps": 1,
+      "markers": [
+        "setter_not_registered",
+        "verified_synthetic_click"
+      ],
+      "unchanged_text": true,
+      "post_observations": 2,
+      "matches_expected_updated_text": false,
+      "stable_host_window": true,
+      "recovered_from_existing_tap": true,
+      "wire_sha256": "f961da3cc65314fc4e63b60d676a4982e627c26c97bc75a6b941c631712d14b5",
+      "before_receipt_sha256": "70576c5d0614852cb822e411ca677a02ba273a6fa290100a3d7c16e7b1a31f82"
+    }
+  ]
+}
