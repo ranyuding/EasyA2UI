@@ -21,6 +21,7 @@ FILE_HASHES = {
     "actions_sha256": "actions.json",
 }
 IDENTITY_FIELDS = {"family_id", "query_fingerprint", *FILE_HASHES}
+OPTIONAL_HISTORY_HASHES = {"snapshot_sha256", "actions_sha256"}
 DECLARATIONS = {
     "independent_custody",
     "no_prior_developer_or_model_exposure",
@@ -52,9 +53,12 @@ def _checked_history(history, expected_run_ids):
     if not expected_run_ids or not all(_identifier(run) for run in expected_run_ids):
         raise ValueError("Known history run IDs must be pinned separately")
     expected = set(expected_run_ids)
+    if len(expected) != len(expected_run_ids):
+        raise ValueError("Duplicate expected history run IDs")
     if not isinstance(history["runs"], list):
         raise TypeError("Historical runs must be a list")
     index = {}
+    coverage = {}
     for value in history["runs"]:
         run = object_fields(value, {"run_id", "cases"}, "known run")
         run_id = run["run_id"]
@@ -63,17 +67,27 @@ def _checked_history(history, expected_run_ids):
         if not isinstance(run["cases"], list) or not run["cases"]:
             raise ValueError("Missing historical case fingerprints")
         fields = {field: set() for field in IDENTITY_FIELDS}
+        counted = {
+            "cases": len(run["cases"]),
+            "snapshot_sha256": 0,
+            "actions_sha256": 0,
+        }
         for value in run["cases"]:
             row = object_fields(value, IDENTITY_FIELDS, "historical case identity")
             for field, fingerprint in row.items():
+                if field in OPTIONAL_HISTORY_HASHES:
+                    if fingerprint is None:
+                        continue
+                    counted[field] += 1
                 regex = ID if field == "family_id" else SHA
                 if not isinstance(fingerprint, str) or not regex.fullmatch(fingerprint):
                     raise ValueError("Invalid historical identity fingerprint")
                 fields[field].add(fingerprint)
         index[run_id] = fields
+        coverage[run_id] = counted
     if index.keys() != expected:
         raise ValueError("Missing declared history run")
-    return index
+    return index, coverage
 
 
 def _checked_intake(intake, expected_count, frozen_at):
@@ -169,7 +183,7 @@ def check_cohort(
     inventory(input_root, {"intake.json", "cases"})
     intake = verified_json(input_root / "intake.json", manifest_sha256)
     history = verified_json(history_file, history_sha256)
-    index = _checked_history(history, expected_history_run_ids)
+    index, history_coverage = _checked_history(history, expected_history_run_ids)
     cases = _checked_intake(
         intake, expected_count, _timestamp(implementation_frozen_at_utc)
     )
@@ -218,5 +232,6 @@ def check_cohort(
         "families": len({row["family_id"] for row in cases}),
         "sizes": sizes,
         "history_runs_checked": sorted(index),
+        "history_fingerprint_coverage": history_coverage,
         "known_overlaps": overlaps,
     }

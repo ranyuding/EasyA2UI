@@ -1,7 +1,15 @@
 """Prepare and reload a privately scheduled six-arm confirmation cohort."""
 
+import argparse
+import json
+import platform
+from importlib.metadata import version
+from os.path import normcase
 from pathlib import Path
 
+from PIL import features
+
+from ..content_choice import transport
 from ..t06_preflight import inventory, object_fields, separate, sha256, verified_json
 from . import cohort, runner
 
@@ -10,6 +18,7 @@ RELEASE_FIELDS = {
     "purpose",
     "implementation_sha256",
     "implementation_frozen_at_utc",
+    "execution_root_sha256",
     "intake_sha256",
     "history_sha256",
     "expected_cases",
@@ -21,17 +30,68 @@ STATUS_FOR_PURPOSE = {
 }
 
 
+def runtime_profile():
+    """Record the interpreter, font stack and official client used by this run."""
+    return {
+        "python": platform.python_version(),
+        "os": platform.system(),
+        "architecture": platform.machine(),
+        "pillow": version("Pillow"),
+        "freetype": features.version_module("freetype2"),
+        "httpx": version("httpx"),
+    }
+
+
+def execution_root_signature(path):
+    """Bind one canonical private execution directory for an official release."""
+    absolute = Path(path).absolute()
+    if absolute.resolve() != absolute:
+        raise ValueError("Use a canonical execution root")
+    return runner.digest(normcase(str(absolute)))
+
+
+def evaluation_signature():
+    """Fingerprint the exact evidence, comparison and archive readers used after the run."""
+    here = Path(__file__).resolve().parent
+    paths = (
+        here / "formal_endpoint.py",
+        here / "formal_compare.py",
+        here / "formal_execute.py",
+        here / "formal_cli.py",
+        here / "paired.py",
+        here / "runner.py",
+        here.parent / "portable_layout_engine.py",
+        here.parent / "formal_stage_timing.py",
+        here.parent / "public_layout_distributions.py",
+        here.parent / "content_choice" / "transport.py",
+        here.parent / "t06_preflight.py",
+        here.parent.parent / "dataset" / "audit_common.py",
+    )
+    return runner.digest(
+        {
+            "files": {path.name: sha256(path.read_bytes()) for path in paths},
+            "runtime": runtime_profile(),
+        }
+    )
+
+
 def implementation_signature(engine):
-    """Fingerprint the execution code, controls, source adapter and font files."""
+    """Fingerprint the executable design, endpoints, comparison and actual runtime."""
     here = Path(__file__).resolve().parent
     program_root = Path(engine.program.EASY)
     files = {
         "formal_prepare.py": Path(__file__),
         "cohort.py": Path(cohort.__file__),
+        "formal_execute.py": here / "formal_execute.py",
+        "formal_cli.py": here / "formal_cli.py",
+        "formal_endpoint.py": here / "formal_endpoint.py",
+        "formal_compare.py": here / "formal_compare.py",
         "runner.py": Path(runner.__file__),
         "acceptance.py": here / "acceptance.py",
         "prompts.py": here / "prompts.py",
         "paired.py": here / "paired.py",
+        "timing.py": here.parent / "formal_stage_timing.py",
+        "group_intervals.py": here.parent / "public_layout_distributions.py",
         "engine.py": here.parent / "portable_layout_engine.py",
         "prompt_example.py": here.parent / "demo_height_sensitivity" / "run.py",
         "intake.py": here.parent / "t06_preflight.py",
@@ -55,7 +115,10 @@ def implementation_signature(engine):
         }
     )
     return runner.digest(
-        {role: sha256(path.read_bytes()) for role, path in files.items()}
+        {
+            "files": {role: sha256(path.read_bytes()) for role, path in files.items()},
+            "runtime": runtime_profile(),
+        }
     )
 
 
@@ -112,12 +175,20 @@ def _schedule(engine, input_root, history_file, release_file, release_sha256):
         purpose not in STATUS_FOR_PURPOSE
     ):
         raise ValueError("Unknown study release schema or purpose")
+    execution_root = release["execution_root_sha256"]
+    if purpose == "confirmation" and (
+        not isinstance(execution_root, str) or not cohort.SHA.fullmatch(execution_root)
+    ):
+        raise ValueError("A confirmation release requires a pinned execution root")
+    if purpose == "rehearsal" and execution_root is not None:
+        raise ValueError("A rehearsal release cannot claim an official execution root")
     signature = implementation_signature(engine)
     if signature != release["implementation_sha256"]:
         raise ValueError(
             "Runner implementation differs from the externally pinned release"
         )
 
+    scorer_signature = evaluation_signature()
     checked = cohort.check_cohort(
         input_root,
         history_file,
@@ -132,6 +203,7 @@ def _schedule(engine, input_root, history_file, release_file, release_sha256):
         "purpose": purpose,
         "release_sha256": release_sha256,
         "implementation_sha256": signature,
+        "evaluation_sha256": scorer_signature,
         "seats": 0,
         "plan_sha256": None,
     }
@@ -150,11 +222,31 @@ def _schedule(engine, input_root, history_file, release_file, release_sha256):
         "purpose": purpose,
         "release_sha256": release_sha256,
         "implementation_sha256": signature,
+        "evaluation_sha256": scorer_signature,
+        "execution_root_sha256": execution_root,
+        "runtime": runtime_profile(),
+        "provider": (
+            {"mode": "synthetic_rehearsal"}
+            if purpose == "rehearsal"
+            else {
+                "mode": "official_http",
+                "api": transport.API,
+                "model": transport.MODEL,
+                "temperature": 0,
+                "thinking": False,
+                "max_tokens": 8192,
+                "workers": 1,
+                "max_attempts_per_stage": 1,
+            }
+        ),
         "armlist": list(runner.ARMS),
         "roster": roster,
         "queue": [list(seat) for seat in queue],
     }
-    if implementation_signature(engine) != signature:
+    if (
+        implementation_signature(engine) != signature
+        or evaluation_signature() != scorer_signature
+    ):
         raise ValueError("Runner implementation changed during preflight")
     preflight.update(seats=len(queue), plan_sha256=runner.digest(plan))
     return preflight, plan, sources
@@ -190,3 +282,59 @@ def load_registered_queue(
             "No eligible queue matches the requested purpose and pinned plan"
         )
     return plan, sources
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    mode = cli.add_subparsers(dest="command", required=True)
+    fingerprint = mode.add_parser(
+        "fingerprint", help="Print the candidate implementation fingerprint"
+    )
+    fingerprint.add_argument("--execution-root", type=Path)
+    preflight = mode.add_parser(
+        "preflight", help="Validate the independently pinned release"
+    )
+    preflight.add_argument("--input", type=Path, required=True)
+    preflight.add_argument("--history", type=Path, required=True)
+    preflight.add_argument("--release", type=Path, required=True)
+    preflight.add_argument("--release-sha", required=True)
+    preflight.add_argument("--private-plan", type=Path)
+    args = cli.parse_args()
+    from ..portable_layout_engine import load_engine
+
+    engine = load_engine()
+    if args.command == "fingerprint":
+        receipt = {
+            "implementation_sha256": implementation_signature(engine),
+            "evaluation_sha256": evaluation_signature(),
+            "runtime": runtime_profile(),
+        }
+        if args.execution_root is not None:
+            receipt["execution_root_sha256"] = execution_root_signature(
+                args.execution_root
+            )
+    else:
+        if args.private_plan is not None:
+            plan_out = args.private_plan.absolute()
+            if plan_out != plan_out.resolve() or plan_out.is_relative_to(
+                Path(__file__).resolve().parents[5]
+            ):
+                raise ValueError(
+                    "Use a separate private plan location outside the worktree"
+                )
+            separate(args.input, args.history, args.release, plan_out)
+        receipt, plan = prepare(
+            engine,
+            args.input,
+            args.history,
+            args.release,
+            release_sha256=args.release_sha,
+        )
+        if args.private_plan is not None and plan is not None:
+            with plan_out.open("xb") as stream:
+                stream.write(transport.wire(plan))
+    print(json.dumps(receipt, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

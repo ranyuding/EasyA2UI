@@ -89,6 +89,13 @@ def release(bundle, purpose, **overrides):
         "purpose": purpose,
         "implementation_sha256": formal_prepare.implementation_signature(bundle.engine),
         "implementation_frozen_at_utc": FREEZE,
+        "execution_root_sha256": (
+            formal_prepare.execution_root_signature(
+                bundle.release_file.parent / "official-run"
+            )
+            if purpose == "confirmation"
+            else None
+        ),
         "intake_sha256": write_json(bundle.root / "intake.json", bundle.intake),
         "history_sha256": write_json(bundle.history_file, bundle.history),
         "expected_cases": len(bundle.rows),
@@ -170,6 +177,12 @@ def test_conditional_confirmation_requires_release_and_custody(bundle):
     receipt, plan = prepare(bundle, pin)
     assert receipt["status"] == "conditional_on_custodian_attestation"
     assert plan["purpose"] == "confirmation"
+    assert (
+        plan["provider"]["workers"] == plan["provider"]["max_attempts_per_stage"] == 1
+    )
+    assert plan["execution_root_sha256"] == formal_prepare.execution_root_signature(
+        bundle.release_file.parent / "official-run"
+    )
     assert load(bundle, pin, receipt["plan_sha256"])[0] == plan
     with pytest.raises(ValueError, match="No eligible queue"):
         load(bundle, pin, receipt["plan_sha256"], rehearsal=True)
@@ -213,3 +226,8 @@ def test_rejects_unregistered_seat_count_and_release_paths(bundle):
     pin = release(bundle, "rehearsal")
     with pytest.raises(ValueError, match="must be separate"):
         prepare(bundle, pin)
+
+
+def test_confirmation_requires_execution_root_binding(bundle):
+    with pytest.raises(ValueError, match="pinned execution root"):
+        prepare(bundle, release(bundle, "confirmation", execution_root_sha256=None))

@@ -175,6 +175,27 @@ def test_two_new_siblings_stay_in_one_family(package):
     assert receipt["families"] == 1
 
 
+def test_history_keeps_collisions_even_without_original_snapshots(package):
+    _, _, intake, history = package
+    old = history["runs"][0]["cases"][0]
+    old.update(
+        snapshot_sha256=None,
+        actions_sha256=None,
+        family_id=intake["cases"][0]["family_id"],
+    )
+    receipt = inspect(package)
+    assert receipt["status"] == "rejected_known_overlap"
+    assert receipt["known_overlaps"][0]["matches"] == ["family_id"]
+    assert receipt["history_fingerprint_coverage"]["prior"] == {
+        "cases": 1,
+        "snapshot_sha256": 0,
+        "actions_sha256": 0,
+    }
+    old["request_sha256"] = None
+    with pytest.raises(ValueError, match="Invalid historical identity fingerprint"):
+        inspect(package)
+
+
 def test_rejects_duplicate_within_new_cohort(package):
     root, _, intake, _ = package
     intake["cases"].append(put_case(root, 2))
