@@ -229,6 +229,58 @@ def test_visible_card_does_not_verify_action_or_resolve_unknown_technical(plan):
         adjudicate(plan, rows, req, grades + [invalid])
 
 
+def test_native_trace_cannot_be_reused_for_two_required_actions(plan):
+    req = requirements(plan, required_actions=["open-log", "open-settings"])
+    first = review("actions", "open-log")
+    second = review("actions", "open-settings")
+    rows = [(CASE, result("L4"))]
+    assert adjudicate(plan, rows, req, full_reviews() + [first, second])[
+        "delivery_count_bounds"
+    ]["L4"]["final"] == [1, 2]
+    with pytest.raises(ValueError, match="reused outside"):
+        adjudicate(
+            plan,
+            rows,
+            req,
+            full_reviews() + [first, {**second, "evidence": first["evidence"]}],
+        )
+
+
+def test_native_route_is_registered_only_for_the_named_action(plan):
+    req = requirements(plan, required_actions=["open-log"])
+    spec = {
+        "handler": {"call": "openLog", "args": {"target": "example"}},
+        "destination": {"bundle": "test.example.log", "marker": "Entry"},
+    }
+    actions = req["cases"][CASE]["actions"]
+    actions["routes"] = {"open-log": spec}
+    assert adjudicate(plan, [(CASE, result("L4"))], req)["delivery_count_bounds"]["L4"][
+        "final"
+    ] == [0, 2]
+    actions["routes"] = {"other-action": spec}
+    with pytest.raises(ValueError, match="independently required actions"):
+        adjudicate(plan, [(CASE, result("L4"))], req)
+
+
+def test_official_native_action_needs_the_scope_route_even_with_a_pinned_file(
+    plan,
+    tmp_path,
+):
+    req = requirements(plan, required_actions=["open-log"])
+    record = review("actions", "open-log")
+    for ref in (req["cases"][CASE]["actions"]["evidence"], record["evidence"]):
+        (tmp_path / ref["ref"]).write_bytes(ref["ref"].encode())
+    with pytest.raises(
+        ValueError, match="independently registered required action route"
+    ):
+        endpoint._check_proof_files(
+            tmp_path,
+            req,
+            ledger(plan, req, [record]),
+            captures=(tmp_path, "c" * 64, {}),
+        )
+
+
 def test_binding_scope_and_same_mount_grade_are_distinct_from_first_frame(plan):
     rows = [(CASE, result("L4"))]
     req = requirements(plan, required_bindings=["/data/balance"])

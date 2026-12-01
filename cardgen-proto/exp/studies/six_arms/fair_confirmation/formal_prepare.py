@@ -55,6 +55,7 @@ def evaluation_signature():
     here = Path(__file__).resolve().parent
     paths = (
         here / "formal_endpoint.py",
+        here / "formal_action_trace.py",
         here / "formal_binding_update.py",
         here / "formal_compare.py",
         here / "formal_execute.py",

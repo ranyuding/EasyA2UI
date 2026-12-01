@@ -47,6 +47,26 @@ def _is_label(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def _registered_action_routes(routes, ids):
+    if not isinstance(routes, dict) or set(routes) - set(ids):
+        raise ValueError("Native routes must name independently required actions")
+    for route in routes.values():
+        spec = object_fields(route, {"handler", "destination"}, "required native route")
+        handler = spec["handler"]
+        dest = object_fields(
+            spec["destination"], {"bundle", "marker"}, "action destination"
+        )
+        if (
+            not isinstance(handler, dict)
+            or set(handler) not in ({"call"}, {"call", "args"})
+            or not _is_label(handler["call"])
+            or ("args" in handler and not isinstance(handler["args"], dict))
+            or not _is_label(dest["bundle"])
+            or (dest["marker"] is not None and not _is_label(dest["marker"]))
+        ):
+            raise ValueError("Invalid registered native action or destination")
+
+
 def _proof(value, kinds, scope, claims):
     proof = object_fields(value, {"ref", "sha256", "kind"}, "evidence reference")
     ref = proof["ref"]
@@ -146,9 +166,14 @@ def _obligations(roster, plan_sha256, ledger, claims):
         for dim in REQUIREMENTS:
             if dim not in case_review:
                 continue
-            item = object_fields(
-                case_review[dim], {"required_ids", "evidence"}, "requirement inventory"
-            )
+            fields = {"required_ids", "evidence"}
+            if (
+                dim == "actions"
+                and isinstance(case_review[dim], dict)
+                and "routes" in case_review[dim]
+            ):
+                fields.add("routes")
+            item = object_fields(case_review[dim], fields, "requirement inventory")
             ids = item["required_ids"]
             if (
                 not isinstance(ids, list)
@@ -160,6 +185,8 @@ def _obligations(roster, plan_sha256, ledger, claims):
                 )
             ):
                 raise ValueError("Invalid independently required item IDs")
+            if "routes" in item:
+                _registered_action_routes(item["routes"], ids)
             _proof(
                 item["evidence"],
                 {"independent_requirements"},
@@ -187,6 +214,15 @@ def _review_targets(raw, case, artifact, artifacts):
     if len(set(targets)) != len(targets):
         raise ValueError("Repeated checkpoint in one review")
     return tuple(sorted(targets))
+
+
+def _is_native_action(record):
+    evidence = record["evidence"]
+    return (
+        record["dimension"] == "actions"
+        and isinstance(evidence, dict)
+        and evidence.get("kind") == "native_action_trace"
+    )
 
 
 def _observations(roster, artifacts, obligations, ledger, manifest, claims):
@@ -230,6 +266,8 @@ def _observations(roster, artifacts, obligations, ledger, manifest, claims):
         if dim == "actions" and status == "fail":
             # Independent evidence can establish a required control is absent.
             proof_kinds = proof_kinds | {"independent_adjudication"}
+        if _is_native_action(record):
+            evidence_scope += ("actions", ident)
         _proof(record["evidence"], proof_kinds, evidence_scope, claims)
         if len(targets) > 1:
             _proof(
@@ -631,6 +669,19 @@ def _check_proof_files(root, requirements, reviews, *, captures=None):
             from .formal_binding_update import verify_update
 
             verify_update(record, raw, reviews, captures, load)
+        if captures is not None and _is_native_action(record):
+            from .formal_action_trace import verify_action
+
+            case_scope = (
+                (requirements or {}).get("cases", {}).get(record["case_id"], {})
+            )
+            actions = case_scope.get("actions", {})
+            route = actions.get("routes", {}).get(record["item"])
+            if route is None:
+                raise ValueError(
+                    "Native trace needs an independently registered required action route"
+                )
+            verify_action(record, raw, reviews, captures, load, route)
         if captures is not None and record["dimension"] in {"native_frame", "visual"}:
             proof = _check_capture_proof(record, raw, *captures, root)
             if proof is not None:
@@ -749,6 +800,7 @@ def load_registered_adjudication(
         report["capture_manifest_sha256"] = capture_sha
     elif plan["purpose"] == "confirmation" and any(
         record["dimension"] in {"native_frame", "visual", "bindings"}
+        or _is_native_action(record)
         for record in (review_ledger or {}).get("checks", ())
     ):
         raise ValueError(
