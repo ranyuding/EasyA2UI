@@ -97,7 +97,7 @@ def observe(batch, row, recorded, frames):
     )
 
 
-def build(batch):
+def build(batch, *, on_cohort=None):
     prior = json.loads(verified(PRIOR, PRIOR_SHA))
     selected = screen(batch)
     forecast_requests, forecast_counts = forecast.screen(batch)
@@ -160,6 +160,8 @@ def build(batch):
             "delivery": COUNTDOWN.previous.summarize(updated, tasks, phase),
             "equal_outcome_for_matching_cards_bounds": pair_bounds,
         }
+        if on_cohort is not None:
+            on_cohort(key, tasks, phase, updated)
 
     check(
         clock.build(batch, on_cohort=accumulate)

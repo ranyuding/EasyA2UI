@@ -76,6 +76,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_three_day_forecast.json": "三天预报的输入缺口、同件读数与完整交付敏感性",
     "paper/out/tables/formal_date_readout.json": "明确要求当前日期时的原生首帧与新增直接证据",
     "paper/out/tables/confirmation_design_sensitivity.json": "独立六档样本、取证完整度和区间校准的计算",
+    "paper/out/tables/confirmation_deadline_sensitivity.json": "完整交付与同一席执行时钟联用的缺测范围",
     "paper/out/tables/formal_input_gap_sensitivity.json": "排除时刻和预报已确认输入缺口后的同题质量与资源对照",
     "paper/out/tables/formal_l56_content_match.json": "原正式 L5 与 L6 内容完全相同的同题技术、质量与计时",
     "paper/out/tables/formal_l56_double_failure.json": "原正式 L5/L6 同内容双失败的几何复算与结构诊断",
