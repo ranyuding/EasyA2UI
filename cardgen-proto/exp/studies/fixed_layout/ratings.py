@@ -74,9 +74,9 @@ def option_rating(option, image_sha):
     }
 
 
-def decode(export, packets):
+def decode(export, packets, *, schema=SCHEMA):
     pid = export["packet_id"]
-    require(export["schema"] == SCHEMA and pid in packets, "提交的协议或盲包身份不匹配")
+    require(export["schema"] == schema and pid in packets, "提交的协议或盲包身份不匹配")
     book = packets[pid]["items"]
     rows = export["items"]
     require(isinstance(rows, list) and len(rows) == len(book), f"{pid} 缺题或多题")

@@ -1,0 +1,210 @@
+{
+  "criteria": {
+    "body_alignment": {
+      "agreeing": 22,
+      "binary_confusion": {
+        "fail": {
+          "fail": 18,
+          "pass": 3
+        },
+        "pass": {
+          "fail": 34,
+          "pass": 4
+        }
+      },
+      "cohen_kappa": -0.02826189354686764,
+      "column_packet": "r2",
+      "jointly_binary": 59,
+      "observed_agreement": 0.3728813559322034,
+      "other_seats": 179,
+      "response_counts": {
+        "r1": {
+          "fail": 37,
+          "pass": 197,
+          "unknown": 4
+        },
+        "r2": {
+          "blank": 177,
+          "fail": 54,
+          "pass": 7
+        }
+      },
+      "row_packet": "r1"
+    },
+    "independent_business": {
+      "agreeing": 10,
+      "binary_confusion": {
+        "fail": {
+          "fail": 1,
+          "pass": 1
+        },
+        "pass": {
+          "fail": 0,
+          "pass": 9
+        }
+      },
+      "cohen_kappa": 0.6206896551724138,
+      "column_packet": "r2",
+      "jointly_binary": 11,
+      "observed_agreement": 0.9090909090909091,
+      "other_seats": 227,
+      "response_counts": {
+        "r1": {
+          "fail": 37,
+          "pass": 200,
+          "unknown": 1
+        },
+        "r2": {
+          "blank": 227,
+          "fail": 1,
+          "pass": 10
+        }
+      },
+      "row_packet": "r1"
+    },
+    "readable_text": {
+      "agreeing": 12,
+      "binary_confusion": {
+        "fail": {
+          "fail": 4,
+          "pass": 2
+        },
+        "pass": {
+          "fail": 8,
+          "pass": 8
+        }
+      },
+      "cohen_kappa": 0.12698412698412698,
+      "column_packet": "r2",
+      "jointly_binary": 22,
+      "observed_agreement": 0.5454545454545454,
+      "other_seats": 216,
+      "response_counts": {
+        "r1": {
+          "blank": 1,
+          "fail": 35,
+          "pass": 202
+        },
+        "r2": {
+          "blank": 216,
+          "fail": 12,
+          "pass": 10
+        }
+      },
+      "row_packet": "r1"
+    },
+    "schedule_timeline": {
+      "agreeing": 7,
+      "binary_confusion": {
+        "fail": {
+          "fail": 0,
+          "pass": 0
+        },
+        "pass": {
+          "fail": 0,
+          "pass": 7
+        }
+      },
+      "cohen_kappa": null,
+      "column_packet": "r2",
+      "jointly_binary": 7,
+      "observed_agreement": 1.0,
+      "other_seats": 231,
+      "response_counts": {
+        "r1": {
+          "not_applicable": 128,
+          "pass": 109,
+          "unknown": 1
+        },
+        "r2": {
+          "blank": 228,
+          "pass": 10
+        }
+      },
+      "row_packet": "r1"
+    },
+    "specialized_presentation": {
+      "agreeing": 10,
+      "binary_confusion": {
+        "fail": {
+          "fail": 4,
+          "pass": 3
+        },
+        "pass": {
+          "fail": 6,
+          "pass": 6
+        }
+      },
+      "cohen_kappa": 0.06557377049180328,
+      "column_packet": "r2",
+      "jointly_binary": 19,
+      "observed_agreement": 0.5263157894736842,
+      "other_seats": 219,
+      "response_counts": {
+        "r1": {
+          "fail": 55,
+          "pass": 183
+        },
+        "r2": {
+          "blank": 219,
+          "fail": 10,
+          "pass": 9
+        }
+      },
+      "row_packet": "r1"
+    },
+    "title_anchor": {
+      "agreeing": 17,
+      "binary_confusion": {
+        "fail": {
+          "fail": 10,
+          "pass": 0
+        },
+        "pass": {
+          "fail": 51,
+          "pass": 7
+        }
+      },
+      "cohen_kappa": 0.038802660753880266,
+      "column_packet": "r2",
+      "jointly_binary": 68,
+      "observed_agreement": 0.25,
+      "other_seats": 170,
+      "response_counts": {
+        "r1": {
+          "blank": 1,
+          "fail": 23,
+          "pass": 212,
+          "unknown": 2
+        },
+        "r2": {
+          "blank": 168,
+          "fail": 63,
+          "pass": 7
+        }
+      },
+      "row_packet": "r1"
+    }
+  },
+  "pictured_seats": 238,
+  "preference": {
+    "blank_geometry_ties": 3,
+    "eligible": 61,
+    "eligible_blank_assignments_range": [
+      0.357186,
+      0.402282
+    ],
+    "observed": {
+      "n": 58,
+      "spearman": 0.392256
+    }
+  },
+  "source_sha256": {
+    "book": "ae49cb6c941716455852e69f4baef45b7176940df43c4fb57415a81cdb6a6ef4",
+    "independence": "138c774e100919e518721896f4a65974c2a55a3f64d7c4d2dbfa370877ea813c",
+    "native_index": "c407fe16ced1cfccfc4dd7f6695b0889179af1ce2a7ebc745a8c708659a71db7",
+    "preference": "8d46caba0aefe3cef204fbb446d21953953383e2f6148286bb1275f9834a5a71",
+    "r1": "396316e0338cfed53ad8ad12ff15e5af5384786054cf0b49ca4a89822c4b463c",
+    "r2": "1e9fa8e97f010b28e6a515b6e1b2d50a0c53a7a642038721ce69ed6ff16d4bed"
+  }
+}

@@ -85,6 +85,9 @@ def verify(with_fonts: bool) -> None:
     )
     run("Wide layout menu", ARMS / "wide_menu_screening_opportunities.py")
     run("Protocol mutation controls", ARMS / "protocol_mutations.py", "--check")
+    run(
+        "Paired human item agreement", STUDIES / "fixed_layout/item_review_agreement.py"
+    )
 
     with tempfile.TemporaryDirectory(prefix="easy-card-release-") as tmp:
         batch, replay = Path(tmp) / "batch", Path(tmp) / "replay"
