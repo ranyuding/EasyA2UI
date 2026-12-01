@@ -1,0 +1,167 @@
+{
+  "checkpoints": {
+    "after_common_repair": {
+      "L2": {
+        "artifacts_with_all_offline_updates_exact": 157,
+        "artifacts_with_selected_paths": 157,
+        "native_confirmed_and_offline_exact_count": 559,
+        "native_first_frame_confirmed_path_count": 559,
+        "offline_paths_by_status": {
+          "exact_change": 561
+        },
+        "selected_path_count": 561,
+        "unconfirmed_native_by_reason": {
+          "no_same_id_in_tree": 2
+        },
+        "unconfirmed_native_paths_with_capture": 2,
+        "unconfirmed_native_paths_without_capture": 0
+      },
+      "L3": {
+        "artifacts_with_all_offline_updates_exact": 159,
+        "artifacts_with_selected_paths": 159,
+        "native_confirmed_and_offline_exact_count": 530,
+        "native_first_frame_confirmed_path_count": 530,
+        "offline_paths_by_status": {
+          "exact_change": 545
+        },
+        "selected_path_count": 545,
+        "unconfirmed_native_by_reason": {
+          "no_archived_tree": 3,
+          "no_same_id_in_tree": 12
+        },
+        "unconfirmed_native_paths_with_capture": 15,
+        "unconfirmed_native_paths_without_capture": 0
+      },
+      "L4": {
+        "artifacts_with_all_offline_updates_exact": 187,
+        "artifacts_with_selected_paths": 187,
+        "native_confirmed_and_offline_exact_count": 686,
+        "native_first_frame_confirmed_path_count": 686,
+        "offline_paths_by_status": {
+          "exact_change": 703
+        },
+        "selected_path_count": 703,
+        "unconfirmed_native_by_reason": {
+          "no_same_id_in_tree": 17
+        },
+        "unconfirmed_native_paths_with_capture": 17,
+        "unconfirmed_native_paths_without_capture": 0
+      },
+      "L5": {
+        "artifacts_with_all_offline_updates_exact": 149,
+        "artifacts_with_selected_paths": 149,
+        "native_confirmed_and_offline_exact_count": 462,
+        "native_first_frame_confirmed_path_count": 462,
+        "offline_paths_by_status": {
+          "exact_change": 462
+        },
+        "selected_path_count": 462,
+        "unconfirmed_native_by_reason": {},
+        "unconfirmed_native_paths_with_capture": 0,
+        "unconfirmed_native_paths_without_capture": 0
+      },
+      "L6": {
+        "artifacts_with_all_offline_updates_exact": 115,
+        "artifacts_with_selected_paths": 115,
+        "native_confirmed_and_offline_exact_count": 291,
+        "native_first_frame_confirmed_path_count": 291,
+        "offline_paths_by_status": {
+          "exact_change": 291
+        },
+        "selected_path_count": 291,
+        "unconfirmed_native_by_reason": {},
+        "unconfirmed_native_paths_with_capture": 0,
+        "unconfirmed_native_paths_without_capture": 0
+      }
+    },
+    "raw_first": {
+      "L2": {
+        "artifacts_with_all_offline_updates_exact": 157,
+        "artifacts_with_selected_paths": 157,
+        "native_confirmed_and_offline_exact_count": 559,
+        "native_first_frame_confirmed_path_count": 559,
+        "offline_paths_by_status": {
+          "exact_change": 561
+        },
+        "selected_path_count": 561,
+        "unconfirmed_native_by_reason": {
+          "no_same_id_in_tree": 2
+        },
+        "unconfirmed_native_paths_with_capture": 2,
+        "unconfirmed_native_paths_without_capture": 0
+      },
+      "L3": {
+        "artifacts_with_all_offline_updates_exact": 159,
+        "artifacts_with_selected_paths": 159,
+        "native_confirmed_and_offline_exact_count": 529,
+        "native_first_frame_confirmed_path_count": 529,
+        "offline_paths_by_status": {
+          "exact_change": 545
+        },
+        "selected_path_count": 545,
+        "unconfirmed_native_by_reason": {
+          "no_archived_tree": 4,
+          "no_same_id_in_tree": 12
+        },
+        "unconfirmed_native_paths_with_capture": 16,
+        "unconfirmed_native_paths_without_capture": 0
+      },
+      "L4": {
+        "artifacts_with_all_offline_updates_exact": 187,
+        "artifacts_with_selected_paths": 187,
+        "native_confirmed_and_offline_exact_count": 686,
+        "native_first_frame_confirmed_path_count": 686,
+        "offline_paths_by_status": {
+          "exact_change": 703
+        },
+        "selected_path_count": 703,
+        "unconfirmed_native_by_reason": {
+          "no_same_id_in_tree": 17
+        },
+        "unconfirmed_native_paths_with_capture": 17,
+        "unconfirmed_native_paths_without_capture": 0
+      },
+      "L5": {
+        "artifacts_with_all_offline_updates_exact": 149,
+        "artifacts_with_selected_paths": 149,
+        "native_confirmed_and_offline_exact_count": 462,
+        "native_first_frame_confirmed_path_count": 462,
+        "offline_paths_by_status": {
+          "exact_change": 462
+        },
+        "selected_path_count": 462,
+        "unconfirmed_native_by_reason": {},
+        "unconfirmed_native_paths_with_capture": 0,
+        "unconfirmed_native_paths_without_capture": 0
+      },
+      "L6": {
+        "artifacts_with_all_offline_updates_exact": 115,
+        "artifacts_with_selected_paths": 115,
+        "native_confirmed_and_offline_exact_count": 291,
+        "native_first_frame_confirmed_path_count": 291,
+        "offline_paths_by_status": {
+          "exact_change": 291
+        },
+        "selected_path_count": 291,
+        "unconfirmed_native_by_reason": {},
+        "unconfirmed_native_paths_with_capture": 0,
+        "unconfirmed_native_paths_without_capture": 0
+      }
+    }
+  },
+  "distinct_task_artifacts_across_checkpoints": {
+    "L2": 187,
+    "L3": 188,
+    "L4": 215,
+    "L5": 149,
+    "L6": 115
+  },
+  "new_device_runs": 0,
+  "new_formal_binding_verdicts": 0,
+  "new_model_requests": 0,
+  "scope": "Frozen L2-L6 artifacts with accepted selected dynamic paths. Change one registered scalar at a time without changing the original graph, checking exact dependency changes and unchanged unrelated supported text. First-frame native text confirmation is a separate observation. No new same-mounted update was performed. L1 has no independently observed selected-path stage in the formal archive.",
+  "source_sha256": {
+    "native_text_audit": "06161a0ac6b0571d55ca1fd47b6f31202d30af30122c0e5c031fe4fb1902280d",
+    "selected_path_report": "0a0eac1749e2d59c95d88cd56485576e935f339e6dc9269ae560ad8b0129cd4b"
+  }
+}

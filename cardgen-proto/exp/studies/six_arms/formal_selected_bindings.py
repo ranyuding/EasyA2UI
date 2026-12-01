@@ -142,7 +142,7 @@ def paired(rows, first, second):
     }
 
 
-def run(batch):
+def run(batch, *, observe_emitted=None):
     plan = json.loads(verified(batch / "live/plan.json", FORMAL_PLAN))
     cases = {c["id"]: c for c in plan["assignment"]["cases"]}
     formal = checked_rows(
@@ -153,7 +153,7 @@ def run(batch):
     frames = load_frame_index(batch)
     # load_inputs independently verifies source data, lineage and every archived artifact.
     seats = load_inputs(batch)
-    registered = {task: set(values) for task, _, _, values in registered_sources(batch)}
+    registered = {task: values for task, _, _, values in registered_sources(batch)}
     check(registered.keys() == cases.keys(), "Different request and phase rosters")
     selections = {}
     rows = []
@@ -164,7 +164,7 @@ def run(batch):
         obs = subjects[(*key, s.checkpoint)]
         if key not in selections:
             folder = batch / "live" / cases[s.task]["file_id"] / s.arm
-            selections[key] = selection(folder, obs, registered[s.task])
+            selections[key] = selection(folder, obs, set(registered[s.task]))
         entry, wanted = selections[key]
         emitted = s.path is not None
         captured = obs["provenance"]["capture"] is not None
@@ -180,6 +180,12 @@ def run(batch):
             else frozenset()
         )
         check(confirmed <= traced["present"], "Unattributed native confirmation")
+        if observe_emitted is not None and raw is not None and wanted:
+            capture = obs["provenance"]["capture"]
+            control_audit = frames[capture["proof_ref"]].audit if capture else None
+            observe_emitted(
+                obs, raw, registered[s.task], wanted, confirmed, control_audit
+            )
         rows.append(
             {
                 "task": s.task,

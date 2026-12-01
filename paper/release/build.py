@@ -82,6 +82,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_three_day_forecast.json": "三天预报的输入缺口、同件读数与完整交付敏感性",
     "paper/out/tables/formal_date_readout.json": "明确要求当前日期时的原生首帧与新增直接证据",
     "paper/out/tables/formal_bilateral_value.json": "原请求明确要求左右耳电量时的绑定归属与真机控件证据",
+    "paper/out/tables/formal_binding_value_replay.json": "原六档已选动态路径的逐项离线变值与同件真机首帧",
     "paper/out/tables/confirmation_design_sensitivity.json": "独立六档样本、取证完整度和区间校准的计算",
     "paper/out/tables/confirmation_deadline_sensitivity.json": "完整交付与同一席执行时钟联用的缺测范围",
     "paper/out/tables/formal_input_gap_sensitivity.json": "排除时刻和预报已确认输入缺口后的同题质量与资源对照",
