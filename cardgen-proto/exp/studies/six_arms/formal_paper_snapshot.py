@@ -117,6 +117,12 @@ def render():
     exact_content = table("formal_l56_content_match")["content_identity"]["equal"]
     exact_tech = exact_content["technical"]["confirmed_pass"]
     exact_joint = exact_content["four_item"]["confirmed_pass"]
+    prior_exposure = table("formal_prior_exposure")
+    prior_registered = prior_exposure["prior_fixed_content"]["registered_tasks"]
+    prior_calls = prior_exposure["prior_fixed_content"][
+        "tasks_with_model_structure_intent"
+    ]
+    no_prior_calls = prior_exposure["cohorts"]["outside_prior_intent_families"]["tasks"]
     exact_time = (
         exact_content["elapsed_and_metered_savings_L6"]["executor_median_ms_saved"]
         / 1000
@@ -152,6 +158,8 @@ def render():
 {paired}
 
 完整交付两列为缺测允许的范围。预注册终件共有 {primary_unknown} 席待判，追加直接证据后为 {added_unknown} 席。后三列按全部 219 题计算已确认通过率之差，括号为题组配对的 95% 区间。四项联合计入未知结果后，L5 减 L6 的净差为 {l5_l6_joint_bounds} 题。独立留出复验和正式主终点排名仍需补证。[技术与三项联合配对](../out/tables/public_paired_uncertainty.json) · [四项联合配对](../out/tables/formal_content_button_exact.json)
+
+在六档实验之前，同一题单的 {prior_registered} 题已进入另一次固定内容排版实验，{prior_calls} 题有模型结构请求记录，另外 {no_prior_calls} 题止于当时的共同输入转换。后一组的敏感性分析保留该前序接触，独立留出继续单列。[前序记录与分层复算](../out/tables/formal_prior_exposure.json)
 
 - **几何计算。** 固定相同内容与布局树的 {fixed["tasks"]} 题上，模型和程序的技术通过为 {fixed_final["model"]["technical"]["pass"]} 和 {fixed_final["program"]["technical"]["pass"]} 题，三项联合为 {fixed_final["model"]["joint"]["pass"]} 和 {fixed_final["program"]["joint"]["pass"]} 题。程序使用冻结的参考字体测量器。该对照支持把已定结构的尺寸与位置计算交给程序。[同树对照](../out/tables/fixed_geometry_content.json)
 - **结构取舍。** L5 技术通过数最高，L6 逐题中位快 {time_saved:.3f} 秒。事后同时限制执行时间 5 秒及每题 4,000 token 时，L5 和 L6 已确认的四项联合达标分别为 {cap["confirmed"]["L5"]} 和 {cap["confirmed"]["L6"]} 题。预算分析使用既有回执，耗时和用量按当时实际执行计量。[同题耗时](../out/tables/paired_resource_differences.json) · [双上限分析](../out/tables/formal_joint_resource_caps.json)
