@@ -103,8 +103,10 @@ def change_one(data, path):
     return updated
 
 
-def inspect(raw):
-    normalized, changes = native_compatibility.normalize(raw, dot_bindings=True)
+def inspect(raw, *, allow_joined_paths=False):
+    normalized, changes = native_compatibility.normalize(
+        raw, dot_bindings=True, allow_joined_paths=allow_joined_paths
+    )
     graph, data, _ = surface_data(raw)
     new_graph, _, _ = surface_data(normalized)
     original_messages = [json.loads(l) for l in raw.splitlines()]

@@ -32,6 +32,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/dev92_reference_readability.json": "参考字体预排序与浏览器逐字符及真机复查",
     "paper/out/tables/t08_paired_format_dev8.json": "T08 八道开发题的同批交错格式对照",
     "paper/out/tables/t08_fixed_type_reflow.json": "T08 固定树和字号的留白回放及真机证据",
+    "paper/out/tables/t08_joined_binding_compatibility.json": "T08 多路径拼接写法的同机首帧及逐路径变值核验",
     "paper/out/tables/dev92_native_button_label_audit.json": "宽卡真机按钮完整文案的裁图复核",
     "paper/out/tables/dev92_expanded_selector.json": "扩展选型目录的真实回执、同题技术结果与文本裁切复查",
     "paper/out/tables/dev92_selector_visual_pairs.json": "L5c 与 L6 的首次整卡像素、控件几何和同机对照",

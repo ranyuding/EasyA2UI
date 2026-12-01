@@ -3,6 +3,7 @@
 import json
 import re
 from collections import Counter
+from itertools import pairwise
 
 from .emit_fidelity import UNKNOWN, graph, tokens
 
@@ -11,7 +12,7 @@ INDEX = re.compile(r"0|[1-9][0-9]*")
 ROW_ALIGNMENT = {"start": "top", "end": "bottom"}
 
 
-def dot_reference(pointer, model):
+def dot_reference(pointer, model, *, require_text=False):
     """Translate only an unambiguous property/index chain in the fixed model."""
     if (
         not isinstance(pointer, str)
@@ -21,8 +22,13 @@ def dot_reference(pointer, model):
     ):
         return None
     reference = "$__dataModel"
-    for component in pointer[1:].split("/"):
+    segments = pointer[1:].split("/")
+    if require_text and len(segments) > 128:
+        return None
+    for component in segments:
         key = component.replace("~1", "/").replace("~0", "~")
+        if require_text and key in {"true", "false"}:
+            return None
         if isinstance(model, dict) and key in model and IDENTIFIER.fullmatch(key):
             reference += "." + key
             model = model[key]
@@ -31,11 +37,11 @@ def dot_reference(pointer, model):
             model = model[int(key)]
         else:
             return None
-    return reference
+    return reference if not require_text or isinstance(model, str) else None
 
 
-def dot_expression(value, model):
-    """Convert one dynamically bound value with a literal prefix or suffix."""
+def dot_expression(value, model, *, allow_joined_paths=False):
+    """Convert supported string concatenations without rewriting arithmetic."""
     if (
         not isinstance(value, str)
         or len(value) > 2048
@@ -43,16 +49,24 @@ def dot_expression(value, model):
     ):
         return value
     parts = tokens(value)
-    if parts is UNKNOWN or sum(k == "path" for k, _ in parts) != 1 or len(parts) < 2:
+    if parts is UNKNOWN or len(parts) < 2:
+        return value
+    path_count = sum(k == "path" for k, _ in parts)
+    joined = path_count > 1
+    if not path_count or (joined and not allow_joined_paths):
+        return value
+    if joined and any(left[0] == right[0] == "path" for left, right in pairwise(parts)):
         return value
     output = []
     for kind, item in parts:
         if kind == "path":
-            reference = dot_reference(item, model)
+            reference = dot_reference(item, model, require_text=joined)
             if reference is None:
                 return value
             output.append(reference)
         else:
+            if joined and any(c in item for c in "{}"):
+                return value
             if any(c in item for c in ("'", "\\", "${", "{{", "}}")) or any(
                 ord(c) < 32 or c in "\u2028\u2029" for c in item
             ):
@@ -62,11 +76,12 @@ def dot_expression(value, model):
     return result if len(result) <= 2048 else value
 
 
-def normalize(raw, *, row_alignment=None, dot_bindings=False):
+def normalize(raw, *, row_alignment=None, dot_bindings=False, allow_joined_paths=False):
     """Modify only named properties in the new bytes; the study artifacts remain frozen.
 
     row_alignment='intent' expresses a requested Row start/end with top/bottom.
     row_alignment='host_default' materializes the validated fallback for a control.
+    Joined paths must have literal separators and resolve to text samples.
     """
     if row_alignment not in (None, "intent", "host_default"):
         raise ValueError("Unrecognized row alignment condition")
@@ -103,7 +118,9 @@ def normalize(raw, *, row_alignment=None, dot_bindings=False):
             changes["row_alignment"] += 1
         if dot_bindings and node["component"] == "Text":
             old = node["content"]
-            new = dot_expression(old, data["value"])
+            new = dot_expression(
+                old, data["value"], allow_joined_paths=allow_joined_paths
+            )
             if new != old:
                 node["content"] = new
                 changes["dot_binding"] += 1

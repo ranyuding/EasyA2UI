@@ -1,0 +1,23 @@
+{
+  "scope": "Same-host first-frame check on the seven saved T08 geometry-replay cards. Only literal-separated references to registered text samples were rewritten.",
+  "paired_first_frames": 7,
+  "rewritten_text_controls": 9,
+  "path_references_in_rewritten_controls": 22,
+  "same_type_single_path_mutation_comparisons": 22,
+  "offline_value_or_reference_mismatches": 0,
+  "original_expression_warnings": 9,
+  "normalized_expression_warnings": 0,
+  "normalized_ready_without_warnings": 7,
+  "matched_registered_leaf_strings_after_rewrite": 35,
+  "frames_with_all_boxes_inside_and_no_overlap": 7,
+  "identical_rgb_pairs": 7,
+  "new_model_calls": 0,
+  "action_clicks": 0,
+  "native_same_instance_updates_observed": 0,
+  "source_sha256": {
+    "baseline_native_registration": "8cc0f840d8ada02f2b0a90a75d86eb6017a6191f752c56e7346c59f4e6a012bd",
+    "baseline_native_capture_summary": "d069caee95b539337fa79ad9859dae8c169fe71acdb0cd0e4f0fdbbfe84ea9f2",
+    "new_native_registration": "2ea2f62d18e3736af79bc4bbc08163e6e6b6a9e9d778ff2c57b8cb62e2c650b4",
+    "new_native_audit": "10eda5444723d7255b1f8519f0440654b7d173b9f56d614a4fa868fdf82e8992"
+  }
+}

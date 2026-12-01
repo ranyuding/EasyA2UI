@@ -100,3 +100,27 @@ def test_preserves_unknown_and_non_concat_expressions(compat):
         "{{ $__dataModel.data.value + ' items' }}",
     ):
         assert compat.dot_expression(value, model) == value
+
+
+def test_joined_paths_only_convert_separated_text_samples_when_enabled(compat):
+    model = {"data": {"first": "周四", "rows": [{"second": "多云"}], "true": "真"}}
+    value = "{{ ${/data/first} + ' · ' + ${/data/rows/0/second} }}"
+    assert compat.dot_expression(value, model) == value
+    assert compat.dot_expression(value, model, allow_joined_paths=True) == (
+        "{{ $__dataModel.data.first + ' · ' + $__dataModel.data.rows[0].second }}"
+    )
+    for unsupported in (
+        "{{ ${/data/first} + ${/data/rows/0/second} }}",
+        "{{ ${/data/first} + '' + ${/data/rows/0/second} }}",
+        "{{ ${/data/first} + ' · ' + ${/data/rows/1/second} }}",
+        "{{ ${/data/first} - ${/data/rows/0/second} }}",
+        "{{ ${/data/first} + ' {x} ' + ${/data/rows/0/second} }}",
+        "{{ ${/data/true} + ' · ' + ${/data/rows/0/second} }}",
+        '{{ ${/data/first} + "it\'s " + ${/data/rows/0/second} }}',
+    ):
+        assert (
+            compat.dot_expression(unsupported, model, allow_joined_paths=True)
+            == unsupported
+        )
+    model["data"]["first"] = 4
+    assert compat.dot_expression(value, model, allow_joined_paths=True) == value
