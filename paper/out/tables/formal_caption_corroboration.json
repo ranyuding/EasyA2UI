@@ -1,0 +1,131 @@
+{
+  "scope": "Independent local OCR on all historical anonymous RGB button crops. The masked visual corroboration covers every emitted button in formal L5 and L6 terminal seats already passing the technical-content check. No raw requests, answers, task IDs or transcripts are exported.",
+  "ocr": {
+    "engine": "Windows.Media.Ocr zh-Hans-CN",
+    "os": "10.0.26200.0",
+    "original_rgb_crops": 247,
+    "source_and_ocr_comparison": {
+      "ellipsis/blank": 14,
+      "ellipsis/other": 16,
+      "no_ellipsis/full_match": 215,
+      "no_ellipsis/other": 2
+    }
+  },
+  "focused": {
+    "distinct_crops": 45,
+    "seats_with_emitted_buttons": {
+      "L5": 29,
+      "L6": 25
+    },
+    "visual_agreement": {
+      "no_ellipsis/no_ellipsis": 40,
+      "ellipsis/ellipsis": 5
+    },
+    "focus_ocr_confirmation": {
+      "full_match": 40,
+      "other": 2,
+      "blank": 3
+    }
+  },
+  "original_visual_plus_masked_visual": {
+    "arm_states": {
+      "L5": {
+        "fail": 148,
+        "pass": 67,
+        "missing": 4
+      },
+      "L6": {
+        "fail": 151,
+        "pass": 65,
+        "missing": 3
+      }
+    },
+    "paired": {
+      "rows": "L6",
+      "columns": "L5",
+      "difference": "L5_minus_L6",
+      "states": {
+        "pass": {
+          "pass": 60,
+          "fail": 5,
+          "missing": 0
+        },
+        "fail": {
+          "pass": 7,
+          "fail": 143,
+          "missing": 1
+        },
+        "missing": {
+          "pass": 0,
+          "fail": 0,
+          "missing": 3
+        }
+      },
+      "pairs_with_both_states_known": 215,
+      "certified_difference_rate": 0.0091324200913242,
+      "certified_difference_family_percentile_ci95": [
+        -0.022323930973734786,
+        0.04110060324242805
+      ],
+      "latent_difference_rate_bounds": [
+        -0.0045662100456621,
+        0.0273972602739726
+      ]
+    }
+  },
+  "offline_ocr_only_on_focused_seats": {
+    "arm_states": {
+      "L5": {
+        "fail": 144,
+        "pass": 67,
+        "missing": 8
+      },
+      "L6": {
+        "fail": 151,
+        "pass": 65,
+        "missing": 3
+      }
+    },
+    "paired": {
+      "rows": "L6",
+      "columns": "L5",
+      "difference": "L5_minus_L6",
+      "states": {
+        "pass": {
+          "pass": 60,
+          "fail": 4,
+          "missing": 1
+        },
+        "fail": {
+          "pass": 7,
+          "fail": 140,
+          "missing": 4
+        },
+        "missing": {
+          "pass": 0,
+          "fail": 0,
+          "missing": 3
+        }
+      },
+      "pairs_with_both_states_known": 211,
+      "certified_difference_rate": 0.0091324200913242,
+      "certified_difference_family_percentile_ci95": [
+        -0.022323930973734786,
+        0.04110060324242805
+      ],
+      "latent_difference_rate_bounds": [
+        -0.0045662100456621,
+        0.045662100456621
+      ]
+    }
+  },
+  "interpretation": "Exact OCR matches support full visible labels. Only an explicit tail marker with a matching proper prefix supports ellipsis by OCR alone. Other transcripts are unresolved. In the focused sensitivities, pass without an emitted button and decisions outside the focus retain their earlier states. Missingness bounds conservatively allow every unresolved seat to vary independently even when identical RGB crops are reused.",
+  "new_generation_model_calls": 0,
+  "new_device_runs": 0,
+  "source_sha256": {
+    "private_joint": "884fd0e1772e489bbf1cba31100785ec7ab36a2774d25423a2727965fbe89a94",
+    "ocr_transcript": "c91344601d6e18ace687ce8824b20bf6daf82a5d75e9221b44027ecb599bcd65",
+    "masked_packet_registration": "e83eaa581059f7729ee93bb213344ed71f7bf7e0fbd2d9fe40a30961bb2a935d",
+    "visual_read": "2d7393a23419f6207801c3f823a0ad3b17fde467d71563e4900710e4ae0ff36e"
+  }
+}
