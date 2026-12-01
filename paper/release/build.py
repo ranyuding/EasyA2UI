@@ -16,6 +16,7 @@ OUT = Path(__file__).resolve().parent / "复现包.zip"
 STUDIES = Path("cardgen-proto/exp/studies")
 CODE_DIRS = ("cardgen-proto/src", "cardgen-proto/rules", "cardgen-proto/exp", "cardgen-proto/tests")
 SUPPLEMENT_REPORTS = {
+    "paper/方案/四档开发集实验口径.md": "92 道真实开发题的四档布局、配对覆盖与耗时",
     "paper/方案/开发十题布局筛选与槽位补强.md": "开发十题的布局筛选与槽位补强",
     "paper/方案/开发八题布局选型对照.md": "另取八个开发题组检验先筛与先选",
     "paper/方案/扩展开发八题共同渲染器诊断.md": "相同几何与字号检查下的选树对照",
@@ -23,6 +24,7 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/六档输出格式负担.md": "六档模型输入用量与实际输出结构",
 }
 SUPPLEMENT_TABLES = {
+    "paper/out/tables/dev92_four_layout_results.json": "四档开发集的分层计数、同题胜负和请求账本",
     "paper/out/tables/extension20_deepseek_reference.json": "跨模型扩展集 20 题的 DeepSeek 同题基线",
     "paper/out/tables/formal_subday_countdown.json": "原请求明确要求时分秒时的原件和真机首帧核查",
     "paper/out/tables/six_arm_tariff_estimate.json": "按官网峰谷时段复算六档已计量请求的美元报价",

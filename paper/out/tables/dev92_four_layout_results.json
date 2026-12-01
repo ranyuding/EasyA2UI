@@ -1,0 +1,718 @@
+{
+  "scope": "Technical comparison on the fixed development cohort with a post-hoc candidate revision",
+  "cohorts": {
+    "all": {
+      "assigned": 92,
+      "families": 86,
+      "arms": {
+        "L5": {
+          "pass": 41,
+          "fail": 38,
+          "unknown": 13,
+          "non_passing_reasons": {
+            "rejected": 38,
+            "upstream_unavailable": 13
+          },
+          "layout_ms_observed": 79,
+          "layout_ms_median": 2385.792,
+          "model_calls": {
+            "observed": 79,
+            "sum": 79
+          },
+          "total_tokens": {
+            "observed": 79,
+            "sum": 34004
+          }
+        },
+        "L5b": {
+          "pass": 37,
+          "fail": 41,
+          "unknown": 14,
+          "non_passing_reasons": {
+            "rejected": 41,
+            "transport_unknown": 1,
+            "upstream_unavailable": 13
+          },
+          "layout_ms_observed": 78,
+          "layout_ms_median": 2194.032,
+          "model_calls": {
+            "observed": 79,
+            "sum": 68
+          },
+          "total_tokens": {
+            "observed": 78,
+            "sum": 34373
+          }
+        },
+        "L5c": {
+          "pass": 38,
+          "fail": 40,
+          "unknown": 14,
+          "non_passing_reasons": {
+            "rejected": 40,
+            "transport_unknown": 1,
+            "upstream_unavailable": 13
+          },
+          "layout_ms_observed": 78,
+          "layout_ms_median": 5.6365,
+          "model_calls": {
+            "observed": 79,
+            "sum": 20
+          },
+          "total_tokens": {
+            "observed": 78,
+            "sum": 7904
+          }
+        },
+        "L6": {
+          "pass": 45,
+          "fail": 34,
+          "unknown": 13,
+          "non_passing_reasons": {
+            "rejected": 34,
+            "upstream_unavailable": 13
+          },
+          "layout_ms_observed": 79,
+          "layout_ms_median": 4.899,
+          "model_calls": {
+            "observed": 79,
+            "sum": 0
+          },
+          "total_tokens": {
+            "observed": 79,
+            "sum": 0
+          }
+        }
+      },
+      "pairs": {
+        "L5b_minus_L5": {
+          "n_known": 78,
+          "n_unknown": 14,
+          "paired_table": {
+            "both_fail": 35,
+            "right_only": 3,
+            "left_only": 6,
+            "both_pass": 34
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.18478260869565216,
+            0.10869565217391304
+          ]
+        },
+        "L5c_minus_L5": {
+          "n_known": 78,
+          "n_unknown": 14,
+          "paired_table": {
+            "both_fail": 35,
+            "right_only": 3,
+            "left_only": 5,
+            "both_pass": 35
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.17391304347826086,
+            0.11956521739130435
+          ]
+        },
+        "L6_minus_L5": {
+          "n_known": 79,
+          "n_unknown": 13,
+          "paired_table": {
+            "both_fail": 34,
+            "right_only": 4,
+            "left_only": 0,
+            "both_pass": 41
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.09782608695652174,
+            0.18478260869565216
+          ]
+        },
+        "L5c_minus_L5b": {
+          "n_known": 78,
+          "n_unknown": 14,
+          "paired_table": {
+            "both_fail": 40,
+            "right_only": 1,
+            "left_only": 0,
+            "both_pass": 37
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.14130434782608695,
+            0.16304347826086957
+          ]
+        },
+        "L6_minus_L5b": {
+          "n_known": 78,
+          "n_unknown": 14,
+          "paired_table": {
+            "both_fail": 34,
+            "right_only": 7,
+            "left_only": 0,
+            "both_pass": 37
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.06521739130434782,
+            0.22826086956521738
+          ]
+        },
+        "L6_minus_L5c": {
+          "n_known": 78,
+          "n_unknown": 14,
+          "paired_table": {
+            "both_fail": 34,
+            "right_only": 6,
+            "left_only": 0,
+            "both_pass": 38
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.07608695652173914,
+            0.21739130434782608
+          ]
+        }
+      },
+      "L6_coverage_relative_to_L5": "unknown_pairs_remain"
+    },
+    "2x2": {
+      "assigned": 70,
+      "families": 65,
+      "arms": {
+        "L5": {
+          "pass": 35,
+          "fail": 27,
+          "unknown": 8,
+          "non_passing_reasons": {
+            "rejected": 27,
+            "upstream_unavailable": 8
+          },
+          "layout_ms_observed": 62,
+          "layout_ms_median": 2373.364,
+          "model_calls": {
+            "observed": 62,
+            "sum": 62
+          },
+          "total_tokens": {
+            "observed": 62,
+            "sum": 23626
+          }
+        },
+        "L5b": {
+          "pass": 32,
+          "fail": 29,
+          "unknown": 9,
+          "non_passing_reasons": {
+            "rejected": 29,
+            "transport_unknown": 1,
+            "upstream_unavailable": 8
+          },
+          "layout_ms_observed": 61,
+          "layout_ms_median": 2213.818,
+          "model_calls": {
+            "observed": 62,
+            "sum": 60
+          },
+          "total_tokens": {
+            "observed": 61,
+            "sum": 29368
+          }
+        },
+        "L5c": {
+          "pass": 32,
+          "fail": 29,
+          "unknown": 9,
+          "non_passing_reasons": {
+            "rejected": 29,
+            "transport_unknown": 1,
+            "upstream_unavailable": 8
+          },
+          "layout_ms_observed": 61,
+          "layout_ms_median": 5.764,
+          "model_calls": {
+            "observed": 62,
+            "sum": 20
+          },
+          "total_tokens": {
+            "observed": 61,
+            "sum": 7904
+          }
+        },
+        "L6": {
+          "pass": 37,
+          "fail": 25,
+          "unknown": 8,
+          "non_passing_reasons": {
+            "rejected": 25,
+            "upstream_unavailable": 8
+          },
+          "layout_ms_observed": 62,
+          "layout_ms_median": 3.6775,
+          "model_calls": {
+            "observed": 62,
+            "sum": 0
+          },
+          "total_tokens": {
+            "observed": 62,
+            "sum": 0
+          }
+        }
+      },
+      "pairs": {
+        "L5b_minus_L5": {
+          "n_known": 61,
+          "n_unknown": 9,
+          "paired_table": {
+            "both_fail": 26,
+            "right_only": 1,
+            "left_only": 3,
+            "both_pass": 31
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.15714285714285714,
+            0.08571428571428572
+          ]
+        },
+        "L5c_minus_L5": {
+          "n_known": 61,
+          "n_unknown": 9,
+          "paired_table": {
+            "both_fail": 26,
+            "right_only": 1,
+            "left_only": 3,
+            "both_pass": 31
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.15714285714285714,
+            0.08571428571428572
+          ]
+        },
+        "L6_minus_L5": {
+          "n_known": 62,
+          "n_unknown": 8,
+          "paired_table": {
+            "both_fail": 25,
+            "right_only": 2,
+            "left_only": 0,
+            "both_pass": 35
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.08571428571428572,
+            0.14285714285714285
+          ]
+        },
+        "L5c_minus_L5b": {
+          "n_known": 61,
+          "n_unknown": 9,
+          "paired_table": {
+            "both_fail": 29,
+            "right_only": 0,
+            "left_only": 0,
+            "both_pass": 32
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.12857142857142856,
+            0.12857142857142856
+          ]
+        },
+        "L6_minus_L5b": {
+          "n_known": 61,
+          "n_unknown": 9,
+          "paired_table": {
+            "both_fail": 25,
+            "right_only": 4,
+            "left_only": 0,
+            "both_pass": 32
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.05714285714285714,
+            0.18571428571428572
+          ]
+        },
+        "L6_minus_L5c": {
+          "n_known": 61,
+          "n_unknown": 9,
+          "paired_table": {
+            "both_fail": 25,
+            "right_only": 4,
+            "left_only": 0,
+            "both_pass": 32
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.05714285714285714,
+            0.18571428571428572
+          ]
+        }
+      },
+      "L6_coverage_relative_to_L5": "unknown_pairs_remain"
+    },
+    "2x4": {
+      "assigned": 22,
+      "families": 21,
+      "arms": {
+        "L5": {
+          "pass": 6,
+          "fail": 11,
+          "unknown": 5,
+          "non_passing_reasons": {
+            "rejected": 11,
+            "upstream_unavailable": 5
+          },
+          "layout_ms_observed": 17,
+          "layout_ms_median": 2639.938,
+          "model_calls": {
+            "observed": 17,
+            "sum": 17
+          },
+          "total_tokens": {
+            "observed": 17,
+            "sum": 10378
+          }
+        },
+        "L5b": {
+          "pass": 5,
+          "fail": 12,
+          "unknown": 5,
+          "non_passing_reasons": {
+            "rejected": 12,
+            "upstream_unavailable": 5
+          },
+          "layout_ms_observed": 17,
+          "layout_ms_median": 0.111,
+          "model_calls": {
+            "observed": 17,
+            "sum": 8
+          },
+          "total_tokens": {
+            "observed": 17,
+            "sum": 5005
+          }
+        },
+        "L5c": {
+          "pass": 6,
+          "fail": 11,
+          "unknown": 5,
+          "non_passing_reasons": {
+            "rejected": 11,
+            "upstream_unavailable": 5
+          },
+          "layout_ms_observed": 17,
+          "layout_ms_median": 0.105,
+          "model_calls": {
+            "observed": 17,
+            "sum": 0
+          },
+          "total_tokens": {
+            "observed": 17,
+            "sum": 0
+          }
+        },
+        "L6": {
+          "pass": 8,
+          "fail": 9,
+          "unknown": 5,
+          "non_passing_reasons": {
+            "rejected": 9,
+            "upstream_unavailable": 5
+          },
+          "layout_ms_observed": 17,
+          "layout_ms_median": 10.681,
+          "model_calls": {
+            "observed": 17,
+            "sum": 0
+          },
+          "total_tokens": {
+            "observed": 17,
+            "sum": 0
+          }
+        }
+      },
+      "pairs": {
+        "L5b_minus_L5": {
+          "n_known": 17,
+          "n_unknown": 5,
+          "paired_table": {
+            "both_fail": 9,
+            "right_only": 2,
+            "left_only": 3,
+            "both_pass": 3
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.2727272727272727,
+            0.18181818181818182
+          ]
+        },
+        "L5c_minus_L5": {
+          "n_known": 17,
+          "n_unknown": 5,
+          "paired_table": {
+            "both_fail": 9,
+            "right_only": 2,
+            "left_only": 2,
+            "both_pass": 4
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.22727272727272727,
+            0.22727272727272727
+          ]
+        },
+        "L6_minus_L5": {
+          "n_known": 17,
+          "n_unknown": 5,
+          "paired_table": {
+            "both_fail": 9,
+            "right_only": 2,
+            "left_only": 0,
+            "both_pass": 6
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.13636363636363635,
+            0.3181818181818182
+          ]
+        },
+        "L5c_minus_L5b": {
+          "n_known": 17,
+          "n_unknown": 5,
+          "paired_table": {
+            "both_fail": 11,
+            "right_only": 1,
+            "left_only": 0,
+            "both_pass": 5
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.18181818181818182,
+            0.2727272727272727
+          ]
+        },
+        "L6_minus_L5b": {
+          "n_known": 17,
+          "n_unknown": 5,
+          "paired_table": {
+            "both_fail": 9,
+            "right_only": 3,
+            "left_only": 0,
+            "both_pass": 5
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.09090909090909091,
+            0.36363636363636365
+          ]
+        },
+        "L6_minus_L5c": {
+          "n_known": 17,
+          "n_unknown": 5,
+          "paired_table": {
+            "both_fail": 9,
+            "right_only": 2,
+            "left_only": 0,
+            "both_pass": 6
+          },
+          "effect": null,
+          "effect_bounds": [
+            -0.13636363636363635,
+            0.3181818181818182
+          ]
+        }
+      },
+      "L6_coverage_relative_to_L5": "unknown_pairs_remain"
+    }
+  },
+  "schema": "development92-four-layout-v1",
+  "source_sha256": {
+    "inputs": "141276011f096fbf7ce6cd5a220603fda2ddfb18dc5b9464eab89c93f1fd05df",
+    "experiment_registration": "98ce2dd415487d851c59a2b6362b24fc17b02ef857c1e456fac32c83a1a7914b",
+    "original_completed": "fca4df03be4b10b47cb8e619057f5825ca1001df8c92a5fffe16aaf24676104d",
+    "program_replay_summary": "b891e758dc8b95eb990f8f58afe0c92fc257e0a63d9fad81b2f787b12ce4be1c",
+    "catalog_delta": "e570f8159d5002156b4b5ef4c6ec4aa5ec9cab18d8bb1a8529bd66684bf3c692"
+  },
+  "original_technical": {
+    "L5": {
+      "pass": 41,
+      "fail": 38,
+      "unknown": 13,
+      "non_passing_reasons": {
+        "rejected": 38,
+        "upstream_unavailable": 13
+      },
+      "layout_ms_observed": 79,
+      "layout_ms_median": 2385.792,
+      "model_calls": {
+        "observed": 79,
+        "sum": 79
+      },
+      "total_tokens": {
+        "observed": 79,
+        "sum": 34004
+      }
+    },
+    "L5b": {
+      "pass": 36,
+      "fail": 42,
+      "unknown": 14,
+      "non_passing_reasons": {
+        "rejected": 42,
+        "transport_unknown": 1,
+        "upstream_unavailable": 13
+      },
+      "layout_ms_observed": 78,
+      "layout_ms_median": 2169.148,
+      "model_calls": {
+        "observed": 79,
+        "sum": 66
+      },
+      "total_tokens": {
+        "observed": 78,
+        "sum": 33609
+      }
+    },
+    "L5c": {
+      "pass": 37,
+      "fail": 41,
+      "unknown": 14,
+      "non_passing_reasons": {
+        "rejected": 41,
+        "transport_unknown": 1,
+        "upstream_unavailable": 13
+      },
+      "layout_ms_observed": 78,
+      "layout_ms_median": 5.6365,
+      "model_calls": {
+        "observed": 79,
+        "sum": 20
+      },
+      "total_tokens": {
+        "observed": 78,
+        "sum": 7904
+      }
+    },
+    "L6": {
+      "pass": 44,
+      "fail": 35,
+      "unknown": 13,
+      "non_passing_reasons": {
+        "rejected": 35,
+        "upstream_unavailable": 13
+      },
+      "layout_ms_observed": 79,
+      "layout_ms_median": 6.187,
+      "model_calls": {
+        "observed": 79,
+        "sum": 0
+      },
+      "total_tokens": {
+        "observed": 79,
+        "sum": 0
+      }
+    }
+  },
+  "layout_verdict_transitions": {
+    "L5": {
+      "fail/fail": 38,
+      "pass/pass": 41,
+      "unknown/unknown": 13
+    },
+    "L5b": {
+      "fail/fail": 41,
+      "fail/pass": 1,
+      "pass/pass": 36,
+      "unknown/unknown": 14
+    },
+    "L5c": {
+      "fail/fail": 40,
+      "fail/pass": 1,
+      "pass/pass": 37,
+      "unknown/unknown": 14
+    },
+    "L6": {
+      "fail/fail": 34,
+      "fail/pass": 1,
+      "pass/pass": 44,
+      "unknown/unknown": 13
+    }
+  },
+  "l5c_distinct_feasible": [
+    [
+      0,
+      40
+    ],
+    [
+      1,
+      19
+    ],
+    [
+      2,
+      20
+    ]
+  ],
+  "logical_calls_by_phase_and_origin": [
+    {
+      "phase": "pick",
+      "origin": "batch_reuse",
+      "count": 18
+    },
+    {
+      "phase": "pick",
+      "origin": "historical",
+      "count": 11
+    },
+    {
+      "phase": "pick",
+      "origin": "new",
+      "count": 57
+    },
+    {
+      "phase": "pick",
+      "origin": "sealed_transport_unknown",
+      "count": 2
+    },
+    {
+      "phase": "plan",
+      "origin": "batch_reuse",
+      "count": 1
+    },
+    {
+      "phase": "plan",
+      "origin": "historical",
+      "count": 16
+    },
+    {
+      "phase": "plan",
+      "origin": "new",
+      "count": 75
+    },
+    {
+      "phase": "structure",
+      "origin": "batch_reuse",
+      "count": 1
+    },
+    {
+      "phase": "structure",
+      "origin": "historical",
+      "count": 13
+    },
+    {
+      "phase": "structure",
+      "origin": "new",
+      "count": 65
+    }
+  ],
+  "new_physical_summary": {
+    "with_provider_receipt": 197,
+    "unique_intents_without_response": 1,
+    "metered_tokens": 201404
+  }
+}
