@@ -215,7 +215,7 @@ def test_exactly_one_acknowledged_update_on_original_surface(specimen):
 
 
 def test_real_capture_evidence_route_verifies_native_binding(specimen):
-    assert specimen(through_endpoint=True) is None
+    assert specimen(through_endpoint=True) == ({}, {})
     with pytest.raises(ValueError):
         specimen(
             through_endpoint=True, amend_trace=lambda t: t.update(acknowledged=False)

@@ -233,8 +233,8 @@ def specimen(tmp_path):
 
 
 def test_confirmed_foreground_arrival_through_endpoint(specimen):
-    assert specimen(through_endpoint=True) is None
-    assert specimen(through_endpoint=True, handler={"call": "open.simple"}) is None
+    assert specimen(through_endpoint=True) == ({}, {})
+    assert specimen(through_endpoint=True, handler={"call": "open.simple"}) == ({}, {})
     with pytest.raises(ValueError):
         specimen(
             through_endpoint=True,

@@ -225,7 +225,9 @@ def _is_native_action(record):
     )
 
 
-def _observations(roster, artifacts, obligations, ledger, manifest, claims):
+def _observations(
+    roster, artifacts, obligations, ledger, manifest, claims, *, defer_visual=False
+):
     if ledger is None:
         return {}
     object_fields(ledger, {"schema", *manifest, "checks"}, "independent review ledger")
@@ -278,6 +280,9 @@ def _observations(roster, artifacts, obligations, ledger, manifest, claims):
             )
         elif record["scope_evidence"] is not None:
             raise ValueError("Single-checkpoint review does not need a reuse decision")
+        if defer_visual and dim == "visual":
+            # A sealed visual ballot first has to be reconciled with a second reviewer.
+            continue
         for arm, point in targets:
             key = case, arm, point, dim, ident
             if key in results:
@@ -328,9 +333,21 @@ def _register_missing_bindings(rows, artifacts, obligations, observed):
     return failures
 
 
-def _adjudicate(plan, outcomes, run_sha256, requirements, reviews, estimate_interval):
+def _adjudicate(
+    plan,
+    outcomes,
+    run_sha256,
+    requirements,
+    reviews,
+    estimate_interval,
+    *,
+    assignments=None,
+    check_proofs=None,
+):
     plan_sha256 = runner.digest(plan)
-    roster, rows, artifacts = _assignments(plan, outcomes)
+    roster, rows, artifacts = (
+        assignments if assignments is not None else _assignments(plan, outcomes)
+    )
     claims = {}
     obligations = _obligations(roster, plan_sha256, requirements, claims)
     manifest = {
@@ -340,7 +357,19 @@ def _adjudicate(plan, outcomes, run_sha256, requirements, reviews, estimate_inte
         if requirements is not None
         else None,
     }
-    observed = _observations(roster, artifacts, obligations, reviews, manifest, claims)
+    observed = _observations(
+        roster,
+        artifacts,
+        obligations,
+        reviews,
+        manifest,
+        claims,
+        defer_visual=plan["purpose"] == "confirmation",
+    )
+    visual_resolution = {}
+    if check_proofs is not None:
+        verified_visual, visual_resolution = check_proofs()
+        observed.update(verified_visual)
     missing_bindings = _register_missing_bindings(
         rows, artifacts, obligations, observed
     )
@@ -396,6 +425,7 @@ def _adjudicate(plan, outcomes, run_sha256, requirements, reviews, estimate_inte
         "pairs": pairs,
         "delivery_count_bounds": bounds,
         "dimensions": dimensions,
+        "visual_review_resolution": visual_resolution,
         "missing_required_binding_references": missing_bindings,
         "terminal_wall_ms": latency,
         "terminal_wall_ms_right_minus_left": matched_latency,
@@ -662,7 +692,14 @@ def _check_proof_files(root, requirements, reviews, *, captures=None):
                 if dim in case:
                     load(case[dim]["evidence"])
     if reviews is None:
-        return
+        return {}, {}
+    visual = None
+    if captures is not None and any(
+        record["dimension"] == "visual" for record in reviews["checks"]
+    ):
+        from .formal_visual_resolution import VisualResolution
+
+        visual = VisualResolution()
     for record in reviews["checks"]:
         raw = load(record["evidence"])
         if captures is not None and record["dimension"] == "bindings":
@@ -682,21 +719,26 @@ def _check_proof_files(root, requirements, reviews, *, captures=None):
                     "Native trace needs an independently registered required action route"
                 )
             verify_action(record, raw, reviews, captures, load, route)
-        if captures is not None and record["dimension"] in {"native_frame", "visual"}:
+        if captures is not None and record["dimension"] == "native_frame":
+            _check_capture_proof(record, raw, *captures, root)
+        if visual is not None and record["dimension"] == "visual":
+            if record["evidence"]["kind"] == "independent_adjudication":
+                visual.add_adjudication(record, raw, reviews, captures)
+                continue
             proof = _check_capture_proof(record, raw, *captures, root)
-            if proof is not None:
-                capture_root, _, rows = captures
-                target = record["targets"][0]
-                row = rows[record["case_id"], target["arm"], target["checkpoint"]]
-                _check_visual_lineage(
-                    record,
-                    proof,
-                    reviews,
-                    originals,
-                    lambda row=row, capture_root=capture_root: blinded_sha(
-                        capture_root, row["screenshot_ref"], row["screenshot_sha256"]
-                    ),
-                )
+            capture_root, _, rows = captures
+            target = record["targets"][0]
+            row = rows[record["case_id"], target["arm"], target["checkpoint"]]
+            _check_visual_lineage(
+                record,
+                proof,
+                reviews,
+                originals,
+                lambda row=row, capture_root=capture_root: blinded_sha(
+                    capture_root, row["screenshot_ref"], row["screenshot_sha256"]
+                ),
+            )
+            visual.add_vote(record, proof)
         if record["scope_evidence"] is not None:
             expected = {
                 "schema": SCOPE_SCHEMA,
@@ -712,6 +754,29 @@ def _check_proof_files(root, requirements, reviews, *, captures=None):
                 raise ValueError(
                     "Independent scope decision does not authorize this reuse"
                 )
+    return visual.resolve() if visual is not None else ({}, {})
+
+
+def _merge_review_ledgers(ledgers):
+    if not ledgers:
+        return None
+    fields = {"schema", "plan_sha256", "run_sha256", "requirements_sha256", "checks"}
+    header = {
+        key: value
+        for key, value in object_fields(ledgers[0], fields, "review ledger").items()
+        if key != "checks"
+    }
+    checks = []
+    for ledger in ledgers:
+        object_fields(ledger, fields, "review ledger")
+        if not isinstance(ledger["checks"], list) or any(
+            ledger[key] != value for key, value in header.items()
+        ):
+            raise ValueError(
+                "Review ledgers use different scope or a different checklist"
+            )
+        checks.extend(ledger["checks"])
+    return {**header, "checks": checks}
 
 
 def load_registered_adjudication(
@@ -722,6 +787,7 @@ def load_registered_adjudication(
     evidence_root,
     requirements=None,
     reviews=None,
+    additional_reviews=(),
     captures: tuple[Path, str] | None = None,
     estimate_interval=True,
 ):
@@ -770,10 +836,10 @@ def load_registered_adjudication(
     frozen_evaluation = plan.get("evaluation_sha256")
     if frozen_evaluation != evaluation_signature():
         raise ValueError("Evaluation code differs from the pre-registered freeze")
-    req_ledger, review_ledger = read(requirements), read(reviews)
-    report, graded = _adjudicate(
-        plan, outcomes, run_sha256, req_ledger, review_ledger, estimate_interval
-    )
+    req_ledger = read(requirements)
+    sources = [spec for spec in (reviews, *additional_reviews) if spec is not None]
+    review_ledger = _merge_review_ledgers([read(spec) for spec in sources])
+    assignments = _assignments(plan, outcomes)
     capture_context = None
     if captures is not None:
         from .formal_capture import read_captures
@@ -787,17 +853,11 @@ def load_registered_adjudication(
                 "Capture directory is outside the independent evidence root"
             )
         observed_captures = read_captures(capture_root, manifest_sha256=capture_sha)
-        artifacts = {
-            (case, row["arm"], point): row.get(point + "_native_sha256")
-            for case, row in graded
-            for point in CHECKPOINTS
-        }
         capture_rows = _verified_capture_rows(
-            observed_captures, plan, plan_sha256, run_sha256, artifacts
+            observed_captures, plan, plan_sha256, run_sha256, assignments[2]
         )
         if plan["purpose"] == "confirmation":
             capture_context = (capture_root, capture_sha, capture_rows)
-        report["capture_manifest_sha256"] = capture_sha
     elif plan["purpose"] == "confirmation" and any(
         record["dimension"] in {"native_frame", "visual", "bindings"}
         or _is_native_action(record)
@@ -806,12 +866,30 @@ def load_registered_adjudication(
         raise ValueError(
             "An independently pinned capture manifest is required for this review"
         )
-    _check_proof_files(root, req_ledger, review_ledger, captures=capture_context)
+
+    def verify_proofs():
+        return _check_proof_files(
+            root, req_ledger, review_ledger, captures=capture_context
+        )
+
+    report, graded = _adjudicate(
+        plan,
+        outcomes,
+        run_sha256,
+        req_ledger,
+        review_ledger,
+        estimate_interval,
+        assignments=assignments,
+        check_proofs=verify_proofs,
+    )
+    if captures is not None:
+        report["capture_manifest_sha256"] = captures[1]
     report.update(
         execution_verified=True,
         evidence_verified=req_ledger is not None or review_ledger is not None,
         transport_origin=origin,
         evaluation_sha256=frozen_evaluation,
+        review_ledger_sha256=[pin for _, pin in sources],
         cache_diagnostics=cache,
         terminal_diagnostics=timing_diagnostics.summarize(plan["roster"], graded),
     )

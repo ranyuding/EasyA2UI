@@ -62,6 +62,7 @@ def evaluation_signature():
         here / "formal_cli.py",
         here / "formal_capture.py",
         here / "formal_visual.py",
+        here / "formal_visual_resolution.py",
         here / "formal_review_page.py",
         here / "formal_review_page.html",
         here / "cache_diagnostics.py",

@@ -12,6 +12,7 @@ from six_arms.fair_confirmation import (
     formal_execute,
     formal_prepare,
     formal_visual,
+    formal_visual_resolution,
     runner,
     test_formal_prepare,
 )
@@ -612,7 +613,54 @@ def pinned_capture(tmp_path, monkeypatch, plan):
     vote_file = evidence / visual["evidence"]["ref"]
     vote = json.loads(vote_file.read_bytes())
 
-    def adjudicate_captures(*, use_pin=True):
+    def collect_other_vote(*, reviewer="reviewer-b", status="pass"):
+        other_packet, other_binding = (
+            tmp_path / f"packet-{reviewer}",
+            tmp_path / f"key-{reviewer}.json",
+        )
+        other = formal_visual._publish(
+            manifest,
+            capture_root,
+            other_packet,
+            other_binding,
+            capture_pin,
+            separate_checkpoints=False,
+        )
+        (entry,) = json.loads((other_packet / "manifest.json").read_bytes())["items"]
+        submitted = tmp_path / f"response-{reviewer}.json"
+        raw = json.dumps(
+            {
+                "schema": formal_visual.VOTES_SCHEMA,
+                "reviewer_id": reviewer,
+                "independent": True,
+                "packet_sha256": other["packet_sha256"],
+                "votes": [
+                    {
+                        "id": entry["id"],
+                        "status": status,
+                        "reason": "synthetic observation",
+                        "allow_exact_reuse": False,
+                    }
+                ],
+            }
+        ).encode()
+        submitted.write_bytes(raw)
+        imported = formal_visual.import_votes(
+            other_packet,
+            other_binding,
+            submitted,
+            evidence,
+            binding_sha256=other["binding_sha256"],
+            submission_sha256=sha256(raw),
+            reviewer_id=reviewer,
+            requirements_sha256=None,
+        )
+        sealed = json.dumps(imported).encode()
+        output = evidence / f"review-{reviewer}.json"
+        output.write_bytes(sealed)
+        return output, sha256(sealed)
+
+    def adjudicate_captures(*, use_pin=True, extra=()):
         vote_bytes = json.dumps(vote).encode()
         vote_file.write_bytes(vote_bytes)
         visual["evidence"]["sha256"] = sha256(vote_bytes)
@@ -625,19 +673,23 @@ def pinned_capture(tmp_path, monkeypatch, plan):
             run_sha256=RUN,
             evidence_root=evidence,
             reviews=(review_path, sha256(review_bytes)),
+            additional_reviews=extra,
             captures=(capture_root, capture_pin) if use_pin else None,
             estimate_interval=False,
         )
 
     return SimpleNamespace(
         run=adjudicate_captures,
+        plan=plan,
         row=observed,
         native=native,
         vote=vote,
+        vote_file=vote_file,
         manifest=manifest,
         pin=capture_pin,
         capture_root=capture_root,
         import_folder=vote_file.parent,
+        collect_other_vote=collect_other_vote,
     )
 
 
@@ -653,8 +705,89 @@ def test_formal_native_and_visual_require_pinned_captures_and_keep_failed_slots(
         "pass": 1,
         "unknown": 1,
     }
-    assert report["dimensions"]["L4"]["final"]["visual"] == {"pass": 1, "unknown": 1}
+    assert report["dimensions"]["L4"]["final"]["visual"] == {"unknown": 2}
+    assert report["visual_review_resolution"]["single_vote"] == 1
     assert report["delivery_count_bounds"]["L4"]["final"] == [0, 2]
+
+
+@pytest.mark.parametrize(
+    ("second", "expected"),
+    [
+        ("pass", {"pass": 1, "unknown": 1}),
+        ("fail", {"unknown": 2}),
+    ],
+)
+def test_independent_visual_manifests_on_one_capture_follow_the_pair(
+    pinned_capture, second, expected
+):
+    extra = pinned_capture.collect_other_vote(status=second)
+    report = pinned_capture.run(extra=[extra])
+    assert report["dimensions"]["L4"]["final"]["visual"] == expected
+    assert report["review_ledger_sha256"][-1] == extra[1]
+    assert (
+        report["visual_review_resolution"][
+            "agreement" if second == "pass" else "disagreement"
+        ]
+        == 1
+    )
+
+
+def test_third_visual_decision_resolves_disagreement_in_registered_score(
+    pinned_capture,
+):
+    second = pinned_capture.collect_other_vote(status="fail")
+    pinned_capture.run(extra=[second])
+    (second_vote,) = json.loads(second[0].read_bytes())["checks"]
+    decision = review("visual", status="fail", kind="independent_adjudication")
+    row = pinned_capture.row
+    raw = json.dumps(
+        {
+            **{
+                key: row[key]
+                for key in (
+                    "case_id",
+                    "arm",
+                    "checkpoint",
+                    "source_sha256",
+                    "artifact_sha256",
+                    "screenshot_sha256",
+                    "tree_sha256",
+                )
+            },
+            "schema": formal_visual_resolution.SCHEMA,
+            "plan_sha256": digest(pinned_capture.plan),
+            "run_sha256": RUN,
+            "requirements_sha256": None,
+            "capture_manifest_sha256": pinned_capture.pin,
+            "status": "fail",
+            "reviewer_id": "reviewer-c",
+            "independent": True,
+            "reason": "synthetic layout mismatch",
+            "vote_evidence_sha256": sorted(
+                [
+                    sha256(pinned_capture.vote_file.read_bytes()),
+                    second_vote["evidence"]["sha256"],
+                ]
+            ),
+        }
+    ).encode()
+    evidence = pinned_capture.capture_root.parent
+    (evidence / "decision.json").write_bytes(raw)
+    decision["evidence"].update(ref="decision.json", sha256=sha256(raw))
+    sealed = json.dumps(ledger(pinned_capture.plan, None, [decision])).encode()
+    decision_path = evidence / "third-review.json"
+    decision_path.write_bytes(sealed)
+    report = pinned_capture.run(extra=[(decision_path, sha256(sealed)), second])
+    assert report["dimensions"]["L4"]["final"]["visual"] == {"fail": 1, "unknown": 1}
+    assert report["visual_review_resolution"]["adjudicated"] == 1
+
+
+def test_separate_blind_manifests_from_one_reviewer_cannot_complete_the_pair(
+    pinned_capture,
+):
+    extra = pinned_capture.collect_other_vote(reviewer="REVIEWER-A")
+    with pytest.raises(ValueError, match="reviewer|original"):
+        pinned_capture.run(extra=[extra])
 
 
 def test_formal_visual_rejects_capture_only_proof(pinned_capture):

@@ -220,6 +220,7 @@ def replay(
     evidence_root=None,
     requirements=None,
     reviews=None,
+    additional_reviews=(),
     captures=None,
 ):
     execution, rows = formal_execute.read_completed(
@@ -252,6 +253,7 @@ def replay(
             evidence_root=evidence_root,
             requirements=requirements,
             reviews=reviews,
+            additional_reviews=additional_reviews,
             captures=captures,
             estimate_interval=False,
         )
@@ -278,17 +280,25 @@ def main():
     for name in ("requirements", "reviews", "captures"):
         parser.add_argument("--" + name, type=Path)
         parser.add_argument("--" + name + "-sha")
+    parser.add_argument(
+        "--review-ledger",
+        nargs=2,
+        action="append",
+        default=[],
+        metavar=("PATH", "SHA256"),
+    )
     args = parser.parse_args()
     ledgers = {
         name: _manifest(args, name) for name in ("requirements", "reviews", "captures")
     }
-    if args.evidence_root is None and any(ledgers.values()):
+    if args.evidence_root is None and (any(ledgers.values()) or args.review_ledger):
         parser.error("Review evidence requires an independent evidence root")
     result = replay(
         args.run.resolve(strict=True),
         args.plan_sha,
         args.run_sha,
         evidence_root=args.evidence_root,
+        additional_reviews=args.review_ledger,
         **ledgers,
     )
     print(json.dumps(result, indent=2, sort_keys=True))

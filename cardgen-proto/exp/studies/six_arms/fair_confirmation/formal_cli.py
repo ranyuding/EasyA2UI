@@ -96,6 +96,13 @@ def main():
     score.add_argument("--requirements-sha")
     score.add_argument("--reviews", type=Path)
     score.add_argument("--reviews-sha")
+    score.add_argument(
+        "--review-ledger",
+        nargs=2,
+        action="append",
+        default=[],
+        metavar=("PATH", "SHA256"),
+    )
     score.add_argument("--captures", type=Path)
     score.add_argument("--captures-sha")
     args = cli.parse_args()
@@ -215,6 +222,7 @@ def main():
             evidence_root=args.evidence_root,
             requirements=_manifest(args, "requirements"),
             reviews=_manifest(args, "reviews"),
+            additional_reviews=args.review_ledger,
             captures=_manifest(args, "captures"),
         )
     print(json.dumps(receipt, sort_keys=True, allow_nan=False))
