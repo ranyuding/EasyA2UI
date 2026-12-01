@@ -114,6 +114,13 @@ def render():
     ]
     retained_technical = retained["terminal_outcomes"]["technical"]["arms"]
     retained_joint = retained["terminal_outcomes"]["four_item"]["arms"]
+    exact_content = table("formal_l56_content_match")["content_identity"]["equal"]
+    exact_tech = exact_content["technical"]["confirmed_pass"]
+    exact_joint = exact_content["four_item"]["confirmed_pass"]
+    exact_time = (
+        exact_content["elapsed_and_metered_savings_L6"]["executor_median_ms_saved"]
+        / 1000
+    )
     retained_saved = (
         retained["paired_resources"]["L6_vs_L5"]["executor_median_ms_saved"] / 1000
     )
@@ -149,6 +156,7 @@ def render():
 - **几何计算。** 固定相同内容与布局树的 {fixed["tasks"]} 题上，模型和程序的技术通过为 {fixed_final["model"]["technical"]["pass"]} 和 {fixed_final["program"]["technical"]["pass"]} 题，三项联合为 {fixed_final["model"]["joint"]["pass"]} 和 {fixed_final["program"]["joint"]["pass"]} 题。程序使用冻结的参考字体测量器。该对照支持把已定结构的尺寸与位置计算交给程序。[同树对照](../out/tables/fixed_geometry_content.json)
 - **结构取舍。** L5 技术通过数最高，L6 逐题中位快 {time_saved:.3f} 秒。事后同时限制执行时间 5 秒及每题 4,000 token 时，L5 和 L6 已确认的四项联合达标分别为 {cap["confirmed"]["L5"]} 和 {cap["confirmed"]["L6"]} 题。预算分析使用既有回执，耗时和用量按当时实际执行计量。[同题耗时](../out/tables/paired_resource_differences.json) · [双上限分析](../out/tables/formal_joint_resource_caps.json)
 - **修复适用范围。** {repair["seats"]} 个由共同程序修复救回的技术通过件中，{repair["post_repair_content_outcomes"]["both_pass"]} 个同时满足参考值覆盖和数值出处。所有救回件的这两项计数及状态在修复前后相同。[修复与内容回执](../out/tables/formal_repair_content_transitions.json)
+- **原批同内容。** 原 L5、L6 独立运行中有 {exact_content["tasks"]} 题实际选出的内容完全相同。技术通过为 {exact_tech["L5"]}、{exact_tech["L6"]}，四项联合为 {exact_joint["L5"]}、{exact_joint["L6"]}。L6 同题执行中位快 {exact_time:.3f} 秒。L5 的结构阶段仍能读取原请求和候选上下文。[同内容原件与回执](../out/tables/formal_l56_content_match.json)
 - **输入缺口。** 依据原请求及冻结输入，事后排除缺时刻值、缺预报日或日期冲突的题，剩余 {retained["tasks"]} 题。L5、L6 技术通过为 {retained_technical["L5"]["pass"]}、{retained_technical["L6"]["pass"]}，四项联合为 {retained_joint["L5"]["pass"]}、{retained_joint["L6"]["pass"]}，L6 同题中位快 {retained_saved:.3f} 秒。正式分母仍为 219 题。[同题敏感性](../out/tables/formal_input_gap_sensitivity.json)
 
 L5b、L5c 参与的是固定待排版内容的开发对照，单列结果。完整运行记录、样值冲突和真机评审范围见[正式实验结果与进度](正式实验结果与进度.md)。[四档开发对照](四档开发集实验口径.md)

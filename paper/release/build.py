@@ -74,6 +74,7 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_clock_readout.json": "当前时刻请求的冻结输入、同件漏显与完整交付敏感性",
     "paper/out/tables/formal_three_day_forecast.json": "三天预报的输入缺口、同件读数与完整交付敏感性",
     "paper/out/tables/formal_input_gap_sensitivity.json": "排除时刻和预报已确认输入缺口后的同题质量与资源对照",
+    "paper/out/tables/formal_l56_content_match.json": "原正式 L5 与 L6 内容完全相同的同题技术、质量与计时",
     "paper/out/tables/formal_l1_repeat_stability.json": "L1 原生直写同题同提示的跨批原件和判定稳定性",
     "paper/out/tables/dev10_itinerary_capacity.json": "十二项行程的逐项文字测量与容量下界",
     "paper/out/tables/adjacent_continuous.json": "各相邻档的同题耗时、用量及文字越界比较",
