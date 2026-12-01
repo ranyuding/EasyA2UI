@@ -121,7 +121,7 @@ def verify_public(data):
     )
 
 
-def build(batch, units_path):
+def build(batch, units_path, *, on_positions=None):
     """Revalidate original capture receipts and count the remaining unresolved positions."""
     batch, units_path = Path(batch).resolve(), Path(units_path)
     groups = json.loads(units_path.read_bytes())
@@ -205,6 +205,8 @@ def build(batch, units_path):
             ]
     data = envelope(scopes)
     verify_public(data)
+    if on_positions is not None:
+        on_positions(identities, states)
     return data
 
 
