@@ -1,0 +1,146 @@
+{
+  "schema": "t08-formal-execution-v1",
+  "schedule_sha256": "da38ae2c250cef17a1be624df222e124dd86fa2142d7493c23ee2ae1533949da",
+  "runner_sha256": "5d22f656a237a18e5fb363efa393edd8e86258d85d156abead04acb1f71b8418",
+  "metric_code_sha256": "c79d19871c5b53e42080af8e7f3bf7283c486df0fd8e9c1ac45a113e2367bf4e",
+  "maximum_intents": 438,
+  "origin": "official_http",
+  "status": "stopped_provider_receipt",
+  "model_requests_observed": 71,
+  "intents_with_unknown_attempt_count": 1,
+  "provider_stop": {
+    "ledger_state": "failed",
+    "http_status": null
+  },
+  "assigned_pairs": 219,
+  "decision_order": [
+    "direct",
+    "controlled_text"
+  ],
+  "paired_decisions_by_size_and_order": {
+    "2x2/direct_first": {
+      "pass/pass": 8,
+      "fail/fail": 6,
+      "pass/missing": 1,
+      "missing/missing": 70
+    },
+    "2x4/controlled_text_first": {
+      "fail/fail": 6,
+      "missing/missing": 19
+    },
+    "2x4/direct_first": {
+      "fail/fail": 3,
+      "pass/fail": 1,
+      "fail/missing": 1,
+      "missing/missing": 20
+    },
+    "2x2/controlled_text_first": {
+      "pass/pass": 2,
+      "pass/fail": 2,
+      "fail/pass": 1,
+      "fail/fail": 5,
+      "missing/missing": 74
+    }
+  },
+  "controlled_format_rejections": 0,
+  "token_scope": "Verified model receipts with all five provider usage fields; actual billed cost is unavailable.",
+  "arms": {
+    "direct": {
+      "assigned": 219,
+      "recorded": 36,
+      "replies": 36,
+      "usage_observed": 36,
+      "request_ids_observed": 36,
+      "receipt_tokens": {
+        "prompt_tokens": 70193,
+        "completion_tokens": 25829,
+        "total_tokens": 96022,
+        "prompt_cache_hit_tokens": 63346,
+        "prompt_cache_miss_tokens": 6847
+      },
+      "decoded_response_format": 36,
+      "decoded_common_native_protocol": 36,
+      "passed_source_checks": 36,
+      "first_technical_pass": 0,
+      "final_technical_pass": 14,
+      "technical_states": {
+        "accepted": 14,
+        "geometry_unresolved": 22
+      },
+      "finish_reasons": {
+        "stop": 36
+      },
+      "median_written_fields": 105,
+      "median_written_value_depth": 8,
+      "median_common_native_fields": 105,
+      "median_common_native_depth": 8,
+      "median_http_ms": 4428.755999999999,
+      "median_compile_ms": null,
+      "median_live_execution_ms": 4486.1
+    },
+    "controlled_text": {
+      "assigned": 219,
+      "recorded": 36,
+      "replies": 35,
+      "usage_observed": 35,
+      "request_ids_observed": 35,
+      "receipt_tokens": {
+        "prompt_tokens": 66717,
+        "completion_tokens": 24168,
+        "total_tokens": 90885,
+        "prompt_cache_hit_tokens": 40704,
+        "prompt_cache_miss_tokens": 26013
+      },
+      "decoded_response_format": 35,
+      "decoded_common_native_protocol": 35,
+      "passed_source_checks": 35,
+      "first_technical_pass": 0,
+      "final_technical_pass": 11,
+      "technical_states": {
+        "accepted": 11,
+        "geometry_unknown": 1,
+        "geometry_unresolved": 23
+      },
+      "finish_reasons": {
+        "stop": 35
+      },
+      "median_written_fields": 74,
+      "median_written_value_depth": 4,
+      "median_common_native_fields": 104,
+      "median_common_native_depth": 8,
+      "median_http_ms": 4183.894,
+      "median_compile_ms": 0.4388,
+      "median_live_execution_ms": 4227.735
+    }
+  },
+  "paired_controlled_minus_direct": {
+    "http_ms": {
+      "pairs": 35,
+      "median": -486.7359999999999
+    },
+    "prompt_tokens": {
+      "pairs": 35,
+      "median": -52
+    },
+    "completion_tokens": {
+      "pairs": 35,
+      "median": -37
+    },
+    "total_tokens": {
+      "pairs": 35,
+      "median": -89
+    },
+    "prompt_cache_hit_tokens": {
+      "pairs": 35,
+      "median": -640
+    },
+    "prompt_cache_miss_tokens": {
+      "pairs": 35,
+      "median": 588
+    }
+  },
+  "provider_intents": 72,
+  "known_physical_attempts": 71,
+  "incomplete_provider_receipts": 1,
+  "verified_distinct_request_ids": 71
+}

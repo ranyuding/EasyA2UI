@@ -1,0 +1,119 @@
+{
+  "scope": "Post-hoc replay of the full DEV92 cohort with identical frozen content and screened L5c menus. Program selects the first distinct feasible native artifact in registered order. Layout feasibility and browser ink are distinct from perceptual preference or native delivery.",
+  "source_sha256": {
+    "original_completion": "fca4df03be4b10b47cb8e619057f5825ca1001df8c92a5fffe16aaf24676104d",
+    "prior_catalog_delta": "e570f8159d5002156b4b5ef4c6ec4aa5ec9cab18d8bb1a8529bd66684bf3c692",
+    "expanded_registration": "e8d9caec5047f13faee59c4786cfa19e04d07a3299ed1652ad7c4225e8d19de9",
+    "expanded_completion": "4f8d7ef4f3a9796e729142c6a31ae0a36d911a777304612dee5de6b71ed24b59",
+    "expanded_text_ink_summary": "c6a48bc1fbacb4ed7929affa4e96e26873a8d3468b9ad8f05fb9d60513637784"
+  },
+  "new_provider_calls": 0,
+  "new_device_runs": 0,
+  "text_ink_scope": "Exact size and byte-matched browser evidence, plus optional frozen-browser audit for missing first-candidate artifacts only. Missing entries are not measured. This evidence covers Text nodes only.",
+  "timing_scope": "Archived selection-only HTTP times per case, including shared replies once per affected case. No extrapolated end-to-end timing.",
+  "by_size": {
+    "all": {
+      "assigned": 92,
+      "feasible_menu_by_distinct_count": {
+        "0": 34,
+        "1": 12,
+        "upstream_unknown": 13,
+        "multiple": 33
+      },
+      "program_vs_archived_technical": {
+        "fail/fail": 34,
+        "unknown/unknown": 13,
+        "pass/pass": 45
+      },
+      "both_pass": 45,
+      "identical_native_bytes": 29,
+      "different_native_bytes": 16,
+      "program_vs_archived_text_ink_reuse": {
+        "clean/clean": 37,
+        "missing/clean": 8
+      },
+      "program_vs_archived_text_ink_after_optional_audit": {
+        "clean/clean": 45
+      },
+      "archived_selector_cases_with_reply": 33,
+      "distinct_archived_selector_replies": 32,
+      "archived_selector_cases_with_service_time": 33,
+      "median_archived_selector_http_ms_per_case": 2170.188
+    },
+    "2x2": {
+      "assigned": 70,
+      "feasible_menu_by_distinct_count": {
+        "0": 25,
+        "1": 6,
+        "multiple": 31,
+        "upstream_unknown": 8
+      },
+      "program_vs_archived_technical": {
+        "fail/fail": 25,
+        "pass/pass": 37,
+        "unknown/unknown": 8
+      },
+      "both_pass": 37,
+      "identical_native_bytes": 23,
+      "different_native_bytes": 14,
+      "program_vs_archived_text_ink_reuse": {
+        "clean/clean": 29,
+        "missing/clean": 8
+      },
+      "program_vs_archived_text_ink_after_optional_audit": {
+        "clean/clean": 37
+      },
+      "archived_selector_cases_with_reply": 31,
+      "distinct_archived_selector_replies": 30,
+      "archived_selector_cases_with_service_time": 31,
+      "median_archived_selector_http_ms_per_case": 2170.188
+    },
+    "2x4": {
+      "assigned": 22,
+      "feasible_menu_by_distinct_count": {
+        "0": 9,
+        "1": 6,
+        "upstream_unknown": 5,
+        "multiple": 2
+      },
+      "program_vs_archived_technical": {
+        "fail/fail": 9,
+        "unknown/unknown": 5,
+        "pass/pass": 8
+      },
+      "both_pass": 8,
+      "identical_native_bytes": 6,
+      "different_native_bytes": 2,
+      "program_vs_archived_text_ink_reuse": {
+        "clean/clean": 8
+      },
+      "program_vs_archived_text_ink_after_optional_audit": {
+        "clean/clean": 8
+      },
+      "archived_selector_cases_with_reply": 2,
+      "distinct_archived_selector_replies": 2,
+      "archived_selector_cases_with_service_time": 2,
+      "median_archived_selector_http_ms_per_case": 2480.304
+    }
+  },
+  "missing_first_candidate_artifacts_saved": 8,
+  "missing_first_candidate_text_ink_audit": {
+    "artifacts": 8,
+    "clean": 8,
+    "clipped": 0,
+    "unassessed": 0,
+    "controls": 4,
+    "browser_runtime": "Edg/157.0.4341.42",
+    "contrast_threshold_255": 32,
+    "sources_sha256": {
+      "dev92_offline_web_geometry_20261201/vertical_pixel_audit_v1/measure.py": "a4347856efcf6261953d678f59c0fcb7322501f936dabce20baded1fd80750f8",
+      "dev92_offline_web_geometry_20261201/vertical_pixel_audit_v1/nodes.private.json": "60842e788672daee394c9182cf1d929e0c5028c748c773145fc9482fcd896d33",
+      "dev92_offline_web_geometry_20261201/vertical_pixel_audit_v1/summary.private.json": "d8ac03c8167e46b4e4450d83bc8a3fc2deeecd4f1b8a41583f87decb161f6531",
+      "dev_fixed_font_paired_reflow_pixel_20261201/audit.py": "3947853885104f5459cb0783fa432c7acc918509ddd1b9715592084fc3d6f18f",
+      "dev_fixed_font_paired_reflow_pixel_20261201/stage.js": "e59171bd5cb73250ea416eb86053d046f9d0cfde238211c78df3400d81ca63b8"
+    },
+    "verdicts_sha256": "8c7efa950acfbe840b7731c9bbe60f2ddfdfa00a84ca3ae5dc00b7597de9815b",
+    "evidence_sha256": "aa62d8c2656b223cefda92383bce807999091fae7d8abd5164c9cc7710dc1f11",
+    "scope": "First-frame Text self-clipping on the frozen offline browser; counts are per size and native artifact hash."
+  }
+}

@@ -23,6 +23,7 @@ SUPPLEMENT_REPORTS = {
     "paper/方案/L5与L6动态和动作验证补充.md": "L5 与 L6 的动态绑定和动作去向",
     "paper/方案/六档输出格式负担.md": "六档模型输入用量与实际输出结构",
     "paper/方案/T06留出题封存与预检.md": "20 道新措辞题的封存、去重与运行预检",
+    "paper/方案/T07第二模型离线登记与核验.md": "第二模型 20 道扩展题的请求登记和离线联调",
 }
 SUPPLEMENT_TABLES = {
     "paper/out/tables/dev92_four_layout_results.json": "四档开发集的分层计数、同题胜负和请求账本",
@@ -44,12 +45,15 @@ SUPPLEMENT_TABLES = {
     "paper/out/tables/formal_joint_delivery_tradeoff.json": "六档联合质量的逐秒配对与单位成本",
     "paper/out/tables/t08_formal_roundtrip.json": "正式 L1 全量回包的受控文本离线保真",
     "paper/out/tables/t08_formal_preflight.json": "T08 逐题双格式提示与预排顺序的核对",
+    "paper/out/tables/t08_first_live_segment.json": "T08 同题双格式首段真实调用与连接中断回执",
     "paper/out/tables/dev92_expanded_selector.json": "扩展选型目录的真实回执、同题技术结果与文本裁切复查",
+    "paper/out/tables/dev92_same_menu_choice.json": "92 道开发题共用可行候选时的程序与模型选型对照",
     "paper/out/tables/dev92_selector_visual_pairs.json": "L5c 与 L6 的首次整卡像素、控件几何和同机对照",
     "paper/out/tables/dev92_native_compatibility.json": "共享发射协议的真机单因素和组合验证",
     "paper/out/tables/dev92_binding_update_equivalence.json": "开发集新旧绑定表达式的离线逐路径等价核验",
     "paper/out/tables/form_native_local_refresh_probe.json": "正式真机宿主内局部更新入口的合成探针",
     "paper/out/tables/extension20_deepseek_reference.json": "跨模型扩展集 20 题的 DeepSeek 同题基线",
+    "paper/out/tables/t07_second_model_preflight.json": "第二模型 40 个配对席位的账本及合成回执预检",
     "paper/out/tables/formal_subday_countdown.json": "原请求明确要求时分秒时的原件和真机首帧核查",
     "paper/out/tables/six_arm_tariff_estimate.json": "按官网峰谷时段复算六档已计量请求的美元报价",
     "paper/out/tables/formal_same_card_bounds.json": "叠加直接证据后，同件同图的配对范围和剩余可评图数",

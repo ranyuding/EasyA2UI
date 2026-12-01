@@ -1,0 +1,24 @@
+{
+  "archived_deepseek_wire_requests_verified": 40,
+  "archived_deepseek_balanced_pair_order": {
+    "L1": 10,
+    "L6": 10
+  },
+  "synthetic_cli_verified": {
+    "registration_sha256": "f70fd2eeca199cfc9e7753da598b2423bff1d0bb9df6862728043f83b99ecd8d",
+    "assigned": 40,
+    "official_send_enabled": false,
+    "recorded_intents": 40,
+    "verified_provider_replies": 40,
+    "missing_provider_replies": 0,
+    "unique_provider_response_ids": 40,
+    "pending": 0,
+    "failed": 0,
+    "unstarted": 0
+  },
+  "synthetic_requests_after_two_passes": 40,
+  "runner_sha256": "82a3c67b979d66a6a6c56eb23c6b045a27086306aae8632fe5a9abebbd61f0a7",
+  "provider_adapter_sha256": "ead554e7c9ed5426aa78a4e64a8906a1902e683be5eec44de8969d90c05b1d8a",
+  "external_requests": 0,
+  "official_second_model_seats_executed": 0
+}
