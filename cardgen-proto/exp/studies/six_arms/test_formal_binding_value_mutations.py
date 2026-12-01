@@ -4,6 +4,7 @@ import json
 
 import pytest
 from six_arms.formal_binding_value_mutations import evaluate
+from six_arms.formal_binding_value_replay import alternate_text_state
 
 
 def wire(data, *leaves):
@@ -86,3 +87,43 @@ def test_non_scalar_seed_does_not_prove_a_value_update():
     path = "/data/range"
     raw = wire({"data": {"range": [7, 8]}}, text("range", {"path": path}))
     assert evaluate(raw, {path: [7, 8]}, [path]) == {path: "non_scalar"}
+
+
+@pytest.mark.parametrize(
+    ("reported", "other_has_binding", "expected"),
+    [
+        ("电量 7", True, "full_text_at_other_bound_control"),
+        ("电量 7", False, "full_text_at_unattributed_control"),
+        ("7", True, "sample_only_at_other_bound_control"),
+        ("17", True, "no_exact_text_in_crop"),
+    ],
+)
+def test_alternate_text_requires_an_exact_match_and_checks_its_owner(
+    reported, other_has_binding, expected
+):
+    path, other = "/data/target", "/data/other"
+    carrier = text("missing", "{{ '电量 ' + ${/data/target} }}")
+    visible = {
+        "type": "Text",
+        "visible": "true",
+        "bounds": "[1,1][40,15]",
+        "opacity": "1",
+    }
+    inventory = {
+        "other": [{**visible, "text": reported}],
+        "outside": [{**visible, "text": "电量 7", "bounds": "[150,1][190,15]"}],
+        "hidden": [{**visible, "text": "电量 7", "opacity": "0"}],
+        "duplicate": [{**visible, "text": "电量 7"}] * 2,
+        "button": [{**visible, "text": "电量 7", "type": "Button"}],
+    }
+    state = alternate_text_state(
+        path,
+        [carrier],
+        {"other": {other}} if other_has_binding else {},
+        inventory,
+        (0, 0, 150, 150),
+        {"data": {"target": 7, "other": reported}},
+        {path: 7, other: reported},
+        {"other"},
+    )
+    assert state == expected
