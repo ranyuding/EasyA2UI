@@ -25,6 +25,7 @@ SUPPLEMENT_REPORTS = {
 }
 SUPPLEMENT_TABLES = {
     "paper/out/tables/dev92_four_layout_results.json": "四档开发集的分层计数、同题胜负和请求账本",
+    "paper/out/tables/dev92_width_allocation.json": "四档开发集的列宽试排、像素复查及选型目录覆盖",
     "paper/out/tables/extension20_deepseek_reference.json": "跨模型扩展集 20 题的 DeepSeek 同题基线",
     "paper/out/tables/formal_subday_countdown.json": "原请求明确要求时分秒时的原件和真机首帧核查",
     "paper/out/tables/six_arm_tariff_estimate.json": "按官网峰谷时段复算六档已计量请求的美元报价",
