@@ -260,6 +260,8 @@ def execute_split(engine, cases, frozen, dest, split, issue, plan_pin):
             or calibration["plan_sha256"] != plan_pin
         ):
             raise ValueError("Seal all calibration attempts before opening validation")
+        if calibration["stopped_http_status"] is not None:
+            raise ValueError("A stopped calibration cannot open validation")
     if (dest / (split + ".receipt.json")).exists():
         raise ValueError("Development split already sealed")
     stop = None
