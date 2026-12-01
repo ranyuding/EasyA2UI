@@ -1,0 +1,178 @@
+{
+  "scope": "Post-hoc fixed-content comparison of visible first-frame button captions on nine DEV92 cases with technical success in both arms. Identical normalized wires at a common viewport reuse a capture.",
+  "arms_in_pair_order": [
+    "L5c",
+    "L6"
+  ],
+  "cases": 9,
+  "matched_buttons": 12,
+  "identical_wire_pairs": 5,
+  "distinct_wire_pairs": 8,
+  "case_results": {
+    "visible_ellipsis/visible_ellipsis": 2,
+    "all_complete/all_complete": 6,
+    "visible_ellipsis/all_complete": 1
+  },
+  "matched_button_results": {
+    "ellipsis/ellipsis": 3,
+    "ellipsis/complete": 2,
+    "complete/complete": 7
+  },
+  "exact_accessibility_tree_text_by_arm": {
+    "L5c": 12,
+    "L6": 12
+  },
+  "distinct_frames": 11,
+  "reused_frames": 4,
+  "new_frames": 7,
+  "distinct_button_rgb_crops": 14,
+  "distinct_crops_with_ocr_full_match": 8,
+  "distinct_crops_with_visible_ellipsis": 6,
+  "width_differences": [
+    {
+      "widths_vp": [
+        72,
+        204
+      ],
+      "results": [
+        "ellipsis",
+        "complete"
+      ]
+    },
+    {
+      "widths_vp": [
+        100,
+        280
+      ],
+      "results": [
+        "ellipsis",
+        "complete"
+      ]
+    }
+  ],
+  "case_breakdown": [
+    {
+      "size": "2x4",
+      "buttons_per_arm": 2,
+      "by_arm": {
+        "L5c": {
+          "ellipsis": 2
+        },
+        "L6": {
+          "ellipsis": 1,
+          "complete": 1
+        }
+      }
+    },
+    {
+      "size": "2x2",
+      "buttons_per_arm": 1,
+      "by_arm": {
+        "L5c": {
+          "complete": 1
+        },
+        "L6": {
+          "complete": 1
+        }
+      }
+    },
+    {
+      "size": "2x2",
+      "buttons_per_arm": 1,
+      "by_arm": {
+        "L5c": {
+          "complete": 1
+        },
+        "L6": {
+          "complete": 1
+        }
+      }
+    },
+    {
+      "size": "2x2",
+      "buttons_per_arm": 1,
+      "by_arm": {
+        "L5c": {
+          "complete": 1
+        },
+        "L6": {
+          "complete": 1
+        }
+      }
+    },
+    {
+      "size": "2x4",
+      "buttons_per_arm": 2,
+      "by_arm": {
+        "L5c": {
+          "complete": 2
+        },
+        "L6": {
+          "complete": 2
+        }
+      }
+    },
+    {
+      "size": "2x2",
+      "buttons_per_arm": 1,
+      "by_arm": {
+        "L5c": {
+          "complete": 1
+        },
+        "L6": {
+          "complete": 1
+        }
+      }
+    },
+    {
+      "size": "2x4",
+      "buttons_per_arm": 2,
+      "by_arm": {
+        "L5c": {
+          "ellipsis": 2
+        },
+        "L6": {
+          "ellipsis": 2
+        }
+      }
+    },
+    {
+      "size": "2x2",
+      "buttons_per_arm": 1,
+      "by_arm": {
+        "L5c": {
+          "complete": 1
+        },
+        "L6": {
+          "complete": 1
+        }
+      }
+    },
+    {
+      "size": "2x4",
+      "buttons_per_arm": 1,
+      "by_arm": {
+        "L5c": {
+          "ellipsis": 1
+        },
+        "L6": {
+          "complete": 1
+        }
+      }
+    }
+  ],
+  "visual_method": "Codex transcription before joining to labels and arms. A separate pass over the original anonymized crops ran Windows zh-Hans-CN OCR and independently checked the OCR-uncertain images for visible ellipses. No independent human scoring. No timing, dynamic-update or full-card preference claim.",
+  "device": {
+    "rom": "HOP-AL10 7.0.0.101(C00E101R4P4log)",
+    "bundle": "com.example.myapplication",
+    "window_name": "myapplication0"
+  },
+  "model_generation_calls": 0,
+  "action_clicks": 0,
+  "evidence_sha256": {
+    "registration": "cb609742f2220ef2f23952389f61b6e856aa090ece2e895350c84b48b4ade382",
+    "observations": "415e372695390ade78a050f4182e0f58fc06aa3c3e7ffdf61d6a9e5385053913",
+    "transcriptions": "aa9a291b6e522e5ea6481b69ae9975a5f216d330393873a6f5f97cda0bae43ed",
+    "ocr": "fa205a93f635dc49eb29a48f383eb5a55619cd1e5c777e562f55ecca9f762337"
+  }
+}
